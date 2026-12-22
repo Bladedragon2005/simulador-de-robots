@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Simulador robot del examen</title>
+<meta name="claude:search" content="Simulador 3D de un SCARA tumbado de 4 articulaciones con la Y del mundo hacia arriba. Se mueven las articulaciones con deslizadores y se ven en directo los ejes, el TCP, los ángulos de Euler, la muñeca y la jacobiana columna a columna, con el código MATLAB de la directa y la jacobiana y una comprobación en 50 posiciones. Parecido a robEval, en el navegador.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17101c);--field:light-dark(#eadff2,#2b1c35);--ink:light-dark(#1f1426,#f1e9f5);--soft:light-dark(#62536c,#bcaac7);--line:light-dark(#d5c5df,#4a3558);--pur:light-dark(#873a9c,#cf8be2);--on:light-dark(#fff,#1f1426);
+--c1:light-dark(#1c1c1c,#d9d3de);--c2:light-dark(#85101f,#e0566a);--c3:light-dark(#e8701a,#ff8b3d);--c4:light-dark(#d9a200,#ffc93c);--ok:light-dark(#1b6b3a,#7fdc9f);--bad:light-dark(#b3141f,#ff8a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.15;margin:0 0 10px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:28px max(16px,calc((100vw - 1240px)/2))}
+.alt{background:var(--field)}
+#top{background:var(--field);padding-block:22px 28px}
+.work{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;margin-top:14px}
+#view{position:relative;height:clamp(340px,60vh,560px);touch-action:pan-y;cursor:grab;overflow:hidden;border-radius:10px;background:var(--bg)}
+#view canvas{display:block}#view:active{cursor:grabbing}
+.lab{position:absolute;left:0;top:0;font-weight:700;font-size:14px;pointer-events:none;white-space:nowrap}
+.lab.tag{background:var(--bg);padding:0 6px;border-radius:4px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--pur);background:transparent;color:var(--pur);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--pur) 14%,transparent)}
+button.main,button[aria-pressed=true]{background:var(--pur);color:var(--on)}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+.q{margin-bottom:10px}.q label{display:flex;justify-content:space-between;gap:8px;font-weight:500}
+.q output,.num,td,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+.q output{font-weight:600;white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--pur)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0;text-align:right;font-weight:600}
+.jac{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.scroll,pre{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;text-align:right;padding:2px}th:first-child{text-align:left;color:var(--soft);white-space:nowrap;padding-right:6px}
+th button{width:100%;padding:8px 4px}
+td{text-align:right;padding:7px 8px;font-size:15px;white-space:nowrap}
+tr.w td,tr.w th{border-top:2px solid var(--line)}
+td.on{background:color-mix(in srgb,var(--pur) 18%,transparent);font-weight:600}
+.hide .num,.hide #tj td{filter:blur(7px);user-select:none}
+pre{margin:0;font-size:14px;line-height:1.6}#why{white-space:pre-wrap;overflow-wrap:anywhere}
+h3{margin:0 0 6px;font-size:18px}#tdh{max-width:620px;margin-bottom:12px}#tdh tr+tr>*,#tdh tbody tr:first-child>*{border-top:1px solid var(--line)}#tdh th{padding:7px 8px}
+.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.codes pre{background:var(--bg);padding:16px;border-radius:8px;margin-bottom:10px;font-size:13px}
+.meas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:14px 0}
+.meas label{font-weight:500;font-size:15px}
+.meas input{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;font:16px "JetBrains Mono",monospace;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px}
+#res{margin-top:16px}#res b{font-size:28px;line-height:1.2}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+@media(max-width:820px){.work,.jac,.codes{grid-template-columns:minmax(0,1fr)}#view{height:380px}}
+@media(max-width:520px){.meas{grid-template-columns:repeat(2,minmax(0,1fr))}td{font-size:13px;padding:7px 3px}}
+</style></head><body>
+<section class="band" id="top">
+<h1>El robot del examen: un SCARA tumbado</h1>
+<p>Mueve las articulaciones y mira cómo cambian el TCP y la jacobiana. Arrastra el dibujo para girarlo.</p>
+<div class="work">
+ <div><div id="view" role="img" aria-label="Robot en 3D: columna vertical, codo, prismática lateral y último giro"></div>
+  <div class="row"><button id="b-vista">Vista de tu dibujo</button><button id="b-frente">De frente</button><button id="b-ejes" aria-pressed="true">Sistemas de ejes</button></div></div>
+ <div><div id="qs"></div>
+  <div class="row"><button class="main" id="b-home">Home</button><button id="b-azar">Posición al azar</button><button id="b-tapar" aria-pressed="false">Tapar resultados</button></div>
+  <dl id="out"></dl></div>
+</div></section>
+<section class="band" id="sec-j"><h2>Jacobiana en esta posición</h2>
+<p>Pulsa una articulación. En el dibujo verás su eje en morado y, en naranja, hacia dónde mueve el TCP.</p>
+<div class="jac"><div class="scroll"><table id="tj"></table></div><div><pre id="why" class="num"></pre></div></div></section>
+<section class="band alt" id="sec-c"><h2>Comprobar que está bien</h2>
+<p>Prueba 50 posiciones al azar. La directa se compara con la posición y los ejes sacados por geometría, sin matrices. La jacobiana se compara con lo que se mueve de verdad el TCP al mover un poquito cada articulación.</p>
+<button class="main" id="b-test">Evaluar 50 posiciones</button><div id="res" aria-live="polite"></div></section>
+<section class="band" id="sec-m"><h2>Medidas del robot</h2>
+<p>Son inventadas, porque no tengo las del enunciado. Si te acuerdas de alguna, cámbiala: se actualizan el dibujo, los números y el código.</p>
+<div class="meas" id="ms"></div>
+<p>También es una suposición que la base gire en Z y que la prismática avance hacia +Z. Si en el examen era distinto, los signos o la primera columna cambiarían.</p></section>
+<section class="band alt" id="sec-k"><h2>El código MATLAB de este robot</h2>
+<h3>Tabla DH</h3>
+<div class="scroll"><table id="tdh"><thead><tr><th>Paso</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody>
+<tr><th>0-1</th><td>q1+90</td><td>0</td><td>L1</td><td>0</td></tr>
+<tr><th>1-2</th><td>q2</td><td>0</td><td>L2</td><td>0</td></tr>
+<tr><th>2-3</th><td>0</td><td>q3</td><td>0</td><td>90</td></tr>
+<tr><th>3-4</th><td>q4</td><td>L3+L4</td><td>0</td><td>-90</td></tr>
+<tr><th>4-TCP</th><td>-90</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>La fila 4-TCP es fija, no tiene motor. Solo pone los ejes del TCP como los del mundo en Home: no cambia la posición ni la jacobiana. El sistema 3 cae en la esquina del codo, y no en la prismática, porque así L3 y L4 se suman en una sola d.</p>
+<div class="codes"><div><pre id="k1"></pre><button data-copy="k1" id="b-c1">Copiar directa</button></div><div><pre id="k2"></pre><button data-copy="k2" id="b-c2">Copiar jacobiana</button></div></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),rad=Math.PI/180;
+/* ---------- las mismas funciones que en MATLAB ---------- */
+const C=a=>Math.cos(a*rad),S=a=>Math.sin(a*rad);
+const mul=(...m)=>m.reduce((A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0))));
+const rotaX=a=>[[1,0,0,0],[0,C(a),-S(a),0],[0,S(a),C(a),0],[0,0,0,1]];
+const rotaZ=a=>[[C(a),-S(a),0,0],[S(a),C(a),0,0],[0,0,1,0],[0,0,0,1]];
+const tras=(x,y,z)=>[[1,0,0,x],[0,1,0,y],[0,0,1,z],[0,0,0,1]];
+const col=(M,j)=>[M[0][j],M[1][j],M[2][j]];
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const euler=T=>[Math.atan2(T[2][1],T[2][2])/rad,Math.asin(Math.max(-1,Math.min(1,-T[2][0])))/rad,Math.atan2(T[1][0],T[0][0])/rad];
+const L=[400,50,300,100],q=[0,0,0,0];let sel=0;
+/* tabla DH: theta, d, a, alpha */
+const dh=(t,d,a,al)=>mul(rotaZ(t),tras(0,0,d),tras(a,0,0),rotaX(al));
+function directa(q){
+ const T1=dh(q[0]+90,0,L[0],0),T2=mul(T1,dh(q[1],0,L[1],0)),T3=mul(T2,dh(0,q[2],0,90)),
+ T4=mul(T3,dh(q[3],L[2]+L[3],0,-90),dh(-90,0,0,0));
+ return[T1,T2,T3,T4];}
+/* sistemas pegados a las piezas, solo para dibujar el robot */
+function cuerpo(q){
+ const T1=mul(rotaZ(q[0]),tras(0,L[0],0)),T2=mul(T1,rotaZ(q[1]),tras(L[2],L[1],0)),
+ T3=mul(T2,tras(0,0,q[2])),T4=mul(T3,rotaX(q[3]),tras(L[3],0,0));
+ return[T1,T2,T3,T4];}
+function jacobiana(q){
+ const T=directa(q),pe=col(T[3],3),I=[0,0,1],O=[0,0,0];
+ const z=[I,col(T[0],2),col(T[1],2),col(T[2],2)],p=[O,col(T[0],3),col(T[1],3),col(T[2],3)];
+ return{z,p,pe,T,cols:z.map((zi,i)=>i==2?[...zi,0,0,0]:[...cross(zi,sub(pe,p[i])),...zi])};}
+/* ---------- comprobación independiente ---------- */
+function geometria(q){const a=q[0],b=q[0]+q[1],r=L[2]+L[3];
+ const u=[C(b),S(b),0],n=[-S(b),C(b),0];
+ return{p:[-L[0]*S(a)+r*u[0]+L[1]*n[0],L[0]*C(a)+r*u[1]+L[1]*n[1],q[2]],
+  x:u,z:[-S(q[3])*n[0],-S(q[3])*n[1],C(q[3])]};}
+function evaluar(){let d=0,j=0,ed=0,ej=0;const N=50;
+ for(let k=0;k<N;k++){const Q=azar(),J=jacobiana(Q),T=J.T[3],g=geometria(Q);
+  const e1=Math.max(...sub(col(T,3),g.p).map(Math.abs),...sub(col(T,0),g.x).map(Math.abs),...sub(col(T,2),g.z).map(Math.abs));
+  let e2=0;
+  for(let i=0;i<4;i++){const h=i==2?.01:.001,A=[...Q],B=[...Q];A[i]-=h;B[i]+=h;
+   const Ta=directa(A)[3],Tb=directa(B)[3],den=i==2?2*h:2*h*rad;
+   const v=sub(col(Tb,3),col(Ta,3)).map(x=>x/den);
+   const D=[0,1,2].map(r=>[0,1,2].map(c=>(Tb[r][c]-Ta[r][c])/den));
+   const W=(r,c)=>[0,1,2].reduce((s,m)=>s+D[r][m]*T[c][m],0);
+   [...v,W(2,1),W(0,2),W(1,0)].forEach((x,r)=>e2=Math.max(e2,Math.abs(x-J.cols[i][r])));}
+  ed=Math.max(ed,e1);ej=Math.max(ej,e2);if(e1<1e-6)d++;if(e2<1e-3)j++;}
+ return{d,j,ed,ej,N};}
+/* ---------- controles ---------- */
+const QS=[['q1','Giro de la base (eje Z)','c1',-180,180,'°'],['q2','Giro del codo (eje Z)','c2',-180,180,'°'],['q3','Prismática (eje Z)','c3',-200,200,' mm'],['q4','Último giro (eje X en Home)','c4',-180,180,'°']];
+const azar=()=>QS.map(s=>Math.round(s[3]+Math.random()*(s[4]-s[3])));
+const f=(x,d=1)=>{const r=Number(x.toFixed(d));return String(r===0?0:r)};
+const vec=(a,d)=>'('+a.map(x=>f(x,d)).join(', ')+')';
+$('qs').innerHTML=QS.map((s,i)=>`<div class="q"><label for="s-${s[0]}"><span><i class="dot" style="background:var(--${s[2]})"></i>${s[0]} · ${s[1]}</span><output id="o-${s[0]}"></output></label><input type="range" id="s-${s[0]}" min="${s[3]}" max="${s[4]}" step="1" value="0"></div>`).join('');
+$('ms').innerHTML=['L1, columna','L2, subida','L3, adelante','L4, tramo final'].map((t,i)=>`<label>${t} (mm)<input type="number" inputmode="numeric" id="m-L${i+1}" min="0" max="2000" step="10" value="${L[i]}"></label>`).join('');
+$('tj').innerHTML='<thead><tr><th></th>'+QS.map((s,i)=>`<th><button data-j="${i}" id="b-j${i}">${s[0]}</button></th>`).join('')+'</tr></thead><tbody>'+['vx','vy','vz','wx','wy','wz'].map((n,r)=>`<tr${r==3?' class="w"':''}><th>${n}</th>${QS.map((_,c)=>`<td data-c="${c}"></td>`).join('')}</tr>`).join('')+'</tbody>';
+const cells=[...$('tj').querySelectorAll('td')];
+function codigo(){
+$('k1').textContent=`function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+L1=${L[0]}; L2=${L[1]}; L3=${L[2]}; L4=${L[3]};
+q1=articulaciones(1); q2=articulaciones(2);
+q3=articulaciones(3); q4=articulaciones(4);
+
+% rotaZ(theta) * tras(0,0,d) * tras(a,0,0) * rotaX(alpha)
+A01 = rotaZ(q1+90)*tras(0,0,0)    *tras(L1,0,0)*rotaX(0);
+A12 = rotaZ(q2)   *tras(0,0,0)    *tras(L2,0,0)*rotaX(0);
+A23 = rotaZ(0)    *tras(0,0,q3)   *tras(0,0,0) *rotaX(90);
+A34 = rotaZ(q4)   *tras(0,0,L3+L4)*tras(0,0,0) *rotaX(-90);
+A4T = rotaZ(-90);    % fila fija: endereza los ejes del TCP
+
+T = cell(1,4);
+T{1} = A01;
+T{2} = T{1}*A12;
+T{3} = T{2}*A23;
+T{4} = T{3}*A34*A4T;
+
+posicionTCP = T{4}(1:3,4);
+orientacionEulerTCP = rot2euler(T{4}(1:3,1:3));
+puntoMunyeca = [posicionTCP - L4*T{4}(1:3,1); 1];
+end`;
+$('k2').textContent=`function J = jacobiana(articulaciones)
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];      p0 = [0;0;0];
+z1 = T{1}(1:3,3);  p1 = T{1}(1:3,4);
+z2 = T{2}(1:3,3);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+pe = T{4}(1:3,4);
+
+J = zeros(6,4);
+J(:,1) = [cross(z0, pe-p0); z0];   % giro
+J(:,2) = [cross(z1, pe-p1); z1];   % giro
+J(:,3) = [z2; 0;0;0];              % prismatica
+J(:,4) = [cross(z3, pe-p3); z3];   % giro
+end`;}
+/* ---------- 3D ---------- */
+const V=$('view');let G=null;const cam={a:-.8,e:.42};
+const css=n=>{const s=document.createElement('i');s.style.color=`var(--${n})`;V.append(s);const m=getComputedStyle(s).color;s.remove();
+ const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.fillStyle=m;c.fillRect(0,0,1,1);const d=c.getImageData(0,0,1,1).data;return new THREE.Color(d[0]/255,d[1]/255,d[2]/255)};
+function montar(){
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));V.append(R.domElement);
+ const sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(32,1,10,20000);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x998899,.85));const l=new THREE.DirectionalLight(0xffffff,.55);l.position.set(-500,900,700);sc.add(l);
+ const cyl=new THREE.CylinderGeometry(1,1,1,28),sph=new THREE.SphereGeometry(1,28,20),con=new THREE.ConeGeometry(1,1,20),up=new THREE.Vector3(0,1,0);
+ const mats=[];const mat=(n,basic)=>{const m=basic?new THREE.MeshBasicMaterial():new THREE.MeshStandardMaterial({roughness:.55});m.userData=n;mats.push(m);return m};
+ const add=(g,m)=>{const x=new THREE.Mesh(g,m);sc.add(x);return x};
+ const put=(m,a,b,r)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),n=d.length();m.visible=n>1e-6;if(!m.visible)return;m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(up,d.normalize());m.scale.set(r,n,r)};
+ const arrow=(m)=>{const s=add(cyl,m),h=add(con,m);return{set(a,b,r){const d=sub(b,a),n=Math.hypot(...d);if(n<1){s.visible=h.visible=false;return}const k=Math.min(r*5,n*.4),c=a.map((v,i)=>v+d[i]*(1-k/n));put(s,a,c,r);put(h,c,b,r*2.4)},hide(){s.visible=h.visible=false}}};
+ const M={c1:mat('c1'),c2:mat('c2'),c3:mat('c3'),c4:mat('c4'),pur:mat('pur'),ax:mat('pur',1),v:mat('c3',1)};
+ const col3=[0xd93636,0x2f9e4f,0x2f6fe0].map(c=>new THREE.MeshBasicMaterial({color:c}));
+ const P={col:add(cyl,M.c1),up:add(cyl,M.c2),fw:add(cyl,M.c2),el:add(sph,M.c2),rail:add(cyl,M.c3),fin:add(cyl,M.c4),j:[0,1,2].map(()=>add(cyl,M.pur)),car:add(sph,M.pur),g:[0,1,2].map(()=>add(cyl,M.c4)),axis:add(cyl,M.ax),v:arrow(M.v),fr:[0,1,2,3,4].map(()=>col3.map(m=>arrow(m)))};
+ const grid=new THREE.GridHelper(1600,16);grid.material.transparent=true;grid.material.opacity=.45;sc.add(grid);
+ const labs=[['X','#d93636'],['Y','#2f9e4f'],['Z','#2f6fe0'],['TCP','']].map(([t,c])=>{const d=document.createElement('span');d.className='lab'+(c?'':' tag');d.textContent=t;if(c)d.style.color=c;V.append(d);return d});
+ const tema=()=>{mats.forEach(m=>m.color.copy(css(m.userData)));grid.material.vertexColors=false;grid.material.color.copy(css('line'));grid.material.needsUpdate=true;pintar()};
+ G={R,sc,cm,P,put,labs,tema};
+}
+let ejes=true;
+function pintar(){if(!G)return;const{R,sc,cm,P,put,labs}=G,J=jacobiana(q),T=cuerpo(q),O=[0,0,0];
+ const mas=(p,d,k)=>p.map((v,i)=>v+d[i]*k),p1=col(T[0],3),p2=col(T[1],3),p3=col(T[2],3),pe=J.pe,Z=[0,0,1];
+ const k=Math.max(.35,(L[0]+L[1]+L[2]+L[3])/850);
+ const codo=mas(p1,col(T[1],1),L[1]);
+ put(P.col,O,p1,16*k);put(P.up,p1,codo,13*k);put(P.fw,codo,p2,13*k);P.el.position.set(...codo);P.el.scale.setScalar(13*k);
+ put(P.rail,mas(p2,Z,-200),mas(p2,Z,200),8*k);put(P.fin,p3,pe,8*k);
+ [O,p1,p2].forEach((p,i)=>put(P.j[i],mas(p,Z,-24*k),mas(p,Z,24*k),(i==2?19:25)*k));
+ P.car.position.set(...p3);P.car.scale.setScalar(19*k);
+ const x4=col(T[3],1),z4=col(T[3],0),b=mas(pe,z4,-34*k),A=mas(b,x4,24*k),B=mas(b,x4,-24*k);
+ put(P.g[0],A,B,6*k);put(P.g[1],A,mas(A,z4,34*k),5*k);put(P.g[2],B,mas(B,z4,34*k),5*k);
+ const org=[null,...J.T];P.fr.forEach((fr,i)=>fr.forEach((a,c)=>{if(i&&!ejes)return a.hide();const o=i?col(org[i],3):O,d=i?col(org[i],c):[0,1,2].map(n=>+(n==c));a.set(o,mas(o,d,(i?75:170)*k),(i?3:4.5)*k)}));
+ const pa=[O,p1,p2,p3][sel];put(P.axis,mas(pa,J.z[sel],-320*k),mas(pa,J.z[sel],320*k),3*k);
+ const v=J.cols[sel].slice(0,3),n=Math.hypot(...v);n<1e-6?P.v.hide():P.v.set(pe,mas(pe,v,(sel==2?160*k:Math.max(60*k,Math.min(n*.4,240*k)))/n),6*k);
+ const w=V.clientWidth,h=V.clientHeight,W=R.getSize(new THREE.Vector2());if(W.x!=w||W.y!=h)R.setSize(w,h);
+ const pts=[O,p1,codo,mas(p2,Z,-200),mas(p2,Z,200),pe],lo=[0,1,2].map(i=>Math.min(...pts.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...pts.map(p=>p[i]))),ce=lo.map((v,i)=>(v+hi[i])/2);
+ const dist=(Math.hypot(...sub(hi,lo))/2+60*k)/Math.sin(16*rad)*Math.max(1,h/w);
+ cm.aspect=w/h;cm.position.set(ce[0]+dist*Math.cos(cam.e)*Math.sin(cam.a),ce[1]+dist*Math.sin(cam.e),ce[2]+dist*Math.cos(cam.e)*Math.cos(cam.a));
+ cm.lookAt(...ce);cm.updateProjectionMatrix();cm.updateMatrixWorld();R.render(sc,cm);
+ [[195*k,0,0],[0,195*k,0],[0,0,195*k],mas(pe,z4,45*k)].forEach((p,i)=>{const s=new THREE.Vector3(...p).project(cm),x=(s.x+1)*w/2,y=(1-s.y)*h/2;labs[i].style.transform=`translate(${x}px,${y}px) translate(${i==3?'10px,8px':'-50%,-50%'})`});}
+function porque(J){const i=sel,z=vec(J.z[i],2),c=J.cols[i];
+ if(i==2)return`q3 es prismática: no gira, empuja.\n\nz2 = ${z}\n\nv = z2 = ${vec(c.slice(0,3),2)}\nw = (0, 0, 0)`;
+ const v=c.slice(0,3),nul=Math.hypot(...v)<1e-6;
+ const e='z'+i;return`q${i+1} es un giro: v = cross(${e}, pe-p${i}) y w = ${e}.\n\n${e} = ${z}\np${i} = ${vec(J.p[i])}\npe = ${vec(J.pe)}\npe-p${i} = ${vec(sub(J.pe,J.p[i]))}\n\nv = ${vec(v)}\nw = ${z}`+(nul?'\n\nv es cero porque el TCP está encima del propio eje: gira, pero no se desplaza.':'');}
+function todo(){const J=jacobiana(q);
+ QS.forEach((s,i)=>{$('s-'+s[0]).value=q[i];$('o-'+s[0]).textContent=q[i]+s[5]});
+ $('out').innerHTML=[['TCP (x, y, z)',vec(J.pe)],['Euler (X, Y, Z)',vec(euler(J.T[3]))],['Muñeca',vec(col(cuerpo(q)[2],3))]].map(r=>`<dt>${r[0]}</dt><dd class="num">${r[1]}</dd>`).join('');
+ cells.forEach((c,n)=>{const i=n%4,r=n>>2;c.textContent=f(J.cols[i][r],r<3&&i!=2?1:2);c.className=i==sel?'on':''});
+ QS.forEach((_,i)=>$('b-j'+i).setAttribute('aria-pressed',i==sel));
+ $('why').textContent=porque(J);pintar();}
+QS.forEach((s,i)=>$('s-'+s[0]).addEventListener('input',e=>{q[i]=+e.target.value;if(e.isTrusted)sel=i;todo()}));
+L.forEach((_,i)=>$('m-L'+(i+1)).addEventListener('input',e=>{const v=e.target.valueAsNumber;if(!(v>=0&&v<=2000))return;L[i]=v;$('res').textContent='';codigo();todo()}));
+const pon=a=>{a.forEach((v,i)=>{const e=$('s-q'+(i+1));e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))})};
+$('b-home').onclick=()=>pon([0,0,0,0]);$('b-azar').onclick=()=>pon(azar());
+$('b-tapar').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.setAttribute('aria-pressed',h);e.target.textContent=h?'Ver resultados':'Tapar resultados'};
+$('tj').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){sel=+b.dataset.j;todo()}});
+$('b-ejes').onclick=e=>{ejes=!ejes;e.target.setAttribute('aria-pressed',ejes);pintar()};
+$('b-vista').onclick=()=>{cam.a=-.8;cam.e=.42;pintar()};$('b-frente').onclick=()=>{cam.a=0;cam.e=.03;pintar()};
+$('b-test').onclick=()=>{const r=evaluar(),k=(n)=>n==r.N?'ok':'bad';
+ $('res').innerHTML=`<b class="${k(r.d)}">Directa ${r.d}/${r.N}</b><br><b class="${k(r.j)}">Jacobiana ${r.j}/${r.N}</b><p style="margin-top:8px">Error máximo: ${r.ed.toExponential(1)} en la directa y ${r.ej.toExponential(1)} en la jacobiana. Esto demuestra que son correctas para este robot. No es la nota de robEval ni comprueba que las medidas sean las del enunciado.</p>`};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=b.textContent;try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='Copiado'}catch{getSelection().selectAllChildren($(b.dataset.copy));b.textContent='Seleccionado: pulsa Ctrl+C'}setTimeout(()=>b.textContent=t,1800)});
+let ar=null;V.addEventListener('pointerdown',e=>{ar=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId)});
+V.addEventListener('pointermove',e=>{if(!ar)return;cam.a-=(e.clientX-ar[0])*.008;cam.e=Math.max(-.2,Math.min(1.5,cam.e+(e.clientY-ar[1])*.006));ar=[e.clientX,e.clientY];pintar()});
+['pointerup','pointercancel'].forEach(n=>V.addEventListener(n,()=>ar=null));
+codigo();todo();
+try{montar();G.tema();const ro=new ResizeObserver(()=>pintar());ro.observe(V);const mo=new MutationObserver(()=>G.tema());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>G.tema())}
+catch(e){G=null;const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números, la jacobiana y la comprobación sí funcionan.';V.append(p)}
+window.sim={directa,jacobiana,evaluar,euler,geometria};
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
