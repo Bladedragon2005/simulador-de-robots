@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 0.3 (23 de diciembre, 10:32 de 2026)
+
+- El dibujo enseña el brazo que sale de tu tabla DH, con el robot en gris detrás.
+- «Practicar» deja de decir qué hay que arreglar.
+
 ## 0.2 (23 de diciembre, 10:04 de 2026)
 
 - Aspecto de robEval y cinemática inversa.
@@ -20,3 +25,4 @@
 El historial se ha montado al final, a partir de las copias que se fueron guardando. Las horas son UTC y, desde la 0.2, son las de cada copia.
 
 - 0.1 y 0.2: se conserva la página, no sus piezas por separado.
+- 0.3 a 0.6: faltaba algún archivo en la copia y se ha tomado el de la copia más cercana. Se abren bien, pero pueden tener algún detalle distinto del original.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Simulador robot del examen</title>
-<meta name="claude:search" content="Simulador de robots parecido a robEval, en el navegador. Se elige robot (examen, Cangrejo, Camaleón, Grulla, Koala, Aleatorio 1 a 4, cartesiano, antropomórfico o SCARA), se mueve en 3D y se escribe la cinemática directa, la inversa y la jacobiana en MATLAB para evaluarlas en 50 posiciones. Las soluciones y explicaciones están en una pestaña aparte.">
+<meta name="claude:search" content="Simulador de robots parecido a robEval, en el navegador. Se elige robot (examen, Cangrejo, Camaleón, Grulla, Koala, Aleatorio 1 a 4, cartesiano, antropomórfico o SCARA), se mueve en 3D y se escribe la cinemática directa, la inversa y la jacobiana en MATLAB para evaluarlas en 50 posiciones. También dibuja el brazo que sale de tu tabla DH, para ver qué eje está mal puesto. Las soluciones y explicaciones están en una pestaña aparte.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--ink:#1c1c1c;--soft:#555;--pan:#f5f5f5;--line:#8c8c8c;--thin:#cfcfcf;--blue:#0072bd;--mag:#a2149e;--ora:#d95319}
@@ -74,6 +74,7 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
 .dos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
 .sal{min-height:60px}.sal table{border-collapse:collapse;width:100%;margin-bottom:10px;font-size:14px}.sal th,.sal td{border:1px solid var(--thin);padding:6px 7px;text-align:center;font-weight:400}.sal th{background:var(--pan)}.sal tbody th{text-align:left}
 .sal p{font-size:14px;margin-bottom:8px}.err{color:#b3141f}.sal .ok,.sal .bad{font-weight:700}
+.sal:not(.sol) .s-sol,.sal.sol .s-pra{display:none}
 .sal ul{margin:0 0 8px;padding-left:20px;font-size:14px}.sal li{margin-bottom:5px}
 .gua{margin-top:16px}.gua p,#otra{font-size:14px;margin:0 0 8px}#gmsg{margin:8px 0 0}#gmsg:empty{display:none}#otra{background:#fff6dc;border:1px solid #d9b84a;padding:8px}[hidden]{display:none!important}
 .exp{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.exp pre{background:var(--pan);border:1px solid var(--line);padding:12px;margin-bottom:8px}
@@ -82,9 +83,13 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
 
 .exp .pan pre{border:0;margin:0}
 #av{margin:0;font-size:14px}#av:empty{display:none}
+.d3{position:relative;touch-action:pan-y;cursor:grab;overflow:hidden}.d3:active{cursor:grabbing}.d3 canvas{position:absolute;left:0;top:0;display:block}
+.ver{display:flex;justify-content:center;margin:8px 0 2px}.ver button{border-radius:5px 0 0 5px;min-width:110px}.ver button+button{border-radius:0 5px 5px 0;margin-left:-1px}.ver [aria-pressed=true]{position:relative;font-weight:700}
+#dif{font-size:14px;margin:0 0 10px;min-height:42px}#dif:empty{display:none}
+.lado{display:flex;flex-direction:column}.mi{margin-bottom:16px}.mi h3{margin:0 0 6px}#mini{height:330px;border:1px solid var(--line)}#mini-t{font-size:14px;margin:8px 0;min-height:42px;max-width:none}
 #paso{padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 [hidden]{display:none!important}
-@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}.ed textarea{font-size:16px;line-height:1.5}.ed pre{font-size:16px;line-height:1.5;padding-inline:5px}.ed pre,.ed textarea{height:360px}.tec button{min-width:44px}.sal th,.sal td{padding:6px 3px;font-size:13px}.acc button{flex:1 1 40%}}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}.ed textarea{font-size:16px;line-height:1.5}.ed pre{font-size:16px;line-height:1.5;padding-inline:5px}.ed pre,.ed textarea{height:360px}.tec button{min-width:44px}.sal th,.sal td{padding:6px 3px;font-size:13px}.acc button{flex:1 1 40%}.lado>.acc{order:-2}.lado>.sal{order:-1}#mini{height:300px}.ver button{min-width:130px}}
 @media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}
 </style></head><body><main>
 <div id="sinjs" style="border:2px solid #b00020;background:#fff3f3;padding:14px;margin:12px 0;font-size:16px"><b>Aquí el simulador no funciona.</b> Esto es solo una vista previa, como la de Drive o la de WhatsApp. Descarga el archivo y ábrelo con un navegador, por ejemplo Chrome.</div><script>document.getElementById('sinjs').remove()</script>
@@ -99,7 +104,8 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
  <div class="row pb"><button id="b-home">Home</button><button id="b-azar">Aleatorias</button><button id="b-ejes" aria-pressed="false">Ejes</button><button id="b-tapar" aria-pressed="false">Tapar resultados</button><button id="b-ir">Ir a tu código</button><p id="av" aria-live="polite"></p></div>
 </div>
 <div class="der">
- <div class="fig"><h1 id="tit"></h1><div id="view" role="img" aria-label="Robot en 3D"></div>
+ <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
+ <p id="dif"></p>
  <p id="nota" hidden style="font-size:14px;margin:0 0 8px">Como en robEval, este robot está dibujado girado y a 400 mm del suelo. Fíate de los números y de las flechas de colores, no de la rejilla.</p>
  <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button></div></div>
  <div class="jac"><div class="pan"><h2>Jacobiana:</h2><table id="tj"></table></div>
@@ -114,7 +120,10 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
  <p style="font-size:14px;margin:6px 0 10px">Tienes <code>rotaX</code>, <code>rotaY</code>, <code>rotaZ</code> (en grados), <code>tras</code> o <code>trans</code> y <code>rot2euler</code>, como en el examen.</p>
  <p id="otra" hidden>Hay otra versión de este código, la que tenías antes. <button id="b-otra">Cambiar a esa</button> <button id="b-quita">Olvidarla</button></p>
 
-</div><div>
+</div><div class="lado">
+ <div class="mi"><h3>Así queda tu brazo</h3><div id="mini" class="d3" role="img" aria-label="Tu brazo en 3D, según tu directa"></div>
+  <p id="mini-t" aria-live="polite"></p>
+  <div class="row"><button id="b-hom">Home</button><button id="b-otp">Otra posición</button><button id="b-gra">Verlo en grande</button></div></div>
  <div class="row acc"><button class="pri" id="b-eva">Evaluar código (50 posiciones)</button><button id="b-pru">Probar en esta posición</button><button id="b-vac">Empezar de cero</button></div>
  <div class="sal" id="sal" aria-live="polite"></div>
  <div class="gua"><p id="donde" aria-live="polite">Lo que escribas se guarda solo, en este navegador.</p><div class="row"><button id="b-gar">Guardar en un archivo</button><button id="b-car">Cargar archivo o .m</button><button id="b-copt" hidden>Copiar todo</button><input type="file" id="i-car" multiple aria-label="Archivo con tu código" hidden></div><p id="gmsg" aria-live="polite"></p></div></div></div>
@@ -1308,7 +1317,7 @@ J = zeros(6,${n});${n==6?'   % deja una columna por cada articulacion que tenga 
 end`};
 /* ---------- estado ---------- */
 const CL='simulador-robots-1';
-let R=ROB[0],q=[0,0,0,0,0,0],sel=-1,ejes=false,des=[0,0,0,0,0,0],hay=false,fic='d',modo='pra',ult=null,malLinea=0;
+let R=ROB[0],q=[0,0,0,0,0,0],sel=-1,des=[0,0,0,0,0,0],hay=false,fic='d',modo='pra',ult=null,malLinea=0;
 const COD={};/* 'robot/fichero' -> texto escrito por ti */
 /* de cada texto: FE, cuándo lo cambiaste; SB, la última fecha igualada con tu cuenta; COP, la otra versión cuando hubo dos */
 const FE={},SB={},COP={},MED='examen/L',L0=L.join(' ');let sinSitio=false;
@@ -1344,101 +1353,219 @@ function ejesTuyos(M){const n=R.t.length,Qs=[1,2,3,4,5,6].map(alAzar),res=[];let
   Qs.forEach((Q,k)=>{const m=Ts[k].d[i-1];if(!m||m.t!='m'||m.r!=4||m.c!=4){falta=true;return}const A=a44(m),J=jaco(R,Q),z=J.z[i],u=col(A,2),d=sub(col(A,3),J.p[i]);
    dir=Math.max(dir,Math.hypot(...cross(z,u)));if(dot(z,u)>0)inv=false;des=Math.max(des,Math.hypot(...d));fuera=Math.max(fuera,Math.hypot(...cross(d,z)))});
   const t=`<b>T{${i}}</b>`,qn='q'+(i+1);
-  if(falta)res.push([1,`${t} no tiene una matriz 4x4. Si la usas en la jacobiana, fallará.`]);
+  if(falta)res.push([1,`${t} no tiene una matriz 4x4. Si la usas en la jacobiana, fallará.`,1]);
   else if(dir>1e-3)res.push([1,`${t}: su Z no sigue el eje de ${qn}. En la jacobiana no puedes usar su columna 3 para ${qn}.`]);
   else if(inv)res.push([1,`${t}: su Z va por el eje de ${qn}, pero al revés. En la jacobiana, la columna de ${qn} saldría con el signo cambiado.`]);
   else if(R.t[i]!='P'&&fuera>.05)res.push([1,`${t} está fuera del eje de ${qn}, a ${f(fuera)} mm. En la jacobiana, ese punto da mal la columna de ${qn}.`]);
   else if(des>.05)res.push([0,`${t} está desplazado respecto al mío, ${R.t[i]=='P'?`pero ${qn} es prismática y solo importa la dirección`:`pero sigue sobre el eje de ${qn}`}. Es válido.`])}
  if(!res.length)return'<p><b class="ok">Tus ejes están bien: los orígenes y las Z coinciden con los de la solución.</b></p>';const mal=res.some(x=>x[0]);
- return`<p><b class="${mal?'bad':'ok'}">${mal?'La directa está bien, pero revisa los ejes:':'Tus ejes no son iguales que los míos, pero valen:'}</b></p><ul>${res.map(x=>`<li>${x[1]}</li>`).join('')}</ul><p>Pulsa «Ejes» para verlos en el dibujo. La nota no cuenta esto.</p>`}
+ /* practicando solo se avisa, sin decir cuál es ni por qué; el CSS enseña una cosa o la otra según la pestaña */
+ return`<p class="s-pra">${res.some(x=>x[2])?'<b class="bad">La directa está bien, pero a T le falta alguna matriz.</b> La nota no cuenta esto, pero en la jacobiana la necesitas.':mal?'<b class="bad">La directa está bien, pero algún eje no está bien puesto.</b> Búscalo en el dibujo de tu brazo. La nota no cuenta esto, pero en la jacobiana te daría problemas.':'<b class="ok">Tus ejes valen, aunque no son los mismos que los de la solución.</b>'}</p><div class="s-sol"><p><b class="${mal?'bad':'ok'}">${mal?'La directa está bien, pero revisa los ejes:':'Tus ejes no son iguales que los míos, pero valen:'}</b></p><ul>${res.map(x=>`<li>${x[1]}</li>`).join('')}</ul><p>Los tienes numerados en el dibujo de tu brazo. La nota no cuenta esto.</p></div>`}
+/* ---------- tu brazo: el que sale de los T{i} de tu directa ---------- */
+const invR=A=>{const p=col(A,3);return[...[0,1,2].map(i=>[A[0][i],A[1][i],A[2][i],-dot(col(A,i),p)]),[0,0,0,1]]};
+const angV=(a,b)=>Math.atan2(Math.hypot(...cross(a,b)),dot(a,b))/rad,sep=(A,B)=>[lej(col(A,3),col(B,3)),angR(A,B)],igual=(A,B,t=.05)=>sep(A,B).every(v=>v<t);
+const finita=A=>A.flat().every(Number.isFinite);
+const rigida=A=>finita(A)&&[0,1,2].every(i=>[0,1,2].every(j=>Math.abs(dot(col(A,i),col(A,j))-(i==j))<1e-4))&&dot(cross(col(A,0),col(A,1)),col(A,2))>0&&A[3].every((v,j)=>Math.abs(v-(j==3))<1e-6);
+/* tu directa en una posición: los T{i} seguidos que sirven, por qué se para ahí (pega), el TCP y la muñeca que devuelve.
+   sale: ya hay un posicionTCP escrito, porque la plantilla trae [0; 0; 0]. av: no tiene la forma que pide robEval */
+function tuya(M,Q){let s;/* si aún faltan salidas por escribir, se piden menos */
+ for(const n of[4,3,1])try{s=M('cinematicaDirecta',[fila(Q)],n);break}catch(e){if(!(e instanceof ML.E)||n==1)throw e}
+ const[t,p,e,u]=s,T=[];let pega='',tcp=null;
+ if(t.t!='c')pega='celda';else for(const m of t.d.slice(0,6)){if(m.t=='m'&&!m.d.length)break;if(m.t!='m'||m.r!=4||m.c!=4){pega='forma';break}
+  const A=a44(m);if(!rigida(A)){pega=finita(A)?'rara':'nan';break}T.push(A)}
+ const sale=!!p&&p.t=='m'&&p.d.some(c=>c),av=sale&&e?forma(p,'posicionTCP',['3x1'],'una columna de 3x1')||forma(e,'orientacionEulerTCP',['1x3','3x1'],'un vector de 3 ángulos'):'';
+ if(sale&&e&&!av){const v=[...p.d,...e.d];if(v.every(Number.isFinite))/* con Y = ±90, la terna que da rot2euler no dice la orientación entera: se toma la de la matriz que da esa terna */
+  tcp=[T.at(-1),jaco(R,Q).T.at(-1)].find(A=>A&&lej(col(A,3),p.d)<.05&&euler(A).every((x,i)=>Math.abs(vuelta(x-e.d[i]))<.05))||loc(v)}
+ const hay=!!u&&u.t=='m'&&u.d.slice(0,3).some(c=>c),avm=hay?forma(u,'puntoMunyeca',['4x1','3x1'],'una columna, [x; y; z; 1]'):'';
+ return{T,m:T.length,pega,tcp,sale,av,avm,mu:hay&&!avm&&u.d.every(Number.isFinite)?u.d.slice(0,3):null}}
+/* Busca el primer sistema que falla. Se prueba en una posición cualquiera y luego moviendo las articulaciones de una en una:
+   T{i} tiene que ir pegado al eslabón i, y su Z tiene que caer en el eje de la articulación siguiente. Así valen también otras tablas DH distintas de la mía */
+const PRU=[23.7,-41.3,57.9,-33.1,68.2,19.4];
+function examina(M){const n=R.t.length,Qs=[PRU,...SEIS.map(j=>PRU.map((v,i)=>i==j?v+37:v))],U=Qs.map(Q=>tuya(M,Q)),J=Qs.map(Q=>jaco(R,Q));
+ const m=Math.min(...U.map(u=>u.T.length)),pega=U.find(u=>u.T.length==m).pega,Mi=(k,i)=>U[k].T[i],Re=(k,i)=>J[k].T[i];
+ const paso=(k,i)=>i?mul(invR(Mi(k,i-1)),Mi(k,i)):Mi(k,i),pegado=(k,i)=>mul(invR(Re(k,i)),Mi(k,i)),usa=(i,j)=>!igual(Mi(0,i),Mi(j+1,i));
+ const tipos=[...Array(m)].map((_,i)=>{let t='F';for(const j of SEIS){const[d,g]=sep(paso(0,i),paso(j+1,i));if(g>.05)return'R';if(d>.05)t='P'}return t});
+ let nu=m;while(nu>1&&U.every((u,k)=>igual(Mi(k,nu-1),Mi(k,nu-2))))nu--;/* los T repetidos del final no cuentan */
+ let r=null,ip=0,ir=0;/* desde qué sistema no coincide con el mío, en posición o en giro: el fallo puede venir de ahí */
+ for(let i=0;i<Math.min(m,n)&&!r;i++){const[dp,dg]=sep(Mi(0,i),Re(0,i));ip=dp<.05&&dg<.05?0:ip||i+1;ir=dg<.05?0:ir||i+1;
+  if(SEIS.some(j=>!igual(pegado(0,i),pegado(j+1,i)))){const h={tipo:'mueve',i:i+1,de:i+1,q:i+1},an=SEIS.find(j=>j<i&&usa(i-1,j)&&!usa(i,j)),ot=SEIS.find(j=>j>i&&usa(i,j));
+   if(an!==undefined)h.como='suelto';else if(!usa(i,i))h.como='falta';else if(ot!==undefined){h.como='otra';h.q=ot+1}
+   else{const mv=(A,B)=>mul(B,invR(A)),mio=mv(Mi(0,i),Mi(i+1,i)),su=mv(Re(0,i),Re(i+1,i)),gira=X=>angR(X,rotaX(0))>.05;h.como=igual(mio,invR(su))?'reves':gira(mio)!=gira(su)?(gira(mio)?'gira':'desliza'):'mal'}
+   r=h;break}
+  if(i==n-1)break;
+  const z=J[0].z[i+1],a=angV(z,col(Mi(0,i),2)),fu=R.t[i+1]=='P'?0:Math.hypot(...cross(sub(col(Mi(0,i),3),J[0].p[i+1]),z));
+  if(a>.05||fu>.05)r={tipo:'eje',i:i+1,q:i+2,a,fu,de:(a>.05?ir:ip)||i+1}}
+ if(U.every((u,k)=>u.tcp&&igual(u.tcp,Re(k,n-1))))return{tipos,nu,ok:true,pero:r||(m<n-1?{tipo:'vacia',i:m+1}:null),avm:U[0].avm,mu:U.every(u=>u.mu)?Math.max(...U.map((u,k)=>lej(u.mu,J[k].mu))):-1};
+ if(r)return{tipos,nu,...r};
+ if(m<n)return{tipos,nu,tipo:pega||'sigue',i:m+1};
+ if(igual(Mi(0,n-1),Re(0,n-1))){if(U.some((u,k)=>u.T.slice(n).some(A=>!igual(A,Mi(k,n-1)))))return{tipos,nu,tipo:'sobra',i:n+1};
+  const e=U[0].tcp&&sep(U[0].tcp,Re(0,n-1));return{tipos,nu,tipo:'salida',av:U[0].av,mm:e?e[0]:0,gr:e?e[1]:0,hay:!!e}}
+ const[mm,gr]=sep(U[0].tcp||Mi(0,n-1),Re(0,n-1));return{tipos,nu,tipo:'tcp',i:n,mm,gr,de:(gr>.05?ir:ip)||n}}
+/* tu brazo en la posición Q. Mientras escribes, el código pasa ratos sin funcionar: se sigue viendo el último que funcionó */
+let bu=null,roto=null;
+function brazo(Q){const t=escrito('d');if(!t){bu=roto=null;return{no:'Escribe tu directa y aquí irá saliendo tu brazo, fila a fila.'}}
+ const k=R.id+'|'+L+'|'+t;if(bu&&bu.id!=R.id)bu=null;let er=null;
+ if(!bu||bu.k!=k){if(roto&&roto.k==k)er=roto.e;else try{const M=mot();bu={id:R.id,k,M,ex:examina(M)};roto=null}catch(e){if(!(e instanceof ML.E))throw e;roto={k,e};er=e}}
+ if(bu)try{const x=tuya(bu.M,Q);x.T.length=Math.min(x.T.length,bu.ex.nu);return{...x,ex:bu.ex,er}}catch(e){if(!(e instanceof ML.E))throw e;er=e}
+ return{er,no:`Tu directa todavía no se puede ejecutar: hay un error en la línea ${er.linea}.`}}
+const erNuevo=b=>b.er?`<span class="err">Ahora hay un error en la línea ${b.er.linea}, así que ves el último brazo que funcionó.</span> `:'';
+/* Lo que se dice en «Practicar»: qué es cada cosa del dibujo y, si algo no se puede dibujar, por qué. Nada de si va bien o mal ni de qué arreglar: el usuario no quiere pistas ahí */
+function sinPistas(b){if(b.no)return b.no;const t=`<b>T{${b.m+1}}</b>`,no={celda:'No se puede dibujar, porque <b>T</b> no es una celda.',forma:`${t} no se dibuja, porque no es una matriz de 4x4.`,rara:`${t} no se dibuja, porque no es una matriz de giros y traslaciones.`,nan:`${t} no se dibuja, porque tiene números imposibles (NaN o infinito).`}[b.pega];
+ return erNuevo(b)+(b.m?'En color, tu brazo. En gris, el robot. ':no?'':'Rellena <b>T{1}</b> y aquí irá saliendo tu brazo, fila a fila.')+(no||'')}
+/* Lo que se dice en «Soluciones y explicaciones»: el primer sistema que falla y dónde mirar */
+const fi=i=>`la fila ${i-1}-${i}`,mira=(x,c='')=>`Mira ${c}${x.de<x.i?`${c&&' '}desde ${fi(x.de)} hasta la ${x.i-1}-${x.i}`:`${c&&' en '}${fi(x.i)}`}`;
+function motivo(x){const q='q'+x.q;
+ if(x.tipo=='eje'){const z=x.a>179.9?'va al revés':`está girada ${f(x.a)}°`;return x.fu>.05?`está a ${f(x.fu)} mm del eje de ${q}`+(x.a>.05?` y su Z ${z}`:''):`su Z ${z} respecto al eje de ${q}`}
+ return{suelto:`no va detrás del sistema ${x.i-1}`,falta:`no cambia con ${q}`,otra:`cambia con ${q}, y no debería`,reves:`con ${q} se mueve al revés que el robot`,gira:`con ${q} el robot se desliza, y tu sistema gira`,desliza:`con ${q} el robot gira, y tu sistema se desliza`,mal:`con ${q} no se mueve como el robot`}[x.como]}
+function consejo(x){const q='q'+x.q;
+ if(x.tipo=='eje')return mira(x,x.a>.05?x.fu>.05?'':'θ y α':'θ, d y a')+'.';
+ return{suelto:`¿Has puesto T{${x.i}} = T{${x.i-1}}*…?`,falta:`Falta ${q} en ${fi(x.i)}.`,reves:`Mira el signo de ${q} en ${fi(x.i)}.`,gira:`Mira si ${q} va en θ o en d en ${fi(x.i)}.`,desliza:`Mira si ${q} va en θ o en d en ${fi(x.i)}.`}[x.como]||mira(x)+'.'}
+function cuenta(b,J){if(b.no)return b.no;const x=b.ex,t=i=>`<b>T{${i}}</b>`,falla=s=>`<b class="bad">Falla ${s}:</b> `;let h;
+ if(x.ok)h=x.pero?.tipo=='vacia'?`<b class="ok">El TCP llega bien</b>, pero ${t(x.pero.i)} no tiene una matriz de 4x4, y hace falta para la jacobiana.`:x.pero?`<b class="ok">El TCP llega bien</b>, pero ojo con el sistema ${x.pero.i}: ${motivo(x.pero)}${x.pero.tipo=='eje'?' (la línea morada)':''}. En la jacobiana te daría problemas.`:'<b class="ok">Tu brazo coincide con el robot'+(x.avm?'</b>, pero '+x.avm:x.mu<0?'.</b> Falta la muñeca, <b>puntoMunyeca</b>.':x.mu>.05?`</b>, pero tu muñeca está a ${f(lej(b.mu||J.mu,J.mu))} mm de la buena.`:'.</b>');
+ else h={celda:()=>'<b>T</b> tiene que ser una celda: T = cell(1,6); T{1} = …',forma:()=>`${t(x.i)} tiene que ser una matriz de 4x4.`,rara:()=>`${t(x.i)} no es una matriz de giros y traslaciones. Mira si falta algún «*».`,nan:()=>`${t(x.i)} tiene números imposibles (NaN o infinito).`,
+  sigue:()=>x.i==1?`Rellena ${t(1)} y aquí irá saliendo tu brazo, fila a fila.`:x.i==2?`El sistema 1 va bien. Sigue con ${t(2)}.`:`Hasta el sistema ${x.i-1} va bien. Sigue con ${t(x.i)}.`,
+  eje:()=>falla('el sistema '+x.i)+motivo(x)+' (la línea morada). '+consejo(x),mueve:()=>falla('el sistema '+x.i)+motivo(x)+'. '+consejo(x),
+  tcp:()=>falla('el TCP')+`los ejes van bien, pero queda ${[x.mm>.05&&`a ${f(x.mm)} mm`,x.gr>.05&&`girado ${f(x.gr)}°`].filter(Boolean).join(' y ')}. ${mira(x,x.gr>.05?x.mm>.05?'':'θ y α':'d y a')}${x.gr>.05?', o el giro fijo del final si lo lleva':''}.`,
+  sobra:()=>`Tu brazo llega bien al TCP, pero después sigue: ${t(x.i)} sobra.`,
+  salida:()=>'Tu brazo llega bien'+(x.av?', pero '+x.av:!x.hay?'. Falta sacar <b>posicionTCP</b> y <b>orientacionEulerTCP</b> de la última T.':x.mm>.05?`, pero <b>posicionTCP</b> está a ${f(x.mm)} mm de su punta.`:`, pero <b>orientacionEulerTCP</b> no es la de la última T: está girada ${f(x.gr)}°.`)}[x.tipo]();
+ if(x.tipo=='mueve'&&b.T[x.i-1]&&igual(b.T[x.i-1],J.T[x.i-1],1))h+=' En esta posición no se nota: mueve las articulaciones.';
+ return erNuevo(b)+h}
+
 /* ---------- 3D con el aspecto de robEval ---------- */
-/* ---------- 3D con el aspecto de robEval ---------- */
-const V=$('view');let G=null;const INI=[-37.5*rad,30*rad],cam={a:INI[0],e:INI[1]};
-function montar(){
- const F=document.createElement('canvas');V.append(F);
- const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));V.append(R.domElement);
+/* hay dos dibujos con la misma cámara y la misma posición: el grande y, junto al código, el de tu brazo */
+const V=$('view'),VIS=[],INI=[-37.5*rad,30*rad],cam={a:INI[0],e:INI[1]};
+let ver='auto',ejR=false,ejT=true,mia=false;const pistas=()=>modo=='sol';/* ver: 'auto', 'rob' o 'tuy'; ejR y ejT: «Ejes» en cada uno; mia: arriba se ve tu brazo */
+function montar(V,chico){
+ const Ren=new THREE.WebGLRenderer({antialias:true,alpha:true}),F=document.createElement('canvas'),H=document.createElement('canvas');Ren.setPixelRatio(Math.min(devicePixelRatio,2));V.append(F,Ren.domElement,H);
  const sc=new THREE.Scene(),cm=new THREE.OrthographicCamera(-1,1,1,-1,1,30000);
  sc.add(new THREE.AmbientLight(0xffffff,.42));const luz=new THREE.DirectionalLight(0xffffff,.85);sc.add(luz);sc.add(luz.target);
  const oct=new THREE.CylinderGeometry(1,1,1,8),fino=new THREE.CylinderGeometry(1,1,1,8),con=new THREE.ConeGeometry(1,1,16),up=new THREE.Vector3(0,1,0);
- const pieza=c=>new THREE.MeshPhongMaterial({color:c,specular:0x777777,shininess:28,transparent:true,flatShading:true});
- const plano=c=>new THREE.MeshBasicMaterial({color:c});
- const add=(g,m)=>{const x=new THREE.Mesh(g,m);sc.add(x);return x};
+ const pieza=(c,o)=>new THREE.MeshPhongMaterial({color:c,specular:0x777777,shininess:28,transparent:true,flatShading:true,...o});
+ const plano=(c,o)=>new THREE.MeshBasicMaterial({color:c,...o});
+ const add=(g,m)=>{const x=new THREE.Mesh(g,m);sc.add(x);return x},tri=ms=>ms.map(m=>add(fino,m));
+ /* e: una dirección pegada a la pieza, para que la barra gire también sobre sí misma */
  const put=(m,a,b,r,e)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),n=d.length();m.visible=n>1e-6;if(!m.visible)return;m.position.copy(A).addScaledVector(d,.5);d.normalize();if(e){const x=new THREE.Vector3(...e);x.addScaledVector(d,-x.dot(d)).normalize();m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,d,x.clone().cross(d)))}else m.quaternion.setFromUnitVectors(up,d);m.scale.set(r,n,r)};
- const M=[0,0,0,0,0,0,0x262626].map(pieza),rgb=[0xff0000,0x00e000,0x0000ff].map(plano),mag=plano(0xa2149e),ora=plano(0xd95319);
+ const M=[0,0,0,0,0,0,0x262626].map(c=>pieza(c)),RGB=[0xff0000,0x00e000,0x0000ff],rgb=RGB.map(c=>plano(c)),mag=plano(0xa2149e),ora=plano(0xd95319);
+ /* encima: tus ejes, que no se esconden dentro de las barras. gris: el robot de verdad, detrás de tu brazo */
+ const encima=RGB.map(c=>plano(c,{transparent:true,depthTest:false})),claro=[0xff9a9a,0x8fe08f,0x9a9aff].map(c=>plano(c)),gris=pieza(0x6f7a85,{opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});
  const suelo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xcfe4e2,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}));suelo.rotation.x=-Math.PI/2;sc.add(suelo);
- const P={seg:Array.from({length:14},()=>add(oct,M[0])),fr:Array.from({length:7},()=>rgb.map(m=>add(fino,m))),ob:rgb.map(m=>add(fino,m)),axis:add(fino,mag),v:add(fino,ora),vh:add(con,ora)};
- G={F,R,sc,cm,P,M,put,luz,suelo};
+ const P={seg:Array.from({length:30},()=>add(oct,M[0])),som:Array.from({length:16},()=>add(oct,gris)),fr:Array.from({length:8},()=>tri(rgb)),re:tri(claro),ob:tri(rgb),axis:add(fino,mag),v:add(fino,ora),vh:add(con,ora)};
+ const g={V,chico,visto:!chico,F,H,Ren,sc,cm,P,M,rgb,encima,put,luz,suelo};VIS.push(g);
+ /* el móvil puede tirar el 3D al dejar la página en segundo plano: se vuelve a pintar al regresar */
+ Ren.domElement.addEventListener('webglcontextrestored',()=>setTimeout(pintar));new ResizeObserver(()=>pintar()).observe(V);
+ if(chico){if(window.IntersectionObserver)new IntersectionObserver(es=>{if(g.visto=es.at(-1).isIntersecting)pintar()}).observe(V);else g.visto=true}
+ let ar=null;V.addEventListener('pointerdown',e=>{ar=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId)});
+ V.addEventListener('pointermove',e=>{if(!ar)return;cam.a-=(e.clientX-ar[0])*.008;cam.e=Math.max(.03,Math.min(1.5,cam.e+(e.clientY-ar[1])*.006));ar=[e.clientX,e.clientY];pintar()});
+ ['pointerup','pointercancel'].forEach(n=>V.addEventListener(n,()=>ar=null));
 }
-const colores=()=>{if(G)G.M.forEach((m,i)=>{if(i<6)m.color.set(R.c[i]||0x888888)})};
+const colores=()=>VIS.forEach(g=>g.M.forEach((m,i)=>{if(i<6)m.color.set(R.c[i]||0x888888)}));
 /* vw pasa del mundo del robot al del dibujo, que tiene la vertical en Y. robEval dibuja el Cartesiano girado y a 400 mm del suelo (medido en su captura) */
 const vw=p=>R.alto?[p[0],p[1]+R.alto,p[2]]:R.y?p:[p[0],p[2],-p[1]];
-/* barras del robot: [desde, hasta, color, grosor] */
-function piezas(T,k){const g=17*k,s=[];let ini,fin,c4;
- if(R.ex){const T1=mul(rotaZ(q[0]),tras(0,L[0],0)),T2=mul(T1,rotaZ(q[1]),tras(L[2],L[1],0)),p1=col(T1,3),x=col(T2,0),y=col(T2,1),p2=col(T2,3),cod=mas(p1,y,L[1]),p3=mas(p2,[0,0,1],q[2]);
-  s.push([[0,0,0],p1,0,g],[p1,cod,1,g],[L[1]>0?mas(cod,x,-g*.9):cod,p2,1,g],[mas(p3,[0,0,1],-200*k),mas(p3,[0,0,1],200*k),2,g*.92]);ini=p3;fin=col(T[3],3);c4=3}
- else{let O=[0,0,0],z=[0,0,1],F=R.f(q),tr=[];
-  F.forEach((r,i)=>{const mid=mas(O,z,r[1]),e=col(T[i],3);
-   if(R.t[i]=='P'){const b=R.bar?R.bar[i]:[-Math.min(300,R.lim[i]),Math.min(300,R.lim[i])];const o=b[2]?O:mid;/* b[2]: guía fija, no se mueve con la articulación */s.push([mas(o,z,b[0]),mas(o,z,b[1]),i,g*1.04]);if(r[2])tr.push([mid,e,i])}
-   else{if(Math.abs(r[1])>1e-6)tr.push([O,mid,i]);if(r[2])tr.push([mid,e,i])}
-   O=e;z=col(T[i],2)});
-  const u=tr.pop();[ini,fin,c4]=u;let pd=null;tr.forEach(([a,b,c])=>{const d=sub(b,a),n=Math.hypot(...d),e=d.map(v=>v/n);s.push([pd&&Math.abs(dot(pd,e))<.99?mas(a,e,-g*.9):a,b,c,g]);pd=e})}
- /* último tramo con la pinza */
- const d=sub(fin,ini),n=Math.hypot(...d)||1,e=d.map(v=>v/n),l=Math.min(40*k,n*.5),b=mas(fin,e,-l),w=col(T.at(-1),1);
- s.push([ini,b,c4,g],[mas(b,w,11*k),mas(fin,w,11*k),c4,6*k],[mas(b,w,-11*k),mas(fin,w,-11*k),c4,6*k],[mas(ini,w,g*.93),mas(b,w,g*.93),6,g*.16]);/* la raya enseña el giro de todo el tramo */
+/* tramos que siguen los sistemas T, fila a fila: primero lo que se avanza por la Z anterior y luego el resto. Cada uno es [desde, hasta, articulación] */
+function cadena(T,g,tipo,mio){const s=[],tr=[];let O=[0,0,0],z=[0,0,1];
+ T.forEach((A,i)=>{const e=col(A,3),d=dot(sub(e,O),z),mid=mas(O,z,d),a=lej(e,mid)>1e-6;
+  if(tipo[i]=='P'){const l=R.ex?200*g/17:Math.min(300,R.lim[i]),b=R.t[i]!='P'?[-150,150]:R.bar?R.bar[i]:[-l,l],o=b[2]?O:mid,h=b[2]?d:-d;/* b[2]: guía fija, no se mueve con la articulación */
+   s.push([mas(o,z,b[0]),mas(o,z,b[1]),i,g*(R.ex?.92:1.04)]);if(mio&&(h<b[0]||h>b[1]))s.push([O,mid,i,g*.5]);if(a)tr.push([mid,e,i])}
+  else{if(Math.abs(d)>1e-6)tr.push([O,mid,i]);if(a)tr.push([mid,e,i])}
+  O=e;z=col(A,2)});
+ return[s,tr]}
+/* une los tramos y pone la pinza en el último; w es hacia dónde se abre */
+function remate(s,u,T,k,w){const g=17*k;
+ if(u){const[ini,fin,c]=u,d=sub(fin,ini),n=Math.hypot(...d)||1,e=d.map(v=>v/n),l=Math.min(40*k,n*.5),b=mas(fin,e,-l);
+  s.push([ini,b,c,g],[mas(b,w,11*k),mas(fin,w,11*k),c,6*k],[mas(b,w,-11*k),mas(fin,w,-11*k),c,6*k],[mas(ini,w,g*.93),mas(b,w,g*.93),6,g*.16])}/* la raya enseña el giro de todo el tramo */
  /* cada barra va pegada al sistema de su articulación (el índice de color) */
  return s.map(([a,b,c,r])=>{const e=sub(b,a),n=Math.hypot(...e)||1,M=T[Math.min(c,T.length-1)],ls=[0,1,2].map(j=>[Math.abs(dot(col(M,j),e))/n,col(M,j)]);return[a,b,c,r,ls.reduce((x,y)=>y[0]<x[0]-1e-6?y:x)[1]]})}
-/* sistemas que enseña «Ejes»: los de tu directa o, con las soluciones a la vista, los correctos */
-function sistemas(J){const av=$('av');av.textContent='';if(!ejes)return[];
- if(escrito('d'))try{const T=mot()('cinematicaDirecta',[fila(q)],1)[0];if(T.t!='c')throw 0;const r=T.d.slice(0,R.t.length).filter(m=>m.t=='m'&&m.r==4&&m.c==4).map(a44);av.textContent='Estos son los sistemas de tu directa.';return r}catch(e){av.textContent='Tu directa todavía no se puede ejecutar, así que no hay ejes que enseñar.';return[]}
- if(modo=='sol'){av.textContent='Estos son los sistemas de la solución.';return J.T}
- av.textContent='«Ejes» enseña los sistemas T{1}, T{2}… de tu directa. Escríbela, o abre las soluciones.';return[]}
-function pintar(){const J=jaco(R,q),sis=sistemas(J);if(!G)return;const{F,R:Ren,sc,cm,P,M,put:put0,luz,suelo}=G,put=(m,a,b,r,e)=>put0(m,vw(a),vw(b),r,e&&sub(vw(mas(a,e,1)),vw(a))),T=J.T,O=[0,0,0],pe=J.pe;
+const esquinas=(s,tr,g)=>{let pd=null;tr.forEach(([a,b,c])=>{const d=sub(b,a),n=Math.hypot(...d),e=d.map(v=>v/n);s.push([pd&&Math.abs(dot(pd,e))<.99?mas(a,e,-g*.9):a,b,c,g]);pd=e})};
+/* barras del robot: [desde, hasta, color, grosor, lado] */
+function piezas(T,k,mio){const g=17*k,w=col(T.at(-1),1);
+ if(R.ex){const T1=mul(rotaZ(q[0]),tras(0,L[0],0)),T2=mul(T1,rotaZ(q[1]),tras(L[2],L[1],0)),p1=col(T1,3),x=col(T2,0),y=col(T2,1),p2=col(T2,3),cod=mas(p1,y,L[1]),p3=mas(p2,[0,0,1],q[2]);
+  return remate([[[0,0,0],p1,0,g],[p1,cod,1,g],[L[1]>0?mas(cod,x,-g*.9):cod,p2,1,g],[mas(p3,[0,0,1],-200*k),mas(p3,[0,0,1],200*k),2,g*.92]],[p3,col(T[3],3),3],T,k,w)}
+ const[s,tr]=cadena(T,g,R.t,mio),u=tr.pop();esquinas(s,tr,g);return remate(s,u,T,k,w)}
+/* tu brazo: lo mismo, pero siguiendo los sistemas de tu directa */
+function mias(b,k,J){const T=b.T,g=17*k,[s,tr]=cadena(T,g,b.ex.tipos,true);if(!T.length)return[];
+ /* en el examen L3 va delante de la prismática, aunque en la tabla se sume con L4 */
+ if(R.ex&&T.length>2&&b.ex.tipos[2]=='P'){const e2=col(T[1],3),e3=col(T[2],3),i=tr.findIndex(t=>t[2]>2);let u=col(T[2],2),d;
+  if(i<0){const v=sub(J.mu,e3);d=dot(v,u);if(lej(v,u.map(x=>x*d))>1)d=0}else{const v=sub(tr[i][1],tr[i][0]),n=Math.hypot(...v);u=v.map(x=>x/n);d=n-L[3];if(d>1e-6)tr[i][0]=mas(tr[i][0],u,d)}
+  if(d>1e-6){s.filter(x=>x[2]==2).forEach(x=>{x[0]=mas(x[0],u,d);x[1]=mas(x[1],u,d)});tr.splice(i<0?tr.length:i,0,[e2,mas(e2,u,d),1])}}
+ const fin=col(T.at(-1),3),w=b.sale?col(b.tcp&&lej(col(b.tcp,3),fin)<.05?b.tcp:T.at(-1),1):null,u=w&&tr.pop();esquinas(s,tr,g);return remate(s,u,T,k,w)}
+/* sistemas que enseña «Ejes» sobre el robot: los correctos con las soluciones a la vista y, si no, los de tu directa */
+function sistemas(J,b){if(!ejR)return[[],''];if(modo=='sol')return[J.T,'Estos son los sistemas de la solución.'];
+ return b.T?[b.T,'Estos son los sistemas de tu directa.']:[[],b.er?b.no:'«Ejes» enseña los sistemas T{1}, T{2}… de tu directa. Escríbela, o abre las soluciones.']}
+const pinTexto=(id,h)=>{const e=$(id);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}};
+function pintar(){const J=jaco(R,q),b=brazo(q);mia=ver=='tuy'||ver=='auto'&&modo!='sol'&&!!b.sale;const[sis,av]=mia?[ejT&&b.T||[],'']:sistemas(J,b);
+ const t=pistas()?cuenta(b,J):sinPistas(b),ley=!pistas()||b.T&&b.ex.ok&&!b.ex.pero?'':'En color, tu brazo. En gris, el robot. ';pinTexto('av',av);pinTexto('dif',mia?ley+t:'');pinTexto('mini-t',t);
+ $('v-rob').setAttribute('aria-pressed',!mia);$('v-tuy').setAttribute('aria-pressed',mia);$('b-ejes').setAttribute('aria-pressed',mia?ejT:ejR);
+ VIS.forEach(g=>{if(g.visto)g.chico?pinta(g,J,b,true,b.T||[]):pinta(g,J,b,mia,sis)})}
+function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(m,a,b,r,e)=>g.put(m,vw(a),vw(b),r,e&&sub(vw(mas(a,e,1)),vw(a))),T=J.T,O=[0,0,0],pe=J.pe;
  const w=V.clientWidth,h=V.clientHeight;if(!w||!h)return;
- const k=R.ex?Math.max(.3,(L[0]+L[1]+L[2]+L[3])/850):1,seg=piezas(T,k);
- /* límites de la caja: los de robEval, y crecen si el robot se sale */
- const lo=[-600,-100,-600],hi=[600,900,600];
- [...seg.flatMap(s=>[s[0],s[1]]),...(hay?[des.slice(0,3).map(v=>Math.max(-3000,Math.min(3000,v)))]:[])].map(vw).forEach(p=>p.forEach((v,i)=>{if(v<lo[i]-20)lo[i]=Math.floor(v/200)*200;if(v>hi[i]+20)hi[i]=Math.ceil(v/200)*200}));
+ const k=R.ex?Math.max(.3,(L[0]+L[1]+L[2]+L[3])/850):1,real=piezas(T,k,mio),bien=mio&&!!b.T&&b.ex.ok&&!b.ex.pero;
+ /* con otra tabla DH que también valga, tu brazo se dibuja con la forma del robot. Practicando, el gris sale siempre: si solo saliera cuando algo falla, sería una pista */
+ const otra=bien&&b.T.some((A,i)=>!T[i]||!igual(A,T[i])),seg=!mio||otra?real:b.T?mias(b,k,J):[],gris=mio&&!(bien&&pistas()),som=gris?real:[];
+ /* límites de la caja: los de robEval, y crecen si el robot se sale. El dibujo pequeño se ajusta al brazo */
+ const lo=chico?[-200,0,-200]:[-600,-100,-600],hi=chico?[200,300,200]:[600,900,600],tope=p=>p.map(v=>Math.max(-3000,Math.min(3000,v)));
+ const pts=[...real.flatMap(s=>[s[0],s[1]]),...seg.flatMap(s=>[tope(s[0]),tope(s[1])]),...(hay&&!chico?[tope(des.slice(0,3))]:[])].map(vw);pts.forEach(p=>p.forEach((v,i)=>{
+  if(chico){lo[i]=Math.min(lo[i],Math.floor((v-(i==1?-1:120))/100)*100);hi[i]=Math.max(hi[i],Math.ceil((v+120)/100)*100)}
+  else{if(v<lo[i]-20)lo[i]=Math.floor(v/200)*200;if(v>hi[i]+20)hi[i]=Math.ceil(v/200)*200}}));
  const sa=Math.sin(cam.a),ca=Math.cos(cam.a),se=Math.sin(cam.e),ce=Math.cos(cam.e);
  const r=[ca,0,-sa],u=[-se*sa,ce,-se*ca],d=[ce*sa,se,ce*ca];
- const esq=[];for(const x of[lo[0],hi[0]])for(const y of[lo[1],hi[1]])for(const z of[lo[2],hi[2]])esq.push([x,y,z]);
- const xs=esq.map(p=>dot(p,r)),ys=esq.map(p=>dot(p,u)),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
- const ml=w<560?46:62,mr=w<560?32:44,mt=8,mb=w<560?34:46,s=Math.min((w-ml-mr)/(x1-x0),(h-mt-mb)/(y1-y0));
+ const esq=chico?pts:[];if(!chico)for(const x of[lo[0],hi[0]])for(const y of[lo[1],hi[1]])for(const z of[lo[2],hi[2]])esq.push([x,y,z]);
+ const xs=esq.map(p=>dot(p,r)),ys=esq.map(p=>dot(p,u)),mg=chico?140*k:0,x0=Math.min(...xs)-mg,x1=Math.max(...xs)+mg,y0=Math.min(...ys)-mg,y1=Math.max(...ys)+mg;
+ const peq=w<560||chico,ml=chico?10:peq?46:62,mr=chico?10:peq?32:44,mt=chico?10:8,mb=chico?10:peq?34:46,s=Math.min((w-ml-mr)/(x1-x0),(h-mt-mb)/(y1-y0));
  const cx=ml+(w-ml-mr)/2-s*(x0+x1)/2,cy=mt+(h-mt-mb)/2+s*(y0+y1)/2,pr=p=>[cx+s*dot(p,r),cy-s*dot(p,u)];
  /* fondo: paredes, rejilla, marcas */
- const D=Math.min(devicePixelRatio,2);if(F.width!=Math.round(w*D)||F.height!=Math.round(h*D)){F.width=Math.round(w*D);F.height=Math.round(h*D);F.style.width=w+'px';F.style.height=h+'px'}
- const c=F.getContext('2d');c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,w,h);
+ const D=Math.min(devicePixelRatio,2),lienzo=X=>{if(X.width!=Math.round(w*D)||X.height!=Math.round(h*D)){X.width=Math.round(w*D);X.height=Math.round(h*D);X.style.width=w+'px';X.style.height=h+'px'}const c=X.getContext('2d');c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,w,h);return c};
+ const c=lienzo(F);
  const lin=(a,b,st,lw=1,ds=[])=>{const A=pr(a),B=pr(b);c.strokeStyle=st;c.lineWidth=lw;c.setLineDash(ds);c.beginPath();c.moveTo(...A);c.lineTo(...B);c.stroke()};
+ if(!chico){
  const near=[d[0]>0?hi[0]:lo[0],0,d[2]>0?hi[2]:lo[2]],far=[d[0]>0?lo[0]:hi[0],0,d[2]>0?lo[2]:hi[2]],Y=lo[1];
  const marcas=(i,p)=>{const m=[];for(let v=Math.ceil(lo[i]/p)*p;v<=hi[i];v+=p)m.push(v);return m};
- const px=Math.max(hi[0],hi[2],-lo[0],-lo[2])>1000?400:200,py=s*ce*100<(w<560?14:15)||hi[1]-lo[1]>1200?200:100;
+ const px=Math.max(hi[0],hi[2],-lo[0],-lo[2])>1000?400:200,py=s*ce*100<(peq?14:15)||hi[1]-lo[1]>1200?200:100;
  const gr='#dcdcdc',ne='#262626';
  marcas(0,px).forEach(x=>{lin([x,Y,lo[2]],[x,Y,hi[2]],gr);lin([x,Y,far[2]],[x,hi[1],far[2]],gr)});
  marcas(2,px).forEach(z=>{lin([lo[0],Y,z],[hi[0],Y,z],gr);lin([far[0],Y,z],[far[0],hi[1],z],gr)});
  marcas(1,py).forEach(y=>{lin([lo[0],y,far[2]],[hi[0],y,far[2]],gr);lin([far[0],y,lo[2]],[far[0],y,hi[2]],gr)});
- c.font=(w<560?11:12)+'px Arial,Helvetica,sans-serif';c.fillStyle=ne;c.textBaseline='middle';
+ c.font=(peq?11:12)+'px Arial,Helvetica,sans-serif';c.fillStyle=ne;c.textBaseline='middle';
  const eje=(i,a,b,out,name,paso)=>{const A=pr(a),B=pr(b),len=Math.hypot(B[0]-A[0],B[1]-A[1]);lin(a,b,ne);if(len<70)return;
   const o=[dot(out,r),-dot(out,u)],n=Math.hypot(...o)||1,ox=o[0]/n,oy=o[1]/n,al=ox<-.35?'right':ox>.35?'left':'center';
   marcas(i,paso).forEach(v=>{const p=a.slice();p[i]=v;const t=pr(p);c.strokeStyle=ne;c.setLineDash([]);c.beginPath();c.moveTo(...t);c.lineTo(t[0]+ox*6,t[1]+oy*6);c.stroke();c.textAlign=al;c.fillText(i==2&&!R.y?-v||0:v,t[0]+ox*10,t[1]+oy*12+(Math.abs(oy)>.3?3:0))});
-  const m=[(A[0]+B[0])/2,(A[1]+B[1])/2],dd=w<560?28:46;c.textAlign=al;c.fillText('Eje '+name+(w<560?'':' (mm)'),m[0]+ox*dd,m[1]+oy*dd+(w<560?8:10))};
+  const m=[(A[0]+B[0])/2,(A[1]+B[1])/2],dd=peq?28:46;c.textAlign=al;c.fillText('Eje '+name+(peq?'':' (mm)'),m[0]+ox*dd,m[1]+oy*dd+(peq?8:10))};
  eje(0,[lo[0],Y,near[2]],[hi[0],Y,near[2]],[0,0,Math.sign(near[2])],'X',px);
  eje(2,[near[0],Y,lo[2]],[near[0],Y,hi[2]],[Math.sign(near[0]),0,0],R.y?'Z':'Y',px);
  const ea=[near[0],Y,far[2]],eb=[far[0],Y,near[2]],ev=pr(ea)[0]<pr(eb)[0]?ea:eb,tv=ev.slice();tv[1]=hi[1];lin(ev,tv,ne);
  marcas(1,py).forEach(v=>{const t=pr([ev[0],v,ev[2]]);c.strokeStyle=ne;c.setLineDash([]);c.beginPath();c.moveTo(...t);c.lineTo(t[0]-6,t[1]-3);c.stroke();c.textAlign='right';c.fillText(v,t[0]-9,t[1]-4)});
- {const a=pr(ev),b=pr(tv);c.save();c.translate(a[0]-(w<560?39:50),(a[1]+b[1])/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText(R.y?'Eje Y (mm)':'Eje Z (mm)',0,0);c.restore()}
- for(let i=0;i<=4;i++){const x=lo[0]+(hi[0]-lo[0])*i/4,z=lo[2]+(hi[2]-lo[2])*i/4;lin([x,0,lo[2]],[x,0,hi[2]],'#111',1,[2,3]);lin([lo[0],0,z],[hi[0],0,z],'#111',1,[2,3])}
+ {const a=pr(ev),b=pr(tv);c.save();c.translate(a[0]-(peq?39:50),(a[1]+b[1])/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText(R.y?'Eje Y (mm)':'Eje Z (mm)',0,0);c.restore()}}
+ const cu=[0,2].map(i=>chico?Math.round((hi[i]-lo[i])/100):4);[0,2].forEach((i,k)=>{for(let j=0;j<=cu[k];j++){const v=lo[i]+(hi[i]-lo[i])*j/cu[k];i?lin([lo[0],0,v],[hi[0],0,v],chico?'#b9cfcd':'#111',1,chico?[]:[2,3]):lin([v,0,lo[2]],[v,0,hi[2]],chico?'#b9cfcd':'#111',1,chico?[]:[2,3])}});
  c.setLineDash([]);
  /* robot */
  suelo.scale.set(hi[0]-lo[0],hi[2]-lo[2],1);suelo.position.set((hi[0]+lo[0])/2,0,(hi[2]+lo[2])/2);
- const tr=ejes&&sis.length>0;M.forEach(m=>{m.opacity=tr?.5:1;m.depthWrite=!tr});
+ const tr=!mio&&sis.length>0;M.forEach(m=>{m.opacity=tr?.5:1;m.depthWrite=!tr});
  P.seg.forEach((m,i)=>{const s=seg[i];m.visible=!!s;if(s){m.material=M[s[2]];put(m,s[0],s[1],s[3],s[4])}});
+ P.som.forEach((m,i)=>{const s=som[i];m.visible=!!s;if(s)put(m,s[0],s[1],s[3]*.9,s[4])});
+ const x=mio&&pistas()&&b.T&&(b.ex.ok?b.ex.pero:b.ex),malo=x&&x.i&&!['sigue','vacia'].includes(x.tipo)?x.i:0,punta=mio?b.tcp:T.at(-1);
  const la=150*k,I4=[[1,0,0,0],[0,1,0,0],[0,0,1,0]],ejs=(ms,A,l,w)=>ms.forEach((m,j)=>{m.visible=!!A;if(A)put(m,col(A,3),mas(col(A,3),col(A,j),l),w/s)});
- P.fr.forEach((fr,i)=>i==0?ejs(fr,I4,la,1.5):i==6?ejs(fr,T.at(-1),la,1):ejs(fr,sis[i-1],la*.55,1.2));ejs(P.ob,hay&&loc(des),la,1.8);
+ P.fr.forEach((fr,i)=>{fr.forEach((m,j)=>{m.material=mio?g.encima[j]:g.rgb[j];m.renderOrder=mio?5:0});i==0?ejs(fr,I4,la,mio?1:1.5):i==7?ejs(fr,punta,la,1):ejs(fr,sis[i-1],la*(mio?.6:.55),i==malo?1.8:1.2)});
+ ejs(P.re,gris&&T.at(-1),la,.9);ejs(P.ob,!chico&&hay&&loc(des),la,1.8);
  [P.axis,P.v,P.vh].forEach(m=>m.visible=false);
- if(J.cols[sel]){const pa=R.ex&&sel>1?seg[4][0]:J.p[sel];put(P.axis,mas(pa,J.z[sel],-330*k),mas(pa,J.z[sel],330*k),1.3/s);
+ const enEje=i=>R.ex&&i>1?J.mu:J.p[i];/* un punto del eje de la articulación i */
+ if(J.cols[sel]&&!chico){const pa=enEje(sel);put(P.axis,mas(pa,J.z[sel],-330*k),mas(pa,J.z[sel],330*k),1.3/s);
   const v=J.cols[sel].slice(0,3),n=Math.hypot(...v);if(n>1e-6){const l=R.t[sel]=='P'?160*k:Math.max(70*k,Math.min(n*.4,240*k)),e=v.map(x=>x/n),f1=mas(pe,e,l-26*k);put(P.v,pe,f1,1.8/s);put(P.vh,f1,mas(pe,e,l),9*k)}}
  const W=Ren.getSize(new THREE.Vector2());if(W.x!=w||W.y!=h)Ren.setSize(w,h);
  cm.left=-cx/s;cm.right=(w-cx)/s;cm.top=cy/s;cm.bottom=-(h-cy)/s;cm.position.set(...d.map(v=>v*12000));cm.up.set(0,1,0);cm.lookAt(0,0,0);cm.updateProjectionMatrix();
- luz.position.set(...mas(mas(d.map(v=>v*2),u,1.6),r,-1.1));luz.target.position.set(0,0,0);Ren.render(sc,cm);}
+ luz.position.set(...mas(mas(d.map(v=>v*2),u,1.6),r,-1.1));luz.target.position.set(0,0,0);Ren.render(sc,cm);
+ /* por encima: el número de cada sistema y, con las soluciones a la vista, el eje donde tendría que ir la Z del que falla */
+ const n=lienzo(H),pw=p=>pr(vw(p)),et=[];n.font=`bold ${peq?11:12}px Arial,Helvetica,sans-serif`;n.textBaseline='middle';n.textAlign='center';
+ const cajas=[],cartel=(ts,x,y)=>{const as=ts.map(t=>n.measureText(t[0]).width+7),a=as.reduce((p,c)=>p+c);x=Math.max(a/2+1,Math.min(w-a/2-1,x));y=Math.max(9,Math.min(h-9,y));cajas.push([x,y,a]);
+  let z=x-a/2;ts.forEach(([t,fo,co],i)=>{n.fillStyle=fo;n.fillRect(z,y-8,as[i]+.5,16);n.fillStyle=co;n.fillText(t,z+as[i]/2,y+.5);z+=as[i]})},BL='rgba(255,255,255,.85)';
+ /* un eje entero, con la flecha en su sentido positivo */
+ const raya=(p,e,co,t)=>{const A=pw(mas(p,e,-330*k)),B=pw(mas(p,e,330*k)),l=lej(A,B)||1,x=(B[0]-A[0])/l,y=(B[1]-A[1])/l;n.strokeStyle=n.fillStyle=co;n.lineWidth=2;n.setLineDash([7,5]);n.beginPath();n.moveTo(...A);n.lineTo(...B);n.stroke();n.setLineDash([]);
+  n.beginPath();n.moveTo(B[0]+x*9,B[1]+y*9);n.lineTo(B[0]-y*5,B[1]+x*5);n.lineTo(B[0]+y*5,B[1]-x*5);n.fill();cartel([[t,BL,co]],B[0]+x*(16+n.measureText(t).width*Math.abs(x)/2),B[1]+y*20)};
+ if(malo&&x.tipo=='eje'&&sis[malo-1]){raya(enEje(malo),J.z[malo],'#a2149e','eje de q'+x.q);if(x.a>.05)raya(col(sis[malo-1],3),col(sis[malo-1],2),'#0000ff','tu Z')}
+ if(bien&&pistas()&&b.ex.mu>.05&&b.mu)[[J.mu,'#444','muñeca'],[b.mu,'#b3141f','tu muñeca']].forEach(([p,co,t],i)=>{const[x,y]=pw(tope(p));n.strokeStyle=co;n.lineWidth=2.5;n.beginPath();n.arc(x,y,6,0,7);n.stroke();cartel([[t,BL,co]],x,y+(i?18:-18))});
+ if(sis.length){const grupo=(t,A,m)=>{const o=col(A,3),P=pw(o);let v=[0,0];[0,1,2].forEach(j=>{const e=pw(mas(o,col(A,j),50));v=[v[0]+e[0]-P[0],v[1]+e[1]-P[1]]});const c=m?[t,'#b3141f','#fff']:[t,BL,'#1c1c1c'],y=et.find(e=>lej(e.P,P)<9);y?y.ts.push(c):et.push({ts:[c],P,g:Math.atan2(-v[1],-v[0])})};
+  grupo('0',I4);sis.forEach((A,i)=>grupo(String(i+1),A,i+1==malo));if(punta)grupo('TCP',punta,mio&&['tcp','salida'].includes(x&&x.tipo));
+  /* cada cartel, al lado contrario de sus flechas; si pisa a otro, se busca un hueco cerca */
+  et.forEach(e=>{const a=e.ts.reduce((s,t)=>s+n.measureText(t[0]).width+7,0),hueco=[17,30,44].flatMap(r=>[0,1,-1,2,-2,3,-3,4].map(i=>[e.P[0]+Math.cos(e.g+i*Math.PI/4)*(r+a/2-6),e.P[1]+Math.sin(e.g+i*Math.PI/4)*r])).find(([x,y])=>x>a/2&&x<w-a/2&&y>9&&y<h-9&&cajas.every(c=>Math.abs(c[0]-x)>(c[2]+a)/2+1||Math.abs(c[1]-y)>17));
+   if(!hueco)return;n.strokeStyle=n.fillStyle='#444';n.lineWidth=1;n.beginPath();n.moveTo(...e.P);n.lineTo(...hueco);n.stroke();n.beginPath();n.arc(...e.P,2.2,0,7);n.fill();cartel(e.ts,...hueco)})}}
 
 /* ---------- paneles ---------- */
 const cab=(id,c,dentro)=>$(id).innerHTML='<thead><tr><th></th>'+c.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody><tr><th>Actual</th>'+'<td class="num"></td>'.repeat(3)+`</tr><tr${dentro}</tr></tbody>`;
@@ -1480,12 +1607,13 @@ $('tec').innerHTML=['(',')','{','}','[',']',';',',','=','*',"'",':','%'].map((c,
 const cod=$('cod');
 function lineas(){const n=cod.value.split('\n').length;$('num').innerHTML=[...Array(n)].map((_,i)=>i+1==malLinea?`<b>${i+1}</b>`:i+1).join('\n');$('num').scrollTop=cod.scrollTop}
 cod.addEventListener('scroll',()=>$('num').scrollTop=cod.scrollTop);
-const cambia=()=>{COD[R.id+'/'+fic]=cod.value;toca(R.id+'/'+fic);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';lineas();guarda();if(ejes)pintar()};
+let espera=0;/* el dibujo se rehace cuando paras de escribir */
+const cambia=()=>{COD[R.id+'/'+fic]=cod.value;toca(R.id+'/'+fic);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';lineas();guarda();if(fic=='d'){clearTimeout(espera);espera=setTimeout(pintar,250)}};
 cod.addEventListener('input',cambia);
 $('tec').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('tec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cod.focus();cod.setRangeText(b.textContent,cod.selectionStart,cod.selectionEnd,'end');cambia()});
 function editor(){cod.value=COD[R.id+'/'+fic]??plan(R,fic);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';cod.scrollTop=cod.scrollLeft=0;lineas();otra();
- FIC.forEach(([k])=>$('f-'+k).setAttribute('aria-selected',k==fic));$('m-pra').setAttribute('aria-selected',modo=='pra');$('m-sol').setAttribute('aria-selected',modo=='sol');explica()}
+ FIC.forEach(([k])=>$('f-'+k).setAttribute('aria-selected',k==fic));$('m-pra').setAttribute('aria-selected',modo=='pra');$('m-sol').setAttribute('aria-selected',modo=='sol');$('sal').classList.toggle('sol',modo=='sol');explica()}
 function explica(){const e=$('exp');if(modo!='sol'){e.innerHTML='';e.hidden=true;return}e.hidden=false;const n=R.t.length;
  const cods=`<h3>Código correcto</h3><pre id="k-sol">${html(sol(R,fic))}</pre><div class="row acc"><button id="b-cop">Copiar</button><button id="b-ves">Evaluar la solución</button></div><p id="r-ves" aria-live="polite"></p>`;
  e.innerHTML=fic=='d'?`<p>Este robot tiene <b>${n} articulaciones</b>: ${[...R.t].map((t,i)=>`q${i+1} ${t=='P'?'prismática':'de giro'}`).join(', ')}.${n<6?` ${n==5?'La q6 no hace':`${n==4?"Las q5 y q6":"De q4 a q6"} no hacen`} nada: están para que lo descubras.`:''}</p><h3>Tabla DH</h3><div class="scroll"><table id="tdh"><thead><tr><th>Paso</th><th>θ</th><th>d</th><th>a</th><th>α</th><th>Por qué</th></tr></thead><tbody>${R.tb.map((r,i)=>`<tr><th>${i<n?i+'-'+(i+1):n+'-TCP'}</th>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${R.no}${R.tb.some(r=>r.join().includes('l1'))?' En este código l1, l2… son los d1, d2… del título.':''}</p>${cods}`
@@ -1494,22 +1622,25 @@ function explica(){const e=$('exp');if(modo!='sol'){e.innerHTML='';e.hidden=true
 $('exp').addEventListener('click',async e=>{const b=e.target;if(b.id=='b-cop'){try{await navigator.clipboard.writeText($('k-sol').textContent);b.textContent='Copiado'}catch{getSelection().selectAllChildren($('k-sol'));b.textContent='Seleccionado: usa Copiar'}setTimeout(()=>b.textContent='Copiar',1800)}
  if(b.id=='b-ves'){const r=evaluar(motSol(),['d','i','j']);$('r-ves').innerHTML=Object.keys(r.e).length?'La solución ha dado un error.':`Directa ${Math.min(...r.d)}/${r.N}, inversa ${Math.min(...r.i)}/${r.N} y jacobiana ${r.j}/${r.N}.`}});
 const errH=(e,k)=>{const n=FIC.find(x=>x[0]==k);const otro=e.fichero&&e.fichero!=n[1];if(!otro&&k==fic){malLinea=e.linea||0;lineas()}return`<p class="err"><b>${n[2]}: error en la línea ${e.linea}${otro?' de '+html(e.fichero):''}.</b> ${html(e.message)}</p>`};
-$('b-eva').onclick=()=>{malLinea=0;lineas();const cu=FIC.map(x=>x[0]).filter(escrito);if(!cu.length){$('sal').innerHTML='<p>Todavía no has escrito nada para este robot. Cambia el código de la izquierda y vuelve a evaluar.</p>'.replace('de la izquierda','del editor');return}
+$('b-eva').onclick=()=>{evalua();baja_($('sal'),'nearest')};
+function evalua(){malLinea=0;lineas();const cu=FIC.map(x=>x[0]).filter(escrito);if(!cu.length){$('sal').innerHTML='<p>Todavía no has escrito nada para este robot. Cambia el código de la izquierda y vuelve a evaluar.</p>'.replace('de la izquierda','del editor');return}
  const r=evaluar(mot(),cu),m=(x,k)=>!cu.includes(k)?'<td>sin escribir</td>':r.e[k]?'<td class="bad">error</td>':`<td class="${x==r.N?'ok':'bad'}">${x}/${r.N}</td>`;
  $('sal').innerHTML=`<table><tbody><tr><th>Directa: posición</th>${m(r.d[0],'d')}</tr><tr><th>Directa: orientación</th>${m(r.d[1],'d')}</tr><tr><th>Directa: muñeca</th>${m(r.d[2],'d')}</tr><tr><th>Inversa: posición</th>${m(r.i[0],'i')}</tr><tr><th>Inversa: orientación</th>${m(r.i[1],'i')}</tr><tr><th>Jacobiana</th>${m(r.j,'j')}</tr></tbody></table>`
- +cu.map(k=>r.e[k]?errH(r.e[k],k):(r.av[k]||[]).map(a=>`<p class="err">${a}</p>`).join('')).join('')+(cu.includes('d')&&!r.e.d&&r.d.every(x=>x==r.N)?ejesTuyos(mot()):'')+(cu.includes('j')&&!cu.includes('d')?'<p>Como no has escrito la directa, la jacobiana se ha probado con la correcta.</p>':'')};
-$('b-pru').onclick=()=>{malLinea=0;lineas();const S_=$('sal');if(!escrito(fic)){S_.innerHTML='<p>Todavía no has escrito nada en este fichero.</p>';return}
+ +cu.map(k=>r.e[k]?errH(r.e[k],k):(r.av[k]||[]).map(a=>`<p class="err">${a}</p>`).join('')).join('')+(cu.includes('d')&&!r.e.d&&r.d.every(x=>x==r.N)?ejesTuyos(mot()):'')+(cu.includes('j')&&!cu.includes('d')?'<p>Como no has escrito la directa, la jacobiana se ha probado con la correcta.</p>':'')}
+$('b-pru').onclick=()=>{prueba();baja_($('sal'),'nearest')};
+function prueba(){malLinea=0;lineas();const S_=$('sal');if(!escrito(fic)){S_.innerHTML='<p>Todavía no has escrito nada en este fichero.</p>';return}
  const J=jaco(R,q),T=J.T.at(-1),M=mot(),bien=o=>o?'<td class="ok">bien</td>':'<td class="bad">mal</td>',vs=v=>v&&v.t=='m'?html(v.d.slice(0,3).map(x=>f(x)).join(', ')):'—';
  try{if(fic=='d'){const x=prD(M,q),r=(n,v,c,o)=>`<tr><th>${n}</th><td>${vs(v)}</td><td>${c.map(y=>f(y)).join(', ')}</td>${bien(o)}</tr>`;
   S_.innerHTML=`<table><thead><tr><th></th><th>Tuyo</th><th>Correcto</th><th></th></tr></thead><tbody>${r('TCP',x.p,J.pe,!x.av[0]&&cerca(x.p.d,J.pe,.05))}${r('Euler',x.e,euler(T),!x.av[1]&&eulOk(x.e.d,T))}${r('Muñeca',x.m,J.mu,!x.av[2]&&cerca(x.m.d.slice(0,3),J.mu,.05))}</tbody></table>`+x.av.filter(Boolean).map(a=>`<p class="err">${a}</p>`).join('')}
  else if(fic=='j'){const x=prJ(M,q,R.t.length);S_.innerHTML=x.av?`<p class="err">${x.av}</p>`:`<table><thead><tr><th>Tu J</th>${J.cols.map((_,i)=>`<th>q${i+1}</th>`).join('')}</tr></thead><tbody>${['vx','vy','vz','wx','wy','wz'].map((n,r)=>`<tr><th>${n}</th>${J.cols.map((c,i)=>{const v=x.v.d[i*6+r],p=r<3&&R.t[i]!='P';return`<td class="${Math.abs(v-c[r])<(p?.1:.001)?'':'bad'}">${f(v,p?1:2)}</td>`}).join('')}</tr>`).join('')}</tbody></table><p>${jOk(x.v.d,J)?'<b class="ok">Está bien.</b>':'En rojo, lo que no coincide con la tabla «Jacobiana» de arriba.'}</p>`}
  else{const x=prI(M,T);if(x.av){S_.innerHTML=`<p class="err">${x.av}</p>`;return}const B=ref(R,x.v.d).at(-1),a=lej(col(B,3),J.pe),g=angR(B,T);
   S_.innerHTML=`<table><thead><tr><th></th>${q.map((_,i)=>`<th>q${i+1}</th>`).join('')}</tr></thead><tbody><tr><th>Tuyos</th>${q.map((_,i)=>`<td>${f(x.v.d[i])}</td>`).join('')}</tr><tr><th>Robot</th>${q.map(v=>`<td>${f(v)}</td>`).join('')}</tr></tbody></table><p>${a<.05&&g<.05?'<b class="ok">Está bien.</b> Con tus ángulos el TCP cae en el mismo sitio. Si son distintos de los del robot, es otra solución válida.':`<b class="bad">No llega.</b> Con tus ángulos el TCP queda a ${f(a)} mm y ${f(g)}°.`}</p>`}
- }catch(e){if(!(e instanceof ML.E))throw e;S_.innerHTML=errH(e,fic)}};
-$('b-vac').onclick=()=>{const k=R.id+'/'+fic;if(ult!=null){const u=ult;COD[k]=u;toca(k);editor();guarda();return}const u=cod.value;delete COD[k];toca(k);editor();ult=u;$('b-vac').textContent='Deshacer';$('sal').innerHTML='';guarda();if(ejes)pintar()};
+ }catch(e){if(!(e instanceof ML.E))throw e;S_.innerHTML=errH(e,fic)}}
+$('b-vac').onclick=()=>{const k=R.id+'/'+fic;if(ult!=null){const u=ult;COD[k]=u;toca(k);editor();guarda();pintar();return}const u=cod.value;delete COD[k];toca(k);editor();ult=u;$('b-vac').textContent='Deshacer';$('sal').innerHTML='';guarda();pintar()};
 $('fics').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fic=b.dataset.f;$('sal').innerHTML='';editor();guarda();todo()}});
 const ponModo=m=>{modo=m;editor();guarda();todo()};$('m-pra').onclick=()=>ponModo('pra');$('m-sol').onclick=()=>ponModo('sol');
-$('b-ir').onclick=()=>$('sec-k').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const baja_=(e,block='start')=>e.scrollIntoView({block,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('b-ir').onclick=()=>baja_($('sec-k'));
 /* ---------- guardar: en este navegador siempre; en tu cuenta, si la página está en Claude; y en un archivo ---------- */
 const CLAVES=[...ROB.flatMap(r=>FIC.map(([k])=>r.id+'/'+k)),MED],nube={col:null,lista:false,cola:new Set(),ya:false,leyendo:false,mal:false,reloj:0,fallos:0};
 const texto=c=>c==MED?L.join(' '):COD[c]??'';
@@ -1520,7 +1651,7 @@ function donde(){$('donde').textContent=nube.col&&nube.lista&&!nube.mal?(nube.co
  :sinSitio?'Este navegador no deja guardar nada: usa «Guardar en un archivo» antes de salir.'
  :nube.mal?'Ahora mismo no se puede guardar en tu cuenta, pero está guardado en este navegador.':'Lo que escribas se guarda solo, en este navegador.'}
 function otra(){$('otra').hidden=!COP[R.id+'/'+fic]}
-function refresca(cs){if(cs.has(MED)){$('tit').textContent=R.tit();explica();todo()}if(cs.has(R.id+'/'+fic)){editor();if(ejes)pintar()}else otra();guarda()}
+function refresca(cs){if(cs.has(MED)){$('tit').textContent=R.tit();explica();todo()}if(cs.has(R.id+'/'+fic)){editor();pintar()}else otra();guarda()}
 /* sube lo pendiente, de uno en uno */
 async function vacia(){if(nube.ya||!nube.col||!nube.lista)return;nube.ya=true;
  try{for(const c of[...nube.cola]){const t=FE[c]||=Date.now();await nube.col.doc(c.replace('/','_')).set({c:texto(c),t});SB[c]=t;if(FE[c]==t)nube.cola.delete(c)}nube.mal=false;nube.fallos=0}
@@ -1566,12 +1697,12 @@ $('b-car').onclick=()=>$('i-car').click();
 const lee1=async a=>{const b=await a.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('windows-1252').decode(b)}};
 $('i-car').onchange=async e=>{const as=[...e.target.files];e.target.value='';if(!as.length)return;if(as.some(a=>a.size>2e6)){dice('Ese archivo es demasiado grande para ser código.');return}try{carga(await Promise.all(as.map(async a=>[await lee1(a),a.name])))}catch{dice('No se ha podido leer el archivo.')}};
 cod.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(TROZO.test(t)){e.preventDefault();carga([[t,'el texto']])}});
-$('b-otra').onclick=()=>{const c=R.id+'/'+fic,a=COD[c]??'',b=COP[c];if(lleno(c,a))COP[c]=a;else delete COP[c];pon(c,b);toca(c);editor();guarda();if(ejes)pintar()};
+$('b-otra').onclick=()=>{const c=R.id+'/'+fic,a=COD[c]??'',b=COP[c];if(lleno(c,a))COP[c]=a;else delete COP[c];pon(c,b);toca(c);editor();guarda();pintar()};
 $('b-quita').onclick=()=>{delete COP[R.id+'/'+fic];otra();guarda()};
 /* ---------- robot elegido ---------- */
 $('robs').innerHTML=ROB.map((r,i)=>`<button role="tab" id="r-${r.id}" data-r="${i}">${r.n}</button>`).join('');
 $('ms').innerHTML=['L1, columna','L2, subida','L3, adelante','L4, tramo final'].map((t,i)=>`<label>${t} (mm)<input type="number" inputmode="numeric" id="m-L${i+1}" min="0" max="2000" step="10" value="${L[i]}"></label>`).join('');
-function elige(r){R=r;q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;$('msg').textContent=$('av').textContent='';$('sal').innerHTML='';
+function elige(r){R=r;q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;$('msg').textContent='';$('sal').innerHTML='';
  ROB.forEach(x=>$('r-'+x.id).setAttribute('aria-selected',x==R));const b=$('r-'+R.id);$('robs').scrollLeft=b.offsetLeft-$('robs').offsetLeft-60;
  $('tit').textContent=R.tit();$('tk').textContent='Tu código: '+R.n;$('sec-m').hidden=!R.ex;$('nota').hidden=!R.alto;
  $('qs').innerHTML=SEIS.map(i=>{const m=LIM(i),n='q'+(i+1);return`<div class="q"><label for="n-${n}">${n}</label><input type="number" id="n-${n}" step="any" min="${-m}" max="${m}" value="0"><span>${-m}</span><button data-d="-1" data-i="${i}" id="d-${n}" aria-label="Bajar ${n}">◀</button><input type="range" id="s-${n}" aria-label="${n}" min="${-m}" max="${m}" step="1" value="0"><button data-d="1" data-i="${i}" id="u-${n}" aria-label="Subir ${n}">▶</button><span>${m}</span></div>`}).join('');
@@ -1589,7 +1720,10 @@ L.forEach((_,i)=>$('m-L'+(i+1)).addEventListener('input',e=>{const v=e.target.va
 $('b-home').onclick=()=>{anim++;q=q.map(()=>0);todo()};$('b-azar').onclick=()=>{anim++;q=azar();todo()};
 $('b-tapar').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.setAttribute('aria-pressed',h);e.target.textContent=h?'Ver resultados':'Tapar resultados'};
 $('tj').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){const j=+b.dataset.j;sel=sel==j?-1:j;todo()}});
-$('b-ejes').onclick=e=>{ejes=!ejes;e.target.setAttribute('aria-pressed',ejes);pintar()};
+$('b-ejes').onclick=()=>{if(mia)ejT=!ejT;else ejR=!ejR;pintar()};
+$('v-rob').onclick=()=>{ver='rob';pintar()};$('v-tuy').onclick=()=>{ver='tuy';pintar()};
+$('b-otp').onclick=()=>$('b-azar').click();$('b-hom').onclick=()=>$('b-home').click();
+$('b-gra').onclick=()=>{ver='tuy';pintar();baja_($('fig'))};
 $('b-vista').onclick=()=>{[cam.a,cam.e]=INI;pintar()};$('b-frente').onclick=()=>{cam.a=0;cam.e=.03;pintar()};
 const lee=()=>{for(let i=0;i<6;i++){const v=$('g-'+i).valueAsNumber;des[i]=Number.isNaN(v)?0:v}hay=true;$('msg').textContent='';todo()};
 for(let i=0;i<6;i++)$('g-'+i).addEventListener('input',lee);
@@ -1599,21 +1733,18 @@ $('b-mov').onclick=()=>{lee();const T=loc(des);let v,mia=!!escrito('i');
  if(v.some(x=>!Number.isFinite(x))){$('msg').textContent='La inversa ha dado un número imposible (NaN o infinito).';return}
  const ini=[...q],fin=SEIS.map(i=>R.t[i]=='P'?Math.max(-LIM(i),Math.min(LIM(i),v[i])):vuelta(v[i])),B=ref(R,fin).at(-1),mm=lej(col(B,3),col(T,3)),gr=angR(B,T),yo=++anim,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:700;
  const paso=t=>{if(yo!=anim)return;const a=dur?Math.max(0,Math.min(1,(t-t0)/dur)):1;q=fin.map((x,i)=>a<1?ini[i]+(x-ini[i])*a:+f(x,2));todo();if(a<1)requestAnimationFrame(paso);else $('msg').textContent=(mia?'Con tu inversa: ':'Con la inversa correcta, porque aún no has escrito la tuya: ')+(mm<1&&gr<.1?'ha llegado a la posición deseada.':`se queda a ${f(mm)} mm y ${f(gr)}°.`+(mia?'':' El robot no puede llegar ahí con esa orientación.'))};paso(t0)};
-let ar=null;V.addEventListener('pointerdown',e=>{ar=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId)});
-V.addEventListener('pointermove',e=>{if(!ar)return;cam.a-=(e.clientX-ar[0])*.008;cam.e=Math.max(.03,Math.min(1.5,cam.e+(e.clientY-ar[1])*.006));ar=[e.clientX,e.clientY];pintar()});
-['pointerup','pointercancel'].forEach(n=>V.addEventListener(n,()=>ar=null));
 /* ---------- arranque ---------- */
 function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{}
  if(d&&d.cod)g=d;Object.assign(COD,g.cod||{});Object.assign(FE,g.fe||{});Object.assign(SB,g.sb||{});Object.assign(COP,g.cop||{});if(Array.isArray(g.L)&&g.L.length==4)g.L.forEach((v,i)=>{if(v>=0&&v<=2000){L[i]=v;$('m-L'+(i+1)).value=v}});
  if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
- try{montar()}catch(e){G=null;V.textContent='';const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.';V.append(p)}
+ try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.';V.append(p)}
+ if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
+ $('mini').hidden=VIS.length<2;
  elige(ROB.find(x=>x.id==location.hash.slice(1))||ROB.find(x=>x.id==g.rob)||ROB[0]);
  if(g.q&&g.q.length==q.length){q=g.q;todo()}
- /* el móvil puede tirar el 3D al dejar la página en segundo plano: se vuelve a pintar al regresar */
- if(G)G.R.domElement.addEventListener('webglcontextrestored',()=>setTimeout(pintar));document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
- const ro=new ResizeObserver(()=>pintar());ro.observe(V);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
  window.claude?.hot?.snapshot?.(()=>({cod:COD,rob:R.id,modo,fic,L,q,fe:FE,sb:SB,cop:COP}));guarda();conecta()}
-window.sim={ROB,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,est:()=>R};
+window.sim={ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
 </script>

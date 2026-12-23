@@ -1,0 +1,40 @@
+<div class="tabs" id="robs" role="tablist" aria-label="Robot"></div>
+<div class="app">
+<div class="izq">
+ <div class="pan pm"><h2>Posición Punto Muñeca (mm):</h2><table id="t-mun"></table></div>
+ <div class="pan pq"><h2>Orientación TCP actual (cuaterniones):</h2><table id="t-qua"></table></div>
+ <div class="pan pe"><h2>Orientación TCP Euler III (grados):</h2><table id="t-eul"></table></div>
+ <div class="pan pt"><h2>Posición TCP (mm):</h2><table id="t-tcp"></table><div class="row mv"><button id="b-gen">Generar</button><button id="b-mov">Mover</button></div><p id="msg" aria-live="polite"></p></div>
+ <div class="pan pj"><h2>Posición articulaciones:</h2><div id="qs"></div><p style="font-size:13px;margin:4px 6px 6px">Siempre salen seis, aunque el robot tenga menos. Muévelas para ver cuáles existen.</p></div>
+ <div class="row pb"><button id="b-home">Home</button><button id="b-azar">Aleatorias</button><button id="b-ejes" aria-pressed="false">Ejes</button><button id="b-tapar" aria-pressed="false">Tapar resultados</button><button id="b-ir">Ir a tu código</button><p id="av" aria-live="polite"></p></div>
+</div>
+<div class="der">
+ <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
+ <p id="dif"></p>
+ <p id="nota" hidden style="font-size:14px;margin:0 0 8px">Como en robEval, este robot está dibujado girado y a 400 mm del suelo. Fíate de los números y de las flechas de colores, no de la rejilla.</p>
+ <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button></div></div>
+ <div class="jac"><div class="pan"><h2>Jacobiana:</h2><table id="tj"></table></div>
+ <div><p>Pulsa una articulación en la tabla. En el dibujo verás su eje en morado y, en naranja, hacia dónde mueve el TCP.</p><pre id="why" class="num"></pre></div></div>
+</div></div>
+<section id="sec-k"><h2 id="tk">Tu código</h2>
+<div class="tabs modo" role="tablist" aria-label="Modo"><button role="tab" id="m-pra">Practicar</button><button role="tab" id="m-sol">Soluciones y explicaciones</button></div>
+<div class="tabs" id="fics" role="tablist" aria-label="Fichero"></div>
+<div class="dos"><div>
+ <div class="ed"><pre id="num" aria-hidden="true"></pre><textarea id="cod" aria-label="Tu código de MATLAB" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
+ <div class="tec" id="tec" aria-label="Símbolos"></div>
+ <p style="font-size:14px;margin:6px 0 10px">Tienes <code>rotaX</code>, <code>rotaY</code>, <code>rotaZ</code> (en grados), <code>tras</code> o <code>trans</code> y <code>rot2euler</code>, como en el examen.</p>
+ <p id="otra" hidden>Hay otra versión de este código, la que tenías antes. <button id="b-otra">Cambiar a esa</button> <button id="b-quita">Olvidarla</button></p>
+
+</div><div class="lado">
+ <div class="mi"><h3>Así queda tu brazo</h3><div id="mini" class="d3" role="img" aria-label="Tu brazo en 3D, según tu directa"></div>
+  <p id="mini-t" aria-live="polite"></p>
+  <div class="row"><button id="b-hom">Home</button><button id="b-otp">Otra posición</button><button id="b-gra">Verlo en grande</button></div></div>
+ <div class="row acc"><button class="pri" id="b-eva">Evaluar código (50 posiciones)</button><button id="b-pru">Probar en esta posición</button><button id="b-vac">Empezar de cero</button></div>
+ <div class="sal" id="sal" aria-live="polite"></div>
+ <div class="gua"><p id="donde" aria-live="polite">Lo que escribas se guarda solo, en este navegador.</p><div class="row"><button id="b-gar">Guardar en un archivo</button><button id="b-car">Cargar archivo o .m</button><button id="b-copt" hidden>Copiar todo</button><input type="file" id="i-car" multiple aria-label="Archivo con tu código" hidden></div><p id="gmsg" aria-live="polite"></p></div></div></div>
+<div class="exp" id="exp"></div></section>
+<section id="sec-m"><h2>Medidas del robot del examen</h2>
+<p>Son inventadas, porque no tengo las del enunciado. Si te acuerdas de alguna, cámbiala: se actualizan el dibujo, los números y la solución.</p>
+<div class="meas" id="ms"></div>
+<p>También es una suposición que la base gire en Z, que la prismática avance hacia +Z y que la flecha roja del TCP siga la dirección del brazo.</p></section>
+<p style="margin-top:28px;color:#555;font-size:13px">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB.</p></main>
