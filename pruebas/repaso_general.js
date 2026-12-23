@@ -6,7 +6,7 @@ await p.route('**/*',r=>{const u=r.request().url();return u.includes('three.min'
 const p=await abre(1280,900);
 const mal=[],ids=await p.evaluate(()=>sim.ROB.map(r=>r.id)),vis=q=>q.evaluate(()=>document.querySelector('main').innerText);
 // 1. en Practicar no se dice cuantas articulaciones hay ni se ve la solucion
-for(const id of ids){await p.click('#r-'+id);await p.click('#m-pra');for(const f of ['d','i','j']){await p.click('#f-'+f);const t=await vis(p);if(/prismática[^ s]|tiene \d articul|Tabla DH|Código correcto/i.test(t.replace(/que la prismática avance/,'')))mal.push(id+f+' pista: '+(t.match(/.{30}(prismática[^ s]|tiene \d articul|Tabla DH|Código correcto).{20}/i)||[])[0]);if(/NaN|undefined|null|\[object/.test(t))mal.push(id+f+' texto raro')}}
+for(const id of ids){await p.click('#r-'+id);await p.click('#m-pra');for(const f of ['d','i','j']){await p.click('#f-'+f);const t=await vis(p);if(/prismática[^ s]|tiene \d articul|Tabla DH|Código correcto/i.test(t.replace(/que la prismática avance|Rellenar con una tabla DH/g,'')))mal.push(id+f+' pista: '+(t.match(/.{30}(prismática[^ s]|tiene \d articul|Tabla DH|Código correcto).{20}/i)||[])[0]);if(/NaN|undefined|null|\[object/.test(t))mal.push(id+f+' texto raro')}}
 // 2. extremos de los deslizadores y del dibujo
 // 3. medidas del examen raras
 await p.click('#r-examen');for(const v of ['0','2000','-5','','400']){await p.fill('#m-L1',v);await p.fill('#m-L4',v==''?'100':v);if(/NaN|undefined/.test(await vis(p)))mal.push('medida '+v)}

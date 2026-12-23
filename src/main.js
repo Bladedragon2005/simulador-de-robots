@@ -172,9 +172,11 @@ const FE={},SB={},COP={},MED='examen/L',L0=L.join(' ');let sinSitio=false;
 /* CAR: los archivos cargados, el último primero. Cada uno es {n: su nombre, cs: {'robot/fichero': [lo que había antes, lo que traía]}} */
 let CAR=[];
 /* RAP: la pestaña de RAPID. on: abierta; e: ejercicio; m: practicar o soluciones; sil: la silueta del dibujo */
+/* OSC: modo oscuro. CT elige el color de cada modo, y tono aclara los colores oscuros de las piezas para que se vean sobre fondo negro */
+let OSC=false;const CT=(a,b)=>OSC?b:a,tono=c=>{const k=new THREE.Color(c);if(OSC){const h=k.getHSL({});if(h.l<.46)k.setHSL(h.h,h.s*.85,.46)}return k};
 const RAP={on:false,e:'rap-l',m:'pra',sil:true};
 const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP});
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,che:CHE||undefined});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
 const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');if(k=='r')return l(t)!=l(RPLAN);return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
@@ -267,7 +269,7 @@ const cambia=()=>{const c=R.id+'/'+fic;if(!lleno(c,COD[c]))suelta(c);COD[c]=cod.
 cod.addEventListener('input',cambia);
 $('tec').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('tec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cod.focus();cod.setRangeText(b.textContent,cod.selectionStart,cod.selectionEnd,'end');cambia()});
-function editor(){cod.value=COD[R.id+'/'+fic]??plan(R,fic);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';cod.scrollTop=cod.scrollLeft=0;lineas();otra();
+function editor(){chuVa();cod.value=COD[R.id+'/'+fic]??plan(R,fic);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';cod.scrollTop=cod.scrollLeft=0;lineas();otra();
  FIC.forEach(([k])=>$('f-'+k).setAttribute('aria-selected',k==fic));$('m-pra').setAttribute('aria-selected',modo=='pra');$('m-sol').setAttribute('aria-selected',modo=='sol');$('sal').classList.toggle('sol',modo=='sol');$('b-pis').hidden=modo=='sol';sinPis();pintaDH();explica()}
 function explica(){const e=$('exp');if(modo!='sol'){e.innerHTML='';e.hidden=true;return}e.hidden=false;const n=R.t.length;
  const cods=`<h3>Código correcto</h3><pre id="k-sol">${html(sol(R,fic))}</pre><div class="row acc"><button id="b-cop">Copiar</button><button id="b-ves">Evaluar la solución</button></div><p id="r-ves" aria-live="polite"></p>`;
@@ -387,6 +389,10 @@ addEventListener('hashchange',()=>{const r=deHash();if(r&&r!=R){elige(r);guarda(
 document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.querySelectorAll('[role=tab]')],i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
 /*MEJORAS*/
 /*RAPID*/
+/*CHULETA*/
+/* ---------- modo oscuro ---------- */
+function ponOsc(){if(OSC)document.documentElement.dataset.tema='oscuro';else delete document.documentElement.dataset.tema;$('b-osc').innerHTML=OSC?'<span>Modo claro</span><b>Claro</b>':'<span>Modo oscuro</span><b>Oscuro</b>';$('b-osc').setAttribute('aria-label',OSC?'Cambiar a modo claro':'Cambiar a modo oscuro')}
+$('b-osc').onclick=()=>{OSC=!OSC;ponOsc();colores();pintar();if(rV&&!rV.mal){rV.tema();if(SIM)cambiaSim()}guarda()};
 /* ---------- movimiento ---------- */
 let anim=0;
 $('qs').addEventListener('input',e=>{const m=/^[sn]-q(\d)$/.exec(e.target.id),v=e.target.valueAsNumber;if(!m||Number.isNaN(v))return;const i=m[1]-1;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),v));todo()});
@@ -417,13 +423,14 @@ function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{
  if(Array.isArray(g.inv))g.inv.forEach(s=>s>=1000&&s<=9999&&mete(+s));for(const[k,v]of Object.entries(g.dht||{}))if(Array.isArray(v?.f)&&v.f.length==7&&v.f.every(r=>Array.isArray(r)&&r.length==4))DHT[k]={f:v.f.map(r=>r.map(String)),m:String(v.m),l:String(v.l)};juntaPro(g.pro||{});if(g.rap&&typeof g.rap=='object'){RAP.on=!!g.rap.on;RAP.m=g.rap.m=='sol'?'sol':'pra';RAP.sil=g.rap.sil!==false;EJ=EJS.find(e=>e.id==g.rap.e)||EJ}{const e=ejHash();if(e){EJ=e;RAP.on=true}else if(ROB.some(r=>r.id==location.hash.slice(1)))RAP.on=false}
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
  if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
+ OSC=g.osc===true;ponOsc();CHE=g.che===true;
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.';V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
  $('mini').parentNode.hidden=VIS.length<2;
  pintaRobs();elige(deHash()||ROB.find(x=>x.id==g.rob)||ROB[0]);
  if(g.q&&g.q.length==q.length){q=g.q;todo()}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
- window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();progresoR();parte(RAP.on?2:1);guarda();conecta()}
+ window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();progresoR();parte(RAP.on?2:1);chuVa();ponChe();guarda();conecta()}
 window.sim={RP,EJS,refs,evalR,RAP,rap:()=>({EJ,SIM,rT,rRes,rPlay}),rT:t=>{rPara();rT=t*SIM.dur;pintaR()},inventa,PRO,DHT,ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }

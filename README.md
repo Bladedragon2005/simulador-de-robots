@@ -1,0 +1,84 @@
+# Simulador de robots
+
+Simulador en el navegador para practicar el examen de robotizados: la parte de MATLAB (cinemática directa, inversa y jacobiana) y la de RAPID. Imita el aspecto de robEval, pero no es el programa oficial.
+
+![Parte de MATLAB](capturas/matlab.png)
+
+## Cómo se abre
+
+| Quiero | Archivo |
+|---|---|
+| Usarlo sin internet, en cualquier ordenador | [`simulador/simulador_robots.html`](simulador/simulador_robots.html): descárgalo y ábrelo con Chrome o Edge |
+| Un programa de Windows | [`simulador/SimuladorRobots.exe`](simulador/SimuladorRobots.exe) |
+| Ver cómo era antes | carpeta [`versiones/`](versiones), una página por versión |
+
+GitHub enseña el código de un `.html`, no la página. Para usarlo hay que descargarlo con el botón de la flecha hacia abajo. El `.exe` no está firmado, así que Windows puede avisar la primera vez.
+
+## Qué tiene
+
+**Parte 1: MATLAB**
+- 12 robots: el del examen, Cangrejo, Camaleón, Grulla, Koala, Aleatorio 1 a 4, Cartesiano, Antropomórfico y SCARA.
+- Robots inventados sin límite, de 3 a 6 articulaciones y con su solución. Se pueden borrar.
+- Editor que ejecuta tu código de MATLAB y lo evalúa en 50 posiciones.
+- Dibujo en 3D del brazo que sale de tu tabla DH, para ver si está mal.
+- Tabla DH para rellenar, que escribe el código de la directa.
+- «Practicar» no da ninguna pista si no la pides. Las soluciones están en otra pestaña.
+
+**Parte 2: RAPID**
+- 8 ejercicios: escribir L, U, F y D, un círculo, cambiar de pinza, apilar piezas y soldar a 45°.
+- El robot ejecuta el programa y dibuja la pieza. Se corrige por apartados.
+
+![Parte de RAPID](capturas/rapid.png)
+
+**En las dos**
+- Progreso, pistas de una en una, modo oscuro y chuleta con «Cheat mode».
+- El código se guarda solo en el navegador, y también se puede guardar y cargar en archivos.
+
+![Modo oscuro y chuleta](capturas/oscuro_y_chuleta.png)
+
+## Carpetas
+
+| Carpeta | Qué hay |
+|---|---|
+| `simulador/` | La versión actual, lista para usar |
+| `versiones/` | Las páginas anteriores, de la 0.1 a la 0.8 (necesitan internet) |
+| `src/` | El código del simulador |
+| `matlab/` | Las soluciones en MATLAB de cada robot y las funciones de giro y traslación |
+| `pruebas/` | Las pruebas automáticas |
+| `herramientas/` | Lo que junta las piezas y lanza las pruebas |
+| `windows/` | El código del `.exe`, en Go |
+
+Dentro de `src/`:
+
+| Archivo | Qué hace |
+|---|---|
+| `main.js` | Robots, panel, editor, evaluación y guardado. Aquí está también la solución del robot del examen |
+| `ml.js` | Intérprete de MATLAB |
+| `tres.js` | Dibujos en 3D |
+| `brazo.js` | Averigua qué falla en tu directa |
+| `inventa.js` | Inventa robots |
+| `mejoras.js` | Pestañas, tabla DH, pistas y progreso |
+| `rapi.js`, `rapej.js`, `rapid.js` | Intérprete de RAPID, ejercicios con su corrección, y la pestaña |
+| `chuleta.js` | Cheat mode |
+| `cuerpo.html`, `base.css`, `estilos.css` | La página y su aspecto |
+
+## Cambiar algo
+
+Hacen falta Python 3 y Node.
+
+```
+npm install
+npm run construir     # src/ y matlab/ -> simulador/index.html y simulador_robots.html
+npm run probar        # todas las pruebas (tardan un par de minutos y usan Chrome)
+herramientas/exe.sh   # el .exe, con Go
+```
+
+Si Chrome no está en `/usr/bin/google-chrome`, pon su ruta en la variable `CHROME`. Las dos pruebas que empiezan por `octave` comparan el intérprete con Octave y se lanzan a mano: `node pruebas/octave.js` y después `node pruebas/octave_sintaxis.js`.
+
+## Lo que no está comprobado
+
+- El intérprete de MATLAB se ha comparado con Octave, no con MATLAB ni con robEval.
+- La parte de RAPID es orientativa: no se ha comparado con RobotStudio ni con un robot real.
+- El `.exe` se ha probado en Wine, no en un Windows de verdad.
+
+La historia del proyecto está en [CHANGELOG.md](CHANGELOG.md).

@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 1.0 (23 de diciembre, 21:00 de 2026)
+
+- Modo oscuro.
+- Chuleta en un panel lateral, con «Cheat mode: ON/OFF».
+
 ## 0.8 (23 de diciembre, 20:52 de 2026)
 
 - Parte 2, RAPID: intérprete, robot en 3D y ocho ejercicios con corrección.

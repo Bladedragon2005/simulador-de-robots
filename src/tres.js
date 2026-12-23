@@ -17,7 +17,7 @@ function montar(V,chico){
  const encima=RGB.map(c=>plano(c,{transparent:true,depthTest:false})),claro=[0xff9a9a,0x8fe08f,0x9a9aff].map(c=>plano(c)),gris=pieza(0x6f7a85,{opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});
  const suelo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xcfe4e2,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}));suelo.rotation.x=-Math.PI/2;sc.add(suelo);
  const P={seg:Array.from({length:30},()=>add(oct,M[0])),som:Array.from({length:16},()=>add(oct,gris)),fr:Array.from({length:8},()=>tri(rgb)),re:tri(claro),ob:tri(rgb),axis:add(fino,mag),v:add(fino,ora),vh:add(con,ora)};
- const g={V,chico,visto:!chico,F,H,Ren,sc,cm,P,M,rgb,encima,put,luz,suelo};VIS.push(g);
+ const g={V,chico,visto:!chico,F,H,Ren,sc,cm,P,M,rgb,encima,put,luz,suelo,gris,claro,mag};VIS.push(g);
  /* el móvil puede tirar el 3D al dejar la página en segundo plano: se vuelve a pintar al regresar */
  Ren.domElement.addEventListener('webglcontextrestored',()=>setTimeout(pintar));new ResizeObserver(()=>pintar()).observe(V);
  if(chico){if(window.IntersectionObserver)new IntersectionObserver(es=>{if(g.visto=es.at(-1).isIntersecting)pintar()}).observe(V);else g.visto=true}
@@ -25,7 +25,7 @@ function montar(V,chico){
  V.addEventListener('pointermove',e=>{if(!ar)return;cam.a-=(e.clientX-ar[0])*.008;cam.e=Math.max(.03,Math.min(1.5,cam.e+(e.clientY-ar[1])*.006));ar=[e.clientX,e.clientY];pintar()});
  ['pointerup','pointercancel'].forEach(n=>V.addEventListener(n,()=>ar=null));
 }
-const colores=()=>VIS.forEach(g=>g.M.forEach((m,i)=>{if(i<6)m.color.set(R.c[i]||0x888888)}));
+const colores=()=>VIS.forEach(g=>{g.M.forEach((m,i)=>m.color.copy(tono(i<6?R.c[i]||0x888888:CT(0x262626,0x9aa3ab))));[g.rgb,g.encima].forEach(v=>v[2].color.set(CT(0x0000ff,0x6d8cff)));g.gris.color.set(CT(0x6f7a85,0xaab4be));g.claro.forEach((m,i)=>m.color.set(CT([0xff9a9a,0x8fe08f,0x9a9aff],[0x9c4a4a,0x3f8a3f,0x5560b0])[i]));g.mag.color.set(CT(0xa2149e,0xe070dc));g.suelo.material.color.set(CT(0xcfe4e2,0x2f4a48))});
 /* vw pasa del mundo del robot al del dibujo, que tiene la vertical en Y. robEval dibuja el Cartesiano girado y a 400 mm del suelo (medido en su captura) */
 const vw=p=>R.alto?[p[0],p[1]+R.alto,p[2]]:R.y?p:[p[0],p[2],-p[1]];
 /* tramos que siguen los sistemas T, fila a fila: primero lo que se avanza por la Z anterior y luego el resto. Cada uno es [desde, hasta, articulación] */
@@ -90,7 +90,7 @@ function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(
  const near=[d[0]>0?hi[0]:lo[0],0,d[2]>0?hi[2]:lo[2]],far=[d[0]>0?lo[0]:hi[0],0,d[2]>0?lo[2]:hi[2]],Y=lo[1];
  const marcas=(i,p)=>{const m=[];for(let v=Math.ceil(lo[i]/p)*p;v<=hi[i];v+=p)m.push(v);return m};
  const px=Math.max(hi[0],hi[2],-lo[0],-lo[2])>1000?400:200,py=s*ce*100<(peq?14:15)||hi[1]-lo[1]>1200?200:100;
- const gr='#dcdcdc',ne='#262626';
+ const gr=CT('#dcdcdc','#363d44'),ne=CT('#262626','#c3cad1');
  marcas(0,px).forEach(x=>{lin([x,Y,lo[2]],[x,Y,hi[2]],gr);lin([x,Y,far[2]],[x,hi[1],far[2]],gr)});
  marcas(2,px).forEach(z=>{lin([lo[0],Y,z],[hi[0],Y,z],gr);lin([far[0],Y,z],[far[0],hi[1],z],gr)});
  marcas(1,py).forEach(y=>{lin([lo[0],y,far[2]],[hi[0],y,far[2]],gr);lin([far[0],y,lo[2]],[far[0],y,hi[2]],gr)});
@@ -104,7 +104,7 @@ function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(
  const ea=[near[0],Y,far[2]],eb=[far[0],Y,near[2]],ev=pr(ea)[0]<pr(eb)[0]?ea:eb,tv=ev.slice();tv[1]=hi[1];lin(ev,tv,ne);
  marcas(1,py).forEach(v=>{const t=pr([ev[0],v,ev[2]]);c.strokeStyle=ne;c.setLineDash([]);c.beginPath();c.moveTo(...t);c.lineTo(t[0]-6,t[1]-3);c.stroke();c.textAlign='right';c.fillText(v,t[0]-9,t[1]-4)});
  {const a=pr(ev),b=pr(tv);c.save();c.translate(a[0]-(peq?39:50),(a[1]+b[1])/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText(R.y?'Eje Y (mm)':'Eje Z (mm)',0,0);c.restore()}}
- const cu=[0,2].map(i=>chico?Math.round((hi[i]-lo[i])/100):4);[0,2].forEach((i,k)=>{for(let j=0;j<=cu[k];j++){const v=lo[i]+(hi[i]-lo[i])*j/cu[k];i?lin([lo[0],0,v],[hi[0],0,v],chico?'#b9cfcd':'#111',1,chico?[]:[2,3]):lin([v,0,lo[2]],[v,0,hi[2]],chico?'#b9cfcd':'#111',1,chico?[]:[2,3])}});
+ const cu=[0,2].map(i=>chico?Math.round((hi[i]-lo[i])/100):4);[0,2].forEach((i,k)=>{for(let j=0;j<=cu[k];j++){const v=lo[i]+(hi[i]-lo[i])*j/cu[k];i?lin([lo[0],0,v],[hi[0],0,v],chico?CT('#b9cfcd','#3f5654'):CT('#111','#8d979f'),1,chico?[]:[2,3]):lin([v,0,lo[2]],[v,0,hi[2]],chico?CT('#b9cfcd','#3f5654'):CT('#111','#8d979f'),1,chico?[]:[2,3])}});
  c.setLineDash([]);
  /* robot */
  suelo.scale.set(hi[0]-lo[0],hi[2]-lo[2],1);suelo.position.set((hi[0]+lo[0])/2,0,(hi[2]+lo[2])/2);
@@ -125,14 +125,14 @@ function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(
  /* por encima: el número de cada sistema y, con las soluciones a la vista, el eje donde tendría que ir la Z del que falla */
  const n=lienzo(H),pw=p=>pr(vw(p)),et=[];n.font=`bold ${peq?11:12}px Arial,Helvetica,sans-serif`;n.textBaseline='middle';n.textAlign='center';
  const cajas=[],cartel=(ts,x,y)=>{const as=ts.map(t=>n.measureText(t[0]).width+7),a=as.reduce((p,c)=>p+c);x=Math.max(a/2+1,Math.min(w-a/2-1,x));y=Math.max(9,Math.min(h-9,y));cajas.push([x,y,a]);
-  let z=x-a/2;ts.forEach(([t,fo,co],i)=>{n.fillStyle=fo;n.fillRect(z,y-8,as[i]+.5,16);n.fillStyle=co;n.fillText(t,z+as[i]/2,y+.5);z+=as[i]})},BL='rgba(255,255,255,.85)';
+  let z=x-a/2;ts.forEach(([t,fo,co],i)=>{n.fillStyle=fo;n.fillRect(z,y-8,as[i]+.5,16);n.fillStyle=co;n.fillText(t,z+as[i]/2,y+.5);z+=as[i]})},BL=CT('rgba(255,255,255,.85)','rgba(21,24,28,.85)');
  /* un eje entero, con la flecha en su sentido positivo */
  const raya=(p,e,co,t)=>{const A=pw(mas(p,e,-330*k)),B=pw(mas(p,e,330*k)),l=lej(A,B)||1,x=(B[0]-A[0])/l,y=(B[1]-A[1])/l;n.strokeStyle=n.fillStyle=co;n.lineWidth=2;n.setLineDash([7,5]);n.beginPath();n.moveTo(...A);n.lineTo(...B);n.stroke();n.setLineDash([]);
   n.beginPath();n.moveTo(B[0]+x*9,B[1]+y*9);n.lineTo(B[0]-y*5,B[1]+x*5);n.lineTo(B[0]+y*5,B[1]-x*5);n.fill();cartel([[t,BL,co]],B[0]+x*(16+n.measureText(t).width*Math.abs(x)/2),B[1]+y*20)};
- if(malo&&x.tipo=='eje'&&sis[malo-1]){raya(enEje(malo),J.z[malo],'#a2149e','eje de q'+x.q);if(x.a>.05)raya(col(sis[malo-1],3),col(sis[malo-1],2),'#0000ff','tu Z')}
- if(bien&&pistas()&&b.ex.mu>.05&&b.mu)[[J.mu,'#444','muñeca'],[b.mu,'#b3141f','tu muñeca']].forEach(([p,co,t],i)=>{const[x,y]=pw(tope(p));n.strokeStyle=co;n.lineWidth=2.5;n.beginPath();n.arc(x,y,6,0,7);n.stroke();cartel([[t,BL,co]],x,y+(i?18:-18))});
- if(sis.length){const grupo=(t,A,m)=>{const o=col(A,3),P=pw(o);let v=[0,0];[0,1,2].forEach(j=>{const e=pw(mas(o,col(A,j),50));v=[v[0]+e[0]-P[0],v[1]+e[1]-P[1]]});const c=m?[t,'#b3141f','#fff']:[t,BL,'#1c1c1c'],y=et.find(e=>lej(e.P,P)<9);y?y.ts.push(c):et.push({ts:[c],P,g:Math.atan2(-v[1],-v[0])})};
+ if(malo&&x.tipo=='eje'&&sis[malo-1]){raya(enEje(malo),J.z[malo],CT('#a2149e','#e884e4'),'eje de q'+x.q);if(x.a>.05)raya(col(sis[malo-1],3),col(sis[malo-1],2),CT('#0000ff','#8aa2ff'),'tu Z')}
+ if(bien&&pistas()&&b.ex.mu>.05&&b.mu)[[J.mu,CT('#444','#c3cad1'),'muñeca'],[b.mu,CT('#b3141f','#ff8a8a'),'tu muñeca']].forEach(([p,co,t],i)=>{const[x,y]=pw(tope(p));n.strokeStyle=co;n.lineWidth=2.5;n.beginPath();n.arc(x,y,6,0,7);n.stroke();cartel([[t,BL,co]],x,y+(i?18:-18))});
+ if(sis.length){const grupo=(t,A,m)=>{const o=col(A,3),P=pw(o);let v=[0,0];[0,1,2].forEach(j=>{const e=pw(mas(o,col(A,j),50));v=[v[0]+e[0]-P[0],v[1]+e[1]-P[1]]});const c=m?[t,'#b3141f','#fff']:[t,BL,CT('#1c1c1c','#e6e9ec')],y=et.find(e=>lej(e.P,P)<9);y?y.ts.push(c):et.push({ts:[c],P,g:Math.atan2(-v[1],-v[0])})};
   grupo('0',I4);sis.forEach((A,i)=>grupo(String(i+1),A,i+1==malo));if(punta)grupo('TCP',punta,mio&&['tcp','salida'].includes(x&&x.tipo));
   /* cada cartel, al lado contrario de sus flechas; si pisa a otro, se busca un hueco cerca */
   et.forEach(e=>{const a=e.ts.reduce((s,t)=>s+n.measureText(t[0]).width+7,0),hueco=[17,30,44].flatMap(r=>[0,1,-1,2,-2,3,-3,4].map(i=>[e.P[0]+Math.cos(e.g+i*Math.PI/4)*(r+a/2-6),e.P[1]+Math.sin(e.g+i*Math.PI/4)*r])).find(([x,y])=>x>a/2&&x<w-a/2&&y>9&&y<h-9&&cajas.every(c=>Math.abs(c[0]-x)>(c[2]+a)/2+1||Math.abs(c[1]-y)>17));
-   if(!hueco)return;n.strokeStyle=n.fillStyle='#444';n.lineWidth=1;n.beginPath();n.moveTo(...e.P);n.lineTo(...hueco);n.stroke();n.beginPath();n.arc(...e.P,2.2,0,7);n.fill();cartel(e.ts,...hueco)})}}
+   if(!hueco)return;n.strokeStyle=n.fillStyle=CT('#444','#a9b1b9');n.lineWidth=1;n.beginPath();n.moveTo(...e.P);n.lineTo(...hueco);n.stroke();n.beginPath();n.arc(...e.P,2.2,0,7);n.fill();cartel(e.ts,...hueco)})}}

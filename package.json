@@ -1,0 +1,16 @@
+{
+  "name": "simulador-robots",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador de robots en el navegador para practicar cinemática y RAPID",
+  "scripts": {
+    "construir": "python3 herramientas/construir.py && python3 herramientas/sin_internet.py",
+    "probar": "node herramientas/probar.js"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
