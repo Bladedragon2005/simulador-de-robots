@@ -16,10 +16,10 @@ const ultimo=k=>T=>col(T[k],3),atras=(l,j)=>T=>mas(col(T.at(-1),3),col(T.at(-1),
 const ZYZ='Con q1, q2 y q3 sacas la orientación hasta el sistema 3. <code>R03\'*R</code> es lo que falta por girar, y de esa matriz salen q4, q5 y q6. Si q5 es 0, q4 y q6 giran sobre el mismo eje, así que se pone q4 = 0.';
 const ROB=[
 {id:'examen',n:'Examen',tit:()=>`(Examen) Longitud eslabones: L1 ${L[0]}, L2 ${L[1]}, L3 ${L[2]}, L4 ${L[3]}`,t:'RRPR',lim:[360,360,200,360],y:1,ex:1,c:[0x2f8585,0xb8653f,0x3b2c80,0xa08a30],
- f:q=>[[q[0]+90,0,L[0],0],[q[1],0,L[1],0],[0,q[2],0,90],[q[3],L[2]+L[3],0,-90]],fin:rotaZ(-90),m:T=>mas(col(T[3],3),col(T[3],0),-L[3]),
- tb:[['q1+90','0','L1','0','El +90 pone la X hacia arriba (hacia la Y del mundo), por donde sube la columna.'],['q2','0','L2','0','Sigues subiendo L2 en la misma dirección.'],['0','q3','0','90','La prismática avanza por Z. α = 90 lleva la Z a la dirección del último motor, que gira en X.'],['q4','L3+L4','0','-90','Avanzas L3+L4 por el brazo. α = -90 devuelve la Z a su dirección lateral.'],['-90','0','0','0','Fila fija, sin motor. Deja los ejes del TCP como los del mundo en Home.']],
- no:'El sistema 3 cae en la esquina del codo y no en la prismática, porque así L3 y L4 se suman en una sola d.',
- inv:['<b>q3</b> es directamente la Z del TCP: solo la cambia la prismática.','La flecha roja va a lo largo del brazo, así que su ángulo es <b>q1+q2</b>.','Vuelves atrás desde el TCP (L3+L4 por el brazo y L2 hacia abajo) y llegas a la punta de la columna. Su ángulo es <b>q1</b>, y restando sale <b>q2</b>.','Lo que se han inclinado las flechas verde y azul es <b>q4</b>.']},
+ f:q=>[[q[0]+90,0,L[0],0],[q[1],0,L[1],0],[-90,q[2],L[2],0],[q[3],0,L[3],0]],m:ultimo(2),
+ tb:[['q1+90','0','L1','0','El +90 pone la X hacia arriba (hacia la Y del mundo), por donde sube la columna.'],['q2','0','L2','0','Sigues subiendo L2 en la misma dirección.'],['-90','q3','L3','0','La prismática avanza por Z. El -90 deja la X hacia delante, por donde avanzas L3.'],['q4','0','L4','0','El último motor también gira en Z: el tramo final se inclina. Avanzas L4 hasta el TCP.']],
+ no:'Todos los ejes son paralelos, así que α es 0 en todas las filas. La muñeca es el origen de T{3}, donde empieza el último tramo.',
+ inv:['<b>q3</b> es directamente la Z del TCP: solo la cambia la prismática.','Retrocedes L4 por la flecha roja y llegas a la <b>muñeca</b>.','Queda un brazo plano de dos tramos: la columna y el codo. La distancia de la base a la muñeca solo depende de <b>q2</b>. Hay dos soluciones, una con el codo a cada lado, y vale cualquiera.','<b>q1</b> es la dirección de la muñeca menos lo que desvía el codo.','El ángulo de la flecha roja es q1+q2+q4: restando sale <b>q4</b>.']},
 {id:'extra-1',s:'extra1',n:'Cangrejo',tit:()=>'(Cangrejo) Longitud eslabones: d1 350, d2 250, d3 200',t:'PRRR',lim:[200,360,360,360],y:1,c:[0x3b2c80,0xb8653f,0,0x2f8585],bar:[[-200,200]],
  f:q=>[[90,q[0],350,0],[q[1]-90,0,250,0],[q[2]+90,0,0,90],[q[3],200,0,-90]],m:ultimo(2),
  tb:[['90','q1','d1','0','La prismática avanza por la Z, que es lateral. El 90 pone la X hacia arriba para subir d1.'],['q2-90','0','d2','0','El -90 deshace el giro anterior: en Home el brazo va hacia la X del mundo.'],['q3+90','0','0','90','No avanzas. El +90 y α = 90 llevan la Z a lo largo del último tramo, que es el eje de q4.'],['q4','d3','0','-90','Avanzas d3 hasta el TCP. α = -90 devuelve la Z a su dirección lateral.']],
@@ -91,32 +91,39 @@ q3=articulaciones(3); q4=articulaciones(4);
 % rotaZ(theta) * tras(0,0,d) * tras(a,0,0) * rotaX(alpha)
 A01 = rotaZ(q1+90)*tras(0,0,0)    *tras(L1,0,0)*rotaX(0);
 A12 = rotaZ(q2)   *tras(0,0,0)    *tras(L2,0,0)*rotaX(0);
-A23 = rotaZ(0)    *tras(0,0,q3)   *tras(0,0,0) *rotaX(90);
-A34 = rotaZ(q4)   *tras(0,0,L3+L4)*tras(0,0,0) *rotaX(-90);
-A4T = rotaZ(-90);    % fila fija: endereza los ejes del TCP
+A23 = rotaZ(-90)  *tras(0,0,q3)   *tras(L3,0,0)*rotaX(0);
+A34 = rotaZ(q4)   *tras(0,0,0)    *tras(L4,0,0)*rotaX(0);
 
 T = cell(1,4);
 T{1} = A01;
 T{2} = T{1}*A12;
 T{3} = T{2}*A23;
-T{4} = T{3}*A34*A4T;
+T{4} = T{3}*A34;
 
 posicionTCP = T{4}(1:3,4);
 orientacionEulerTCP = rot2euler(T{4}(1:3,1:3));
-puntoMunyeca = [posicionTCP - L4*T{4}(1:3,1); 1];
+puntoMunyeca = [T{3}(1:3,4); 1];
 end`,i:`function q_deseada = cinematicaInversa(locDeseada)
 L1=${L[0]}; L2=${L[1]}; L3=${L[2]}; L4=${L[3]};
 px = locDeseada(1,4);  py = locDeseada(2,4);  pz = locDeseada(3,4);
 
 q3 = pz;                                          % prismatica
-b  = atan2d(locDeseada(2,1), locDeseada(1,1));    % q1+q2, flecha x
+b  = atan2d(locDeseada(2,1), locDeseada(1,1));    % q1+q2+q4, flecha x
 
-cx = px - (L3+L4)*cosd(b) + L2*sind(b);           % punta de la columna
-cy = py - (L3+L4)*sind(b) - L2*cosd(b);
-q1 = atan2d(-cx, cy);
-q2 = mod(b - q1 + 180, 360) - 180;                % entre -180 y 180
+wx = px - L4*cosd(b);                             % muneca
+wy = py - L4*sind(b);
 
-q4 = atan2d(locDeseada(3,2), locDeseada(3,3));    % ultimo giro
+H  = sqrt(L2^2 + L3^2);                           % del codo a la muneca
+k  = (wx^2 + wy^2 - L1^2 - H^2) / (2*L1*H);
+k  = max(-1, min(1, k));
+q2 = atan2d(L3, L2) - acosd(k);
+
+vx = L3*cosd(q2) - L2*sind(q2);                   % la muneca con q1 = 0
+vy = L1 + L3*sind(q2) + L2*cosd(q2);
+q1 = atan2d(wy, wx) - atan2d(vy, vx);
+q1 = mod(q1 + 180, 360) - 180;                    % entre -180 y 180
+
+q4 = mod(b - q1 - q2 + 180, 360) - 180;
 
 q_deseada = [q1 q2 q3 q4 0 0];
 end`,j:`function J = jacobiana(articulaciones)
@@ -218,17 +225,22 @@ function porque(J){const i=sel;if(i<0||modo!='sol')return'';if(!R.t[i])return`q$
  if(R.t[i]=='P')return`q${i+1} es prismática: no gira, empuja.\n\n${e} = ${z}\n\nv = ${e} = ${vec(c.slice(0,3),2)}\nw = (0, 0, 0)`;
  const v=c.slice(0,3),nul=Math.hypot(...v)<1e-6;
  return`q${i+1} es un giro: v = cross(${e}, pe-p${i}) y w = ${e}.\n\n${e} = ${z}\np${i} = ${vec(J.p[i])}\npe = ${vec(J.pe)}\npe-p${i} = ${vec(sub(J.pe,J.p[i]))}\n\nv = ${vec(v)}\nw = ${z}`+(nul?'\n\nv es cero porque el TCP está encima del propio eje: gira, pero no se desplaza.':'')}
-function pasos(T){const H=L[2]+L[3],t=x=>f(x,2),at=(y,x)=>Math.atan2(y,x)/rad,b=at(T[1][0],T[0][0]),cx=T[0][3]-H*C(b)+L[1]*S(b),cy=T[1][3]-H*S(b)-L[1]*C(b),q1=at(-cx,cy);
+function pasos(T){const t=x=>f(x,2),at=(y,x)=>Math.atan2(y,x)/rad,b=at(T[1][0],T[0][0]),wx=T[0][3]-L[3]*C(b),wy=T[1][3]-L[3]*S(b),H=Math.hypot(L[1],L[2]),k=Math.max(-1,Math.min(1,(wx*wx+wy*wy-L[0]**2-H*H)/(2*L[0]*H))),
+ q2=at(L[2],L[1])-Math.acos(k)/rad,vx=L[2]*C(q2)-L[1]*S(q2),vy=L[0]+L[2]*S(q2)+L[1]*C(q2),q1=vuelta(at(wy,wx)-at(vy,vx));
 return`Con la posición actual del robot:
 x = ${vec(col(T,0),2)}   flecha roja
 p = ${vec(col(T,3),1)}   TCP
 
 q3 = pz = ${t(T[2][3])}
-b  = q1+q2 = atan2d(${t(T[1][0])}, ${t(T[0][0])}) = ${t(b)}
-cx = ${t(cx)}   cy = ${t(cy)}
-q1 = atan2d(-cx, cy) = ${t(q1)}
-q2 = b - q1 = ${t(vuelta(b-q1))}
-q4 = atan2d(${t(T[2][1])}, ${t(T[2][2])}) = ${t(at(T[2][1],T[2][2]))}`}
+b  = q1+q2+q4 = atan2d(${t(T[1][0])}, ${t(T[0][0])}) = ${t(b)}
+wx = ${t(wx)}   wy = ${t(wy)}
+H  = ${t(H)}   k = ${f(k,4)}
+q2 = atan2d(L3, L2) - acosd(k) = ${t(q2)}
+vx = ${t(vx)}   vy = ${t(vy)}
+q1 = atan2d(wy, wx) - atan2d(vy, vx) = ${t(q1)}
+q4 = b - q1 - q2 = ${t(vuelta(b-q1-q2))}
+
+Si q2 no es la del robot, es la otra solución del codo.`}
 function todo(){const J=jaco(R,q),T=J.T.at(-1),E=cuat(T),n=6;
  q.forEach((v,i)=>{$('s-q'+(i+1)).value=v;const e=$('n-q'+(i+1));if(document.activeElement!=e||Math.abs(+e.value-v)>.01)e.value=f(v,2)});
  pon3('t-mun',J.mu);pon3('t-tcp',J.pe);pon3('t-eul',euler(T));

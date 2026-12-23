@@ -50,13 +50,12 @@ function piezas(T,k,mio){const g=17*k,w=col(T.at(-1),1);
  const[s,tr]=cadena(T,g,R.t,mio),u=tr.pop();esquinas(s,tr,g);return remate(s,u,T,k,w)}
 /* tu brazo: lo mismo, pero siguiendo los sistemas de tu directa */
 function mias(b,k,J){const T=b.T,g=17*k,[s,tr]=cadena(T,g,b.ex.tipos,true);if(!T.length)return[];
- /* en el examen L3 va delante de la prismática, aunque en la tabla se sume con L4 */
- if(R.ex&&T.length>2&&b.ex.tipos[2]=='P'){const e2=col(T[1],3),e3=col(T[2],3),i=tr.findIndex(t=>t[2]>2);let u=col(T[2],2),d;
-  if(i<0){const v=sub(J.mu,e3);d=dot(v,u);if(lej(v,u.map(x=>x*d))>1)d=0}else{const v=sub(tr[i][1],tr[i][0]),n=Math.hypot(...v);u=v.map(x=>x/n);d=n-L[3];if(d>1e-6)tr[i][0]=mas(tr[i][0],u,d)}
-  if(d>1e-6){s.filter(x=>x[2]==2).forEach(x=>{x[0]=mas(x[0],u,d);x[1]=mas(x[1],u,d)});tr.splice(i<0?tr.length:i,0,[e2,mas(e2,u,d),1])}}
+ /* en el examen el tramo L3 va delante de la prismática, aunque en la tabla sea la «a» de su fila */
+ if(R.ex&&T.length>2&&b.ex.tipos[2]=='P'){const e2=col(T[1],3),v=sub(col(T[2],3),e2),z=col(T[1],2),p=mas(v,z,-dot(v,z)),i=tr.findIndex(t=>t[2]==2);
+  if(i>=0&&Math.hypot(...p)>1e-6){s.filter(x=>x[2]==2).forEach(x=>{x[0]=mas(x[0],p,1);x[1]=mas(x[1],p,1)});tr[i]=[e2,mas(e2,p,1),1]}}
  const fin=col(T.at(-1),3),w=b.sale?col(b.tcp&&lej(col(b.tcp,3),fin)<.05?b.tcp:T.at(-1),1):null,u=w&&tr.pop();esquinas(s,tr,g);return remate(s,u,T,k,w)}
-/* piezas sueltas: la pieza de cada articulación, pegada al sistema en el que empieza (la primera a la base, la segunda a T{1}...). Al usuario robEval le dibujó así el robot del examen, con una pieza separada y la nota bien */
-const sueltas=(real,b,J)=>real.flatMap(([a,z,c,r,e])=>{const i=Math.min(c,R.t.length-1);if(i&&!b.T[i-1])return[];if(!i)return[[a,z,c,r,e]];
+/* piezas sueltas: la pieza de cada articulación, pegada a un sistema: la columna a la base, el codo a T{1} y la prismática y la punta a T{3}. Al usuario robEval le dibujó así el robot del examen, con una pieza separada y la nota bien */
+const sueltas=(real,b,J)=>real.flatMap(([a,z,c,r,e])=>{const i=[0,1,3,3][Math.min(c,3)];if(i&&!b.T[i-1])return[];if(!i)return[[a,z,c,r,e]];
  const G=mul(b.T[i-1],invR(J.T[i-1])),pt=p=>[0,1,2].map(k=>dot(G[k].slice(0,3),p)+G[k][3]),o=pt([0,0,0]);return[[pt(a),pt(z),c,r,sub(pt(e),o)]]});
 /* sistemas que enseña «Ejes» sobre el robot: los correctos con las soluciones a la vista y, si no, los de tu directa */
 function sistemas(J,b){if(!ejR)return[[],''];if(modo=='sol')return[J.T,'Estos son los sistemas de la solución.'];

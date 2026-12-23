@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 0.6 (23 de diciembre, 20:17 de 2026)
+
+- Corregido el robot del examen: la última articulación gira en Z, no en X. Cambian su tabla DH y su inversa.
+
 ## 0.5 (23 de diciembre, 18:27 de 2026)
 
 - «Soltar piezas», para sacar la figura rara que salía en Home en el examen.
