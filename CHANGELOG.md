@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 0.7 (23 de diciembre, 20:24 de 2026)
+
+- Robots inventados sin límite, con su solución.
+- Tabla DH para rellenar, pistas a petición y progreso.
+
 ## 0.6 (23 de diciembre, 20:17 de 2026)
 
 - Corregido el robot del examen: la última articulación gira en Z, no en X. Cambian su tabla DH y su inversa.
@@ -39,3 +44,4 @@ El historial se ha montado al final, a partir de las copias que se fueron guarda
 
 - 0.1 y 0.2: se conserva la página, no sus piezas por separado.
 - 0.3 a 0.6: faltaba algún archivo en la copia y se ha tomado el de la copia más cercana. Se abren bien, pero pueden tener algún detalle distinto del original.
+- 0.7 en adelante: copias completas.

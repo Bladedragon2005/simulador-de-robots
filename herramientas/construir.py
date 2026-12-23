@@ -7,7 +7,7 @@ lee=lambda n:(RAIZ/n).read_text(encoding='utf-8')
 # id de la solución dentro de la página -> carpeta de matlab/. Los ids no se cambian: el código guardado depende de ellos
 CARPETA={'extra1': 'cangrejo', 'extra2': 'camaleon', 'extra3': 'grulla', 'extra4': 'koala', 'scara_v17': 'scara'}
 main=lee('src/main.js')
-for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js')]:
+for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','inventa.js'),('/*MEJORAS*/','mejoras.js')]:
     assert main.count(marca)==1,marca
     main=main.replace(marca,lee('src/'+n))
 css='<style>\n'+lee('src/base.css')

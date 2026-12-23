@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Simulador robot del examen</title>
+<meta name="claude:search" content="Simulador de robots parecido a robEval, en el navegador. Se elige robot (examen, Cangrejo, Camaleón, Grulla, Koala, Aleatorio 1 a 4, cartesiano, antropomórfico o SCARA), se mueve en 3D y se escribe la cinemática directa, la inversa y la jacobiana en MATLAB para evaluarlas en 50 posiciones. También dibuja el brazo que sale de tu tabla DH, para ver qué eje está mal puesto. Las soluciones y explicaciones están en una pestaña aparte.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--ink:#1c1c1c;--soft:#555;--pan:#f5f5f5;--line:#8c8c8c;--thin:#cfcfcf;--blue:#0072bd;--mag:#a2149e;--ora:#d95319}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Arial,Helvetica,"Liberation Sans",sans-serif;overflow-x:clip}
+main{max-width:1320px;margin:auto;padding:14px 16px 40px}
+h1{font-size:17px;line-height:1.3;text-align:center;margin:4px 0 0}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+section{margin-top:34px}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px 24px;align-items:start}
+.izq{display:grid;gap:8px}
+.pan{background:var(--pan);border:1px solid var(--line)}
+.pan>h2{font-size:15px;font-weight:400;margin:0;padding:3px 6px;border-bottom:1px solid var(--line)}
+.pan table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.pan td,.pan th{font-weight:400;text-align:center;padding:4px 2px;white-space:nowrap}
+.pan th:first-child{text-align:left;padding-left:6px;width:30%}
+button{font:14px Arial,Helvetica,sans-serif;color:var(--ink);background:#fafafa;border:1px solid var(--line);border-radius:5px;min-height:32px;padding:4px 12px;cursor:pointer}
+button:hover{background:#e8f2fa;border-color:var(--blue)}
+button[aria-pressed=true]{background:#dcecf8;border-color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{flex:1 1 auto}
+#view{position:relative;height:min(76vh,720px);min-height:420px;touch-action:pan-y;cursor:grab;overflow:hidden}
+#view:active{cursor:grabbing}#view canvas{position:absolute;left:0;top:0;display:block}
+.q{display:grid;grid-template-columns:22px 52px 34px 20px minmax(0,1fr) 20px 34px;align-items:center;gap:2px;padding:4px 6px;font-size:13px}
+.q input[type=number]{width:100%;height:26px;border:1px solid var(--line);background:#fff;color:var(--ink);font:13px Arial;text-align:center;appearance:textfield;-moz-appearance:textfield;margin:0}
+.q input::-webkit-inner-spin-button{display:none}
+.q span{text-align:right;padding-right:3px}.q span:last-child{text-align:left;padding:0 0 0 4px}
+.q button{padding:0;min-height:22px;height:22px;border-radius:0;background:#e6e6e6;font-size:10px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:22px;margin:0;background:#ececec;border:1px solid var(--line);border-inline:0;border-radius:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:20px;background:#fff;border:1px solid #777}
+input[type=range]::-moz-range-thumb{width:16px;height:18px;background:#fff;border:1px solid #777;border-radius:0}
+.jac{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+#tj th:first-child{width:16%}#tj th{padding:4px 3px}#tj th button{width:100%;padding:2px}
+#tj td{font-size:14px}#tj td.on{background:#dcecf8}
+#b-test{width:100%;margin-top:6px}
+#why{white-space:pre-wrap;overflow-wrap:anywhere}
+.hide .num,.hide #tj td{filter:blur(6px);user-select:none}
+pre{margin:0;font:13px/1.6 Consolas,"Courier New",monospace;overflow-x:auto}.scroll{overflow-x:auto}
+#res{margin-top:10px}#res b{font-size:20px}.ok{color:#137333}.bad{color:#b3141f}
+.meas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.meas input{display:block;width:100%;height:40px;margin-top:4px;padding:0 10px;font:16px Arial;color:var(--ink);background:#fff;border:1px solid var(--line)}
+#tdh{max-width:560px;width:100%;border-collapse:collapse;margin-bottom:12px;background:var(--pan);border:1px solid var(--line)}
+#tdh th,#tdh td{font-weight:400;text-align:center;padding:6px;border-top:1px solid var(--thin)}#tdh thead th{border-top:0;font-weight:700}
+.codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.codes pre{background:var(--pan);border:1px solid var(--line);padding:12px;margin-bottom:8px}
+@media(max-width:760px){
+main{padding-inline:12px}.app,.jac,.codes{grid-template-columns:minmax(0,1fr)}
+.app>.der,.izq{display:contents}.fig{order:1}.pj{order:2}.pb{order:3}.pt{order:4}.pe{order:5}.pm{order:6}.pq{order:7}.jac{order:8}
+#view{height:min(92vw,62vh);min-height:330px}h1{font-size:15px}
+button{min-height:44px;font-size:15px}
+.pan table{font-size:15px}.pan td,.pan th{padding:6px 2px}
+.q{grid-template-columns:24px 64px 34px 44px minmax(0,1fr) 44px 34px;padding:4px 6px}
+.q input[type=number]{height:40px;font-size:16px}.q button,.q input[type=range]{height:44px;min-height:44px}
+input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]::-moz-range-thumb{width:24px;height:40px}
+.meas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.q{grid-template-columns:22px 56px 0 40px minmax(0,1fr) 40px 0;gap:3px}.q span{display:none}.q input:first-of-type{grid-column:2}.q button:first-of-type{grid-column:4}}
+#msg{margin:0;padding:0 8px 6px;font-size:13px}#msg:empty{display:none}.mv{padding:4px 6px 6px}.pan td input{width:92%;height:26px;border:1px solid var(--line);background:#fff;color:var(--ink);font:13px Arial;text-align:center;appearance:textfield;-moz-appearance:textfield;margin:0}.pan td input::-webkit-inner-spin-button{display:none}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto;scrollbar-width:thin}
+.tabs button{flex:none;border-radius:4px 4px 0 0;border-bottom:0;background:var(--pan);margin:0}
+.tabs button[aria-selected=true]{background:#fff;border-color:var(--blue);box-shadow:inset 0 3px var(--blue);font-weight:700}
+.modo{margin-bottom:14px}
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);background:#fff}
+.ed pre{padding:10px 8px;background:var(--pan);color:#777;text-align:right;overflow:hidden;height:420px;border-right:1px solid var(--thin)}
+.ed pre b{color:#fff;background:#b3141f;font-weight:700}
+.ed textarea{width:100%;height:420px;border:0;padding:10px;margin:0;resize:none;font:13px/1.6 Consolas,"Courier New",monospace;color:var(--ink);background:#fff;white-space:pre;overflow:auto;tab-size:4;border-radius:0}
+.ed textarea:focus-visible{outline-offset:-2px}
+.tec{display:flex;gap:4px;overflow-x:auto;padding:6px 0}.tec button{flex:none;min-width:40px;padding:4px 10px;font-family:Consolas,"Courier New",monospace}
+.acc{margin:4px 0 12px}.acc button{flex:0 1 auto}.acc .pri{background:var(--blue);border-color:var(--blue);color:#fff}.acc .pri:hover{background:#005a96}
+.dos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.sal{min-height:60px}.sal table{border-collapse:collapse;width:100%;margin-bottom:10px;font-size:14px}.sal th,.sal td{border:1px solid var(--thin);padding:6px 7px;text-align:center;font-weight:400}.sal th{background:var(--pan)}.sal tbody th{text-align:left}
+.sal p{font-size:14px;margin-bottom:8px}.err{color:#b3141f}.sal .ok,.sal .bad{font-weight:700}
+.sal:not(.sol) .s-sol,.sal.sol .s-pra{display:none}
+.sal ul{margin:0 0 8px;padding-left:20px;font-size:14px}.sal li{margin-bottom:5px}
+.gua{margin-top:16px}.gua p,#otra{font-size:14px;margin:0 0 8px}#gmsg{margin:8px 0 0}#gmsg:empty{display:none}#cargados p{margin:12px 0 4px;font-weight:700}#cargados ul{list-style:none;margin:0;padding:0;font-size:14px}#cargados li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--thin)}#cargados span{overflow-wrap:anywhere}#cargados button{flex:none}#otra{background:#fff6dc;border:1px solid #d9b84a;padding:8px}[hidden]{display:none!important}
+.exp{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.exp pre{background:var(--pan);border:1px solid var(--line);padding:12px;margin-bottom:8px}
+.exp ol{margin:0 0 14px;padding-left:22px;max-width:72ch}.exp li{margin-bottom:6px}.exp h3{margin-top:14px}
+#tdh td,#tdh th{white-space:nowrap}#tdh td:last-child{white-space:normal;text-align:left;font-size:14px;min-width:200px}#tdh{max-width:none}
+
+.exp .pan pre{border:0;margin:0}
+#av{margin:0;font-size:14px}#av:empty{display:none}
+.d3{position:relative;touch-action:pan-y;cursor:grab;overflow:hidden}.d3:active{cursor:grabbing}.d3 canvas{position:absolute;left:0;top:0;display:block}
+.ver{display:flex;justify-content:center;margin:8px 0 2px}.ver button{border-radius:5px 0 0 5px;min-width:110px}.ver button+button{border-radius:0 5px 5px 0;margin-left:-1px}.ver [aria-pressed=true]{position:relative;font-weight:700}
+#dif{font-size:14px;margin:0 0 10px;min-height:42px}#dif:empty{display:none}
+.lado{display:flex;flex-direction:column}.nuevo{color:var(--blue)}.tabs .nuevo{border-style:dashed;border-bottom:0}
+#dhp{border:1px solid var(--line);background:var(--pan);padding:8px 10px;margin-bottom:10px}#dhp summary{cursor:pointer;font-weight:700;min-height:24px}#dhp p{font-size:14px;margin:8px 0}#dh-e:empty{display:none!important}
+#dh-t{border-collapse:collapse;width:100%}#dh-t th{font-weight:400;padding:3px 6px;font-size:14px}#dh-t td{padding:2px}#dhp input,#dhp select{height:32px;border:1px solid var(--line);background:#fff;color:var(--ink);font:14px Consolas,"Courier New",monospace;padding:0 6px;border-radius:0}#dh-t input{width:100%;text-align:center}#dh-l{width:90px}#dhp select{font-family:Arial;max-width:100%}.dhm{display:flex;flex-wrap:wrap;gap:6px 12px}
+.pis{border:1px solid #d9b84a;background:#fff6dc;padding:10px 12px;margin-bottom:12px;font-size:14px}.pis p{margin:0 0 6px}.pis ol{margin:0 0 8px;padding-left:20px}.pis li{margin-bottom:5px}
+#pr-t{border-collapse:collapse;font-size:14px;width:100%;max-width:760px}#pr-t th,#pr-t td{border:1px solid var(--thin);padding:6px 8px;text-align:center;font-weight:400}#pr-t th{background:var(--pan)}#pr-t tbody th{text-align:left;white-space:nowrap}
+.mi{margin-bottom:16px}.vis{margin-bottom:6px}.mi h3{margin:0 0 6px}#mini{height:330px;border:1px solid var(--line)}#mini-t{font-size:14px;margin:8px 0;min-height:42px;max-width:none}
+#paso{padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}.ed textarea{font-size:16px;line-height:1.5}.ed pre{font-size:16px;line-height:1.5;padding-inline:5px}.ed pre,.ed textarea{height:360px}.tec button{min-width:44px}.sal th,.sal td{padding:6px 3px;font-size:13px}.acc button{flex:1 1 40%}.lado>.acc{order:-2}.lado>.sal,.lado>.pis{order:-1}#dhp input,#dhp select{height:44px;font-size:16px}#dh-t th{padding:3px}#mini{height:300px}.ver button{min-width:130px}}
+@media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}
+</style></head><body><main>
+<div id="sinjs" style="border:2px solid #b00020;background:#fff3f3;padding:14px;margin:12px 0;font-size:16px"><b>Aquí el simulador no funciona.</b> Esto es solo una vista previa, como la de Drive o la de WhatsApp. Descarga el archivo y ábrelo con un navegador, por ejemplo Chrome.</div><script>document.getElementById('sinjs').remove()</script>
+<div id="p-rob"><div class="tabs" id="robs" role="tablist" aria-label="Robot"></div>
+<div class="app">
+<div class="izq">
+ <div class="pan pm"><h2>Posición Punto Muñeca (mm):</h2><table id="t-mun"></table></div>
+ <div class="pan pq"><h2>Orientación TCP actual (cuaterniones):</h2><table id="t-qua"></table></div>
+ <div class="pan pe"><h2>Orientación TCP Euler III (grados):</h2><table id="t-eul"></table></div>
+ <div class="pan pt"><h2>Posición TCP (mm):</h2><table id="t-tcp"></table><div class="row mv"><button id="b-gen">Generar</button><button id="b-mov">Mover</button></div><p id="msg" aria-live="polite"></p></div>
+ <div class="pan pj"><h2>Posición articulaciones:</h2><div id="qs"></div><p style="font-size:13px;margin:4px 6px 6px">Siempre salen seis, aunque el robot tenga menos. Muévelas para ver cuáles existen.</p></div>
+ <div class="row pb"><button id="b-home">Home</button><button id="b-azar">Aleatorias</button><button id="b-ejes" aria-pressed="false">Ejes</button><button id="b-tapar" aria-pressed="false">Tapar resultados</button><button id="b-ir">Ir a tu código</button><p id="av" aria-live="polite"></p></div>
+</div>
+<div class="der">
+ <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
+ <p id="dif"></p>
+ <p id="nota" hidden style="font-size:14px;margin:0 0 8px">Como en robEval, este robot está dibujado girado y a 400 mm del suelo. Fíate de los números y de las flechas de colores, no de la rejilla.</p>
+ <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button><button id="b-sil2" hidden>Ocultar silueta</button><button id="b-quinv" hidden>Quitar este robot</button></div></div>
+ <div class="jac"><div class="pan"><h2>Jacobiana:</h2><table id="tj"></table></div>
+ <div><p>Pulsa una articulación en la tabla. En el dibujo verás su eje en morado y, en naranja, hacia dónde mueve el TCP.</p><pre id="why" class="num"></pre></div></div>
+</div></div>
+<section id="sec-k"><h2 id="tk">Tu código</h2>
+<div class="tabs modo" role="tablist" aria-label="Modo"><button role="tab" id="m-pra">Practicar</button><button role="tab" id="m-sol">Soluciones y explicaciones</button></div>
+<div class="tabs" id="fics" role="tablist" aria-label="Fichero"></div>
+<div class="dos"><div>
+ <details id="dhp"><summary>Rellenar con una tabla DH</summary><p id="dh-a"></p><div class="scroll"><table id="dh-t"></table></div>
+  <p class="dhm"><label>La muñeca es <select id="dh-m"></select></label> <label id="dh-lw">una distancia <input id="dh-l" placeholder="0" autocomplete="off" autocapitalize="off" spellcheck="false"></label></p><p id="dh-e" aria-live="polite"></p><button id="b-dhv">Vaciar la tabla</button></details>
+ <div class="ed"><pre id="num" aria-hidden="true"></pre><textarea id="cod" aria-label="Tu código de MATLAB" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
+ <div class="tec" id="tec" aria-label="Símbolos"></div>
+ <p style="font-size:14px;margin:6px 0 10px">Tienes <code>rotaX</code>, <code>rotaY</code>, <code>rotaZ</code> (en grados), <code>tras</code> o <code>trans</code> y <code>rot2euler</code>, como en el examen.</p>
+ <p id="otra" hidden>Hay otra versión de este código, la que tenías antes. <button id="b-otra">Cambiar a esa</button> <button id="b-quita">Olvidarla</button></p>
+
+</div><div class="lado">
+ <div class="mi"><h3>Así queda tu brazo</h3><div id="mini" class="d3" role="img" aria-label="Tu brazo en 3D, según tu directa"></div>
+  <p id="mini-t" aria-live="polite"></p>
+  <div class="row vis"><button id="b-ejt">Ocultar ejes</button><button id="b-sil">Ocultar silueta</button><button id="b-sue" hidden>Soltar piezas</button></div>
+  <div class="row"><button id="b-hom">Home</button><button id="b-otp">Otra posición</button><button id="b-gra">Verlo en grande</button></div></div>
+ <div class="row acc"><button class="pri" id="b-eva">Evaluar código (50 posiciones)</button><button id="b-pru">Probar en esta posición</button><button id="b-vac">Empezar de cero</button><button id="b-pis">Dame una pista</button></div>
+ <div class="pis" id="pis" aria-live="polite" hidden></div>
+ <div class="sal" id="sal" aria-live="polite"></div>
+ <div class="gua"><p id="donde" aria-live="polite">Lo que escribas se guarda solo, en este navegador.</p><div class="row"><button id="b-gar">Guardar en un archivo</button><button id="b-car">Cargar archivo o .m</button><button id="b-copt" hidden>Copiar todo</button><input type="file" id="i-car" multiple aria-label="Archivo con tu código" hidden></div><p id="gmsg" aria-live="polite"></p><div id="cargados"></div></div></div></div>
+<div class="exp" id="exp"></div></section>
+<section id="sec-p"><h2>Tu progreso</h2><p id="pr-r"></p><div class="scroll"><table id="pr-t"></table></div><p style="font-size:14px;margin-top:8px">El tiempo solo cuenta mientras practicas. Las pistas y la solución también se apuntan.</p><button id="b-prx">Borrar progreso</button></section>
+<section id="sec-m"><h2>Medidas del robot del examen</h2>
+<p>Son inventadas, porque no tengo las del enunciado. Si te acuerdas de alguna, cámbiala: se actualizan el dibujo, los números y la solución.</p>
+<div class="meas" id="ms"></div>
+<p>También es una suposición que la base gire en Z, que la prismática avance hacia +Z y que la flecha roja del TCP siga la dirección del brazo.</p></section></div>
+<p style="margin-top:28px;color:#555;font-size:13px">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB.</p></main>
+<script type="text/plain" id="sol-extra1-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+% Cangrejo (d1 350, d2 250, d3 200). P R R R, mundo con la Y hacia arriba
+d1 = 350; d2 = 250; d3 = 200;
+q1 = articulaciones(1); q2 = articulaciones(2);
+q3 = articulaciones(3); q4 = articulaciones(4);
+
+% DH (theta, d, a, alpha)
+A01 = rotaZ(90)    * tras(0,0,q1) * tras(d1,0,0) * rotaX(0);
+A12 = rotaZ(q2-90) * tras(0,0,0)  * tras(d2,0,0) * rotaX(0);
+A23 = rotaZ(q3+90) * tras(0,0,0)  * tras(0,0,0)  * rotaX(90);
+A34 = rotaZ(q4)    * tras(0,0,d3) * tras(0,0,0)  * rotaX(-90);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4};  T{6} = T{4};
+
+posicionTCP = T{4}(1:3,4);
+orientacionEulerTCP = rot2euler(T{4}(1:3,1:3));
+puntoMunyeca = [T{3}(1:3,4); 1];          % donde empieza el ultimo tramo
+end
+</script>
+<script type="text/plain" id="sol-extra1-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% Cangrejo (P R R R)
+d1 = 350; d2 = 250; d3 = 200;
+R = locDeseada(1:3,1:3);
+p = locDeseada(1:3,4);
+
+q1 = p(3);                        % la prismatica es lo unico que mueve la Z
+
+brazo = -R(:,2);                  % el ultimo tramo va al reves que la flecha verde
+b = atan2d(brazo(2), brazo(1));   % b = q2 + q3
+
+codo = p - d3*brazo;              % retrocedo el ultimo tramo
+q2 = atan2d(codo(2) - d1, codo(1));
+q3 = mod(b - q2 + 180, 360) - 180;
+
+q4 = atan2d(R(3,1), R(3,3));      % ultimo giro
+
+q_deseada = [q1 q2 q3 q4 0 0];
+end
+</script>
+<script type="text/plain" id="sol-extra1-j">
+function J = jacobiana(articulaciones)
+% Cangrejo: P R R R -> J de 6x4
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];
+z1 = T{1}(1:3,3);  p1 = T{1}(1:3,4);
+z2 = T{2}(1:3,3);  p2 = T{2}(1:3,4);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+pe = T{4}(1:3,4);
+
+J = zeros(6,4);
+J(:,1) = [z0; 0; 0; 0];                 % prismatica
+J(:,2) = [cross(z1, pe - p1); z1];
+J(:,3) = [cross(z2, pe - p2); z2];
+J(:,4) = [cross(z3, pe - p3); z3];
+end
+</script>
+<script type="text/plain" id="sol-extra2-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+% Camaleon (d1 400, d2 350, d3 100). R R P R R R, brazo telescopico con muneca
+d1 = 400; d2 = 350; d3 = 100;
+q1 = articulaciones(1); q2 = articulaciones(2); q3 = articulaciones(3);
+q4 = articulaciones(4); q5 = articulaciones(5); q6 = articulaciones(6);
+
+% DH (theta, d, a, alpha)
+A01 = rotaZ(q1)    * tras(0,0,d1)    * tras(0,0,0) * rotaX(90);
+A12 = rotaZ(q2+90) * tras(0,0,0)     * tras(0,0,0) * rotaX(90);
+A23 = rotaZ(0)     * tras(0,0,q3+d2) * tras(0,0,0) * rotaX(0);
+A34 = rotaZ(q4)    * tras(0,0,0)     * tras(0,0,0) * rotaX(-90);
+A45 = rotaZ(q5)    * tras(0,0,0)     * tras(0,0,0) * rotaX(90);
+A56 = rotaZ(q6)    * tras(0,0,d3)    * tras(0,0,0) * rotaX(0);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4} * A45;
+T{6} = T{5} * A56;
+
+posicionTCP = T{6}(1:3,4);
+orientacionEulerTCP = rot2euler(T{6}(1:3,1:3));
+puntoMunyeca = [T{5}(1:3,4); 1];          % centro de la muneca
+end
+</script>
+<script type="text/plain" id="sol-extra2-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% Camaleon (R R P R R R). Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6
+d1 = 400; d2 = 350; d3 = 100;
+R = locDeseada(1:3,1:3);
+p = locDeseada(1:3,4);
+
+% 1) muneca: retrocedo d3 por la flecha azul
+pw = p - d3*R(:,3);
+
+% 2) q1: direccion de la muneca vista desde arriba
+q1 = atan2d(pw(2), pw(1));
+
+% 3) q2 y q3: el brazo visto de lado
+r = sqrt(pw(1)^2 + pw(2)^2);      % distancia horizontal
+h = pw(3) - d1;                   % altura sobre el hombro
+q2 = atan2d(h, r);
+q3 = sqrt(r^2 + h^2) - d2;        % lo que se ha estirado
+
+% 4) q4,q5,q6: R36 = R03' * R es un Euler ZYZ
+T = cinematicaDirecta([q1 q2 q3 0 0 0]);
+rr = T{3}(1:3,1:3)' * R;
+if sqrt(rr(1,3)^2 + rr(2,3)^2) < 1e-9     % singularidad: q5 = 0
+    q4 = 0;  q5 = 0;  q6 = atan2d(rr(2,1), rr(1,1));
+else
+    q5 = atan2d(sqrt(rr(1,3)^2 + rr(2,3)^2), rr(3,3));
+    q4 = atan2d(rr(2,3), rr(1,3));
+    q6 = atan2d(rr(3,2), -rr(3,1));
+end
+
+q_deseada = [q1 q2 q3 q4 q5 q6];
+end
+</script>
+<script type="text/plain" id="sol-extra2-j">
+function J = jacobiana(articulaciones)
+% Camaleon: R R P R R R -> J de 6x6
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];      p0 = [0;0;0];
+z1 = T{1}(1:3,3);  p1 = T{1}(1:3,4);
+z2 = T{2}(1:3,3);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+z4 = T{4}(1:3,3);  p4 = T{4}(1:3,4);
+z5 = T{5}(1:3,3);  p5 = T{5}(1:3,4);
+pe = T{6}(1:3,4);
+
+J = zeros(6,6);
+J(:,1) = [cross(z0, pe - p0); z0];
+J(:,2) = [cross(z1, pe - p1); z1];
+J(:,3) = [z2; 0; 0; 0];                 % prismatica
+J(:,4) = [cross(z3, pe - p3); z3];
+J(:,5) = [cross(z4, pe - p4); z4];
+J(:,6) = [cross(z5, pe - p5); z5];
+end
+</script>
+<script type="text/plain" id="sol-extra3-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+% Grulla (d1 400, d2 250, d3 150). R P P R R, brazo cilindrico con muneca de dos giros
+d1 = 400; d2 = 250; d3 = 150;
+q1 = articulaciones(1); q2 = articulaciones(2); q3 = articulaciones(3);
+q4 = articulaciones(4); q5 = articulaciones(5);
+
+% DH (theta, d, a, alpha)
+A01 = rotaZ(q1)    * tras(0,0,d1)    * tras(0,0,0) * rotaX(0);
+A12 = rotaZ(90)    * tras(0,0,q2)    * tras(0,0,0) * rotaX(90);
+A23 = rotaZ(90)    * tras(0,0,q3+d2) * tras(0,0,0) * rotaX(90);
+A34 = rotaZ(q4+90) * tras(0,0,0)     * tras(0,0,0) * rotaX(-90);
+A45 = rotaZ(q5)    * tras(0,0,d3)    * tras(0,0,0) * rotaX(0);
+
+T = cell(1,5);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4} * A45;
+
+posicionTCP = T{5}(1:3,4);
+orientacionEulerTCP = rot2euler(T{5}(1:3,1:3));
+puntoMunyeca = [T{4}(1:3,4); 1];          % centro de la muneca
+end
+</script>
+<script type="text/plain" id="sol-extra3-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% Grulla (R P P R R)
+d1 = 400; d2 = 250; d3 = 150;
+z = locDeseada(1:3,3);            % flecha azul
+p = locDeseada(1:3,4);
+
+% 1) muneca: retrocedo d3 por la flecha azul
+pw = p - d3*z;
+
+% 2) q1: direccion de la muneca vista desde arriba
+q1 = atan2d(pw(2), pw(1));
+
+% 3) las dos prismaticas: altura y distancia al eje
+q2 = pw(3) - d1;
+q3 = sqrt(pw(1)^2 + pw(2)^2) - d2;
+
+% 4) q4: inclinacion de la herramienta en el plano del brazo
+haciaFuera = cosd(q1)*z(1) + sind(q1)*z(2);
+q4 = atan2d(-haciaFuera, -z(3));
+
+% 5) q5: lo que falta por girar alrededor de la herramienta
+T = cinematicaDirecta([q1 q2 q3 q4 0 0]);
+rr = T{4}(1:3,1:3)' * locDeseada(1:3,1:3);
+q5 = atan2d(rr(2,1), rr(1,1));
+
+q_deseada = [q1 q2 q3 q4 q5 0];
+end
+</script>
+<script type="text/plain" id="sol-extra3-j">
+function J = jacobiana(articulaciones)
+% Grulla: R P P R R -> J de 6x5
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];      p0 = [0;0;0];
+z1 = T{1}(1:3,3);
+z2 = T{2}(1:3,3);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+z4 = T{4}(1:3,3);  p4 = T{4}(1:3,4);
+pe = T{5}(1:3,4);
+
+J = zeros(6,5);
+J(:,1) = [cross(z0, pe - p0); z0];
+J(:,2) = [z1; 0; 0; 0];                 % prismatica
+J(:,3) = [z2; 0; 0; 0];                 % prismatica
+J(:,4) = [cross(z3, pe - p3); z3];
+J(:,5) = [cross(z4, pe - p4); z4];
+end
+</script>
+<script type="text/plain" id="sol-extra4-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+% Koala (d1 350, d2 250, d3 200, d4 100). P R R R R R, ascensor con brazo horizontal y muneca
+d1 = 350; d2 = 250; d3 = 200; d4 = 100;
+q1 = articulaciones(1); q2 = articulaciones(2); q3 = articulaciones(3);
+q4 = articulaciones(4); q5 = articulaciones(5); q6 = articulaciones(6);
+
+% DH (theta, d, a, alpha)
+A01 = rotaZ(0)     * tras(0,0,q1+d1) * tras(0,0,0)  * rotaX(0);
+A12 = rotaZ(q2)    * tras(0,0,0)     * tras(d2,0,0) * rotaX(0);
+A23 = rotaZ(q3+90) * tras(0,0,0)     * tras(0,0,0)  * rotaX(90);
+A34 = rotaZ(q4)    * tras(0,0,d3)    * tras(0,0,0)  * rotaX(-90);
+A45 = rotaZ(q5)    * tras(0,0,0)     * tras(0,0,0)  * rotaX(90);
+A56 = rotaZ(q6)    * tras(0,0,d4)    * tras(0,0,0)  * rotaX(0);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4} * A45;
+T{6} = T{5} * A56;
+
+posicionTCP = T{6}(1:3,4);
+orientacionEulerTCP = rot2euler(T{6}(1:3,1:3));
+puntoMunyeca = [T{5}(1:3,4); 1];          % centro de la muneca
+end
+</script>
+<script type="text/plain" id="sol-extra4-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% Koala (P R R R R R). Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6
+d1 = 350; d2 = 250; d3 = 200; d4 = 100;
+R = locDeseada(1:3,1:3);
+p = locDeseada(1:3,4);
+
+% 1) muneca: retrocedo d4 por la flecha azul
+pw = p - d4*R(:,3);
+
+% 2) q1: la altura solo la cambia el ascensor
+q1 = pw(3) - d1;
+
+% 3) q3 y q2: brazo de dos tramos visto desde arriba (teorema del coseno)
+c3 = (pw(1)^2 + pw(2)^2 - d2^2 - d3^2) / (2*d2*d3);
+c3 = max(-1, min(1, c3));
+q3 = acosd(c3);
+q2 = atan2d(pw(2), pw(1)) - atan2d(d3*sind(q3), d2 + d3*cosd(q3));
+
+% 4) q4,q5,q6: R36 = R03' * R es un Euler ZYZ
+T = cinematicaDirecta([q1 q2 q3 0 0 0]);
+rr = T{3}(1:3,1:3)' * R;
+if sqrt(rr(1,3)^2 + rr(2,3)^2) < 1e-9     % singularidad: q5 = 0
+    q4 = 0;  q5 = 0;  q6 = atan2d(rr(2,1), rr(1,1));
+else
+    q5 = atan2d(sqrt(rr(1,3)^2 + rr(2,3)^2), rr(3,3));
+    q4 = atan2d(rr(2,3), rr(1,3));
+    q6 = atan2d(rr(3,2), -rr(3,1));
+end
+
+q_deseada = [q1 q2 q3 q4 q5 q6];
+end
+</script>
+<script type="text/plain" id="sol-extra4-j">
+function J = jacobiana(articulaciones)
+% Koala: P R R R R R -> J de 6x6
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];
+z1 = T{1}(1:3,3);  p1 = T{1}(1:3,4);
+z2 = T{2}(1:3,3);  p2 = T{2}(1:3,4);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+z4 = T{4}(1:3,3);  p4 = T{4}(1:3,4);
+z5 = T{5}(1:3,3);  p5 = T{5}(1:3,4);
+pe = T{6}(1:3,4);
+
+J = zeros(6,6);
+J(:,1) = [z0; 0; 0; 0];                 % prismatica
+J(:,2) = [cross(z1, pe - p1); z1];
+J(:,3) = [cross(z2, pe - p2); z2];
+J(:,4) = [cross(z3, pe - p3); z3];
+J(:,5) = [cross(z4, pe - p4); z4];
+J(:,6) = [cross(z5, pe - p5); z5];
+end
+</script>
+<script type="text/plain" id="sol-aleatorio1-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMuneca] = cinematicaDirecta(articulaciones)
+% robEval v17 - Aleatorio1 (d1 400, d2 300, d3 200). 3 articulaciones de revolucion.
+d1 = 400; d2 = 300; d3 = 200;
+q1 = articulaciones(1); q2 = articulaciones(2); q3 = articulaciones(3);
+
+% DH (theta, d, a, alpha): [q1 d1 0 90] [q2 0 d2 90] [q3 0 d3 0]
+A01 = rotaZ(q1) * trans(0,0,d1) * trans(0,0,0)  * rotaX(90);
+A12 = rotaZ(q2) * trans(0,0,0)  * trans(d2,0,0) * rotaX(90);
+A23 = rotaZ(q3) * trans(0,0,0)  * trans(d3,0,0) * rotaX(0);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3};  T{5} = T{3};  T{6} = T{3};
+
+posicionTCP = T{3}(1:3,4);                        % columna 3x1
+orientacionEulerTCP = rot2euler(T{3}(1:3,1:3));   % oficial: 1x3 en grados
+puntoMuneca = [posicionTCP; 1];                   % sin herramienta: muneca = TCP
+end
+</script>
+<script type="text/plain" id="sol-aleatorio1-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% robEval v17 - Aleatorio1. Se usa la posicion Y la orientacion deseadas.
+d1 = 400; d2 = 300; d3 = 200;
+R  = locDeseada(1:3,1:3);
+p  = locDeseada(1:3,4);
+x3 = R(:,1);                      % eje x del extremo (direccion del ultimo eslabon)
+z3 = R(:,3);                      % eje z del extremo (= eje del motor 3)
+
+% 1) direccion del brazo de 300: p = hombro + d2*x2 + d3*x3
+hombro = [0; 0; d1];
+x2 = (p - hombro - d3*x3) / d2;
+
+% 2) q2: x2 = (c2*c1, c2*s1, s2)  y  z3 = (s2*c1, s2*s1, -c2)
+q2 = atan2d(x2(3), -z3(3));
+
+% 3) q1: direccion horizontal del brazo
+c2 = cosd(q2); s2 = sind(q2);
+q1 = atan2d(c2*x2(2) + s2*z3(2), c2*x2(1) + s2*z3(1));
+
+% 4) q3: angulo de x3 medido en el plano (x2, y2), con y2 = (s1, -c1, 0)
+y2 = [sind(q1); -cosd(q1); 0];
+q3 = atan2d(dot(x3, y2), dot(x3, x2));
+
+q_deseada = [q1 q2 q3 0 0 0];
+end
+</script>
+<script type="text/plain" id="sol-aleatorio1-j">
+function J = jacobiana(articulaciones)
+% robEval v17 - Aleatorio1: 3 de revolucion -> J de 6x3
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];      p0 = [0;0;0];
+z1 = T{1}(1:3,3);  p1 = T{1}(1:3,4);
+z2 = T{2}(1:3,3);  p2 = T{2}(1:3,4);
+pe = T{3}(1:3,4);
+
+J = zeros(6,3);
+J(:,1) = [cross(z0, pe - p0); z0];
+J(:,2) = [cross(z1, pe - p1); z1];
+J(:,3) = [cross(z2, pe - p2); z2];
+end
+</script>
+<script type="text/plain" id="sol-aleatorio2-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMuneca] = cinematicaDirecta(articulaciones)
+% robEval v17 - Aleatorio2 (d1 400, d2 300, d3 200, d4 100). 6 de revolucion.
+d1 = 400; d2 = 300; d3 = 200; d4 = 100;
+q = articulaciones;
+
+% DH (theta, d, a, alpha)
+A01 = rotaZ(q(1)) * trans(0,0,d1) * trans(0,0,0)  * rotaX(90);
+A12 = rotaZ(q(2)) * trans(0,0,0)  * trans(d2,0,0) * rotaX(90);
+A23 = rotaZ(q(3)) * trans(0,0,0)  * trans(0,0,0)  * rotaX(90);
+A34 = rotaZ(q(4)) * trans(0,0,d3) * trans(0,0,0)  * rotaX(-90);
+A45 = rotaZ(q(5)) * trans(0,0,0)  * trans(0,0,0)  * rotaX(90);
+A56 = rotaZ(q(6)) * trans(0,0,d4) * trans(0,0,0)  * rotaX(0);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4} * A45;
+T{6} = T{5} * A56;
+
+posicionTCP = T{6}(1:3,4);                        % columna 3x1
+orientacionEulerTCP = rot2euler(T{6}(1:3,1:3));   % oficial: 1x3 en grados
+puntoMuneca = [T{5}(1:3,4); 1];                   % centro de la muneca, 4x1
+end
+</script>
+<script type="text/plain" id="sol-aleatorio2-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% robEval v17 - Aleatorio2. Desacoplo: posicion de la muneca -> q1,q2,q3; orientacion -> q4,q5,q6
+d1 = 400; d2 = 300; d3 = 200; d4 = 100;
+R = locDeseada(1:3,1:3);
+p = locDeseada(1:3,4);
+
+% 1) centro de la muneca: retrocedo d4 por el eje z de la herramienta
+pw = p - d4*R(:,3);
+w  = pw - [0;0;d1];               % vector hombro -> muneca
+
+% 2) q3: |w|^2 = (d2 + d3*s3)^2 + (d3*c3)^2
+s3 = (dot(w,w) - d2^2 - d3^2) / (2*d2*d3);
+s3 = max(-1, min(1, s3));
+c3 = sqrt(1 - s3^2);              % codo "positivo" (en Home c3 = 1)
+q3 = atan2d(s3, c3);
+
+% 3) q2 y q1: w = A*x2 + B*y2,  A = d2 + d3*s3,  B = -d3*c3
+A  = d2 + d3*s3;
+B  = -d3*c3;
+Ac2 = sqrt(max(0, w(1)^2 + w(2)^2 - B^2));   % parte horizontal del brazo
+q2 = atan2d(w(3), Ac2);
+q1 = atan2d(w(2), w(1)) - atan2d(-B, Ac2);
+
+% 4) q4,q5,q6: R36 = R03' * R es un Euler ZYZ
+T = cinematicaDirecta([q1 q2 q3 0 0 0]);
+r = T{3}(1:3,1:3)' * R;
+if hypot(r(1,3), r(2,3)) < 1e-9     % singularidad: q5 = 0
+    q4 = 0;  q5 = 0;  q6 = atan2d(r(2,1), r(1,1));
+else
+    q5 = atan2d(hypot(r(1,3), r(2,3)), r(3,3));
+    q4 = atan2d(r(2,3), r(1,3));
+    q6 = atan2d(r(3,2), -r(3,1));
+end
+
+q_deseada = [q1 q2 q3 q4 q5 q6];
+end
+</script>
+<script type="text/plain" id="sol-aleatorio2-j">
+function J = jacobiana(articulaciones)
+% robEval v17 - Aleatorio2: 6 de revolucion -> J de 6x6
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];      p0 = [0;0;0];
+z1 = T{1}(1:3,3);  p1 = T{1}(1:3,4);
+z2 = T{2}(1:3,3);  p2 = T{2}(1:3,4);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+z4 = T{4}(1:3,3);  p4 = T{4}(1:3,4);
+z5 = T{5}(1:3,3);  p5 = T{5}(1:3,4);
+pe = T{6}(1:3,4);
+
+J = zeros(6,6);
+J(:,1) = [cross(z0, pe - p0); z0];
+J(:,2) = [cross(z1, pe - p1); z1];
+J(:,3) = [cross(z2, pe - p2); z2];
+J(:,4) = [cross(z3, pe - p3); z3];
+J(:,5) = [cross(z4, pe - p4); z4];
+J(:,6) = [cross(z5, pe - p5); z5];
+end
+</script>
+<script type="text/plain" id="sol-aleatorio3-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMuneca] = cinematicaDirecta(articulaciones)
+% robEval v17 - Aleatorio3 (d1 300, d2 40, d3 200, d4 75). q2 es PRISMATICA.
+d1 = 300; d2 = 40; d3 = 200; d4 = 75;
+q = articulaciones;
+
+% DH (theta, d, a, alpha)
+A01 = rotaZ(q(1)+90) * trans(0,0,d1)      * trans(0,0,0) * rotaX(-90);
+A12 = rotaZ(0)       * trans(0,0,q(2)+d2) * trans(0,0,0) * rotaX(0);
+A23 = rotaZ(q(3))    * trans(0,0,0)       * trans(0,0,0) * rotaX(90);
+A34 = rotaZ(q(4))    * trans(0,0,d3)      * trans(0,0,0) * rotaX(-90);
+A45 = rotaZ(q(5))    * trans(0,0,0)       * trans(0,0,0) * rotaX(90);
+A56 = rotaZ(q(6))    * trans(0,0,d4)      * trans(0,0,0) * rotaX(0);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4} * A45;
+T{6} = T{5} * A56;
+
+posicionTCP = T{6}(1:3,4);                        % columna 3x1
+orientacionEulerTCP = rot2euler(T{6}(1:3,1:3));   % oficial: 1x3 en grados
+puntoMuneca = [T{5}(1:3,4); 1];                   % centro de la muneca, 4x1
+end
+</script>
+<script type="text/plain" id="sol-aleatorio3-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% robEval v17 - Aleatorio3. Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6
+d1 = 300; d2 = 40; d3 = 200; d4 = 75;
+R = locDeseada(1:3,1:3);
+p = locDeseada(1:3,4);
+
+% 1) centro de la muneca: retrocedo d4 por el eje z de la herramienta
+pw = p - d4*R(:,3);
+w  = pw - [0;0;d1];               % vector desde (0,0,300) hasta la muneca
+
+% 2) q3: la altura de la muneca solo depende de q3 -> w(3) = d3*cos(q3)
+c3 = max(-1, min(1, w(3)/d3));
+s3 = sqrt(1 - c3^2);
+q3 = atan2d(s3, c3);
+
+% 3) q2 y q1: en horizontal, w = L*(-c1,-s1) + h*(-s1,c1), con L = q2+d2, h = d3*s3
+h  = d3*s3;
+L  = sqrt(max(0, w(1)^2 + w(2)^2 - h^2));
+q2 = L - d2;
+q1 = atan2d(w(2), w(1)) - atan2d(h, -L);
+
+% 4) q4,q5,q6: R36 = R03' * R es un Euler ZYZ
+T = cinematicaDirecta([q1 q2 q3 0 0 0]);
+r = T{3}(1:3,1:3)' * R;
+if hypot(r(1,3), r(2,3)) < 1e-9     % singularidad: q5 = 0
+    q4 = 0;  q5 = 0;  q6 = atan2d(r(2,1), r(1,1));
+else
+    q5 = atan2d(hypot(r(1,3), r(2,3)), r(3,3));
+    q4 = atan2d(r(2,3), r(1,3));
+    q6 = atan2d(r(3,2), -r(3,1));
+end
+
+q_deseada = [q1 q2 q3 q4 q5 q6];
+end
+</script>
+<script type="text/plain" id="sol-aleatorio3-j">
+function J = jacobiana(articulaciones)
+% robEval v17 - Aleatorio3: R P R R R R -> J de 6x6
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];      p0 = [0;0;0];
+z1 = T{1}(1:3,3);
+z2 = T{2}(1:3,3);  p2 = T{2}(1:3,4);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+z4 = T{4}(1:3,3);  p4 = T{4}(1:3,4);
+z5 = T{5}(1:3,3);  p5 = T{5}(1:3,4);
+pe = T{6}(1:3,4);
+
+J = zeros(6,6);
+J(:,1) = [cross(z0, pe - p0); z0];
+J(:,2) = [z1; 0; 0; 0];                 % prismatica: v = eje, w = 0
+J(:,3) = [cross(z2, pe - p2); z2];
+J(:,4) = [cross(z3, pe - p3); z3];
+J(:,5) = [cross(z4, pe - p4); z4];
+J(:,6) = [cross(z5, pe - p5); z5];
+end
+</script>
+<script type="text/plain" id="sol-aleatorio4-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+% robEval v17 - Aleatorio4 (l1 400, l2 300, l3 20, l4 200, l5 100). R P R R (4 articulaciones)
+l1 = 400; l2 = 300; l3 = 20; l4 = 200; l5 = 100;
+q1 = articulaciones(1); q2 = articulaciones(2);
+q3 = articulaciones(3); q4 = articulaciones(4);
+
+% DH (theta, d, a, alpha)
+A01 = rotaZ(q1+90) * trans(0,0,l1)    * trans(l2,0,0) * rotaX(90);
+A12 = rotaZ(0)     * trans(0,0,q2+l3) * trans(0,0,0)  * rotaX(0);
+A23 = rotaZ(q3+90) * trans(0,0,0)     * trans(l4,0,0) * rotaX(90);
+A34 = rotaZ(q4)    * trans(0,0,0)     * trans(l5,0,0) * rotaX(0);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4};  T{6} = T{4};
+
+posicionTCP = T{4}(1:3,4);                        % columna 3x1
+orientacionEulerTCP = rot2euler(T{4}(1:3,1:3));   % oficial: 1x3 en grados
+% Muneca: en Home (20,300,500) = 200 por debajo del TCP siguiendo el ultimo brazo (x4)
+puntoMunyeca = [posicionTCP - l4*T{4}(1:3,1); 1];
+end
+</script>
+<script type="text/plain" id="sol-aleatorio4-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% robEval v17 - Aleatorio4 (R P R R). Se usa la orientacion deseada.
+l1 = 400; l2 = 300; l3 = 20; l4 = 200; l5 = 100;
+R  = locDeseada(1:3,1:3);
+p  = locDeseada(1:3,4);
+x4 = R(:,1);          % direccion del ultimo brazo (de q4 al TCP)
+z3 = R(:,3);          % eje del motor 4 (= z de la herramienta)
+P3 = p - l5*x4;       % punto del eje del motor 4
+
+% q1: el eje de q3 (horizontal, u) es perpendicular al eje de q4 -> 2 candidatos
+q1a = atan2d(-z3(1), z3(2));
+[erra, qa] = resto(q1a,       z3, x4, P3, l1, l2, l3, l4);
+[errb, qb] = resto(q1a + 180, z3, x4, P3, l1, l2, l3, l4);
+if erra <= errb
+    q_deseada = [qa 0 0];
+else
+    q_deseada = [qb 0 0];
+end
+end
+
+function [err, q] = resto(q1, z3, x4, P3, l1, l2, l3, l4)
+u  = [cosd(q1); sind(q1); 0];     % eje del deslizador y de q3
+x2 = [-sind(q1); cosd(q1); 0];    % direccion del brazo de 300
+x3 = cross(u, z3);                % direccion del brazo de 200
+O2 = P3 - l4*x3;                  % donde esta el carro (q3)
+% el carro tiene que estar a 400 de altura y a 300 de lado: si no, este q1 no vale
+err = abs(O2(3) - l1) + abs(dot(O2 - [0;0;l1], x2) - l2);
+q2 = dot(O2 - [0;0;l1], u) - l3;
+q3 = atan2d(-dot(x3, x2), x3(3));
+y3 = cross(z3, x3);
+q4 = atan2d(dot(x4, y3), dot(x4, x3));
+q  = [q1 q2 q3 q4];
+end
+</script>
+<script type="text/plain" id="sol-aleatorio4-j">
+function J = jacobiana(articulaciones)
+% robEval v17 - Aleatorio4: R P R R -> J de 6x4
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];      p0 = [0;0;0];
+z1 = T{1}(1:3,3);
+z2 = T{2}(1:3,3);  p2 = T{2}(1:3,4);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+pe = T{4}(1:3,4);
+
+J = zeros(6,4);
+J(:,1) = [cross(z0, pe - p0); z0];
+J(:,2) = [z1; 0; 0; 0];                 % prismatica: v = eje, w = 0
+J(:,3) = [cross(z2, pe - p2); z2];
+J(:,4) = [cross(z3, pe - p3); z3];
+end
+</script>
+<script type="text/plain" id="sol-cartesiano-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+% robEval v17 - Cartesiano (l1 30, l2 30, l3 30, l4 250). P P P R (4 articulaciones)
+l1 = 30; l2 = 30; l3 = 30; l4 = 250;
+q1 = articulaciones(1); q2 = articulaciones(2);
+q3 = articulaciones(3); q4 = articulaciones(4);
+
+% DH (theta, d, a, alpha)
+A01 = rotaZ(90)    * trans(0,0,q1+l1) * trans(0,0,0) * rotaX(90);
+A12 = rotaZ(90)    * trans(0,0,q2+l2) * trans(0,0,0) * rotaX(90);
+A23 = rotaZ(0)     * trans(0,0,q3+l3) * trans(0,0,0) * rotaX(180);
+A34 = rotaZ(q4-90) * trans(0,0,l4)    * trans(0,0,0) * rotaX(0);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4};  T{6} = T{4};
+
+posicionTCP = T{4}(1:3,4);                        % columna 3x1
+orientacionEulerTCP = rot2euler(T{4}(1:3,1:3));   % oficial: 1x3 en grados
+puntoMunyeca = [T{3}(1:3,4); 1];                  % donde empieza la herramienta de 250
+end
+</script>
+<script type="text/plain" id="sol-cartesiano-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% robEval v17 - Cartesiano (P P P R)
+l1 = 30; l2 = 30; l3 = 30; l4 = 250;
+R = locDeseada(1:3,1:3);
+p = locDeseada(1:3,4);
+
+% TCP = (q2 + l2,  q3 + l3 - l4,  q1 + l1): cada deslizador mueve un eje
+q1 = p(3) - l1;
+q2 = p(1) - l2;
+q3 = p(2) + l4 - l3;
+
+% q4 gira la herramienta alrededor de -Y: su x = (cos q4, 0, sin q4)
+q4 = atan2d(R(3,1), R(1,1));
+
+q_deseada = [q1 q2 q3 q4 0 0];
+end
+</script>
+<script type="text/plain" id="sol-cartesiano-j">
+function J = jacobiana(articulaciones)
+% robEval v17 - Cartesiano: P P P R -> J de 6x4
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];
+z1 = T{1}(1:3,3);
+z2 = T{2}(1:3,3);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+pe = T{4}(1:3,4);
+
+J = zeros(6,4);
+J(:,1) = [z0; 0; 0; 0];                 % prismatica en Z
+J(:,2) = [z1; 0; 0; 0];                 % prismatica en X
+J(:,3) = [z2; 0; 0; 0];                 % prismatica en Y
+J(:,4) = [cross(z3, pe - p3); z3];      % revolucion (gira la herramienta)
+end
+</script>
+<script type="text/plain" id="sol-antropomorfico-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+% robEval v17 - Antropomorfico (l1 100, l2 300, l3 200, l4 50). 6 de revolucion.
+l1 = 100; l2 = 300; l3 = 200; l4 = 50;
+q1 = articulaciones(1); q2 = articulaciones(2); q3 = articulaciones(3);
+q4 = articulaciones(4); q5 = articulaciones(5); q6 = articulaciones(6);
+
+% DH (theta, d, a, alpha)
+A01 = rotaZ(q1)    * trans(0,0,l1) * trans(0,0,0)  * rotaX(90);
+A12 = rotaZ(q2+90) * trans(0,0,0)  * trans(l2,0,0) * rotaX(0);
+A23 = rotaZ(q3)    * trans(0,0,0)  * trans(0,0,0)  * rotaX(90);
+A34 = rotaZ(q4)    * trans(0,0,l3) * trans(0,0,0)  * rotaX(-90);
+A45 = rotaZ(q5)    * trans(0,0,0)  * trans(0,0,0)  * rotaX(90);
+A56 = rotaZ(q6)    * trans(0,0,l4) * trans(0,0,0)  * rotaX(0);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4} * A45;
+T{6} = T{5} * A56;
+
+posicionTCP = T{6}(1:3,4);                        % columna 3x1
+orientacionEulerTCP = rot2euler(T{6}(1:3,1:3));   % oficial: 1x3 en grados
+puntoMunyeca = [T{5}(1:3,4); 1];                  % centro de la muneca, 4x1
+end
+</script>
+<script type="text/plain" id="sol-antropomorfico-i">
+function q_deseada = cinematicaInversa(locDeseada)
+% robEval v17 - Antropomorfico. Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6
+l1 = 100; l2 = 300; l3 = 200; l4 = 50;
+R = locDeseada(1:3,1:3);
+p = locDeseada(1:3,4);
+
+% 1) centro de la muneca: retrocedo l4 por el eje z de la herramienta
+pw = p - l4*R(:,3);
+
+% 2) q1: hacia donde mira el robot visto desde arriba
+q1 = atan2d(pw(2), pw(1));
+
+% 3) brazo plano de 2 eslabones (l2 y l3) en el plano vertical de q1
+r = sqrt(pw(1)^2 + pw(2)^2);      % distancia horizontal
+h = pw(3) - l1;                   % altura sobre el hombro
+c = (r^2 + h^2 - l2^2 - l3^2) / (2*l2*l3);
+c = max(-1, min(1, c));
+b = -atan2d(sqrt(1 - c^2), c);    % angulo del codo (en Home b = -90)
+q3 = b + 90;
+q2 = atan2d(h, r) - atan2d(l3*sind(b), l2 + l3*cosd(b)) - 90;
+
+% 4) q4,q5,q6: R36 = R03' * R es un Euler ZYZ
+T = cinematicaDirecta([q1 q2 q3 0 0 0]);
+rr = T{3}(1:3,1:3)' * R;
+if hypot(rr(1,3), rr(2,3)) < 1e-9     % singularidad: q5 = 0
+    q4 = 0;  q5 = 0;  q6 = atan2d(rr(2,1), rr(1,1));
+else
+    q5 = atan2d(hypot(rr(1,3), rr(2,3)), rr(3,3));
+    q4 = atan2d(rr(2,3), rr(1,3));
+    q6 = atan2d(rr(3,2), -rr(3,1));
+end
+
+q_deseada = [q1 q2 q3 q4 q5 q6];
+end
+</script>
+<script type="text/plain" id="sol-antropomorfico-j">
+function J = jacobiana(articulaciones)
+% robEval v17 - Antropomorfico: 6 de revolucion -> J de 6x6
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];      p0 = [0;0;0];
+z1 = T{1}(1:3,3);  p1 = T{1}(1:3,4);
+z2 = T{2}(1:3,3);  p2 = T{2}(1:3,4);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+z4 = T{4}(1:3,3);  p4 = T{4}(1:3,4);
+z5 = T{5}(1:3,3);  p5 = T{5}(1:3,4);
+pe = T{6}(1:3,4);
+
+J = zeros(6,6);
+J(:,1) = [cross(z0, pe - p0); z0];
+J(:,2) = [cross(z1, pe - p1); z1];
+J(:,3) = [cross(z2, pe - p2); z2];
+J(:,4) = [cross(z3, pe - p3); z3];
+J(:,5) = [cross(z4, pe - p4); z4];
+J(:,6) = [cross(z5, pe - p5); z5];
+end
+</script>
+<script type="text/plain" id="sol-scara_v17-d">
+function [T, posicionTCP, orientacionEulerTCP, puntoMuneca] = cinematicaDirecta(articulaciones)
+l1 = 400; l2 = 300; l3 = 200; l4 = 300;
+q1 = articulaciones(1); q2 = articulaciones(2);
+q3 = articulaciones(3); q4 = articulaciones(4);
+
+% DH (theta, d, a, alpha): [q1 l1 l2 180] [q2 0 l3 0] [0 q3 0 0] [q4 l4 0 0]
+A01 = rotaZ(q1) * trans(0,0,l1) * trans(l2,0,0) * rotaX(180);
+A12 = rotaZ(q2) * trans(0,0,0)  * trans(l3,0,0) * rotaX(0);
+A23 = rotaZ(0)  * trans(0,0,q3) * trans(0,0,0)  * rotaX(0);
+A34 = rotaZ(q4) * trans(0,0,l4) * trans(0,0,0)  * rotaX(0);
+
+T = cell(1,6);
+T{1} = A01;
+T{2} = T{1} * A12;
+T{3} = T{2} * A23;
+T{4} = T{3} * A34;
+T{5} = T{4};  T{6} = T{4};
+
+posicionTCP = T{4}(1:3,4);                          % columna 3x1
+orientacionEulerTCP = rot2euler(T{4}(1:3,1:3));     % oficial: 1x3 en grados
+puntoMuneca = [T{4}(1:3,4) - l4 * T{4}(1:3,3); 1];  % 4x1 homogeneo (10/10 en v17)
+end
+</script>
+<script type="text/plain" id="sol-scara_v17-i">
+function q_deseada = cinematicaInversa(locDeseada)
+l1 = 400; l2 = 300; l3 = 200; l4 = 300;
+px = locDeseada(1,4);  py = locDeseada(2,4);  pz = locDeseada(3,4);
+
+q3 = l1 - l4 - pz;
+
+D = (px^2 + py^2 - l2^2 - l3^2) / (2*l2*l3);
+D = max(min(D,1),-1);
+phi = atan2d(sqrt(1 - D^2), D);
+q1 = atan2d(py, px) - atan2d(l3*sind(phi), l2 + l3*cosd(phi));
+q2 = -phi;
+
+theta = atan2d(locDeseada(2,1), locDeseada(1,1));
+q4 = q1 - q2 - theta;
+q4 = mod(q4 + 180, 360) - 180;
+
+q_deseada = [q1 q2 q3 q4 0 0];
+end
+</script>
+<script type="text/plain" id="sol-scara_v17-j">
+function J = jacobiana(articulaciones)
+[T, ~, ~, ~] = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];       p0 = [0;0;0];
+z1 = T{1}(1:3,3);   p1 = T{1}(1:3,4);
+z2 = T{2}(1:3,3);
+z3 = T{3}(1:3,3);   p3 = T{3}(1:3,4);
+pe = T{4}(1:3,4);
+
+J = zeros(6,4);
+J(:,1) = [cross(z0, pe - p0); z0];
+J(:,2) = [cross(z1, pe - p1); z1];
+J(:,3) = [z2; 0; 0; 0];
+J(:,4) = [cross(z3, pe - p3); z3];
+end
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- intérprete pequeño de MATLAB: solo lo que hace falta para estos ficheros ---------- */
+const ML=(()=>{
+class E extends Error{constructor(m,l){super(m);this.linea=l}}
+const mat=(r,c,d)=>({t:'m',r,c,d}),num=x=>mat(1,1,[x]),cel=(r,c,d)=>({t:'c',r,c,d});
+const dim=a=>a.r+'x'+a.c;
+/* --- léxico --- */
+function lex(src){
+ src=src.replace(/\r\n?/g,'\n').replace(/[\u2018\u2019\u00b4]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2212\u2013]/g,'-').replace(/\u00a0/g,' ');
+ const T=[],st=[];let i=0,l=1;const n=src.length;
+ const fin=t=>t&&(t.k=='num'||t.k=='id'||t.k=='str'||t.k=='fin'||[')',']','}',"'",".'"].includes(t.v)&&t.k=='op');
+ const add=(k,v)=>T.push({k,v,l});
+ while(i<n){let ch=src[i],esp=false;
+  if(ch=='%'&&src[i+1]=='{'&&/^[ \t]*%\{[ \t]*(\n|$)/.test(src.slice(src.lastIndexOf('\n',i-1)+1))){const m=/\n[ \t]*%\}[ \t]*(?=\n|$)/.exec(src.slice(i));const j=m?i+m.index+m[0].length:n;l+=src.slice(i,j).split('\n').length-1;i=j;continue}
+  while(ch==' '||ch=='\t'){esp=true;ch=src[++i]}
+  if(i>=n)break;
+  if(ch=='.'&&src.startsWith('...',i)){while(i<n&&src[i]!='\n')i++;i++;l++;if(st.length&&st.at(-1)!='('&&fin(T.at(-1))){let j=i;while(src[j]==' '||src[j]=='\t')j++;if(/[\w([{'@]/.test(src[j]||''))add('op',',')}continue}
+  if(ch=='%'){while(i<n&&src[i]!='\n')i++;continue}
+  const lit=st.length&&st.at(-1)!='(',p=T.at(-1);
+  if(ch=='\n'){if(lit){if(p&&p.v!=';'&&p.v!='['&&p.v!='{')add('op',';')}else if(st.length)throw new E('Falta cerrar un paréntesis.',l);else add('nl','\n');i++;l++;continue}
+  if(lit&&esp&&fin(p)){const s=src[i+1];
+   if(/[\w([{@"']/.test(ch)||(ch=='.'&&/\d/.test(s||''))||((ch=='+'||ch=='-')&&s!=' '&&s!='\t')||(ch=='~'&&s!='='))add('op',',')}
+  const q=T.at(-1);
+  let m;
+  if(m=/^(\d+\.?\d*|\.\d+)([eEdD][+-]?\d+)?/.exec(src.slice(i,i+40))){let s=m[0];if(/\.$/.test(s)&&/[*\/^']/.test(src[i+s.length]||''))s=s.slice(0,-1);add('num',parseFloat(s.replace(/[dD]/,'e')));i+=s.length;continue}
+  if(m=/^[A-Za-z_]\w*/.exec(src.slice(i,i+80))){const w=m[0];if(w=='end'&&st.length)add('fin',w);else add(['function','if','elseif','else','end','for','while','return','break','continue','switch','case','otherwise','try','catch'].includes(w)?'kw':'id',w);i+=w.length;continue}
+  if(/[áéíóúñÁÉÍÓÚÑ]/.test(ch))throw new E(`MATLAB no admite la letra «${ch}» en los nombres.`,l);
+  if((ch=="'"&&!(fin(q)&&!(lit&&esp)))||ch=='"'){let j=i+1,s='';for(;;){if(j>=n||src[j]=='\n')throw new E('Falta cerrar las comillas.',l);if(src[j]==ch){if(src[j+1]==ch){s+=ch;j+=2;continue}break}s+=src[j++]}add('str',s);i=j+1;continue}
+  const o=['&&','||','==','~=','<=','>=','.*','./','.^',".'"].find(x=>src.startsWith(x,i))||ch;
+  if(!"()[]{}+-*/^',;=<>~:&|@.\\".includes(o[0]))throw new E(`No entiendo el símbolo «${ch}».`,l);
+  if(o=='('||o=='['||o=='{')st.push(o=='{'&&fin(q)&&!(lit&&esp)?'(':o);
+  if(o==')'||o==']'||o=='}'){if(!st.length)throw new E(`Sobra un «${o}».`,l);st.pop();if(q&&q.k=='op'&&q.v==','&&o!=')')T.pop()}
+  add('op',o);i+=o.length}
+ if(st.length)throw new E(`Falta cerrar un «${st.at(-1)}».`,l);
+ add('eof','');return T}
+/* --- sintaxis --- */
+function parse(src){const T=lex(src);let i=0;
+ const at=v=>(T[i].k=='op'||T[i].k=='kw')&&T[i].v===v,L=()=>T[i].l,falla=m=>{throw new E(m,L())};
+ const ver=()=>T[i].k=='eof'?'el final':T[i].k=='nl'?'el final de la línea':`«${T[i].v}»`;
+ const come=v=>{if(!at(v))falla(`Esperaba «${v}» y hay ${ver()}.`);i++};
+ const sep=()=>{while(T[i].k=='nl'||at(';')||at(','))i++};
+ const bin=(sig,ops)=>()=>{let a=sig();while(T[i].k=='op'&&ops.includes(T[i].v)){const o=T[i].v,l=L();i++;a={k:'bin',o,a,b:sig(),l}}return a};
+ const args=c=>{const r=[];while(!at(c)){if(at(':')&&T[i+1].k=='op'&&[',',c].includes(T[i+1].v)){r.push({k:'todo',l:L()});i++}else r.push(expr());if(!at(c))come(',')}i++;return r};
+ function base(){const t=T[i],l=t.l;
+  if(t.k=='num'){i++;return{k:'num',v:t.v,l}}if(t.k=='str'){i++;return{k:'str',v:t.v,l}}if(t.k=='fin'){i++;return{k:'fin',l}}
+  if(t.k=='id'){i++;return{k:'id',v:t.v,l}}
+  if(at('(')){i++;const e=expr();come(')');return{k:'par',e,l}}
+  if(at('[')||at('{')){const c=t.v=='['?']':'}';i++;const f=[];let r=[];while(!at(c)){if(at(';')){i++;if(r.length)f.push(r);r=[]}else if(at(','))i++;else r.push(expr())}i++;if(r.length)f.push(r);return{k:c==']'?'mat':'cel',f,l}}
+  if(at('@')){i++;if(at('(')){i++;const p=[];while(!at(')')){if(at('~'))p.push('~');else if(T[i].k=='id')p.push(T[i].v);else falla('Función anónima mal escrita.');i++;if(!at(')'))come(',')}i++;return{k:'anon',p,e:expr(),l}}const v=T[i++].v;return{k:'ref',v,l}}
+  falla(`No esperaba ${ver()} aquí.`)}
+ function post(){let a=base();for(;;){const l=L();
+  if((at('(')||at('{'))&&!['id','lla'].includes(a.k))throw new E('MATLAB no deja coger un trozo de un resultado directamente. Guárdalo antes en una variable: A = ...; y luego A(1:3,4).',l);
+  if(at('(')){i++;a={k:'ind',a,x:args(')'),l}}else if(at('{')){i++;a={k:'lla',a,x:args('}'),l}}
+  else if(at("'")||at(".'")){i++;a={k:'tr',a,l}}
+  else if(at('.')&&T[i+1].k=='id')falla('Las estructuras (a.b) no están disponibles aquí.');else return a}}
+ function un(){const l=L();if(at('-')||at('+')||at('~')){const o=T[i++].v;return{k:'un',o,a:un(),l}}return pot()}
+ function pot(){let a=post();while(at('^')||at('.^')){const o=T[i].v,l=L();i++;let b;if(at('-')||at('+')||at('~')){const u=T[i++].v;b={k:'un',o:u,a:post(),l}}else b=post();a={k:'bin',o,a,b,l}}return a}
+ const mu=bin(un,['*','/','.*','./','\\']),su=bin(mu,['+','-']);
+ const ra=()=>{const l=L();let a=su();if(at(':')&&!(T[i+1].k=='op'&&[')',','].includes(T[i+1].v))){i++;let b=su(),c=null;if(at(':')){i++;c=su()}a=c?{k:'ran',a,p:b,b:c,l}:{k:'ran',a,p:null,b,l}}return a};
+ const cm=bin(ra,['==','~=','<','>','<=','>=']),an=bin(cm,['&']),or=bin(an,['|']),aa=bin(or,['&&']),expr=bin(aa,['||']);
+ function bloque(...fin){const r=[];for(;;){sep();if(T[i].k=='eof'||T[i].k=='kw'&&(fin.includes(T[i].v)||T[i].v=='function'))return r;r.push(sent())}}
+ const cierra=q=>{if(!at('end'))falla(`Falta el «end» de ${q}.`);i++};
+ function finS(){if(!(T[i].k=='nl'||T[i].k=='eof'||at(';')||at(',')||T[i].k=='kw'))falla(`No esperaba ${ver()} aquí. ¿Falta un operador o un «;»?`)}
+ function sent(){const l=L(),t=T[i];
+  if(t.k=='kw'){
+   if(at('if')){i++;const r=[];let no=null;let c=expr();r.push([c,bloque('elseif','else','end')]);while(at('elseif')){i++;c=expr();r.push([c,bloque('elseif','else','end')])}if(at('else')){i++;no=bloque('end')}cierra('if');return{k:'if',r,no,l}}
+   if(at('while')){i++;const c=expr(),b=bloque('end');cierra('while');return{k:'while',c,b,l}}
+   if(at('for')){i++;const pa=at('(');if(pa)i++;if(T[i].k!='id')falla('Falta la variable del for.');const v=T[i++].v;come('=');const e=expr();if(pa)come(')');const b=bloque('end');cierra('for');return{k:'for',v,e,b,l}}
+   if(['return','break','continue'].includes(t.v)){i++;return{k:t.v,l}}
+   if(at('end'))falla('Sobra un «end».');falla(`«${t.v}» no está disponible aquí.`)}
+  if(t.k=='id'&&['clc','clear','close','format','hold','clearvars'].includes(t.v)&&T[i+1].v!='='){while(!(T[i].k=='nl'||T[i].k=='eof'||at(';')))i++;return{k:'nada',l}}
+  if(at('[')){let j=i,p=0;do{if(T[j].k=='op'){if('[({'.includes(T[j].v))p++;if('])}'.includes(T[j].v))p--}j++}while(p&&T[j].k!='eof');
+   if(T[j].k=='op'&&T[j].v=='='){i++;const o=[];while(!at(']')){if(at(',')){i++;continue}if(at('~')){i++;o.push(null)}else o.push(post())}i++;come('=');const e=expr();finS();o.forEach(x=>x&&esL(x));return{k:'asig',o,e,l}}}
+  const e=expr();if(at('=')){i++;esL(e);const v=expr();finS();return{k:'asig',o:[e],e:v,l}}finS();return{k:'exp',e,l}}
+ const esL=x=>{let a=x;while(a.k=='ind'||a.k=='lla')a=a.a;if(a.k!='id')throw new E('Lo que hay a la izquierda del «=» no es una variable.',x.l)};
+ const F=[];sep();
+ if(T[i].k=='eof')throw new E('Todavía no hay código.',1);
+ while(T[i].k!='eof'){if(!at('function'))falla(F.length?'Hay código fuera de la función. ¿Sobra un «end»?':'El fichero tiene que empezar por «function».');const l=L();i++;let out=[];
+  const nom=()=>{if(T[i].k!='id')falla(`Falta un nombre y hay ${ver()}.`);return T[i++].v};
+  if(at('[')){i++;while(!at(']')){if(at(',')){i++;continue}out.push(nom())}i++;come('=')}else if(T[i+1].k=='op'&&T[i+1].v=='='){out=[nom()];i++}
+  const n=nom(),p=[];if(at('(')){i++;while(!at(')')){if(at('~')){i++;p.push('~')}else p.push(nom());if(!at(')'))come(',')}i++}
+  const b=bloque('end');if(at('end'))i++;F.push({n,p,out,b,l});sep()}
+ return F}
+/* --- cálculo --- */
+const vale=(a,l,q='Aquí')=>{if(a.t=='c')throw new E(`${q} hay una celda: usa llaves, T{1}, para sacar la matriz.`,l);if(a.t!='m')throw new E(`${q} hace falta un número o una matriz.`,l);return a};
+const op2=(a,b,f,o,l)=>{vale(a,l);vale(b,l);const r=Math.max(a.r,b.r),c=Math.max(a.c,b.c);if(!((a.r==b.r||a.r==1||b.r==1)&&(a.c==b.c||a.c==1||b.c==1)))throw new E(`Tamaños incompatibles en «${o}»: ${dim(a)} con ${dim(b)}.`,l);
+ if(!a.d.length||!b.d.length)return mat(Math.min(a.r,b.r),Math.min(a.c,b.c),[]);
+ const d=new Array(r*c);for(let j=0;j<c;j++)for(let i=0;i<r;i++)d[j*r+i]=f(a.d[(a.c==1?0:j)*a.r+(a.r==1?0:i)],b.d[(b.c==1?0:j)*b.r+(b.r==1?0:i)]);return mat(r,c,d)};
+const prod=(a,b,l)=>{vale(a,l);vale(b,l);if(a.d.length==1||b.d.length==1)return op2(a,b,(x,y)=>x*y,'*',l);if(a.c!=b.r)throw new E(`No se puede multiplicar ${dim(a)} por ${dim(b)}: no cuadran las dimensiones.`,l);
+ const d=new Array(a.r*b.c).fill(0);for(let j=0;j<b.c;j++)for(let k=0;k<a.c;k++)for(let i=0;i<a.r;i++)d[j*a.r+i]+=a.d[k*a.r+i]*b.d[j*b.r+k];return mat(a.r,b.c,d)};
+const tras_=a=>{const d=[];for(let i=0;i<a.r;i++)for(let j=0;j<a.c;j++)d.push(a.d[j*a.r+i]);return{t:a.t,r:a.c,c:a.r,d}};
+const inv=(a,l)=>{vale(a,l);const n=a.r;if(n!=a.c)throw new E('La inversa necesita una matriz cuadrada.',l);const M=[...Array(n)].map((_,i)=>[...Array(2*n)].map((_,j)=>j<n?a.d[j*n+i]:+(j-n==i)));
+ for(let c=0;c<n;c++){let p=c;for(let r=c;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;if(Math.abs(M[p][c])<1e-14)throw new E('Esa matriz no tiene inversa.',l);[M[c],M[p]]=[M[p],M[c]];const v=M[c][c];M[c]=M[c].map(x=>x/v);for(let r=0;r<n;r++)if(r!=c){const f=M[r][c];if(f)M[r]=M[r].map((x,j)=>x-f*M[c][j])}}
+ const d=[];for(let j=0;j<n;j++)for(let i=0;i<n;i++)d.push(M[i][n+j]);return mat(n,n,d)};
+const BIN={'+':(x,y)=>x+y,'-':(x,y)=>x-y,'.*':(x,y)=>x*y,'./':(x,y)=>x/y,'.^':(x,y)=>x**y,'==':(x,y)=>+(x==y),'~=':(x,y)=>+(x!=y),'<':(x,y)=>+(x<y),'>':(x,y)=>+(x>y),'<=':(x,y)=>+(x<=y),'>=':(x,y)=>+(x>=y),'&':(x,y)=>+(!!x&&!!y),'|':(x,y)=>+(!!x||!!y)};
+const G=Math.PI/180,sd=a=>{const r=((a%360)+360)%360;return r==0||r==180?0:r==90?1:r==270?-1:Math.sin(a*G)},cd=a=>sd(a+90);
+const filas=(...f)=>{const r=f.length,c=f[0].length,d=[];for(let j=0;j<c;j++)for(let i=0;i<r;i++)d.push(f[i][j]);return mat(r,c,d)};
+const pega=(xs,hor,l)=>{xs=xs.filter(x=>x.d.length||x.t=='c');if(!xs.length)return mat(0,0,[]);if(hor){xs.forEach(x=>{if(x.r!=xs[0].r)throw new E(`Al juntar con comas no cuadran las filas: ${dim(xs[0])} y ${dim(x)}.`,l)});return mat(xs[0].r,xs.reduce((s,x)=>s+x.c,0),xs.flatMap(x=>x.d))}
+ return tras_(pega(xs.map(x=>{if(x.c!=xs[0].c)throw new E(`Al juntar con «;» no cuadran las columnas: ${dim(xs[0])} y ${dim(x)}.`,l);return tras_(x)}),true,l))};
+const u1=f=>[1,1,(a,l)=>mat(a.r,a.c,a.d.map(x=>f(x)))],u2=(f,n)=>[2,2,(a,b,l)=>op2(a,b,f,n,l)];
+const esc=(a,l,n)=>{vale(a,l);if(a.d.length!=1)throw new E(`${n} necesita números sueltos, y le ha llegado algo de ${dim(a)}.`,l);return a.d[0]};
+const red=(f,n)=>[1,1,(a)=>{if(a.r==1||a.c==1)return num(f(a.d));const d=[];for(let j=0;j<a.c;j++)d.push(f(a.d.slice(j*a.r,j*a.r+a.r)));return mat(1,a.c,d)}];
+const mm=(g,n)=>[1,2,(a,b,l)=>b?op2(a,b,(x,y)=>g(x,y),n,l):red(v=>v.reduce((x,y)=>g(x,y)))[2](a)];
+const lleno=v=>[0,2,(a,b,l)=>{let r,c;if(!a)r=c=1;else if(!b&&a.d.length==2)[r,c]=a.d;else{r=esc(a,l,'El tamaño');c=b?esc(b,l,'El tamaño'):r}return mat(r,c,Array(r*c).fill(v))}];
+const vec3=(a,l,n)=>{vale(a,l);if(a.d.length!=3)throw new E(`${n} necesita vectores de 3 números, y ha recibido uno de ${dim(a)}.`,l);return a.d};
+const mueve=n=>[3,3,(x,y,z,l)=>{const v=[x,y,z].map(q=>esc(q,l,n));return filas([1,0,0,v[0]],[0,1,0,v[1]],[0,0,1,v[2]],[0,0,0,1])}];
+const mod=(x,y)=>y==0?x:x-Math.floor(x/y)*y;
+const FN={
+ rotaX:[1,1,(a,l)=>{const q=esc(a,l,'rotaX'),c=cd(q),s=sd(q);return filas([1,0,0,0],[0,c,-s,0],[0,s,c,0],[0,0,0,1])}],
+ rotaY:[1,1,(a,l)=>{const q=esc(a,l,'rotaY'),c=cd(q),s=sd(q);return filas([c,0,s,0],[0,1,0,0],[-s,0,c,0],[0,0,0,1])}],
+ rotaZ:[1,1,(a,l)=>{const q=esc(a,l,'rotaZ'),c=cd(q),s=sd(q);return filas([c,-s,0,0],[s,c,0,0],[0,0,1,0],[0,0,0,1])}],
+ trans:mueve('trans'),tras:mueve('tras'),
+ rot2euler:[1,1,(R,l)=>{if(R.r<3||R.c<3)throw new E(`rot2euler necesita una matriz 3x3, y le ha llegado una de ${dim(R)}.`,l);const g=(i,j)=>{const v=R.d[j*R.r+i];return Math.abs(v)<1e-10?0:v};return mat(1,3,[Math.atan2(g(2,1),g(2,2))/G,Math.asin(Math.max(-1,Math.min(1,-g(2,0))))/G,Math.atan2(g(1,0),g(0,0))/G])}],
+ sin:u1(Math.sin),cos:u1(Math.cos),tan:u1(Math.tan),asin:u1(Math.asin),acos:u1(Math.acos),atan:u1(Math.atan),
+ sind:u1(sd),cosd:u1(cd),tand:u1(x=>sd(x)/cd(x)),asind:u1(x=>Math.asin(x)/G),acosd:u1(x=>Math.acos(x)/G),atand:u1(x=>Math.atan(x)/G),
+ atan2:u2(Math.atan2,'atan2'),atan2d:u2((y,x)=>Math.atan2(y,x)/G,'atan2d'),hypot:u2(Math.hypot,'hypot'),
+ sqrt:[1,1,(a,l)=>mat(a.r,a.c,a.d.map(x=>{if(x<0)throw new E('Raíz de un número negativo: en MATLAB saldría un número complejo.',l);return Math.sqrt(x)}))],
+ abs:u1(Math.abs),exp:u1(Math.exp),log:u1(Math.log),round:[1,2,(a,n,l)=>{const p=10**(n?esc(n,l,'round'):0);return mat(a.r,a.c,a.d.map(x=>Math.sign(x)*Math.round(Math.abs(x)*p)/p))}],floor:u1(Math.floor),ceil:u1(Math.ceil),fix:u1(Math.trunc),sign:u1(Math.sign),real:u1(x=>x),
+ deg2rad:u1(x=>x*G),rad2deg:u1(x=>x/G),mod:u2(mod,'mod'),rem:u2((x,y)=>x%y,'rem'),
+ wrapTo180:u1(x=>x>=-180&&x<=180?x:mod(x+180,360)-180),wrapTo360:u1(x=>x>=0&&x<=360?x:mod(x,360)),
+ max:mm((x,y)=>x>y||y!==y?x:y,'max'),min:mm((x,y)=>x<y||y!==y?x:y,'min'),sum:red(v=>v.reduce((x,y)=>x+y,0)),prod:red(v=>v.reduce((x,y)=>x*y,1)),
+ any:red(v=>+v.some(x=>x)),all:red(v=>+v.every(x=>x)),not:u1(x=>+!x),isnan:u1(x=>+(x!==x)),
+ norm:[1,1,(a,l)=>{if(a.r>1&&a.c>1)throw new E('norm aquí solo vale para vectores.',l);return num(Math.hypot(...a.d))}],
+ cross:[2,2,(a,b,l)=>{const x=vec3(a,l,'cross'),y=vec3(b,l,'cross');return mat(a.r==1&&b.r==1?1:3,a.r==1&&b.r==1?3:1,[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]])}],
+ dot:[2,2,(a,b,l)=>{vale(a,l);vale(b,l);if(a.d.length!=b.d.length)throw new E('dot necesita dos vectores igual de largos.',l);return num(a.d.reduce((s,x,i)=>s+x*b.d[i],0))}],
+ eye:[0,2,(a,b,l)=>{const r=a?a.d[0]:1,c=b?b.d[0]:a&&a.d.length>1?a.d[1]:r,d=Array(r*c).fill(0);for(let i=0;i<Math.min(r,c);i++)d[i*r+i]=1;return mat(r,c,d)}],
+ zeros:lleno(0),ones:lleno(1),inv:[1,1,inv],transpose:[1,1,tras_],trace:[1,1,a=>num([...Array(Math.min(a.r,a.c))].reduce((s,_,i)=>s+a.d[i*a.r+i],0))],
+ det:[1,1,(a,l)=>{const n=a.r;if(n!=a.c)throw new E('det necesita una matriz cuadrada.',l);const M=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>a.d[j*n+i]));let D=1;for(let c=0;c<n;c++){let p=c;for(let r=c;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;if(!M[p][c])return num(0);if(p!=c){[M[c],M[p]]=[M[p],M[c]];D=-D}D*=M[c][c];for(let r=c+1;r<n;r++){const f=M[r][c]/M[c][c];for(let j=c;j<n;j++)M[r][j]-=f*M[c][j]}}return num(D)}],
+ cell:[1,2,(a,b,l)=>{const r=a.d[0],c=b?b.d[0]:a.d.length>1?a.d[1]:r;return cel(r,c,Array.from({length:r*c},()=>mat(0,0,[])))}],
+ size:[1,2,(a,b)=>b?num(b.d[0]==1?a.r:a.c):mat(1,2,[a.r,a.c])],length:[1,1,a=>num(a.d.length?Math.max(a.r,a.c):0)],numel:[1,1,a=>num(a.d.length)],isempty:[1,1,a=>num(+!a.d.length)],
+ diag:[1,1,a=>{if(a.r>1&&a.c>1)return mat(Math.min(a.r,a.c),1,[...Array(Math.min(a.r,a.c))].map((_,i)=>a.d[i*a.r+i]));const n=a.d.length,d=Array(n*n).fill(0);a.d.forEach((x,i)=>d[i*n+i]=x);return mat(n,n,d)}],
+ fliplr:[1,1,a=>{const d=[];for(let j=a.c;j--;)d.push(...a.d.slice(j*a.r,j*a.r+a.r));return mat(a.r,a.c,d)}],mean:red(v=>v.reduce((x,y)=>x+y,0)/v.length),isequal:[2,2,(a,b)=>num(+(a.r==b.r&&a.c==b.c&&a.d.every((x,i)=>x==b.d[i])))],
+ repmat:[2,3,(a,m,n,l)=>{const r=m.d[0],c=n?n.d[0]:m.d.length>1?m.d[1]:r;const f=pega(Array(c).fill(a),true,l);return pega(Array(r).fill(f),false,l)}],
+ pi:[0,0,()=>num(Math.PI)],eps:[0,0,()=>num(2**-52)],Inf:[0,0,()=>num(Infinity)],inf:[0,0,()=>num(Infinity)],NaN:[0,0,()=>num(NaN)],true:[0,0,()=>num(1)],false:[0,0,()=>num(0)],
+ horzcat:[0,99,(...x)=>{const l=x.pop();return pega(x.filter(Boolean),true,l)}],vertcat:[0,99,(...x)=>{const l=x.pop();return pega(x.filter(Boolean),false,l)}]};
+const MUDO=['disp','fprintf','display','warning','figure','plot3','grid','tic','toc'];
+const CELDA=['size','length','numel','isempty','transpose'];
+const cierto=(a,l)=>{vale(a,l);return a.d.length>0&&a.d.every(x=>x!=0)};
+/* fich: {nombre: texto}. La primera función de cada fichero se puede llamar por el nombre del fichero. */
+function crea(fich){const arb={},cache=f=>{if(!(f in arb)){try{arb[f]=parse(fich[f])}catch(e){if(!(e instanceof E))throw e;arb[f]=e}}if(arb[f]instanceof E)throw Object.assign(new E(arb[f].message,arb[f].linea),{fichero:f});return arb[f]};
+ let pasos=0,prof=0;
+ function busca(n,f){if(f){const x=cache(f).find(g=>g.n==n);if(x)return[x,f]}if(Object.hasOwn(fich,n))return[cache(n)[0],n];return null}
+ function llama(n,args,nout,l,f){
+  const u=busca(n,f);if(u)return corre(u[0],args,nout,l,u[1]);
+  if(Object.hasOwn(FN,n)){const[a,b,g]=FN[n];if(args.length>b)throw new E(`${n} admite ${b} ${b==1?'dato':'datos'} como mucho, y le has pasado ${args.length}.`,l);if(args.length<a)throw new E(`A ${n} le faltan datos: necesita ${a}.`,l);
+   if(nout>1){if((n=='max'||n=='min')&&nout==2&&args.length==1){const v=args[0].d,m=Math[n](...v);return[num(m),num(v.indexOf(m)+1)]}if(n=='size'&&nout==2)return[num(args[0].r),num(args[0].c)];throw new E(`${n} devuelve un solo resultado, y le pides ${nout}.`+(n=='rot2euler'?' Escribe: orientacionEulerTCP = rot2euler(R).':''),l)}
+   if(!CELDA.includes(n))args.forEach(x=>vale(x,l,'En '+n));while(args.length<b&&b<50)args.push(undefined);return[g(...args,l)]}
+  if(MUDO.includes(n))return[];
+  throw new E(`No existe la variable o función «${n}». Revisa si está bien escrita (mayúsculas incluidas) o si la usas antes de crearla. Si es una función de MATLAB, puede que este editor no la tenga.`,l)}
+ function corre(F,args,nout,l,f){if(args.length>F.p.length)throw new E(`Le pasas ${args.length} datos a ${F.n}, y solo admite ${F.p.length}.`,l);if(nout>F.out.length&&nout>1)throw new E(`Le pides ${nout} salidas a ${F.n}, y solo tiene ${F.out.length}.`,l);
+  if(++prof>60)throw new E(`${F.n} se llama a sí misma sin parar.`,l);const V=Object.create(null);args.forEach((a,i)=>V[F.p[i]]=a);
+  try{bloque(F.b,V,f)}catch(e){prof--;if(e instanceof E&&!e.fichero)e.fichero=f;throw e}prof--;
+  return F.out.slice(0,Math.max(1,nout)).map((o,i)=>{if(!V[o]){if(i==0&&nout==0)return;throw Object.assign(new E(`La función ${F.n} termina sin dar valor a «${o}».`,F.l),{fichero:f})}return V[o]})}
+ function bloque(B,V,f){for(const s of B){if(++pasos>400000)throw new E('El código no termina nunca. Revisa los bucles.',s.l);let r;
+  switch(s.k){
+   case'exp':{const e=s.e;if(e.k=='id'&&V[e.v])break;if(e.k=='id'||e.k=='ind')multi(e,V,f,0);else ev(e,V,f);break}
+   case'asig':{if(s.o.length==1){const v=ev(s.e,V,f);pon(s.o[0],v,V,f)}else{const r=multi(s.e,V,f,s.o.length);s.o.forEach((o,i)=>o&&pon(o,r[i],V,f))}break}
+   case'if':{let h=false;for(const[c,b]of s.r)if(cierto(ev(c,V,f),s.l)){h=true;r=bloque(b,V,f);break}if(!h&&s.no)r=bloque(s.no,V,f);if(r)return r;break}
+   case'while':while(cierto(ev(s.c,V,f),s.l)){if(++pasos>400000)throw new E('El while no termina nunca.',s.l);r=bloque(s.b,V,f);if(r=='break')break;if(r=='return')return r}break;
+   case'for':{const e=ev(s.e,V,f);for(let j=0;j<(e.d.length?e.c:0);j++){V[s.v]=e.t=='c'?cel(e.r,1,e.d.slice(j*e.r,j*e.r+e.r)):mat(e.r,1,e.d.slice(j*e.r,j*e.r+e.r));r=bloque(s.b,V,f);if(r=='break')break;if(r=='return')return r}break}
+   case'return':case'break':case'continue':return s.k}}}
+ function multi(e,V,f,n){if((e.k=='id'||e.k=='ind'&&e.a.k=='id')&&n==0){const m=e.k=='id'?e.v:e.a.v;if(MUDO.includes(m)&&!V[m])return[]}if(e.k=='id'&&!V[e.v])return llama(e.v,[],n,e.l,f);if(e.k=='ind'&&e.a.k=='id'){const h=V[e.a.v];if(!h)return llama(e.a.v,e.x.map(x=>ev(x,V,f)),n,e.l,f);if(h.t=='f')return aplica(h,e.x.map(x=>ev(x,V,f)),n,e.l,f)}
+  if(n>1)throw new E(`Le pides ${n} resultados a algo que solo da uno.`,e.l);return[ev(e,V,f)]}
+ const aplica=(h,a,n,l,f)=>{if(h.n)return llama(h.n,a,n,l,h.f);const V=Object.assign(Object.create(null),h.V);h.p.forEach((p,i)=>{if(a[i])V[p]=a[i]});return multi(h.e,V,h.f,n)};
+ function ind(x,V,f,A,pos,tot){if(x.k=='todo')return null;const F_=V['#fin'];V['#fin']=A?(tot==1?A.d.length:pos==0?A.r:A.c):undefined;const v=ev(x,V,f);V['#fin']=F_;vale(v,x.l,'En el índice');
+  v.d.forEach(k=>{if(!(k>=1)||k%1)throw new E(`Un índice vale ${+k.toFixed(4)}, y en MATLAB se cuenta desde 1.`,x.l)});return v}
+ function saca(A,xs,V,f,l,n){if(A.t!='m'&&A.t!='c')throw new E('Eso no se puede indexar.',l);const mk=(r,c,d)=>({t:A.t,r,c,d}),fuera=t=>{throw new E(`Pides ${t} de ${n?`«${n}»`:'algo'}, que mide ${dim(A)}.`,l)};
+  if(xs.length==1){const I=ind(xs[0],V,f,A,0,1);if(!I)return mk(A.d.length,1,A.d.slice());const d=I.d.map(k=>k>A.d.length?fuera('el elemento '+k):A.d[k-1]);return I.r==1&&I.c==1?mk(1,1,d):(I.r==1||I.c==1)&&(A.r==1||A.c==1)?(A.r==1?mk(1,d.length,d):mk(d.length,1,d)):mk(I.r,I.c,d)}
+  if(xs.length!=2)throw new E('Solo se admiten uno o dos índices.',l);
+  const I=ind(xs[0],V,f,A,0,2),J=ind(xs[1],V,f,A,1,2),R=I?I.d:[...Array(A.r)].map((_,i)=>i+1),C=J?J.d:[...Array(A.c)].map((_,i)=>i+1),d=[];
+  for(const c of C)for(const r of R){if(r>A.r)fuera('la fila '+r);if(c>A.c)fuera('la columna '+c);d.push(A.d[(c-1)*A.r+r-1])}return mk(R.length,C.length,d)}
+ function mete(A,xs,v,V,f,l){const nul=A.t=='c'?()=>mat(0,0,[]):()=>0;let{r,c}=A,d=A.d.slice();const crece=(R,C)=>{if(R<=r&&C<=c)return;const nr=Math.max(r,R),nc=Math.max(c,C),q=Array.from({length:nr*nc},nul);for(let j=0;j<c;j++)for(let i=0;i<r;i++)q[j*nr+i]=d[j*r+i];d=q;r=nr;c=nc};
+  if(xs.length==1){const I=ind(xs[0],V,f,A,0,1),K=I?I.d:d.map((_,i)=>i+1);if(v.d.length!=1&&v.d.length!=K.length)throw new E(`Quieres meter ${v.d.length} valores en ${K.length} huecos.`,l);const m=Math.max(0,...K);if(m>d.length){if(r>1&&c>1)throw new E(`El índice ${m} se sale de la matriz de ${dim(A)}.`,l);c==1&&r>1?crece(m,1):crece(1,m)}K.forEach((k,i)=>d[k-1]=v.d[v.d.length==1?0:i]);return{t:A.t,r,c,d}}
+  if(xs.length!=2)throw new E('Solo se admiten uno o dos índices.',l);
+  const I=ind(xs[0],V,f,A,0,2),J=ind(xs[1],V,f,A,1,2),nJ=J?J.d.length:c||v.c,nI=I?I.d.length:r||(v.d.length/Math.max(1,nJ)),R=I?I.d:[...Array(nI)].map((_,i)=>i+1),C=J?J.d:[...Array(nJ)].map((_,i)=>i+1);
+  if(v.d.length!=1&&!(v.d.length==nI*nJ&&(v.r==nI||nI==1||nJ==1)))throw new E(`No cabe: el hueco es de ${nI}x${nJ} y le metes algo de ${dim(v)}.`,l);
+  crece(Math.max(0,...R),Math.max(0,...C));let n=0;for(const k of C)for(const i of R)d[(k-1)*r+i-1]=v.d[v.d.length==1?0:n++];return{t:A.t,r,c,d}}
+ function pon(o,v,V,f){if(!v)throw new E('A la derecha del «=» no hay ningún resultado.',o.l);
+  if(o.k=='id'){V[o.v]=v;return}
+  const B=o.a.k=='id'?V[o.a.v]:ev(o.a,V,f);
+  if(o.k=='lla'){const A=B||cel(0,0,[]);if(A.t!='c'){if(A.d.length)throw new E('Usas llaves { } con algo que no es una celda.',o.l)}pon(o.a,mete(A.t=='c'?A:cel(0,0,[]),o.x,{d:[v],r:1,c:1},V,f,o.l),V,f)}
+  else{const A=B||mat(0,0,[]);if(A.t=='c'&&v.t!='c')throw new E('Para guardar una matriz en una celda usa llaves: T{1} = ...',o.l);if(A.t=='m')vale(v,o.l);pon(o.a,mete(A,o.x,v,V,f,o.l),V,f)}}
+ function ev(e,V,f){if(++pasos>2e6)throw new E('El código tarda demasiado.',e.l);
+  switch(e.k){
+   case'num':return num(e.v);case'str':return{t:'s',v:e.v,r:1,c:e.v.length,d:[...e.v]};case'par':return ev(e.e,V,f);
+   case'fin':if(V['#fin']===undefined)throw new E('«end» solo vale dentro de un índice.',e.l);return num(V['#fin']);
+   case'todo':throw new E('No esperaba «:» aquí.',e.l);
+   case'id':case'ind':{if(e.k=='id'&&V[e.v])return V[e.v];
+    if(e.k=='ind'){const A=e.a.k=='id'?V[e.a.v]:ev(e.a,V,f);if(A&&A.t!='f')return saca(A,e.x,V,f,e.l,e.a.v);if(A)return aplica(A,e.x.map(x=>ev(x,V,f)),1,e.l,f)[0]}
+    const r=multi(e,V,f,1)[0];if(!r)throw new E('Esa función no devuelve nada.',e.l);return r}
+   case'lla':{const A=ev(e.a,V,f);if(A.t!='c')throw new E('Usas llaves { } con algo que no es una celda.',e.l);const r=saca(A,e.x,V,f,e.l,e.a.v);if(r.d.length!=1)throw new E('Con llaves saca las celdas de una en una.',e.l);return r.d[0]}
+   case'tr':return tras_(ev(e.a,V,f));
+   case'un':{const a=vale(ev(e.a,V,f),e.l);return e.o=='+'?a:mat(a.r,a.c,a.d.map(e.o=='-'?x=>-x:x=>+!x))}
+   case'bin':{const o=e.o;if(o=='&&'||o=='||'){const a=cierto(ev(e.a,V,f),e.l);return num(+(o=='&&'?a&&cierto(ev(e.b,V,f),e.l):a||cierto(ev(e.b,V,f),e.l)))}
+    const a=ev(e.a,V,f),b=ev(e.b,V,f);if(o=='*')return prod(a,b,e.l);
+    if(o=='/'){vale(a,e.l);vale(b,e.l);return b.d.length==1?op2(a,b,(x,y)=>x/y,o,e.l):prod(a,inv(b,e.l),e.l)}
+    if(o=='\\')return prod(inv(vale(a,e.l),e.l),b,e.l);
+    if(o=='^'){vale(a,e.l);vale(b,e.l);if(a.d.length==1&&b.d.length==1)return num(a.d[0]**b.d[0]);if(a.r!=a.c||b.d.length!=1||b.d[0]%1)throw new E('Con vectores usa «.^» en vez de «^».',e.l);let n=b.d[0],m=n<0?inv(a,e.l):a,r=FN.eye[2](num(a.r));for(n=Math.min(200,Math.abs(n));n--;)r=prod(r,m,e.l);return r}
+    return op2(a,b,BIN[o],o,e.l)}
+   case'ran':{const a=esc(ev(e.a,V,f),e.l,'El rango'),p=e.p?esc(ev(e.p,V,f),e.l,'El rango'):1,b=esc(ev(e.b,V,f),e.l,'El rango'),d=[];const n=Math.floor((b-a)/p+1e-10);if(n>1e5)throw new E('Ese rango es demasiado largo.',e.l);for(let i=0;i<=n;i++)d.push(a+i*p);return mat(1,d.length,d)}
+   case'mat':return pega(e.f.map(r=>pega(r.map(x=>vale(ev(x,V,f),x.l,'Dentro de los corchetes')),true,e.l)),false,e.l);
+   case'cel':{const r=e.f.length,c=r?e.f[0].length:0,d=[];e.f.forEach(x=>{if(x.length!=c)throw new E('Las filas de la celda no son iguales.',e.l)});for(let j=0;j<c;j++)for(let i=0;i<r;i++)d.push(ev(e.f[i][j],V,f));return cel(r,c,d)}
+   case'ref':return{t:'f',n:e.v,f};case'anon':return{t:'f',p:e.p,e:e.e,V:{...V},f}}}
+ return(n,args,nout)=>{pasos=0;prof=0;return corre(cache(n)[0],args,nout,1,n)}}
+return{crea,mat,E,dim}})();
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),rad=Math.PI/180;
+const S=a=>{const r=((a%360)+360)%360;return r==0||r==180?0:r==90?1:r==270?-1:Math.sin(a*rad)},C=a=>S(a+90),cer=v=>Math.abs(v)<1e-10?0:v;
+const mul=(...m)=>m.reduce((A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0))));
+const rotaX=a=>[[1,0,0,0],[0,C(a),-S(a),0],[0,S(a),C(a),0],[0,0,0,1]],rotaY=a=>[[C(a),0,S(a),0],[0,1,0,0],[-S(a),0,C(a),0],[0,0,0,1]];
+const rotaZ=a=>[[C(a),-S(a),0,0],[S(a),C(a),0,0],[0,0,1,0],[0,0,0,1]],tras=(x,y,z)=>[[1,0,0,x],[0,1,0,y],[0,0,1,z],[0,0,0,1]];
+const dh=(t,d,a,al)=>mul(rotaZ(t),tras(0,0,d),tras(a,0,0),rotaX(al));
+const col=(M,j)=>[M[0][j],M[1][j],M[2][j]],sub=(a,b)=>a.map((v,i)=>v-b[i]),mas=(p,d,k)=>p.map((v,i)=>v+d[i]*k);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const euler=T=>[Math.atan2(cer(T[2][1]),cer(T[2][2]))/rad,Math.asin(Math.max(-1,Math.min(1,-T[2][0])))/rad,Math.atan2(cer(T[1][0]),cer(T[0][0]))/rad];
+const loc=v=>mul(tras(v[0],v[1],v[2]),rotaZ(v[5]),rotaY(v[4]),rotaX(v[3])),vuelta=a=>((a+180)%360+360)%360-180;
+const angR=(A,B)=>Math.max(...[0,1,2].map(j=>{const a=col(A,j),b=col(B,j);return Math.atan2(Math.hypot(...cross(a,b)),dot(a,b))/rad}));
+const L=[400,50,300,100];
+/* ---------- robots: f = filas DH (theta, d, a, alpha), t = tipo de cada articulación, m = muñeca ---------- */
+const ultimo=k=>T=>col(T[k],3),atras=(l,j)=>T=>mas(col(T.at(-1),3),col(T.at(-1),j),-l);
+const ZYZ='Con q1, q2 y q3 sacas la orientación hasta el sistema 3. <code>R03\'*R</code> es lo que falta por girar, y de esa matriz salen q4, q5 y q6. Si q5 es 0, q4 y q6 giran sobre el mismo eje, así que se pone q4 = 0.';
+const ROB=[
+{id:'examen',n:'Examen',tit:()=>`(Examen) Longitud eslabones: L1 ${L[0]}, L2 ${L[1]}, L3 ${L[2]}, L4 ${L[3]}`,t:'RRPR',lim:[360,360,200,360],y:1,ex:1,c:[0x2f8585,0xb8653f,0x3b2c80,0xa08a30],
+ f:q=>[[q[0]+90,0,L[0],0],[q[1],0,L[1],0],[-90,q[2],L[2],0],[q[3],0,L[3],0]],m:ultimo(2),
+ tb:[['q1+90','0','L1','0','El +90 pone la X hacia arriba (hacia la Y del mundo), por donde sube la columna.'],['q2','0','L2','0','Sigues subiendo L2 en la misma dirección.'],['-90','q3','L3','0','La prismática avanza por Z. El -90 deja la X hacia delante, por donde avanzas L3.'],['q4','0','L4','0','El último motor también gira en Z: el tramo final se inclina. Avanzas L4 hasta el TCP.']],
+ no:'Todos los ejes son paralelos, así que α es 0 en todas las filas. La muñeca es el origen de T{3}, donde empieza el último tramo.',
+ inv:['<b>q3</b> es directamente la Z del TCP: solo la cambia la prismática.','Retrocedes L4 por la flecha roja y llegas a la <b>muñeca</b>.','Queda un brazo plano de dos tramos: la columna y el codo. La distancia de la base a la muñeca solo depende de <b>q2</b>. Hay dos soluciones, una con el codo a cada lado, y vale cualquiera.','<b>q1</b> es la dirección de la muñeca menos lo que desvía el codo.','El ángulo de la flecha roja es q1+q2+q4: restando sale <b>q4</b>.']},
+{id:'extra-1',s:'extra1',n:'Cangrejo',tit:()=>'(Cangrejo) Longitud eslabones: d1 350, d2 250, d3 200',t:'PRRR',lim:[200,360,360,360],y:1,c:[0x3b2c80,0xb8653f,0,0x2f8585],bar:[[-200,200]],
+ f:q=>[[90,q[0],350,0],[q[1]-90,0,250,0],[q[2]+90,0,0,90],[q[3],200,0,-90]],m:ultimo(2),
+ tb:[['90','q1','d1','0','La prismática avanza por la Z, que es lateral. El 90 pone la X hacia arriba para subir d1.'],['q2-90','0','d2','0','El -90 deshace el giro anterior: en Home el brazo va hacia la X del mundo.'],['q3+90','0','0','90','No avanzas. El +90 y α = 90 llevan la Z a lo largo del último tramo, que es el eje de q4.'],['q4','d3','0','-90','Avanzas d3 hasta el TCP. α = -90 devuelve la Z a su dirección lateral.']],
+ no:'Este también está tumbado: la Y del mundo va hacia arriba. La muñeca es el origen de T{3}, en el segundo codo.',
+ inv:['<b>q1</b> es directamente la Z del TCP: solo la cambia la prismática.','El último tramo va al revés que la flecha verde. Su ángulo es <b>q2+q3</b>.','Retrocedes d3 por ese tramo y llegas al codo. El ángulo del codo visto desde el hombro es <b>q2</b>, y restando sale <b>q3</b>.','Lo que se han inclinado las flechas roja y azul es <b>q4</b>.']},
+{id:'extra-2',s:'extra2',n:'Camaleón',tit:()=>'(Camaleón) Longitud eslabones: d1 400, d2 350, d3 100',t:'RRPRRR',lim:[360,360,150,360,360,360],c:[0x4c4166,0,0x4f9aa0,0,0,0xa04550],bar:[0,0,[-500,0]],
+ f:q=>[[q[0],400,0,90],[q[1]+90,0,0,90],[0,q[2]+350,0,0],[q[3],0,0,-90],[q[4],0,0,90],[q[5],100,0,0]],m:ultimo(4),
+ tb:[['q1','d1','0','90','Subes d1. El motor 2 es horizontal: α = 90 tumba la Z.'],['q2+90','0','0','90','No avanzas. El +90 y α = 90 llevan la Z a lo largo del brazo, por donde se estira la prismática.'],['0','q3+d2','0','0','Avanzas d2 más lo que se estire, hasta la muñeca. q4 gira en ese mismo eje: α = 0.'],['q4','0','0','-90','La Z pasa al eje de q5.'],['q5','0','0','90','La Z pasa al eje de la herramienta.'],['q6','d3','0','0','Avanzas d3 hasta el TCP.']],
+ no:'La muñeca es el origen de T{5}, en la punta del brazo, donde se cruzan q4, q5 y q6.',
+ inv:['Retrocedes d3 por la flecha azul: ya tienes la <b>muñeca</b>.','<b>q1</b> es la dirección de la muñeca vista desde arriba.','Mirando el brazo de lado, <b>q2</b> es su inclinación y <b>q3</b> es su longitud menos d2.',ZYZ]},
+{id:'extra-3',s:'extra3',n:'Grulla',tit:()=>'(Grulla) Longitud eslabones: d1 400, d2 250, d3 150',t:'RPPRR',lim:[360,150,150,360,360],c:[0x3f5f7a,0xa08a30,0x4f9aa0,0,0xa04550],bar:[0,[-200,0],[-400,0]],
+ f:q=>[[q[0],400,0,0],[90,q[1],0,90],[90,q[2]+250,0,90],[q[3]+90,0,0,-90],[q[4],150,0,0]],m:ultimo(3),
+ tb:[['q1','d1','0','0','Subes d1. La prismática siguiente también es vertical: α = 0.'],['90','q2','0','90','Subes lo que suba la prismática. El 90 y α = 90 llevan la Z hacia fuera, por donde se estira el brazo.'],['90','q3+d2','0','90','Avanzas d2 más lo que se estire. El 90 y α = 90 ponen la Z de lado, que es el eje de q4.'],['q4+90','0','0','-90','No avanzas. El +90 y α = -90 dejan la Z a lo largo de la herramienta, que en Home mira hacia abajo.'],['q5','d3','0','0','Avanzas d3 hasta el TCP.']],
+ no:'La muñeca es el origen de T{4}, donde se cruzan q4 y q5.',
+ inv:['Retrocedes d3 por la flecha azul: ya tienes la <b>muñeca</b>.','<b>q1</b> es la dirección de la muñeca vista desde arriba. Es única porque el brazo nunca se encoge hasta pasar al otro lado del eje.','<b>q2</b> es la altura de la muñeca menos d1, y <b>q3</b> es su distancia al eje menos d2.','<b>q4</b> es la inclinación de la flecha azul en el plano del brazo. Vale 0 cuando mira hacia abajo.','<b>q5</b> es lo que falta por girar la flecha roja: sale de <code>R04\'*R</code>.']},
+{id:'extra-4',s:'extra4',n:'Koala',tit:()=>'(Koala) Longitud eslabones: d1 350, d2 250, d3 200, d4 100',t:'PRRRRR',lim:[200,360,360,360,360,360],c:[0x4c4166,0x2f8a88,0,0xb8653f,0,0x7a7428],bar:[[0,600,1]],
+ f:q=>[[0,q[0]+350,0,0],[q[1],0,250,0],[q[2]+90,0,0,90],[q[3],200,0,-90],[q[4],0,0,90],[q[5],100,0,0]],m:ultimo(4),
+ tb:[['0','q1+d1','0','0','El ascensor sube por la Z. q2 gira en ese mismo eje: α = 0.'],['q2','0','d2','0','Avanzas d2 hasta el codo. Su eje también es vertical: α = 0.'],['q3+90','0','0','90','No avanzas. El +90 y α = 90 llevan la Z a lo largo del segundo tramo, que es el eje de q4.'],['q4','d3','0','-90','Avanzas d3 hasta la muñeca. La Z pasa al eje de q5.'],['q5','0','0','90','La Z pasa al eje de la herramienta.'],['q6','d4','0','0','Avanzas d4 hasta el TCP.']],
+ no:'La muñeca es el origen de T{5}, donde se cruzan q4, q5 y q6. La columna del dibujo es fija: lo que sube y baja es el brazo.',
+ inv:['Retrocedes d4 por la flecha azul: ya tienes la <b>muñeca</b>.','<b>q1</b> es la altura de la muñeca menos d1: solo la cambia el ascensor.','Visto desde arriba queda un brazo plano de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>. Hay dos soluciones, una con el codo a cada lado, y vale cualquiera.',ZYZ]},
+{id:'aleatorio-1',s:'aleatorio1',n:'Aleatorio 1',tit:()=>'(Aleatorio1) Longitud eslabones: d1 400, d2 300, d3 200',t:'RRR',lim:[360,360,360],c:[0x4c4166,0xc0606a,0xb8653f],
+ f:q=>[[q[0],400,0,90],[q[1],0,300,90],[q[2],0,200,0]],m:ultimo(2),
+ tb:[['q1','d1','0','90','Subes d1. El motor 2 es horizontal: α = 90 tumba la Z.'],['q2','0','d2','90','Avanzas d2. En Home, el motor 3 vuelve a ser vertical, pero mirando hacia abajo: otro α = 90.'],['q3','0','d3','0','Avanzas d3 hasta el TCP. Ya no hay más motores.']],
+ no:'No hay herramienta: la muñeca es el propio TCP.',
+ inv:['Al TCP le quitas el último brazo (d3 por la flecha roja) y la altura d1. Queda <b>x2</b>, la dirección del brazo de 300.','<b>q2</b> sale de la altura de x2 y de la flecha azul.','<b>q1</b> es hacia dónde apunta el brazo visto desde arriba.','<b>q3</b> es el ángulo entre el último brazo y el de 300.']},
+{id:'aleatorio-2',s:'aleatorio2',n:'Aleatorio 2',tit:()=>'(Aleatorio2) Longitud eslabones: d1 400, d2 300, d3 200, d4 100',t:'RRRRRR',lim:[360,360,360,360,360,360],c:[0x0f3a58,0xb85a38,0,0x6b2f7a,0,0x6a2440],
+ f:q=>[[q[0],400,0,90],[q[1],0,300,90],[q[2],0,0,90],[q[3],200,0,-90],[q[4],0,0,90],[q[5],100,0,0]],m:ultimo(4),
+ tb:[['q1','d1','0','90','Subes d1 y tumbas la Z para el motor 2.'],['q2','0','d2','90','Avanzas d2 hasta el codo.'],['q3','0','0','90','No avanzas. α = 90 pone la Z a lo largo del brazo de 200, que es el eje de q4.'],['q4','d3','0','-90','Avanzas d3 hasta la muñeca. La Z pasa al eje de q5.'],['q5','0','0','90','La Z pasa al eje de la herramienta.'],['q6','d4','0','0','Avanzas d4 hasta el TCP.']],
+ no:'La muñeca es el origen de T{5}, donde se cruzan q4, q5 y q6.',
+ inv:['Retrocedes d4 por la flecha azul: ya tienes la <b>muñeca</b>.','La distancia del hombro a la muñeca solo depende del codo: de ahí sale <b>q3</b>.','<b>q2</b> sale de la altura de la muñeca y <b>q1</b> de su dirección vista desde arriba.',ZYZ]},
+{id:'aleatorio-3',s:'aleatorio3',n:'Aleatorio 3',tit:()=>'(Aleatorio3) Longitud eslabones: d1 300, d2 40, d3 200, d4 75',t:'RPRRRR',lim:[360,300,360,360,360,360],c:[0x6b1048,0xa04550,0,0x4a1c22,0,0x6f6a20],
+ f:q=>[[q[0]+90,300,0,-90],[0,q[1]+40,0,0],[q[2],0,0,90],[q[3],200,0,-90],[q[4],0,0,90],[q[5],75,0,0]],m:ultimo(4),
+ tb:[['q1+90','d1','0','-90','Subes d1. El +90 y el -90 dejan la Z hacia -X, que es hacia donde avanza la prismática.'],['0','q2+d2','0','0','La prismática avanza por esa Z. q3 gira en el mismo eje: α = 0.'],['q3','0','0','90','No avanzas. La Z se pone a lo largo del brazo de 200 (eje de q4).'],['q4','d3','0','-90','Avanzas d3 hasta la muñeca. La Z pasa al eje de q5.'],['q5','0','0','90','La Z pasa al eje de la herramienta.'],['q6','d4','0','0','Avanzas d4 hasta el TCP.']],
+ no:'La muñeca es el origen de T{5}.',
+ inv:['Retrocedes d4 por la flecha azul hasta la <b>muñeca</b>.','La altura de la muñeca solo depende de <b>q3</b>: altura = d1 + d3·cos(q3).','Visto desde arriba hay un triángulo rectángulo: un lado es d3·sen(q3) y el otro es lo que ha avanzado la prismática. De ahí salen <b>q2</b> y <b>q1</b>.',ZYZ]},
+{id:'aleatorio-4',s:'aleatorio4',n:'Aleatorio 4',tit:()=>'(Aleatorio4) Longitud eslabones: d1 400, d2 300, d3 20, d4 200, d5 100',t:'RPRR',lim:[360,300,360,360],c:[0xa9a37c,0x6a35a0,0x5d3ba0,0x7a7428],
+ f:q=>[[q[0]+90,400,300,90],[0,q[1]+20,0,0],[q[2]+90,0,200,90],[q[3],0,100,0]],m:atras(200,0),
+ tb:[['q1+90','l1','l2','90','Subes l1 y avanzas l2 hacia la Y del mundo: por eso el +90. α = 90 pone la Z en la dirección de la prismática.'],['0','q2+l3','0','0','La prismática avanza por esa Z. q3 gira en el mismo eje: α = 0.'],['q3+90','0','l4','90','El +90 hace que el brazo de 200 suba en Home. α = 90 lleva la Z al eje de q4.'],['q4','0','l5','0','Avanzas l5 hasta el TCP.']],
+ no:'La muñeca está 200 por detrás del TCP, siguiendo la flecha roja.',
+ inv:['Retrocedes l5 por la flecha roja y llegas al eje del motor 4.','El eje de la prismática es horizontal y perpendicular a la flecha azul. De ahí salen <b>dos valores posibles de q1</b>.','Para cada uno calculas dónde estaría el carro. Vale el que lo deja a la altura l1 y a la distancia l2.','Con ese q1, <b>q2</b> es lo que ha avanzado el carro, <b>q3</b> la inclinación del brazo de 200 y <b>q4</b> el ángulo del último brazo.','Ojo: si q3 vale justo 90 o -90, la flecha azul queda vertical y este método no puede saber q1. En posiciones al azar casi nunca pasa.']},
+{id:'cartesiano',s:'cartesiano',n:'Cartesiano',tit:()=>'(Cartesiano) Longitud eslabones: d1 30, d2 30, d3 30, d4 250',t:'PPPR',lim:[400,300,200,360],c:[0x6f5c1c,0x4f9aa0,0x332a78,0x9a5a30],bar:[[-400,400],[-300,300],[-200,200]],alto:400,
+ f:q=>[[90,q[0]+30,0,90],[90,q[1]+30,0,90],[0,q[2]+30,0,180],[q[3]-90,250,0,0]],m:ultimo(2),
+ tb:[['90','q1+l1','0','90','La primera prismática sube por Z. El 90 y α = 90 llevan la Z a la X del mundo.'],['90','q2+l2','0','90','La segunda avanza en X. Ahora la Z pasa a la Y del mundo.'],['0','q3+l3','0','180','La tercera avanza en Y. α = 180 da la vuelta a la Z, porque la herramienta mira hacia -Y.'],['q4-90','l4','0','0','La herramienta avanza l4 y gira sobre sí misma.']],
+ no:'La muñeca es el origen de T{3}, donde empieza la herramienta.',
+ inv:['Cada prismática mueve un eje, así que se despejan sueltas: <b>q1</b> con la Z, <b>q2</b> con la X y <b>q3</b> con la Y del TCP.','En la Y hay que contar que la herramienta va hacia atrás: por eso se suma l4.','<b>q4</b> es el ángulo de la flecha roja, que gira en el plano XZ.']},
+{id:'antropomorfico',s:'antropomorfico',n:'Antropomórfico',tit:()=>'(Antropomórfico) Longitud eslabones: d1 100, d2 300, d3 200, d4 50',t:'RRRRRR',lim:[360,360,360,360,360,360],c:[0x2c6676,0x2f8a88,0,0x8fb030,0,0xb39b40],
+ f:q=>[[q[0],100,0,90],[q[1]+90,0,300,0],[q[2],0,0,90],[q[3],200,0,-90],[q[4],0,0,90],[q[5],50,0,0]],m:ultimo(4),
+ tb:[['q1','l1','0','90','Subes l1 y tumbas la Z para el hombro.'],['q2+90','0','l2','0','El +90 pone el brazo vertical en Home. El codo es paralelo al hombro: α = 0.'],['q3','0','0','90','No avanzas. La Z se pone a lo largo del antebrazo (eje de q4).'],['q4','l3','0','-90','Avanzas l3 hasta la muñeca. La Z pasa al eje de q5.'],['q5','0','0','90','La Z pasa al eje de la herramienta.'],['q6','l4','0','0','Avanzas l4 hasta el TCP.']],
+ no:'La muñeca es el origen de T{5}, donde se cruzan q4, q5 y q6.',
+ inv:['Retrocedes l4 por la flecha azul hasta la <b>muñeca</b>.','<b>q1</b> es la dirección de la muñeca vista desde arriba.','Queda un brazo plano de dos tramos (300 y 200). El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.',ZYZ]},
+{id:'scara',s:'scara_v17',n:'SCARA',tit:()=>'(Scara) Longitud eslabones: d1 400, d2 300, d3 200, d4 300',t:'RRPR',lim:[360,360,150,360],c:[0xa85a38,0x7d8468,0x1c7d62,0x46154f],
+ f:q=>[[q[0],400,300,180],[q[1],0,200,0],[0,q[2],0,0],[q[3],300,0,0]],m:atras(300,2),
+ tb:[['q1','l1','l2','180','Subes l1 y avanzas l2. α = 180 pone la Z hacia abajo.'],['q2','0','l3','0','Avanzas l3. Todos los ejes siguen paralelos.'],['0','q3','0','0','La prismática baja por esa Z.'],['q4','l4','0','0','La herramienta baja l4 y gira sobre sí misma.']],
+ no:'La muñeca está l4 por encima del TCP, siguiendo la flecha azul al revés.',
+ inv:['<b>q3</b> sale de la altura del TCP.','Visto desde arriba es un brazo plano de dos tramos: el teorema del coseno da el codo, <b>q2</b>.','<b>q1</b> es la dirección del TCP menos lo que desvía el codo.','<b>q4</b> completa el giro de la flecha roja.']}];
+/* referencia: la que mueve el dibujo y corrige tu código */
+const ref=(R,q)=>{let A=null;const T=R.f(q).map(r=>A=A?mul(A,dh(...r)):dh(...r));if(R.fin)T[T.length-1]=mul(T.at(-1),R.fin);return T};
+const jaco=(R,q)=>{const T=ref(R,q),pe=col(T.at(-1),3),z=[[0,0,1],...T.map(t=>col(t,2))],p=[[0,0,0],...T.map(t=>col(t,3))];
+ return{T,pe,z,p,mu:R.m(T),cols:[...R.t].map((t,i)=>t=='P'?[...z[i],0,0,0]:[...cross(z[i],sub(pe,p[i])),...z[i]])}};
+const f=(x,d=1)=>{const r=Number(x.toFixed(d));return String(r===0?0:r)},vec=(a,d)=>'('+a.map(x=>f(x,d)).join(', ')+')';
+const html=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ---------- soluciones y plantillas ---------- */
+const FIC=[['d','cinematicaDirecta','Directa'],['i','cinematicaInversa','Inversa'],['j','jacobiana','Jacobiana']];
+const solEx=k=>({d:`function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+L1=${L[0]}; L2=${L[1]}; L3=${L[2]}; L4=${L[3]};
+q1=articulaciones(1); q2=articulaciones(2);
+q3=articulaciones(3); q4=articulaciones(4);
+
+% rotaZ(theta) * tras(0,0,d) * tras(a,0,0) * rotaX(alpha)
+A01 = rotaZ(q1+90)*tras(0,0,0)    *tras(L1,0,0)*rotaX(0);
+A12 = rotaZ(q2)   *tras(0,0,0)    *tras(L2,0,0)*rotaX(0);
+A23 = rotaZ(-90)  *tras(0,0,q3)   *tras(L3,0,0)*rotaX(0);
+A34 = rotaZ(q4)   *tras(0,0,0)    *tras(L4,0,0)*rotaX(0);
+
+T = cell(1,4);
+T{1} = A01;
+T{2} = T{1}*A12;
+T{3} = T{2}*A23;
+T{4} = T{3}*A34;
+
+posicionTCP = T{4}(1:3,4);
+orientacionEulerTCP = rot2euler(T{4}(1:3,1:3));
+puntoMunyeca = [T{3}(1:3,4); 1];
+end`,i:`function q_deseada = cinematicaInversa(locDeseada)
+L1=${L[0]}; L2=${L[1]}; L3=${L[2]}; L4=${L[3]};
+px = locDeseada(1,4);  py = locDeseada(2,4);  pz = locDeseada(3,4);
+
+q3 = pz;                                          % prismatica
+b  = atan2d(locDeseada(2,1), locDeseada(1,1));    % q1+q2+q4, flecha x
+
+wx = px - L4*cosd(b);                             % muneca
+wy = py - L4*sind(b);
+
+H  = sqrt(L2^2 + L3^2);                           % del codo a la muneca
+k  = (wx^2 + wy^2 - L1^2 - H^2) / (2*L1*H);
+k  = max(-1, min(1, k));
+q2 = atan2d(L3, L2) - acosd(k);
+
+vx = L3*cosd(q2) - L2*sind(q2);                   % la muneca con q1 = 0
+vy = L1 + L3*sind(q2) + L2*cosd(q2);
+q1 = atan2d(wy, wx) - atan2d(vy, vx);
+q1 = mod(q1 + 180, 360) - 180;                    % entre -180 y 180
+
+q4 = mod(b - q1 - q2 + 180, 360) - 180;
+
+q_deseada = [q1 q2 q3 q4 0 0];
+end`,j:`function J = jacobiana(articulaciones)
+T = cinematicaDirecta(articulaciones);
+z0 = [0;0;1];      p0 = [0;0;0];
+z1 = T{1}(1:3,3);  p1 = T{1}(1:3,4);
+z2 = T{2}(1:3,3);
+z3 = T{3}(1:3,3);  p3 = T{3}(1:3,4);
+pe = T{4}(1:3,4);
+
+J = zeros(6,4);
+J(:,1) = [cross(z0, pe-p0); z0];   % giro
+J(:,2) = [cross(z1, pe-p1); z1];   % giro
+J(:,3) = [z2; 0;0;0];              % prismatica
+J(:,4) = [cross(z3, pe-p3); z3];   % giro
+end`})[k];
+/* ---------- robots inventados: de un número sale siempre el mismo robot, con su solución ---------- */
+/* se junta uno de seis brazos (los tres primeros motores, que colocan la muñeca) con una de cuatro muñecas (de 0 a 3 giros). De cada parte se sabe despejar la inversa, así que la solución es exacta */
+const BICHOS=['Lince','Tejón','Pulpo','Erizo','Halcón','Mantis','Zorro','Nutria','Búho','Gecko','Delfín','Alce','Tucán','Panda','Morsa','Hormiga','Jirafa','Puma','Avestruz','Flamenco','Foca','Mapache','Colibrí','Iguana'];
+const TONOS=[0x2f8585,0xb8653f,0x3b2c80,0xa08a30,0x7a2f55,0x3f5f7a,0x4c4166,0x4f9aa0,0xa04550,0x5d7a2f,0x8a5aa8,0x2c6676];
+const RUMBO=v=>{const i=v.findIndex(x=>Math.abs(x)>.9);return i<0?'':(v[i]>0?'+':'-')+'XYZ'[i]};
+const sg=(e,o)=>o?`${e}${o>0?'+':'-'}${Math.abs(o)}`:e,menos=(e,o)=>o?`${e} ${o>0?'-':'+'} ${Math.abs(o)}`:e;
+function inventa(sem){let s=sem*2654435761>>>0;const az=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},de=a=>a[Math.floor(az()*a.length)];
+ for(let v=0;v<400;v++){const r=intento();if(r)return r}
+ function intento(){const Ls=[],lar=(a,b)=>{const v=a+50*Math.floor(az()*((b-a)/50+1)),n='d'+(Ls.length+1);Ls.push([n,v]);return[n,v]},F=[];
+  /* fila: tipo, ángulo fijo, d fija, a, alfa */
+  const fi=(t,o,d,a,al)=>F.push({t,o,d,a,al}),B=de(['RRR','RRP','RPP','PRR','PPP','SCA']),W=de([0,1,1,2,2,3,3]),plano=B=='PRR'||B=='SCA',tum=plano&&az()<.4;
+  const codo=B=='RRR'||B=='PRR',o2=de([0,0,90]),o3=de([0,90,-90]),c3=de([0,0,90]),al3=W?de([0,90,-90]):0;let ante=null,l1,l2,la,lb,lc,s2=1;
+  if(codo){if(B=='RRR'){la=lar(200,400);fi('R',de([0,0,90]),la,0,90)}else{la=tum?null:lar(200,400);fi('P',0,la,0,0)}
+   l1=lar(150,350);fi('R',tum?90:o2,0,l1,0);l2=lar(150,300);if(W){fi('R',o3+90,0,0,90);ante=l2}else fi('R',o3,0,l2,0)}
+  else if(B=='RRP'){la=lar(200,400);fi('R',de([0,0,90]),la,0,90);fi('R',de([90,90,180]),0,0,90);lc=lar(250,350)}
+  else if(B=='RPP'){la=lar(200,400);fi('R',de([0,0,90]),la,0,0);lb=null;fi('P',90,lb,0,90);lc=lar(250,350)}
+  else if(B=='PPP'){la=lar(200,350);fi('P',90,la,0,90);lb=lar(200,300);fi('P',90,lb,0,90);lc=lar(200,300)}
+  else{la=tum?null:lar(250,400);l1=lar(200,350);fi('R',tum?90:de([0,0,90]),la,l1,0);l2=lar(150,300);s2=de([1,-1]);fi('R',tum?de([0,-90]):de([0,0,90,-90]),0,l2,s2<0?180:0);lc=null}
+  const her=()=>lar(50,150);let hv,he;
+  if(!codo){if(!W){hv=her();he=1}fi('P',c3,lc,W?0:hv,al3)}
+  if(W==1){hv=her();he=1;fi('R',de([0,90,-90]),ante,hv,0)}
+  if(W==2){fi('R',de([0,0,90,-90]),ante,0,-90);hv=her();he=1;fi('R',de([0,90,-90]),0,hv,0)}
+  if(W==3){fi('R',0,ante,0,-90);fi('R',de([0,90,-90]),0,0,90);hv=her();he=3;fi('R',0,hv,0,0)}
+  const n=F.length,V=x=>x?x[1]:0,N=x=>x?x[0]:'0',filas=q=>F.map((r,i)=>[r.t=='R'?q[i]+r.o:r.o,V(r.d)+(r.t=='P'?q[i]:0),V(r.a),r.al]);
+  let A=null;const H=filas(F.map(()=>0)).map(r=>A=A?mul(A,dh(...r)):dh(...r)),pts=[[0,0,0],...H.map(T=>col(T,3))],alto=tum?1:2,tr=[];
+  /* que en Home quede un brazo razonable: que no se meta en el suelo, no se doble sobre sí mismo ni quede hecho una bola */
+  F.forEach((r,i)=>{const z=i?col(H[i-1],2):[0,0,1];if(V(r.d))tr.push(z.map(x=>x*V(r.d)));if(V(r.a))tr.push(col(H[i],0).map(x=>x*V(r.a)))});
+  const un=v=>{const m=Math.hypot(...v);return v.map(x=>x/m)},fin=pts.at(-1);
+  if(tr.some((t,i)=>i&&dot(un(t),un(tr[i-1]))<-.5)||pts.some(p=>p[alto]<-10||Math.abs(p[0])>1000||Math.abs(p[1])>1000)||Math.hypot(...fin)<250||fin[alto]<80&&!tum||new Set(tr.map(t=>RUMBO(un(t)))).size<2)return null;
+  for(let i=2;i<pts.length;i++)for(let j=0;j<i-1;j++)if(lej(pts[i],pts[j])<60&&lej(pts[i],pts[i-1])>1)return null;
+  const nom=de(BICHOS)+' '+sem,mun=W==0&&codo?null:hv,Lt=Ls.map(([a,b])=>`${a} = ${b};`).join(' '),T0=['T{0}'],eje=he==3?'azul':'roja';
+  const th=(r,i)=>r.t=='R'?sg('q'+(i+1),r.o):String(r.o),dd=(r,i)=>r.t=='P'?'q'+(i+1)+(r.d?'+'+r.d[0]:''):N(r.d);
+  const an=(l)=>Math.max(...l.map(x=>x.length)),wt=an(F.map(th)),wd=an(F.map(dd)),wa=an(F.map(r=>N(r.a)));
+  const cab=`${Lt}\n`,qs=F.map((_,i)=>`q${i+1} = articulaciones(${i+1});`).reduce((a,x,i)=>a+x+(i%3==2&&i<n-1?'\n':' '),'').trimEnd();
+  const d=`function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+${cab}${qs}
+
+% DH (theta, d, a, alpha)
+${F.map((r,i)=>`A${i}${i+1} = rotaZ(${th(r,i)})${' '.repeat(wt-th(r,i).length)} * tras(0,0,${dd(r,i)})${' '.repeat(wd-dd(r,i).length)} * tras(${N(r.a)},0,0)${' '.repeat(wa-N(r.a).length)} * rotaX(${r.al});`).join('\n')}
+
+T = cell(1,${n});
+${F.map((_,i)=>`T{${i+1}} = ${i?`T{${i}} * `:''}A${i}${i+1};`).join('\n')}
+
+posicionTCP = T{${n}}(1:3,4);
+orientacionEulerTCP = rot2euler(T{${n}}(1:3,1:3));
+puntoMunyeca = [${mun?`posicionTCP - ${mun[0]}*T{${n}}(1:3,${he})`:'posicionTCP'}; 1];
+end`;
+  /* jacobiana, columna a columna */
+  const zs=F.map((r,i)=>i?`z${i} = T{${i}}(1:3,3);`+(r.t=='R'?`  p${i} = T{${i}}(1:3,4);`:''):'z0 = [0;0;1];      p0 = [0;0;0];');
+  const j=`function J = jacobiana(articulaciones)
+T = cinematicaDirecta(articulaciones);
+${zs.join('\n')}
+pe = T{${n}}(1:3,4);
+
+J = zeros(6,${n});
+${F.map((r,i)=>r.t=='P'?`J(:,${i+1}) = [z${i}; 0;0;0];`.padEnd(36)+'% prismatica':`J(:,${i+1}) = [cross(z${i}, pe-p${i}); z${i}];`.padEnd(36)+'% giro').join('\n')}
+end`;
+  /* inversa: primero la muñeca y luego lo que falta por girar */
+  const o=i=>F[i].o,dos=['RRR','RRP'].includes(B),cods=codo||B=='SCA',busca=n<6&&(dos||cods),sa=busca&&dos?' + g':'',sr=busca&&dos?'cosd(g)*':'',se=busca&&cods?'s*':'';
+  const ele=(r,h)=>[`c = (${r}^2 + ${h}^2 - ${l1[0]}^2 - ${l2[0]}^2) / (2*${l1[0]}*${l2[0]});`,`e = ${se}acosd(max(-1, min(1, c)));          % angulo del codo`,`b = atan2d(${h}, ${r}) - atan2d(${l2[0]}*sind(e), ${l1[0]} + ${l2[0]}*cosd(e));`];
+  const q3=codo?menos('e',W?o(2)-90:o(2)):'',brazo={
+   RRR:()=>[`q1 = ${menos('atan2d(pw(2), pw(1))'+sa,o(0))};`,`r  = ${sr}sqrt(pw(1)^2 + pw(2)^2);`,`h  = pw(3) - ${la[0]};`,...ele('r','h'),`q2 = ${menos('b',o(1))};`,`q3 = ${q3};`],
+   PRR:()=>[`q1 = pw(3)${la?' - '+la[0]:''};`,...ele('pw(1)','pw(2)'),`q2 = ${menos('b',o(1))};`,`q3 = ${q3};`],
+   RRP:()=>[`q1 = ${menos('atan2d(pw(2), pw(1))'+sa,o(0))};`,`r  = ${sr}sqrt(pw(1)^2 + pw(2)^2);`,`h  = pw(3) - ${la[0]};`,`q2 = ${menos('atan2d(h, r)',o(1)-90)};`,`q3 = sqrt(r^2 + h^2) - ${lc[0]};`],
+   RPP:()=>[`q1 = ${menos('atan2d(pw(2), pw(1))',o(0))};`,`q2 = pw(3) - ${la[0]};`,`q3 = sqrt(pw(1)^2 + pw(2)^2) - ${lc[0]};`],
+   PPP:()=>[`q1 = pw(3) - ${la[0]};`,`q2 = pw(1) - ${lb[0]};`,`q3 = pw(2) - ${lc[0]};`],
+   SCA:()=>[...ele('pw(1)','pw(2)'),`q1 = ${menos('b',o(0))};`,`q2 = ${menos('e',o(1))};`,`q3 = ${s2<0?(la?la[0]+' - ':'-')+'pw(3)':'pw(3)'+(la?' - '+la[0]:'')};`]}[B]();
+  const resto=W?['T  = cinematicaDirecta([q1 q2 q3 0 0 0]);',`rr = T{3}(1:3,1:3)' * R;`,...(W==1?[`q4 = ${menos('atan2d(rr(2,1), rr(1,1))',o(3))};`]:W==2?[`q4 = ${menos('atan2d(-rr(1,3), rr(2,3))',o(3))};`,`q5 = ${menos('atan2d(-rr(3,1), -rr(3,2))',o(4))};`]:
+   ['if sqrt(rr(1,3)^2 + rr(2,3)^2) < 1e-9     % q4 y q6 giran sobre el mismo eje',`    q4 = 0;  q5 = ${menos('atan2d(0, rr(3,3))',o(4))};  q6 = atan2d(rr(2,1), rr(1,1));`,'else',`    q5 = ${menos('atan2d(sqrt(rr(1,3)^2 + rr(2,3)^2), rr(3,3))',o(4))};`,'    q4 = atan2d(rr(2,3), rr(1,3));','    q6 = atan2d(rr(3,2), -rr(3,1));','end'])]:[];
+  const giros=F.map((r,i)=>r.t=='R'?i+1:0).filter(Boolean),qv='['+SEIS6.map(i=>i<n?'q'+(i+1):'0').join(' ')+']',cuerpo=[...brazo,...resto],sangra=(l,k)=>l.map(x=>' '.repeat(k)+x).join('\n');
+  const ini=`function q_deseada = cinematicaInversa(locDeseada)\n${cab}R = locDeseada(1:3,1:3);\np = locDeseada(1:3,4);\n\n${mun?`pw = p - ${mun[0]}*R(:,${he});`.padEnd(36)+`% muneca: retrocedo ${mun[0]} por la flecha ${eje}`:'pw = p;                             % no hay herramienta'}\n\n`,nor=giros.map(i=>`q${i} = mod(q${i} + 180, 360) - 180;`).join('\n');
+  const abre=[dos&&'for g = [0 180]',cods&&'for s = [1 -1]'].filter(Boolean),k=4*abre.length;
+  const inv=busca?`${ini}% hay varias posturas que ponen la muneca ahi: me quedo con la que da la orientacion pedida\nmejor = Inf;\n${abre.map((x,i)=>' '.repeat(4*i)+x).join('\n')}\n${sangra(cuerpo,k)}\n\n${sangra([`T = cinematicaDirecta(${qv});`,`fallo = sum(abs(T{${n}}(1:3,4) - p)) + 100*sum(abs(T{${n}}(1:3,1) - R(:,1))) + 100*sum(abs(T{${n}}(1:3,3) - R(:,3)));`,'if fallo < mejor',`    mejor = fallo;  q_deseada = ${qv};`,'end'],k)}\n${abre.map((_,i)=>' '.repeat(k-4-4*i)+'end').join('\n')}\nend`
+   :`${ini}${sangra(cuerpo,0)}\n\n${nor?nor+'\n\n':''}q_deseada = ${qv};\nend`;
+  /* explicaciones: salen de las direcciones de los ejes en Home */
+  const por=(r,i)=>{const X=RUMBO(col(H[i],0)),Z=RUMBO(col(H[i],2)),Z0=i?RUMBO(col(H[i-1],2)):'+Z',l=[r.t=='P'?`q${i+1} es prismática y va en d.`:`q${i+1} gira y va en θ.`];
+   if(r.o)l.push(`El ${r.t=='R'&&r.o>0?'+':''}${r.o} deja la X hacia ${X}.`);if(r.d)l.push(`Avanzas ${r.d[0]} por la Z, hacia ${Z0}.`);if(r.a)l.push(`Avanzas ${r.a[0]} por la X, hacia ${X}.`);
+   if(i<n-1)l.push(r.al?`α = ${r.al} lleva la Z hacia ${Z}, que es el eje de q${i+2}.`:`El eje de q${i+2} es paralelo: α = 0.`);return l.join(' ')};
+  const tI=[mun?`Retrocedes ${mun[0]} por la flecha ${eje} y llegas a la <b>muñeca</b>.`:'No hay herramienta: la muñeca es el propio TCP.',...{
+   RRR:['<b>q1</b> es la dirección de la muñeca vista desde arriba.','Queda un brazo plano de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.'],
+   PRR:['<b>q1</b> es la coordenada Z de la muñeca: solo la cambia la prismática.','En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.'],
+   RRP:['<b>q1</b> es la dirección de la muñeca vista desde arriba.','Mirando el brazo de lado, <b>q2</b> es su inclinación y <b>q3</b> su longitud menos la parte fija.'],
+   RPP:['<b>q1</b> es la dirección de la muñeca vista desde arriba.','<b>q2</b> es su altura y <b>q3</b> su distancia al eje, quitando las partes fijas.'],
+   PPP:['Cada prismática mueve una coordenada de la muñeca: se despejan sueltas.'],
+   SCA:['<b>q3</b> sale de la Z de la muñeca: solo la cambia la prismática.','En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q2</b>, y con él sale <b>q1</b>.']}[B],
+   ...(W?[W==3?ZYZ:`<code>R03'*R</code> es lo que falta por girar. De ahí ${W==1?'sale <b>q4</b>':'salen <b>q4</b> y <b>q5</b>'}.`]:[]),...(busca?['Hay varias posturas que llegan a la muñeca, pero solo una da también la orientación: se prueban y se elige esa.']:[])];
+  const ton=TONOS.map(c=>[az(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),bar=F.map((r,i)=>r.t!='P'?0:i==0&&!tum?[0,V(r.d)+200,1]:i==0||B=='SCA'?[-150,150]:[-(V(r.d)||50)-150,0]);
+  return{id:'inv-'+sem,sem,n:nom,tit:()=>`(${nom}) Longitud eslabones: ${Ls.map(x=>x.join(' ')).join(', ')}`,t:F.map(r=>r.t).join(''),lim:F.map(r=>r.t=='R'?360:150),y:tum?1:0,c:ton.slice(0,6),bar,f:filas,
+   m:T=>mun?mas(col(T.at(-1),3),col(T.at(-1),he-1),-mun[1]):col(T.at(-1),3),tb:F.map((r,i)=>[th(r,i),dd(r,i),N(r.a),String(r.al),por(r,i)]),
+   no:mun?`La muñeca está ${mun[0]} por detrás del TCP, siguiendo la flecha ${eje} al revés.`:'No hay herramienta: la muñeca es el propio TCP.',inv:tI,co:{d,i:inv,j}}}}
+const SEIS6=[0,1,2,3,4,5];
+
+const sol=(R,k)=>R.co?R.co[k]:R.s?$('sol-'+R.s+'-'+k).textContent.trim():solEx(k);
+/* todos los robots se enseñan con 6 articulaciones: descubrir cuántas tiene de verdad es parte del ejercicio */
+const SEIS=[0,1,2,3,4,5],LIM=i=>R.lim[i]??360;
+const plan=(R,k,n=6)=>{const qs=SEIS.slice(0,n).map(i=>`q${i+1} = articulaciones(${i+1});`).join('\n');return k=='d'?`function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+${qs}
+
+T = cell(1,6);
+T{1} = eye(4);
+
+posicionTCP = [0; 0; 0];
+orientacionEulerTCP = [0 0 0];
+puntoMunyeca = [0; 0; 0; 1];
+end`:k=='i'?`function q_deseada = cinematicaInversa(locDeseada)
+% locDeseada es la matriz 4x4 del TCP
+
+q_deseada = [0 0 0 0 0 0];
+end`:`function J = jacobiana(articulaciones)
+T = cinematicaDirecta(articulaciones);
+
+J = zeros(6,${n});${n==6?'   % deja una columna por cada articulacion que tenga el robot':''}
+end`};
+/* ---------- estado ---------- */
+const CL='simulador-robots-1';
+let R=ROB[0],q=[0,0,0,0,0,0],sel=-1,des=[0,0,0,0,0,0],hay=false,fic='d',modo='pra',ult=null,malLinea=0;
+const COD={};/* 'robot/fichero' -> texto escrito por ti */
+/* de cada texto: FE, cuándo lo cambiaste; SB, la última fecha igualada con tu cuenta; COP, la otra versión cuando hubo dos */
+const FE={},SB={},COP={},MED='examen/L',L0=L.join(' ');let sinSitio=false;
+/* CAR: los archivos cargados, el último primero. Cada uno es {n: su nombre, cs: {'robot/fichero': [lo que había antes, lo que traía]}} */
+let CAR=[];
+const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO});
+const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
+const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
+const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
+/* ficheros con los que se ejecuta: los tuyos y, si falta la directa, la correcta para que la jacobiana se pueda practicar suelta */
+const mios=()=>({cinematicaDirecta:escrito('d')||sol(R,'d'),cinematicaInversa:escrito('i')||'',jacobiana:escrito('j')||''});
+let motor=null,motK='';const mot=()=>{const m=mios(),k=JSON.stringify(m);if(k!=motK){motK=k;motor=ML.crea(m)}return motor};
+let motS=null,motSK='';const motSol=()=>{const k=R.id+L;if(k!=motSK){motSK=k;motS=ML.crea(Object.fromEntries(FIC.map(([a,n])=>[n,sol(R,a)])))}return motS};
+const fila=a=>ML.mat(1,6,[0,1,2,3,4,5].map(i=>a[i]||0)),m44=T=>ML.mat(4,4,[0,1,2,3].flatMap(j=>[0,1,2,3].map(i=>T[i][j]))),a44=m=>[0,1,2,3].map(i=>[0,1,2,3].map(j=>m.d[j*4+i]));
+/* ---------- formato, como lo pide robEval ---------- */
+const forma=(v,n,ops,dice)=>{if(v&&v.t=='m'&&ops.includes(ML.dim(v)))return'';return`<b>${n}</b> tiene que ser ${dice}, y la tuya es ${v&&v.t=='m'?'de '+ML.dim(v):'una celda'}.`};
+const prD=(M,Q)=>{const[T,p,e,m]=M('cinematicaDirecta',[fila(Q)],4);return{T,p,e,m,av:[forma(p,'posicionTCP',['3x1'],'una columna de 3x1'),forma(e,'orientacionEulerTCP',['1x3','3x1'],'un vector de 3 ángulos'),forma(m,'puntoMunyeca',['4x1','3x1'],'una columna, [x; y; z; 1]')]}};
+const prI=(M,T)=>{const v=M('cinematicaInversa',[m44(T)],1)[0];return{v,av:v.t=='m'&&v.d.length==6?'':`<b>q_deseada</b> tiene que tener 6 números (rellena con ceros), y tiene ${v.d.length}.`}};
+const prJ=(M,Q,n)=>{const v=M('jacobiana',[fila(Q)],1)[0];return{v,av:forma(v,'J',['6x'+n],'de 6 filas y con una columna por cada articulación que tenga el robot')+(v.t=='m'&&v.r==6&&v.c!=n?' Mueve los deslizadores para ver cuáles hacen algo.':'')}};
+const lej=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])),cerca=(a,b,t)=>lej(a,b)<t;
+/* con Y = ±90 los Euler son ambiguos: vale la misma terna que da rot2euler o la misma orientación */
+const eulOk=(e,T)=>angR(loc([0,0,0,...e]),T)<.05||euler(T).every((v,i)=>Math.abs(vuelta(v-e[i]))<.05);
+const jOk=(d,J)=>J.cols.every((c,i)=>c.every((x,r)=>Math.abs(x-d[i*6+r])<(r<3&&R.t[i]!='P'?.1:.001)));
+const alAzar=()=>SEIS.map(i=>{const n=Math.min(LIM(i),180);return -n+Math.random()*2*n}),azar=()=>alAzar().map(v=>+v.toFixed(1));
+function evaluar(M,cuales){const N=50,r={N,d:[0,0,0],i:[0,0],j:0,e:{},av:{}},Qs=[...Array(N)].map(alAzar);
+ for(const k of cuales)try{for(const Q of Qs){const J=jaco(R,Q),T=J.T.at(-1);
+  if(k=='d'){const x=prD(M,Q);r.av.d=x.av.filter(Boolean);if(!x.av[0]&&cerca(x.p.d,J.pe,.05))r.d[0]++;if(!x.av[1]&&eulOk(x.e.d,T))r.d[1]++;if(!x.av[2]&&cerca(x.m.d.slice(0,3),J.mu,.05))r.d[2]++}
+  if(k=='i'){const x=prI(M,T);r.av.i=[x.av].filter(Boolean);if(!x.av){const B=ref(R,x.v.d).at(-1);if(cerca(col(B,3),J.pe,.05))r.i[0]++;if(angR(B,T)<.05)r.i[1]++}}
+  if(k=='j'){const x=prJ(M,Q,R.t.length);r.av.j=[x.av].filter(Boolean);if(!x.av&&jOk(x.v.d,J))r.j++}}}catch(e){if(!(e instanceof ML.E))throw e;r.e[k]=e}
+ return r}
+/* la nota no mira los T intermedios: aquí se comparan sus ejes con los de cada motor */
+function ejesTuyos(M){const n=R.t.length,Qs=[1,2,3,4,5,6].map(alAzar),res=[];let Ts;
+ try{Ts=Qs.map(Q=>M('cinematicaDirecta',[fila(Q)],1)[0])}catch{return''}
+ if(Ts.some(T=>T.t!='c'))return'<p><b>T</b> no es una celda, así que no puedo revisar tus ejes.</p>';
+ for(let i=1;i<n;i++){let des=0,fuera=0,dir=0,inv=true,falta=false;
+  Qs.forEach((Q,k)=>{const m=Ts[k].d[i-1];if(!m||m.t!='m'||m.r!=4||m.c!=4){falta=true;return}const A=a44(m),J=jaco(R,Q),z=J.z[i],u=col(A,2),d=sub(col(A,3),J.p[i]);
+   dir=Math.max(dir,Math.hypot(...cross(z,u)));if(dot(z,u)>0)inv=false;des=Math.max(des,Math.hypot(...d));fuera=Math.max(fuera,Math.hypot(...cross(d,z)))});
+  const t=`<b>T{${i}}</b>`,qn='q'+(i+1);
+  if(falta)res.push([1,`${t} no tiene una matriz 4x4. Si la usas en la jacobiana, fallará.`,1]);
+  else if(dir>1e-3)res.push([1,`${t}: su Z no sigue el eje de ${qn}. En la jacobiana no puedes usar su columna 3 para ${qn}.`]);
+  else if(inv)res.push([1,`${t}: su Z va por el eje de ${qn}, pero al revés. En la jacobiana, la columna de ${qn} saldría con el signo cambiado.`]);
+  else if(R.t[i]!='P'&&fuera>.05)res.push([1,`${t} está fuera del eje de ${qn}, a ${f(fuera)} mm. En la jacobiana, ese punto da mal la columna de ${qn}.`]);
+  else if(des>.05)res.push([0,`${t} está desplazado respecto al mío, ${R.t[i]=='P'?`pero ${qn} es prismática y solo importa la dirección`:`pero sigue sobre el eje de ${qn}`}. Es válido.`])}
+ if(!res.length)return'<p><b class="ok">Tus ejes están bien: los orígenes y las Z coinciden con los de la solución.</b></p>';const mal=res.some(x=>x[0]);
+ /* practicando solo se avisa, sin decir cuál es ni por qué; el CSS enseña una cosa o la otra según la pestaña */
+ return`<p class="s-pra">${res.some(x=>x[2])?'<b class="bad">La directa está bien, pero a T le falta alguna matriz.</b> La nota no cuenta esto, pero en la jacobiana la necesitas.':mal?'<b class="bad">La directa está bien, pero algún eje no está bien puesto.</b> Búscalo en el dibujo de tu brazo. La nota no cuenta esto, pero en la jacobiana te daría problemas.':'<b class="ok">Tus ejes valen, aunque no son los mismos que los de la solución.</b>'}</p><div class="s-sol"><p><b class="${mal?'bad':'ok'}">${mal?'La directa está bien, pero revisa los ejes:':'Tus ejes no son iguales que los míos, pero valen:'}</b></p><ul>${res.map(x=>`<li>${x[1]}</li>`).join('')}</ul><p>Los tienes numerados en el dibujo de tu brazo. La nota no cuenta esto.</p></div>`}
+/* ---------- tu brazo: el que sale de los T{i} de tu directa ---------- */
+const invR=A=>{const p=col(A,3);return[...[0,1,2].map(i=>[A[0][i],A[1][i],A[2][i],-dot(col(A,i),p)]),[0,0,0,1]]};
+const angV=(a,b)=>Math.atan2(Math.hypot(...cross(a,b)),dot(a,b))/rad,sep=(A,B)=>[lej(col(A,3),col(B,3)),angR(A,B)],igual=(A,B,t=.05)=>sep(A,B).every(v=>v<t);
+const finita=A=>A.flat().every(Number.isFinite);
+const rigida=A=>finita(A)&&[0,1,2].every(i=>[0,1,2].every(j=>Math.abs(dot(col(A,i),col(A,j))-(i==j))<1e-4))&&dot(cross(col(A,0),col(A,1)),col(A,2))>0&&A[3].every((v,j)=>Math.abs(v-(j==3))<1e-6);
+/* tu directa en una posición: los T{i} seguidos que sirven, por qué se para ahí (pega), el TCP y la muñeca que devuelve.
+   sale: ya hay un posicionTCP escrito, porque la plantilla trae [0; 0; 0]. av: no tiene la forma que pide robEval */
+function tuya(M,Q){let s;/* si aún faltan salidas por escribir, se piden menos */
+ for(const n of[4,3,1])try{s=M('cinematicaDirecta',[fila(Q)],n);break}catch(e){if(!(e instanceof ML.E)||n==1)throw e}
+ const[t,p,e,u]=s,T=[];let pega='',tcp=null;
+ if(t.t!='c')pega='celda';else for(const m of t.d.slice(0,6)){if(m.t=='m'&&!m.d.length)break;if(m.t!='m'||m.r!=4||m.c!=4){pega='forma';break}
+  const A=a44(m);if(!rigida(A)){pega=finita(A)?'rara':'nan';break}T.push(A)}
+ const sale=!!p&&p.t=='m'&&p.d.some(c=>c),av=sale&&e?forma(p,'posicionTCP',['3x1'],'una columna de 3x1')||forma(e,'orientacionEulerTCP',['1x3','3x1'],'un vector de 3 ángulos'):'';
+ if(sale&&e&&!av){const v=[...p.d,...e.d];if(v.every(Number.isFinite))/* con Y = ±90, la terna que da rot2euler no dice la orientación entera: se toma la de la matriz que da esa terna */
+  tcp=[T.at(-1),jaco(R,Q).T.at(-1)].find(A=>A&&lej(col(A,3),p.d)<.05&&euler(A).every((x,i)=>Math.abs(vuelta(x-e.d[i]))<.05))||loc(v)}
+ const hay=!!u&&u.t=='m'&&u.d.slice(0,3).some(c=>c),avm=hay?forma(u,'puntoMunyeca',['4x1','3x1'],'una columna, [x; y; z; 1]'):'';
+ return{T,m:T.length,pega,tcp,sale,av,avm,mu:hay&&!avm&&u.d.every(Number.isFinite)?u.d.slice(0,3):null}}
+/* Busca el primer sistema que falla. Se prueba en una posición cualquiera y luego moviendo las articulaciones de una en una:
+   T{i} tiene que ir pegado al eslabón i, y su Z tiene que caer en el eje de la articulación siguiente. Así valen también otras tablas DH distintas de la mía */
+const PRU=[23.7,-41.3,57.9,-33.1,68.2,19.4];
+function examina(M){const n=R.t.length,Qs=[PRU,...SEIS.map(j=>PRU.map((v,i)=>i==j?v+37:v))],U=Qs.map(Q=>tuya(M,Q)),J=Qs.map(Q=>jaco(R,Q));
+ const m=Math.min(...U.map(u=>u.T.length)),pega=U.find(u=>u.T.length==m).pega,Mi=(k,i)=>U[k].T[i],Re=(k,i)=>J[k].T[i];
+ const paso=(k,i)=>i?mul(invR(Mi(k,i-1)),Mi(k,i)):Mi(k,i),pegado=(k,i)=>mul(invR(Re(k,i)),Mi(k,i)),usa=(i,j)=>!igual(Mi(0,i),Mi(j+1,i));
+ const tipos=[...Array(m)].map((_,i)=>{let t='F';for(const j of SEIS){const[d,g]=sep(paso(0,i),paso(j+1,i));if(g>.05)return'R';if(d>.05)t='P'}return t});
+ let nu=m;while(nu>1&&U.every((u,k)=>igual(Mi(k,nu-1),Mi(k,nu-2))))nu--;/* los T repetidos del final no cuentan */
+ let r=null,ip=0,ir=0;/* desde qué sistema no coincide con el mío, en posición o en giro: el fallo puede venir de ahí */
+ for(let i=0;i<Math.min(m,n)&&!r;i++){const[dp,dg]=sep(Mi(0,i),Re(0,i));ip=dp<.05&&dg<.05?0:ip||i+1;ir=dg<.05?0:ir||i+1;
+  if(SEIS.some(j=>!igual(pegado(0,i),pegado(j+1,i)))){const h={tipo:'mueve',i:i+1,de:i+1,q:i+1},an=SEIS.find(j=>j<i&&usa(i-1,j)&&!usa(i,j)),ot=SEIS.find(j=>j>i&&usa(i,j));
+   if(an!==undefined)h.como='suelto';else if(!usa(i,i))h.como='falta';else if(ot!==undefined){h.como='otra';h.q=ot+1}
+   else{const mv=(A,B)=>mul(B,invR(A)),mio=mv(Mi(0,i),Mi(i+1,i)),su=mv(Re(0,i),Re(i+1,i)),gira=X=>angR(X,rotaX(0))>.05;h.como=igual(mio,invR(su))?'reves':gira(mio)!=gira(su)?(gira(mio)?'gira':'desliza'):'mal'}
+   r=h;break}
+  if(i==n-1)break;
+  const z=J[0].z[i+1],a=angV(z,col(Mi(0,i),2)),fu=R.t[i+1]=='P'?0:Math.hypot(...cross(sub(col(Mi(0,i),3),J[0].p[i+1]),z));
+  if(a>.05||fu>.05)r={tipo:'eje',i:i+1,q:i+2,a,fu,de:(a>.05?ir:ip)||i+1}}
+ if(U.every((u,k)=>u.tcp&&igual(u.tcp,Re(k,n-1))))return{tipos,nu,ok:true,pero:r||(m<n-1?{tipo:'vacia',i:m+1}:null),avm:U[0].avm,mu:U.every(u=>u.mu)?Math.max(...U.map((u,k)=>lej(u.mu,J[k].mu))):-1};
+ if(r)return{tipos,nu,...r};
+ if(m<n)return{tipos,nu,tipo:pega||'sigue',i:m+1};
+ if(igual(Mi(0,n-1),Re(0,n-1))){if(U.some((u,k)=>u.T.slice(n).some(A=>!igual(A,Mi(k,n-1)))))return{tipos,nu,tipo:'sobra',i:n+1};
+  const e=U[0].tcp&&sep(U[0].tcp,Re(0,n-1));return{tipos,nu,tipo:'salida',av:U[0].av,mm:e?e[0]:0,gr:e?e[1]:0,hay:!!e}}
+ const[mm,gr]=sep(U[0].tcp||Mi(0,n-1),Re(0,n-1));return{tipos,nu,tipo:'tcp',i:n,mm,gr,de:(gr>.05?ir:ip)||n}}
+/* tu brazo en la posición Q. Mientras escribes, el código pasa ratos sin funcionar: se sigue viendo el último que funcionó */
+let bu=null,roto=null;
+function brazo(Q){const t=escrito('d');if(!t){bu=roto=null;return{no:'Escribe tu directa y aquí irá saliendo tu brazo, fila a fila.'}}
+ const k=R.id+'|'+L+'|'+t;if(bu&&bu.id!=R.id)bu=null;let er=null;
+ if(!bu||bu.k!=k){if(roto&&roto.k==k)er=roto.e;else try{const M=mot();bu={id:R.id,k,M,ex:examina(M)};roto=null}catch(e){if(!(e instanceof ML.E))throw e;roto={k,e};er=e}}
+ if(bu)try{const x=tuya(bu.M,Q);x.T.length=Math.min(x.T.length,bu.ex.nu);return{...x,ex:bu.ex,er}}catch(e){if(!(e instanceof ML.E))throw e;er=e}
+ return{er,no:`Tu directa todavía no se puede ejecutar: hay un error en la línea ${er.linea}.`}}
+const erNuevo=b=>b.er?`<span class="err">Ahora hay un error en la línea ${b.er.linea}, así que ves el último brazo que funcionó.</span> `:'';
+const LEY='En color, tu brazo. La silueta gris es el robot. ';
+/* Lo que se dice en «Practicar»: qué es cada cosa del dibujo y, si algo no se puede dibujar, por qué. Nada de si va bien o mal ni de qué arreglar: el usuario no quiere pistas ahí */
+function sinPistas(b){if(b.no)return b.no;const t=`<b>T{${b.m+1}}</b>`,no={celda:'No se puede dibujar, porque <b>T</b> no es una celda.',forma:`${t} no se dibuja, porque no es una matriz de 4x4.`,rara:`${t} no se dibuja, porque no es una matriz de giros y traslaciones.`,nan:`${t} no se dibuja, porque tiene números imposibles (NaN o infinito).`}[b.pega];
+ return erNuevo(b)+(b.m?(sil?LEY:'Este es tu brazo, el que sale de tu directa. ')+(sue&&R.ex?'Piezas sueltas: el codo va pegado a T{1}, y la prismática y la punta a T{3}. ':''):no?'':'Rellena <b>T{1}</b> y aquí irá saliendo tu brazo, fila a fila.')+(no||'')}
+/* Lo que se dice en «Soluciones y explicaciones»: el primer sistema que falla y dónde mirar */
+const fi=i=>`la fila ${i-1}-${i}`,mira=(x,c='')=>`Mira ${c}${x.de<x.i?`${c&&' '}desde ${fi(x.de)} hasta la ${x.i-1}-${x.i}`:`${c&&' en '}${fi(x.i)}`}`;
+function motivo(x){const q='q'+x.q;
+ if(x.tipo=='eje'){const z=x.a>179.9?'va al revés':`está girada ${f(x.a)}°`;return x.fu>.05?`está a ${f(x.fu)} mm del eje de ${q}`+(x.a>.05?` y su Z ${z}`:''):`su Z ${z} respecto al eje de ${q}`}
+ return{suelto:`no va detrás del sistema ${x.i-1}`,falta:`no cambia con ${q}`,otra:`cambia con ${q}, y no debería`,reves:`con ${q} se mueve al revés que el robot`,gira:`con ${q} el robot se desliza, y tu sistema gira`,desliza:`con ${q} el robot gira, y tu sistema se desliza`,mal:`con ${q} no se mueve como el robot`}[x.como]}
+function consejo(x){const q='q'+x.q;
+ if(x.tipo=='eje')return mira(x,x.a>.05?x.fu>.05?'':'θ y α':'θ, d y a')+'.';
+ return{suelto:`¿Has puesto T{${x.i}} = T{${x.i-1}}*…?`,falta:`Falta ${q} en ${fi(x.i)}.`,reves:`Mira el signo de ${q} en ${fi(x.i)}.`,gira:`Mira si ${q} va en θ o en d en ${fi(x.i)}.`,desliza:`Mira si ${q} va en θ o en d en ${fi(x.i)}.`}[x.como]||mira(x)+'.'}
+const morada=()=>ejT?' (la línea morada)':'';
+function cuenta(b,J){if(b.no)return b.no;const x=b.ex,t=i=>`<b>T{${i}}</b>`,falla=s=>`<b class="bad">Falla ${s}:</b> `;let h;
+ if(x.ok)h=x.pero?.tipo=='vacia'?`<b class="ok">El TCP llega bien</b>, pero ${t(x.pero.i)} no tiene una matriz de 4x4, y hace falta para la jacobiana.`:x.pero?`<b class="ok">El TCP llega bien</b>, pero ojo con el sistema ${x.pero.i}: ${motivo(x.pero)}${x.pero.tipo=='eje'?morada():''}. En la jacobiana te daría problemas.`:'<b class="ok">Tu brazo coincide con el robot'+(x.avm?'</b>, pero '+x.avm:x.mu<0?'.</b> Falta la muñeca, <b>puntoMunyeca</b>.':x.mu>.05?`</b>, pero tu muñeca está a ${f(lej(b.mu||J.mu,J.mu))} mm de la buena.`:'.</b>');
+ else h={celda:()=>'<b>T</b> tiene que ser una celda: T = cell(1,6); T{1} = …',forma:()=>`${t(x.i)} tiene que ser una matriz de 4x4.`,rara:()=>`${t(x.i)} no es una matriz de giros y traslaciones. Mira si falta algún «*».`,nan:()=>`${t(x.i)} tiene números imposibles (NaN o infinito).`,
+  sigue:()=>x.i==1?`Rellena ${t(1)} y aquí irá saliendo tu brazo, fila a fila.`:x.i==2?`El sistema 1 va bien. Sigue con ${t(2)}.`:`Hasta el sistema ${x.i-1} va bien. Sigue con ${t(x.i)}.`,
+  eje:()=>falla('el sistema '+x.i)+motivo(x)+morada()+'. '+consejo(x),mueve:()=>falla('el sistema '+x.i)+motivo(x)+'. '+consejo(x),
+  tcp:()=>falla('el TCP')+`los ejes van bien, pero queda ${[x.mm>.05&&`a ${f(x.mm)} mm`,x.gr>.05&&`girado ${f(x.gr)}°`].filter(Boolean).join(' y ')}. ${mira(x,x.gr>.05?x.mm>.05?'':'θ y α':'d y a')}${x.gr>.05?', o el giro fijo del final si lo lleva':''}.`,
+  sobra:()=>`Tu brazo llega bien al TCP, pero después sigue: ${t(x.i)} sobra.`,
+  salida:()=>'Tu brazo llega bien'+(x.av?', pero '+x.av:!x.hay?'. Falta sacar <b>posicionTCP</b> y <b>orientacionEulerTCP</b> de la última T.':x.mm>.05?`, pero <b>posicionTCP</b> está a ${f(x.mm)} mm de su punta.`:`, pero <b>orientacionEulerTCP</b> no es la de la última T: está girada ${f(x.gr)}°.`)}[x.tipo]();
+ if(x.tipo=='mueve'&&b.T[x.i-1]&&igual(b.T[x.i-1],J.T[x.i-1],1))h+=' En esta posición no se nota: mueve las articulaciones.';
+ return erNuevo(b)+h}
+
+/* ---------- 3D con el aspecto de robEval ---------- */
+/* hay dos dibujos con la misma cámara y la misma posición: el grande y, junto al código, el de tu brazo */
+const V=$('view'),VIS=[],INI=[-37.5*rad,30*rad],cam={a:INI[0],e:INI[1]};
+let ver='auto',ejR=false,ejT=true,sil=true,sue=false,mia=false;const pistas=()=>modo=='sol';/* ver: 'auto', 'rob' o 'tuy'; ejR y ejT: «Ejes» en cada uno; sil: la silueta gris del robot; sue: piezas sueltas, solo en el del examen; mia: arriba se ve tu brazo */
+function montar(V,chico){
+ const Ren=new THREE.WebGLRenderer({antialias:true,alpha:true}),F=document.createElement('canvas'),H=document.createElement('canvas');Ren.setPixelRatio(Math.min(devicePixelRatio,2));V.append(F,Ren.domElement,H);
+ const sc=new THREE.Scene(),cm=new THREE.OrthographicCamera(-1,1,1,-1,1,30000);
+ sc.add(new THREE.AmbientLight(0xffffff,.42));const luz=new THREE.DirectionalLight(0xffffff,.85);sc.add(luz);sc.add(luz.target);
+ const oct=new THREE.CylinderGeometry(1,1,1,8),fino=new THREE.CylinderGeometry(1,1,1,8),con=new THREE.ConeGeometry(1,1,16),up=new THREE.Vector3(0,1,0);
+ const pieza=(c,o)=>new THREE.MeshPhongMaterial({color:c,specular:0x777777,shininess:28,transparent:true,flatShading:true,...o});
+ const plano=(c,o)=>new THREE.MeshBasicMaterial({color:c,...o});
+ const add=(g,m)=>{const x=new THREE.Mesh(g,m);sc.add(x);return x},tri=ms=>ms.map(m=>add(fino,m));
+ /* e: una dirección pegada a la pieza, para que la barra gire también sobre sí misma */
+ const put=(m,a,b,r,e)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),n=d.length();m.visible=n>1e-6;if(!m.visible)return;m.position.copy(A).addScaledVector(d,.5);d.normalize();if(e){const x=new THREE.Vector3(...e);x.addScaledVector(d,-x.dot(d)).normalize();m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,d,x.clone().cross(d)))}else m.quaternion.setFromUnitVectors(up,d);m.scale.set(r,n,r)};
+ const M=[0,0,0,0,0,0,0x262626].map(c=>pieza(c)),RGB=[0xff0000,0x00e000,0x0000ff],rgb=RGB.map(c=>plano(c)),mag=plano(0xa2149e),ora=plano(0xd95319);
+ /* encima: tus ejes, que no se esconden dentro de las barras. gris: el robot de verdad, detrás de tu brazo */
+ const encima=RGB.map(c=>plano(c,{transparent:true,depthTest:false})),claro=[0xff9a9a,0x8fe08f,0x9a9aff].map(c=>plano(c)),gris=pieza(0x6f7a85,{opacity:.42,depthWrite:false,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2});
+ const suelo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xcfe4e2,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}));suelo.rotation.x=-Math.PI/2;sc.add(suelo);
+ const P={seg:Array.from({length:30},()=>add(oct,M[0])),som:Array.from({length:16},()=>add(oct,gris)),fr:Array.from({length:8},()=>tri(rgb)),re:tri(claro),ob:tri(rgb),axis:add(fino,mag),v:add(fino,ora),vh:add(con,ora)};
+ const g={V,chico,visto:!chico,F,H,Ren,sc,cm,P,M,rgb,encima,put,luz,suelo};VIS.push(g);
+ /* el móvil puede tirar el 3D al dejar la página en segundo plano: se vuelve a pintar al regresar */
+ Ren.domElement.addEventListener('webglcontextrestored',()=>setTimeout(pintar));new ResizeObserver(()=>pintar()).observe(V);
+ if(chico){if(window.IntersectionObserver)new IntersectionObserver(es=>{if(g.visto=es.at(-1).isIntersecting)pintar()}).observe(V);else g.visto=true}
+ let ar=null;V.addEventListener('pointerdown',e=>{ar=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId)});
+ V.addEventListener('pointermove',e=>{if(!ar)return;cam.a-=(e.clientX-ar[0])*.008;cam.e=Math.max(.03,Math.min(1.5,cam.e+(e.clientY-ar[1])*.006));ar=[e.clientX,e.clientY];pintar()});
+ ['pointerup','pointercancel'].forEach(n=>V.addEventListener(n,()=>ar=null));
+}
+const colores=()=>VIS.forEach(g=>g.M.forEach((m,i)=>{if(i<6)m.color.set(R.c[i]||0x888888)}));
+/* vw pasa del mundo del robot al del dibujo, que tiene la vertical en Y. robEval dibuja el Cartesiano girado y a 400 mm del suelo (medido en su captura) */
+const vw=p=>R.alto?[p[0],p[1]+R.alto,p[2]]:R.y?p:[p[0],p[2],-p[1]];
+/* tramos que siguen los sistemas T, fila a fila: primero lo que se avanza por la Z anterior y luego el resto. Cada uno es [desde, hasta, articulación] */
+function cadena(T,g,tipo,mio){const s=[],tr=[];let O=[0,0,0],z=[0,0,1];
+ T.forEach((A,i)=>{const e=col(A,3),d=dot(sub(e,O),z),mid=mas(O,z,d),a=lej(e,mid)>1e-6;
+  if(tipo[i]=='P'){const l=R.ex?200*g/17:Math.min(300,R.lim[i]),b=R.t[i]!='P'?[-150,150]:R.bar?R.bar[i]:[-l,l],o=b[2]?O:mid,h=b[2]?d:-d;/* b[2]: guía fija, no se mueve con la articulación */
+   s.push([mas(o,z,b[0]),mas(o,z,b[1]),i,g*(R.ex?.92:1.04)]);if(mio&&(h<b[0]||h>b[1]))s.push([O,mid,i,g*.5]);if(a)tr.push([mid,e,i])}
+  else{if(Math.abs(d)>1e-6)tr.push([O,mid,i]);if(a)tr.push([mid,e,i])}
+  O=e;z=col(A,2)});
+ return[s,tr]}
+/* une los tramos y pone la pinza en el último; w es hacia dónde se abre */
+function remate(s,u,T,k,w){const g=17*k;
+ if(u){const[ini,fin,c]=u,d=sub(fin,ini),n=Math.hypot(...d)||1,e=d.map(v=>v/n),l=Math.min(40*k,n*.5),b=mas(fin,e,-l);
+  s.push([ini,b,c,g],[mas(b,w,11*k),mas(fin,w,11*k),c,6*k],[mas(b,w,-11*k),mas(fin,w,-11*k),c,6*k],[mas(ini,w,g*.93),mas(b,w,g*.93),6,g*.16])}/* la raya enseña el giro de todo el tramo */
+ /* cada barra va pegada al sistema de su articulación (el índice de color) */
+ return s.map(([a,b,c,r])=>{const e=sub(b,a),n=Math.hypot(...e)||1,M=T[Math.min(c,T.length-1)],ls=[0,1,2].map(j=>[Math.abs(dot(col(M,j),e))/n,col(M,j)]);return[a,b,c,r,ls.reduce((x,y)=>y[0]<x[0]-1e-6?y:x)[1]]})}
+const esquinas=(s,tr,g)=>{let pd=null;tr.forEach(([a,b,c])=>{const d=sub(b,a),n=Math.hypot(...d),e=d.map(v=>v/n);s.push([pd&&Math.abs(dot(pd,e))<.99?mas(a,e,-g*.9):a,b,c,g]);pd=e})};
+/* barras del robot: [desde, hasta, color, grosor, lado] */
+function piezas(T,k,mio){const g=17*k,w=col(T.at(-1),1);
+ if(R.ex){const T1=mul(rotaZ(q[0]),tras(0,L[0],0)),T2=mul(T1,rotaZ(q[1]),tras(L[2],L[1],0)),p1=col(T1,3),x=col(T2,0),y=col(T2,1),p2=col(T2,3),cod=mas(p1,y,L[1]),p3=mas(p2,[0,0,1],q[2]);
+  return remate([[[0,0,0],p1,0,g],[p1,cod,1,g],[L[1]>0?mas(cod,x,-g*.9):cod,p2,1,g],[mas(p3,[0,0,1],-200*k),mas(p3,[0,0,1],200*k),2,g*.92]],[p3,col(T[3],3),3],T,k,w)}
+ const[s,tr]=cadena(T,g,R.t,mio),u=tr.pop();esquinas(s,tr,g);return remate(s,u,T,k,w)}
+/* tu brazo: lo mismo, pero siguiendo los sistemas de tu directa */
+function mias(b,k,J){const T=b.T,g=17*k,[s,tr]=cadena(T,g,b.ex.tipos,true);if(!T.length)return[];
+ /* en el examen el tramo L3 va delante de la prismática, aunque en la tabla sea la «a» de su fila */
+ if(R.ex&&T.length>2&&b.ex.tipos[2]=='P'){const e2=col(T[1],3),v=sub(col(T[2],3),e2),z=col(T[1],2),p=mas(v,z,-dot(v,z)),i=tr.findIndex(t=>t[2]==2);
+  if(i>=0&&Math.hypot(...p)>1e-6){s.filter(x=>x[2]==2).forEach(x=>{x[0]=mas(x[0],p,1);x[1]=mas(x[1],p,1)});tr[i]=[e2,mas(e2,p,1),1]}}
+ const fin=col(T.at(-1),3),w=b.sale?col(b.tcp&&lej(col(b.tcp,3),fin)<.05?b.tcp:T.at(-1),1):null,u=w&&tr.pop();esquinas(s,tr,g);return remate(s,u,T,k,w)}
+/* piezas sueltas: la pieza de cada articulación, pegada a un sistema: la columna a la base, el codo a T{1} y la prismática y la punta a T{3}. Al usuario robEval le dibujó así el robot del examen, con una pieza separada y la nota bien */
+const sueltas=(real,b,J)=>real.flatMap(([a,z,c,r,e])=>{const i=[0,1,3,3][Math.min(c,3)];if(i&&!b.T[i-1])return[];if(!i)return[[a,z,c,r,e]];
+ const G=mul(b.T[i-1],invR(J.T[i-1])),pt=p=>[0,1,2].map(k=>dot(G[k].slice(0,3),p)+G[k][3]),o=pt([0,0,0]);return[[pt(a),pt(z),c,r,sub(pt(e),o)]]});
+/* sistemas que enseña «Ejes» sobre el robot: los correctos con las soluciones a la vista y, si no, los de tu directa */
+function sistemas(J,b){if(!ejR)return[[],''];if(modo=='sol')return[J.T,'Estos son los sistemas de la solución.'];
+ return b.T?[b.T,'Estos son los sistemas de tu directa.']:[[],b.er?b.no:'«Ejes» enseña los sistemas T{1}, T{2}… de tu directa. Escríbela, o abre las soluciones.']}
+const pinTexto=(id,h)=>{const e=$(id);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}};
+function pintar(){const J=jaco(R,q),b=brazo(q);mia=ver=='tuy'||ver=='auto'&&modo!='sol'&&!!b.sale;const[sis,av]=mia?[ejT&&b.T||[],'']:sistemas(J,b);
+ const t=pistas()?cuenta(b,J):sinPistas(b),ley=!pistas()||!sil||b.T&&b.ex.ok&&!b.ex.pero?'':LEY;pinTexto('av',av);pinTexto('dif',mia?ley+t:'');pinTexto('mini-t',t);
+ pinTexto('b-ejt',ejT?'Ocultar ejes':'Ver ejes');for(const i of['b-sil','b-sil2'])pinTexto(i,sil?'Ocultar silueta':'Ver silueta');$('b-sil2').hidden=!mia;pinTexto('b-sue',sue?'Unir piezas':'Soltar piezas');$('b-sue').hidden=!R.ex;
+ $('v-rob').setAttribute('aria-pressed',!mia);$('v-tuy').setAttribute('aria-pressed',mia);$('b-ejes').setAttribute('aria-pressed',mia?ejT:ejR);
+ VIS.forEach(g=>{if(g.visto)g.chico?pinta(g,J,b,true,ejT&&b.T||[]):pinta(g,J,b,mia,sis)})}
+function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(m,a,b,r,e)=>g.put(m,vw(a),vw(b),r,e&&sub(vw(mas(a,e,1)),vw(a))),T=J.T,O=[0,0,0],pe=J.pe;
+ const w=V.clientWidth,h=V.clientHeight;if(!w||!h)return;
+ const k=R.ex?Math.max(.3,(L[0]+L[1]+L[2]+L[3])/850):1,real=piezas(T,k,mio),bien=mio&&!!b.T&&b.ex.ok&&!b.ex.pero;
+ /* con otra tabla DH que también valga, tu brazo se dibuja con la forma del robot. Practicando, el gris sale siempre: si solo saliera cuando algo falla, sería una pista */
+ const otra=bien&&b.T.some((A,i)=>!T[i]||!igual(A,T[i])),seg=mio&&sue&&R.ex&&b.T?sueltas(real,b,J):!mio||otra?real:b.T?mias(b,k,J):[],gris=mio&&sil&&!(bien&&pistas()),som=gris?real:[];
+ /* límites de la caja: los de robEval, y crecen si el robot se sale. El dibujo pequeño se ajusta al brazo */
+ const lo=chico?[-200,0,-200]:[-600,-100,-600],hi=chico?[200,300,200]:[600,900,600],tope=p=>p.map(v=>Math.max(-3000,Math.min(3000,v)));
+ const pts=[...real.flatMap(s=>[s[0],s[1]]),...seg.flatMap(s=>[tope(s[0]),tope(s[1])]),...(hay&&!chico?[tope(des.slice(0,3))]:[])].map(vw);pts.forEach(p=>p.forEach((v,i)=>{
+  if(chico){lo[i]=Math.min(lo[i],Math.floor((v-(i==1?-1:120))/100)*100);hi[i]=Math.max(hi[i],Math.ceil((v+120)/100)*100)}
+  else{if(v<lo[i]-20)lo[i]=Math.floor(v/200)*200;if(v>hi[i]+20)hi[i]=Math.ceil(v/200)*200}}));
+ const sa=Math.sin(cam.a),ca=Math.cos(cam.a),se=Math.sin(cam.e),ce=Math.cos(cam.e);
+ const r=[ca,0,-sa],u=[-se*sa,ce,-se*ca],d=[ce*sa,se,ce*ca];
+ const esq=chico?pts:[];if(!chico)for(const x of[lo[0],hi[0]])for(const y of[lo[1],hi[1]])for(const z of[lo[2],hi[2]])esq.push([x,y,z]);
+ const xs=esq.map(p=>dot(p,r)),ys=esq.map(p=>dot(p,u)),mg=chico?140*k:0,x0=Math.min(...xs)-mg,x1=Math.max(...xs)+mg,y0=Math.min(...ys)-mg,y1=Math.max(...ys)+mg;
+ const peq=w<560||chico,ml=chico?10:peq?46:62,mr=chico?10:peq?32:44,mt=chico?10:8,mb=chico?10:peq?34:46,s=Math.min((w-ml-mr)/(x1-x0),(h-mt-mb)/(y1-y0));
+ const cx=ml+(w-ml-mr)/2-s*(x0+x1)/2,cy=mt+(h-mt-mb)/2+s*(y0+y1)/2,pr=p=>[cx+s*dot(p,r),cy-s*dot(p,u)];
+ /* fondo: paredes, rejilla, marcas */
+ const D=Math.min(devicePixelRatio,2),lienzo=X=>{if(X.width!=Math.round(w*D)||X.height!=Math.round(h*D)){X.width=Math.round(w*D);X.height=Math.round(h*D);X.style.width=w+'px';X.style.height=h+'px'}const c=X.getContext('2d');c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,w,h);return c};
+ const c=lienzo(F);
+ const lin=(a,b,st,lw=1,ds=[])=>{const A=pr(a),B=pr(b);c.strokeStyle=st;c.lineWidth=lw;c.setLineDash(ds);c.beginPath();c.moveTo(...A);c.lineTo(...B);c.stroke()};
+ if(!chico){
+ const near=[d[0]>0?hi[0]:lo[0],0,d[2]>0?hi[2]:lo[2]],far=[d[0]>0?lo[0]:hi[0],0,d[2]>0?lo[2]:hi[2]],Y=lo[1];
+ const marcas=(i,p)=>{const m=[];for(let v=Math.ceil(lo[i]/p)*p;v<=hi[i];v+=p)m.push(v);return m};
+ const px=Math.max(hi[0],hi[2],-lo[0],-lo[2])>1000?400:200,py=s*ce*100<(peq?14:15)||hi[1]-lo[1]>1200?200:100;
+ const gr='#dcdcdc',ne='#262626';
+ marcas(0,px).forEach(x=>{lin([x,Y,lo[2]],[x,Y,hi[2]],gr);lin([x,Y,far[2]],[x,hi[1],far[2]],gr)});
+ marcas(2,px).forEach(z=>{lin([lo[0],Y,z],[hi[0],Y,z],gr);lin([far[0],Y,z],[far[0],hi[1],z],gr)});
+ marcas(1,py).forEach(y=>{lin([lo[0],y,far[2]],[hi[0],y,far[2]],gr);lin([far[0],y,lo[2]],[far[0],y,hi[2]],gr)});
+ c.font=(peq?11:12)+'px Arial,Helvetica,sans-serif';c.fillStyle=ne;c.textBaseline='middle';
+ const eje=(i,a,b,out,name,paso)=>{const A=pr(a),B=pr(b),len=Math.hypot(B[0]-A[0],B[1]-A[1]);lin(a,b,ne);if(len<70)return;
+  const o=[dot(out,r),-dot(out,u)],n=Math.hypot(...o)||1,ox=o[0]/n,oy=o[1]/n,al=ox<-.35?'right':ox>.35?'left':'center';
+  marcas(i,paso).forEach(v=>{const p=a.slice();p[i]=v;const t=pr(p);c.strokeStyle=ne;c.setLineDash([]);c.beginPath();c.moveTo(...t);c.lineTo(t[0]+ox*6,t[1]+oy*6);c.stroke();c.textAlign=al;c.fillText(i==2&&!R.y?-v||0:v,t[0]+ox*10,t[1]+oy*12+(Math.abs(oy)>.3?3:0))});
+  const m=[(A[0]+B[0])/2,(A[1]+B[1])/2],dd=peq?28:46;c.textAlign=al;c.fillText('Eje '+name+(peq?'':' (mm)'),m[0]+ox*dd,m[1]+oy*dd+(peq?8:10))};
+ eje(0,[lo[0],Y,near[2]],[hi[0],Y,near[2]],[0,0,Math.sign(near[2])],'X',px);
+ eje(2,[near[0],Y,lo[2]],[near[0],Y,hi[2]],[Math.sign(near[0]),0,0],R.y?'Z':'Y',px);
+ const ea=[near[0],Y,far[2]],eb=[far[0],Y,near[2]],ev=pr(ea)[0]<pr(eb)[0]?ea:eb,tv=ev.slice();tv[1]=hi[1];lin(ev,tv,ne);
+ marcas(1,py).forEach(v=>{const t=pr([ev[0],v,ev[2]]);c.strokeStyle=ne;c.setLineDash([]);c.beginPath();c.moveTo(...t);c.lineTo(t[0]-6,t[1]-3);c.stroke();c.textAlign='right';c.fillText(v,t[0]-9,t[1]-4)});
+ {const a=pr(ev),b=pr(tv);c.save();c.translate(a[0]-(peq?39:50),(a[1]+b[1])/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText(R.y?'Eje Y (mm)':'Eje Z (mm)',0,0);c.restore()}}
+ const cu=[0,2].map(i=>chico?Math.round((hi[i]-lo[i])/100):4);[0,2].forEach((i,k)=>{for(let j=0;j<=cu[k];j++){const v=lo[i]+(hi[i]-lo[i])*j/cu[k];i?lin([lo[0],0,v],[hi[0],0,v],chico?'#b9cfcd':'#111',1,chico?[]:[2,3]):lin([v,0,lo[2]],[v,0,hi[2]],chico?'#b9cfcd':'#111',1,chico?[]:[2,3])}});
+ c.setLineDash([]);
+ /* robot */
+ suelo.scale.set(hi[0]-lo[0],hi[2]-lo[2],1);suelo.position.set((hi[0]+lo[0])/2,0,(hi[2]+lo[2])/2);
+ const tr=!mio&&sis.length>0;M.forEach(m=>{m.opacity=tr?.5:1;m.depthWrite=!tr});
+ P.seg.forEach((m,i)=>{const s=seg[i];m.visible=!!s;if(s){m.material=M[s[2]];put(m,s[0],s[1],s[3],s[4])}});
+ P.som.forEach((m,i)=>{const s=som[i];m.visible=!!s;if(s)put(m,s[0],s[1],s[3]*.9,s[4])});
+ const x=mio&&pistas()&&b.T&&(b.ex.ok?b.ex.pero:b.ex),malo=x&&x.i&&!['sigue','vacia'].includes(x.tipo)?x.i:0,punta=mio?b.tcp:T.at(-1);
+ const la=150*k,I4=[[1,0,0,0],[0,1,0,0],[0,0,1,0]],ejs=(ms,A,l,w)=>ms.forEach((m,j)=>{m.visible=!!A;if(A)put(m,col(A,3),mas(col(A,3),col(A,j),l),w/s)}),con=!mio||ejT;
+ P.fr.forEach((fr,i)=>{fr.forEach((m,j)=>{m.material=mio?g.encima[j]:g.rgb[j];m.renderOrder=mio?5:0});i==0?ejs(fr,con&&I4,la,mio?1:1.5):i==7?ejs(fr,con&&punta,la,1):ejs(fr,sis[i-1],la*(mio?.6:.55),i==malo?1.8:1.2)});
+ ejs(P.re,gris&&ejT&&T.at(-1),la,.9);ejs(P.ob,!chico&&hay&&loc(des),la,1.8);
+ [P.axis,P.v,P.vh].forEach(m=>m.visible=false);
+ const enEje=i=>R.ex&&i>1?J.mu:J.p[i];/* un punto del eje de la articulación i */
+ if(J.cols[sel]&&!chico){const pa=enEje(sel);put(P.axis,mas(pa,J.z[sel],-330*k),mas(pa,J.z[sel],330*k),1.3/s);
+  const v=J.cols[sel].slice(0,3),n=Math.hypot(...v);if(n>1e-6){const l=R.t[sel]=='P'?160*k:Math.max(70*k,Math.min(n*.4,240*k)),e=v.map(x=>x/n),f1=mas(pe,e,l-26*k);put(P.v,pe,f1,1.8/s);put(P.vh,f1,mas(pe,e,l),9*k)}}
+ const W=Ren.getSize(new THREE.Vector2());if(W.x!=w||W.y!=h)Ren.setSize(w,h);
+ cm.left=-cx/s;cm.right=(w-cx)/s;cm.top=cy/s;cm.bottom=-(h-cy)/s;cm.position.set(...d.map(v=>v*12000));cm.up.set(0,1,0);cm.lookAt(0,0,0);cm.updateProjectionMatrix();
+ luz.position.set(...mas(mas(d.map(v=>v*2),u,1.6),r,-1.1));luz.target.position.set(0,0,0);Ren.render(sc,cm);
+ /* por encima: el número de cada sistema y, con las soluciones a la vista, el eje donde tendría que ir la Z del que falla */
+ const n=lienzo(H),pw=p=>pr(vw(p)),et=[];n.font=`bold ${peq?11:12}px Arial,Helvetica,sans-serif`;n.textBaseline='middle';n.textAlign='center';
+ const cajas=[],cartel=(ts,x,y)=>{const as=ts.map(t=>n.measureText(t[0]).width+7),a=as.reduce((p,c)=>p+c);x=Math.max(a/2+1,Math.min(w-a/2-1,x));y=Math.max(9,Math.min(h-9,y));cajas.push([x,y,a]);
+  let z=x-a/2;ts.forEach(([t,fo,co],i)=>{n.fillStyle=fo;n.fillRect(z,y-8,as[i]+.5,16);n.fillStyle=co;n.fillText(t,z+as[i]/2,y+.5);z+=as[i]})},BL='rgba(255,255,255,.85)';
+ /* un eje entero, con la flecha en su sentido positivo */
+ const raya=(p,e,co,t)=>{const A=pw(mas(p,e,-330*k)),B=pw(mas(p,e,330*k)),l=lej(A,B)||1,x=(B[0]-A[0])/l,y=(B[1]-A[1])/l;n.strokeStyle=n.fillStyle=co;n.lineWidth=2;n.setLineDash([7,5]);n.beginPath();n.moveTo(...A);n.lineTo(...B);n.stroke();n.setLineDash([]);
+  n.beginPath();n.moveTo(B[0]+x*9,B[1]+y*9);n.lineTo(B[0]-y*5,B[1]+x*5);n.lineTo(B[0]+y*5,B[1]-x*5);n.fill();cartel([[t,BL,co]],B[0]+x*(16+n.measureText(t).width*Math.abs(x)/2),B[1]+y*20)};
+ if(malo&&x.tipo=='eje'&&sis[malo-1]){raya(enEje(malo),J.z[malo],'#a2149e','eje de q'+x.q);if(x.a>.05)raya(col(sis[malo-1],3),col(sis[malo-1],2),'#0000ff','tu Z')}
+ if(bien&&pistas()&&b.ex.mu>.05&&b.mu)[[J.mu,'#444','muñeca'],[b.mu,'#b3141f','tu muñeca']].forEach(([p,co,t],i)=>{const[x,y]=pw(tope(p));n.strokeStyle=co;n.lineWidth=2.5;n.beginPath();n.arc(x,y,6,0,7);n.stroke();cartel([[t,BL,co]],x,y+(i?18:-18))});
+ if(sis.length){const grupo=(t,A,m)=>{const o=col(A,3),P=pw(o);let v=[0,0];[0,1,2].forEach(j=>{const e=pw(mas(o,col(A,j),50));v=[v[0]+e[0]-P[0],v[1]+e[1]-P[1]]});const c=m?[t,'#b3141f','#fff']:[t,BL,'#1c1c1c'],y=et.find(e=>lej(e.P,P)<9);y?y.ts.push(c):et.push({ts:[c],P,g:Math.atan2(-v[1],-v[0])})};
+  grupo('0',I4);sis.forEach((A,i)=>grupo(String(i+1),A,i+1==malo));if(punta)grupo('TCP',punta,mio&&['tcp','salida'].includes(x&&x.tipo));
+  /* cada cartel, al lado contrario de sus flechas; si pisa a otro, se busca un hueco cerca */
+  et.forEach(e=>{const a=e.ts.reduce((s,t)=>s+n.measureText(t[0]).width+7,0),hueco=[17,30,44].flatMap(r=>[0,1,-1,2,-2,3,-3,4].map(i=>[e.P[0]+Math.cos(e.g+i*Math.PI/4)*(r+a/2-6),e.P[1]+Math.sin(e.g+i*Math.PI/4)*r])).find(([x,y])=>x>a/2&&x<w-a/2&&y>9&&y<h-9&&cajas.every(c=>Math.abs(c[0]-x)>(c[2]+a)/2+1||Math.abs(c[1]-y)>17));
+   if(!hueco)return;n.strokeStyle=n.fillStyle='#444';n.lineWidth=1;n.beginPath();n.moveTo(...e.P);n.lineTo(...hueco);n.stroke();n.beginPath();n.arc(...e.P,2.2,0,7);n.fill();cartel(e.ts,...hueco)})}}
+
+/* ---------- paneles ---------- */
+const cab=(id,c,dentro)=>$(id).innerHTML='<thead><tr><th></th>'+c.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody><tr><th>Actual</th>'+'<td class="num"></td>'.repeat(3)+`</tr><tr${dentro}</tr></tbody>`;
+const caja=k=>'><th>Deseada</th>'+[0,1,2].map(i=>`<td><input type="number" step="any" id="g-${k+i}" aria-label="${['X','Y','Z','giro X','giro Y','giro Z'][k+i]} deseada" value="0"></td>`).join('');
+cab('t-mun',['X','Y','Z'],' id="md">');cab('t-tcp',['X','Y','Z'],caja(0));cab('t-eul',['giro X','giro Y','giro Z'],caja(3));
+const pon3=(id,v)=>$(id).querySelectorAll('td.num').forEach((c,i)=>{if(i<3)c.textContent=f(v[i])});
+function cuat(T){const w=Math.sqrt(Math.max(0,1+T[0][0]+T[1][1]+T[2][2]))/2;let v;
+ if(w>1e-6)v=[T[2][1]-T[1][2],T[0][2]-T[2][0],T[1][0]-T[0][1]].map(x=>x/(4*w));
+ else{const m=[0,1,2].reduce((a,b)=>T[b][b]>T[a][a]?b:a),x=Math.sqrt(Math.max(0,(1+T[m][m])/2));v=[0,1,2].map(j=>j==m?x:(T[m][j]+T[j][m])/(4*x))}
+ const n=Math.hypot(...v);return{q:[w,...v],e:n<1e-9?[1,0,0]:v.map(x=>x/n),a:2*Math.atan2(n,w)/rad};}
+function porque(J){const i=sel;if(i<0||modo!='sol')return'';if(!R.t[i])return`q${i+1} no existe en este robot: moverla no cambia nada,\ny por eso su columna es todo ceros.\nEn tu J no pongas esta columna.`;const z=vec(J.z[i],2),c=J.cols[i],e='z'+i;
+ if(R.t[i]=='P')return`q${i+1} es prismática: no gira, empuja.\n\n${e} = ${z}\n\nv = ${e} = ${vec(c.slice(0,3),2)}\nw = (0, 0, 0)`;
+ const v=c.slice(0,3),nul=Math.hypot(...v)<1e-6;
+ return`q${i+1} es un giro: v = cross(${e}, pe-p${i}) y w = ${e}.\n\n${e} = ${z}\np${i} = ${vec(J.p[i])}\npe = ${vec(J.pe)}\npe-p${i} = ${vec(sub(J.pe,J.p[i]))}\n\nv = ${vec(v)}\nw = ${z}`+(nul?'\n\nv es cero porque el TCP está encima del propio eje: gira, pero no se desplaza.':'')}
+function pasos(T){const t=x=>f(x,2),at=(y,x)=>Math.atan2(y,x)/rad,b=at(T[1][0],T[0][0]),wx=T[0][3]-L[3]*C(b),wy=T[1][3]-L[3]*S(b),H=Math.hypot(L[1],L[2]),k=Math.max(-1,Math.min(1,(wx*wx+wy*wy-L[0]**2-H*H)/(2*L[0]*H))),
+ q2=at(L[2],L[1])-Math.acos(k)/rad,vx=L[2]*C(q2)-L[1]*S(q2),vy=L[0]+L[2]*S(q2)+L[1]*C(q2),q1=vuelta(at(wy,wx)-at(vy,vx));
+return`Con la posición actual del robot:
+x = ${vec(col(T,0),2)}   flecha roja
+p = ${vec(col(T,3),1)}   TCP
+
+q3 = pz = ${t(T[2][3])}
+b  = q1+q2+q4 = atan2d(${t(T[1][0])}, ${t(T[0][0])}) = ${t(b)}
+wx = ${t(wx)}   wy = ${t(wy)}
+H  = ${t(H)}   k = ${f(k,4)}
+q2 = atan2d(L3, L2) - acosd(k) = ${t(q2)}
+vx = ${t(vx)}   vy = ${t(vy)}
+q1 = atan2d(wy, wx) - atan2d(vy, vx) = ${t(q1)}
+q4 = b - q1 - q2 = ${t(vuelta(b-q1-q2))}
+
+Si q2 no es la del robot, es la otra solución del codo.`}
+function todo(){const J=jaco(R,q),T=J.T.at(-1),E=cuat(T),n=6;
+ q.forEach((v,i)=>{$('s-q'+(i+1)).value=v;const e=$('n-q'+(i+1));if(document.activeElement!=e||Math.abs(+e.value-v)>.01)e.value=f(v,2)});
+ pon3('t-mun',J.mu);pon3('t-tcp',J.pe);pon3('t-eul',euler(T));
+ const B=loc(des);$('md').innerHTML='<th>Deseada</th>'+(hay?sub(col(B,3),mul(B,INVM())):[0,0,0]).map(x=>`<td class="num">${f(x,1)}</td>`).join('');
+ $('t-qua').innerHTML=`<tbody><tr><th></th><th>x</th><th>y</th><th>z</th><th>Ángulo</th></tr><tr><th>Vector</th>${[...E.e.map(x=>f(x,2)),f(E.a,1)].map(x=>`<td class="num">${x}</td>`).join('')}</tr><tr><th>Cuaternión</th>${E.q.map(x=>`<td class="num">${f(x,4)}</td>`).join('')}</tr></tbody>`;
+ $('tj').querySelectorAll('td').forEach((c,k)=>{const i=k%n,r=Math.floor(k/n);c.textContent=f(J.cols[i]?.[r]??0,r<3&&R.t[i]!='P'?1:2);c.className=i==sel?'on':''});
+ for(let i=0;i<n;i++)$('b-j'+i).setAttribute('aria-pressed',i==sel);
+ $('why').textContent=porque(J);if($('paso'))$('paso').textContent=pasos(T);pintar()}
+/* la muñeca está fija respecto al TCP: su vector en ejes del TCP */
+const INVM=()=>{const J=jaco(R,R.lim.map(()=>0)),T=J.T.at(-1),v=sub(J.pe,J.mu);return[[dot(col(T,0),v)],[dot(col(T,1),v)],[dot(col(T,2),v)],[0]]};
+/* ---------- editor ---------- */
+$('fics').innerHTML=FIC.map(([k,n,t])=>`<button role="tab" id="f-${k}" data-f="${k}">${t}</button>`).join('');
+$('tec').innerHTML=['(',')','{','}','[',']',';',',','=','*',"'",':','%'].map((c,i)=>`<button data-c="${i}" id="t-${i}">${html(c)}</button>`).join('');
+const cod=$('cod');
+function lineas(){const n=cod.value.split('\n').length;$('num').innerHTML=[...Array(n)].map((_,i)=>i+1==malLinea?`<b>${i+1}</b>`:i+1).join('\n');$('num').scrollTop=cod.scrollTop}
+cod.addEventListener('scroll',()=>$('num').scrollTop=cod.scrollTop);
+let espera=0;/* el dibujo se rehace cuando paras de escribir */
+const cambia=()=>{const c=R.id+'/'+fic;if(!lleno(c,COD[c]))suelta(c);COD[c]=cod.value;toca(c);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';lineas();guarda();if(fic=='d'){if(document.activeElement==cod)diceDH(DHT[R.id]||vaciaDH());clearTimeout(espera);espera=setTimeout(pintar,250)}};
+cod.addEventListener('input',cambia);
+$('tec').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('tec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cod.focus();cod.setRangeText(b.textContent,cod.selectionStart,cod.selectionEnd,'end');cambia()});
+function editor(){cod.value=COD[R.id+'/'+fic]??plan(R,fic);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';cod.scrollTop=cod.scrollLeft=0;lineas();otra();
+ FIC.forEach(([k])=>$('f-'+k).setAttribute('aria-selected',k==fic));$('m-pra').setAttribute('aria-selected',modo=='pra');$('m-sol').setAttribute('aria-selected',modo=='sol');$('sal').classList.toggle('sol',modo=='sol');$('b-pis').hidden=modo=='sol';sinPis();pintaDH();explica()}
+function explica(){const e=$('exp');if(modo!='sol'){e.innerHTML='';e.hidden=true;return}e.hidden=false;const n=R.t.length;
+ const cods=`<h3>Código correcto</h3><pre id="k-sol">${html(sol(R,fic))}</pre><div class="row acc"><button id="b-cop">Copiar</button><button id="b-ves">Evaluar la solución</button></div><p id="r-ves" aria-live="polite"></p>`;
+ e.innerHTML=fic=='d'?`<p>Este robot tiene <b>${n} articulaciones</b>: ${[...R.t].map((t,i)=>`q${i+1} ${t=='P'?'prismática':'de giro'}`).join(', ')}.${n<6?` ${n==5?'La q6 no hace':`${n==4?"Las q5 y q6":"De q4 a q6"} no hacen`} nada: están para que lo descubras.`:''}</p><h3>Tabla DH</h3><div class="scroll"><table id="tdh"><thead><tr><th>Paso</th><th>θ</th><th>d</th><th>a</th><th>α</th><th>Por qué</th></tr></thead><tbody>${R.tb.map((r,i)=>`<tr><th>${i<n?i+'-'+(i+1):n+'-TCP'}</th>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${R.no}${R.tb.some(r=>r.join().includes('l1'))?' En este código l1, l2… son los d1, d2… del título.':''}</p>${cods}`
+ :fic=='i'?`<h3>Cómo se saca</h3><ol>${R.inv.map(x=>`<li>${x}</li>`).join('')}</ol>${R.ex?'<div class="pan" style="margin-bottom:14px"><pre id="paso" class="num"></pre></div>':''}${cods}`
+ :`<h3>Cómo se saca</h3><ol>${[...R.t].map((t,i)=>t=='P'?`<li>q${i+1} es <b>prismática</b>: arriba va su eje, z${i}, y abajo ceros.</li>`:`<li>q${i+1} <b>gira</b>: arriba va <code>cross(z${i}, pe-p${i})</code> y abajo su eje, z${i}.</li>`).join('')}</ol><p>Cada z${'<sub>i</sub>'} es la columna 3 de T{i}, y cada p${'<sub>i</sub>'} la columna 4. z0 y p0 son los de la base. Para ver las cuentas con números, pulsa una articulación en la tabla «Jacobiana» de arriba.</p>${cods}`}
+$('exp').addEventListener('click',async e=>{const b=e.target;if(b.id=='b-cop'){try{await navigator.clipboard.writeText($('k-sol').textContent);b.textContent='Copiado'}catch{getSelection().selectAllChildren($('k-sol'));b.textContent='Seleccionado: usa Copiar'}setTimeout(()=>b.textContent='Copiar',1800)}
+ if(b.id=='b-ves'){const r=evaluar(motSol(),['d','i','j']);$('r-ves').innerHTML=Object.keys(r.e).length?'La solución ha dado un error.':`Directa ${Math.min(...r.d)}/${r.N}, inversa ${Math.min(...r.i)}/${r.N} y jacobiana ${r.j}/${r.N}.`}});
+const errH=(e,k)=>{const n=FIC.find(x=>x[0]==k);const otro=e.fichero&&e.fichero!=n[1];if(!otro&&k==fic){malLinea=e.linea||0;lineas()}return`<p class="err"><b>${n[2]}: error en la línea ${e.linea}${otro?' de '+html(e.fichero):''}.</b> ${html(e.message)}</p>`};
+$('b-eva').onclick=()=>{evalua();baja_($('sal'),'nearest')};
+function evalua(){malLinea=0;lineas();const cu=FIC.map(x=>x[0]).filter(escrito);if(!cu.length){$('sal').innerHTML='<p>Todavía no has escrito nada para este robot. Cambia el código de la izquierda y vuelve a evaluar.</p>'.replace('de la izquierda','del editor');return}
+ const r=evaluar(mot(),cu);apunta(r,cu);const m=(x,k)=>!cu.includes(k)?'<td>sin escribir</td>':r.e[k]?'<td class="bad">error</td>':`<td class="${x==r.N?'ok':'bad'}">${x}/${r.N}</td>`;
+ $('sal').innerHTML=`<table><tbody><tr><th>Directa: posición</th>${m(r.d[0],'d')}</tr><tr><th>Directa: orientación</th>${m(r.d[1],'d')}</tr><tr><th>Directa: muñeca</th>${m(r.d[2],'d')}</tr><tr><th>Inversa: posición</th>${m(r.i[0],'i')}</tr><tr><th>Inversa: orientación</th>${m(r.i[1],'i')}</tr><tr><th>Jacobiana</th>${m(r.j,'j')}</tr></tbody></table>`
+ +cu.map(k=>r.e[k]?errH(r.e[k],k):(r.av[k]||[]).map(a=>`<p class="err">${a}</p>`).join('')).join('')+(cu.includes('d')&&!r.e.d&&r.d.every(x=>x==r.N)?ejesTuyos(mot()):'')+(cu.includes('j')&&!cu.includes('d')?'<p>Como no has escrito la directa, la jacobiana se ha probado con la correcta.</p>':'')}
+$('b-pru').onclick=()=>{prueba();baja_($('sal'),'nearest')};
+function prueba(){malLinea=0;lineas();const S_=$('sal');if(!escrito(fic)){S_.innerHTML='<p>Todavía no has escrito nada en este fichero.</p>';return}
+ const J=jaco(R,q),T=J.T.at(-1),M=mot(),bien=o=>o?'<td class="ok">bien</td>':'<td class="bad">mal</td>',vs=v=>v&&v.t=='m'?html(v.d.slice(0,3).map(x=>f(x)).join(', ')):'—';
+ try{if(fic=='d'){const x=prD(M,q),r=(n,v,c,o)=>`<tr><th>${n}</th><td>${vs(v)}</td><td>${c.map(y=>f(y)).join(', ')}</td>${bien(o)}</tr>`;
+  S_.innerHTML=`<table><thead><tr><th></th><th>Tuyo</th><th>Correcto</th><th></th></tr></thead><tbody>${r('TCP',x.p,J.pe,!x.av[0]&&cerca(x.p.d,J.pe,.05))}${r('Euler',x.e,euler(T),!x.av[1]&&eulOk(x.e.d,T))}${r('Muñeca',x.m,J.mu,!x.av[2]&&cerca(x.m.d.slice(0,3),J.mu,.05))}</tbody></table>`+x.av.filter(Boolean).map(a=>`<p class="err">${a}</p>`).join('')}
+ else if(fic=='j'){const x=prJ(M,q,R.t.length);S_.innerHTML=x.av?`<p class="err">${x.av}</p>`:`<table><thead><tr><th>Tu J</th>${J.cols.map((_,i)=>`<th>q${i+1}</th>`).join('')}</tr></thead><tbody>${['vx','vy','vz','wx','wy','wz'].map((n,r)=>`<tr><th>${n}</th>${J.cols.map((c,i)=>{const v=x.v.d[i*6+r],p=r<3&&R.t[i]!='P';return`<td class="${Math.abs(v-c[r])<(p?.1:.001)?'':'bad'}">${f(v,p?1:2)}</td>`}).join('')}</tr>`).join('')}</tbody></table><p>${jOk(x.v.d,J)?'<b class="ok">Está bien.</b>':'En rojo, lo que no coincide con la tabla «Jacobiana» de arriba.'}</p>`}
+ else{const x=prI(M,T);if(x.av){S_.innerHTML=`<p class="err">${x.av}</p>`;return}const B=ref(R,x.v.d).at(-1),a=lej(col(B,3),J.pe),g=angR(B,T);
+  S_.innerHTML=`<table><thead><tr><th></th>${q.map((_,i)=>`<th>q${i+1}</th>`).join('')}</tr></thead><tbody><tr><th>Tuyos</th>${q.map((_,i)=>`<td>${f(x.v.d[i])}</td>`).join('')}</tr><tr><th>Robot</th>${q.map(v=>`<td>${f(v)}</td>`).join('')}</tr></tbody></table><p>${a<.05&&g<.05?'<b class="ok">Está bien.</b> Con tus ángulos el TCP cae en el mismo sitio. Si son distintos de los del robot, es otra solución válida.':`<b class="bad">No llega.</b> Con tus ángulos el TCP queda a ${f(a)} mm y ${f(g)}°.`}</p>`}
+ }catch(e){if(!(e instanceof ML.E))throw e;S_.innerHTML=errH(e,fic)}}
+$('b-vac').onclick=()=>{const k=R.id+'/'+fic;if(ult!=null){const u=ult;COD[k]=u;toca(k);editor();guarda();pintar();return}const u=cod.value;delete COD[k];toca(k);editor();ult=u;$('b-vac').textContent='Deshacer';$('sal').innerHTML='';guarda();pintar()};
+$('fics').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fic=b.dataset.f;$('sal').innerHTML='';editor();guarda();todo()}});
+const ponModo=m=>{modo=m;if(m=='sol'&&!hechoTodo(R)&&!pro().v){pro().v=1;toca(PROG)}editor();guarda();todo()};$('m-pra').onclick=()=>ponModo('pra');$('m-sol').onclick=()=>ponModo('sol');
+const baja_=(e,block='start')=>e.scrollIntoView({block,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('b-ir').onclick=()=>baja_($('sec-k'));
+/* ---------- guardar: en este navegador siempre; en tu cuenta, si la página está en Claude; y en un archivo ---------- */
+const CLAVES=[...ROB.flatMap(r=>FIC.map(([k])=>r.id+'/'+k)),MED,PROG],nube={col:null,lista:false,cola:new Set(),ya:false,leyendo:false,mal:false,reloj:0,fallos:0};
+const texto=c=>c==MED?L.join(' '):c==PROG?JSON.stringify(PRO):COD[c]??'';
+const pon=(c,t)=>{if(c==PROG){try{juntaPro(JSON.parse(t)||{})}catch{}progreso();pintaRobs()}else if(c==MED){const v=t.trim().split(/\s+/).map(Number);if(v.length==4&&v.every(x=>x>=0&&x<=2000))v.forEach((x,i)=>{L[i]=x;$('m-L'+(i+1)).value=x})}else if(t)COD[c]=t;else delete COD[c]};
+function toca(c){FE[c]=Date.now();nube.cola.add(c);programa(1200)}
+function programa(ms){clearTimeout(nube.reloj);if(nube.col)nube.reloj=setTimeout(vacia,ms)}
+function donde(){$('donde').textContent=nube.col&&nube.lista&&!nube.mal?(nube.cola.size?'Guardando…':'Todo guardado: lo tendrás también si abres esta página en otro dispositivo.')
+ :sinSitio?'Este navegador no deja guardar nada: usa «Guardar en un archivo» antes de salir.'
+ :nube.mal?'Ahora mismo no se puede guardar en tu cuenta, pero está guardado en este navegador.':'Lo que escribas se guarda solo, en este navegador.'}
+function otra(){$('otra').hidden=!COP[R.id+'/'+fic]}
+function refresca(cs){if(cs.has(MED)){$('tit').textContent=R.tit();explica();todo()}if(cs.has(R.id+'/'+fic))editor();else otra();if([...cs].some(c=>c.startsWith(R.id+'/')))pintar();guarda()}
+/* sube lo pendiente, de uno en uno */
+async function vacia(){if(nube.ya||!nube.col||!nube.lista)return;nube.ya=true;
+ try{for(const c of[...nube.cola]){const t=FE[c]||=Date.now();await nube.col.doc(c.replace('/','_')).set({c:texto(c),t});SB[c]=t;if(FE[c]==t)nube.cola.delete(c)}nube.mal=false;nube.fallos=0}
+ catch(e){nube.mal=true;if(e?.code!='unavailable'&&e?.code!='resource_exhausted')nube.col=null}
+ nube.ya=false;guarda();if(nube.cola.size&&nube.col&&(!nube.mal||nube.fallos++<4))programa(nube.mal?8000:1200)}
+/* junta lo de tu cuenta con lo de aquí: gana lo último que escribiste y, si las dos cosas habían cambiado, la otra no se pierde */
+async function sincro(){if(!nube.col||nube.leyendo)return;nube.leyendo=true;
+ try{const s=await nube.col.get();for(const d of s.docs){const m=/^inv-(\d{4})_[dij]$/.exec(d.id);if(m&&d.data()?.c?.trim())mete(+m[1])}pintaRobs();const hay=new Map(s.docs.map(d=>[d.id,d.data()])),cs=new Set();
+  for(const c of CLAVES){const r=hay.get(c.replace('/','_')),t=texto(c),l=FE[c]||(lleno(c,t)?1:0),b=SB[c]||0;
+   if(!r||typeof r.c!='string'||!(r.t>0)){if(l)nube.cola.add(c);continue}
+   if(r.c==t){FE[c]=SB[c]=r.t;nube.cola.delete(c);continue}
+   if(r.t>b){if(r.t>=l){if(l>b&&c!=MED&&c!=PROG&&lleno(c,t))COP[c]=t;pon(c,r.c);FE[c]=SB[c]=r.t;nube.cola.delete(c)}
+    else{if(c==PROG)pon(c,r.c);else if(c!=MED&&lleno(c,r.c))COP[c]=r.c;SB[c]=r.t;nube.cola.add(c)}cs.add(c)}
+   else if(l>r.t)nube.cola.add(c)}
+  nube.lista=!s.metadata?.fromCache;nube.mal=false;if(cs.size)refresca(cs)}
+ catch(e){nube.mal=true;if(e?.code!='unavailable'&&e?.code!='resource_exhausted')nube.col=null}
+ nube.leyendo=false;donde();vacia()}
+let baja=null;
+async function conecta(){if(!window.claude?.use)return;window.claude.use('downloads').then(d=>baja=d).catch(()=>{});
+ try{const[db,us]=await Promise.all([window.claude.use('db'),window.claude.use('user')]),id=db&&us&&await us.id();if(!id)return;nube.col=db.collection('data/users/'+id);await sincro()}catch{nube.col=null;donde()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(nube.reloj);vacia()}else sincro()});
+/* archivo de texto: una línea %=== … (robot/fichero) === delante de cada código */
+const TROZO=/^%=== .*\(([a-z0-9-]+\/[dijL])\) ===[ \t]*$/m,nom=c=>{const[a,k]=c.split('/');return c==MED?'medidas del examen':ROB.find(r=>r.id==a).n+' '+FIC.find(x=>x[0]==k)[2].toLowerCase()};
+const enTexto=()=>{const cs=CLAVES.filter(c=>c!=PROG&&lleno(c,texto(c)));return cs.length?'% Tu código del simulador de robots. Para recuperarlo, usa «Cargar archivo» en el simulador.\n% No cambies las líneas que empiezan por %===\n\n'+cs.map(c=>`%=== ${nom(c)} (${c}) ===\n${texto(c).trimEnd()}\n`).join('\n'):''};
+function dice(t,copiar){$('gmsg').textContent=t;$('b-copt').hidden=!copiar}
+$('b-gar').onclick=async()=>{const t=enTexto(),n='mi_codigo_robots.txt';if(!t){dice('Todavía no has escrito nada que guardar.');return}
+ if(!window.claude?.use){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dice('Busca '+n+' en tus descargas.');return}
+ if(!baja){dice('Aquí no se pueden guardar archivos. Copia el texto y pégalo en una nota.',true);return}
+ try{await baja.save({filename:n,data:t});dice('Guardado como '+n+'.')}catch(e){if(e?.code=='declined')dice('No se ha guardado.');else if(e?.code=='rate_limited')dice('Espera un momento y vuelve a pulsar.');else dice('Esta app no deja guardar archivos. Copia el texto y pégalo en una nota, o abre el simulador en el navegador.',true)}};
+$('b-copt').onclick=async()=>{try{await navigator.clipboard.writeText(enTexto());dice('Copiado. Para recuperarlo, pégalo entero en el editor.')}catch{dice('No se ha podido copiar.')}};
+/* de qué fichero es un .m suelto: por el nombre de su primera función o, si no, por el del archivo */
+const cual=(t,n)=>{const m=/^[ \t]*function\b([^\n(]*(?:\([^\n)]*\))?[^\n(]*)/m.exec(t.replace(/\.\.\.[^\n]*\n/g,' '));if(!m)return null;const f=x=>/directa/i.test(x)?'d':/inversa/i.test(x)?'i':/jacob/i.test(x)?'j':null;return f(m[1].split('=').pop())||f(n)};
+function carga(as){const fs=[],no=[];
+ for(let[t,n]of as){t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');for(const m of t.matchAll(/^%=== .*\(inv-(\d{4})\/[dij]\) ===/gm))mete(+m[1]);pintaRobs();const p=t.split(TROZO),cs=new Map();for(let i=1;i<p.length;i+=2)if(CLAVES.includes(p[i])&&p[i+1].trim())cs.set(p[i],p[i+1].trim());
+  if(p.length<3){const k=cual(t,n);if(k)cs.set(R.id+'/'+k,t.trim())}if(cs.size)fs.push([n,cs]);else no.push(n)}
+ const mal=no.length?(as.length>1?'No he reconocido '+no.join(', ')+'.':'No reconozco ese archivo. Tiene que ser una copia del simulador o un .m con la función cinematicaDirecta, cinematicaInversa o jacobiana.'):'';
+ if(!fs.length){dice(mal);return}
+ const nuevos=new Set();
+ for(const[n,cs]of fs){const e={n,cs:{}};
+  for(const[c,x]of cs){const a=texto(c),v=CAR.find(f=>f.cs[c])?.cs[c],igual=a.trim()==x,intacto=v&&a.trim()==v[1];
+   if(igual&&c==MED&&!v)continue;
+   /* si lo que hay viene de otro archivo y no lo has tocado, «antes» es lo que había antes de aquel */
+   const antes=intacto?v[0]:igual?COP[c]||'':c==MED||lleno(c,a)?a:'';
+   if(!igual){if(c!=MED&&lleno(c,a)&&!intacto)COP[c]=a;pon(c,x);toca(c);nuevos.add(c)}
+   suelta(c);e.cs[c]=[antes,x]}
+  if(Object.keys(e.cs).length)CAR.unshift(e)}
+ const mio=[...nuevos].filter(c=>c.startsWith(R.id+'/')&&c!=MED);if(mio.length&&!mio.includes(R.id+'/'+fic))fic=mio[0].slice(-1);
+ $('sal').innerHTML='';refresca(nuevos);dice((nuevos.size?'Cargado: '+[...nuevos].map(nom).join(', ')+'.':'Ya tenías todo lo que hay ahí.')+(mal?' '+mal:''))}
+/* la lista de archivos cargados. Uno deja de salir cuando ya no queda nada suyo: lo has vaciado o has cargado otro encima */
+const suelta=c=>{CAR.forEach(f=>delete f.cs[c]);CAR=CAR.filter(f=>Object.keys(f.cs).length)},queda=f=>Object.keys(f.cs).filter(c=>c==MED?texto(c)==f.cs[c][1]:lleno(c,texto(c)));
+function cargados(){const h=CAR.map((f,i)=>{const cs=queda(f);return cs.length?`<li><span>${html(f.n)}<br><small>${cs.length>3?cs.length+' códigos':cs.map(nom).join(', ')}</small></span><button data-q="${i}" aria-label="Quitar ${html(f.n)}">Quitar</button></li>`:''}).join('');pinTexto('cargados',h&&`<p>Archivos cargados</p><ul>${h}</ul>`)}
+/* quitar un archivo deja cada código como estaba antes de cargarlo. Si lo habías cambiado después, tus cambios quedan en «Hay otra versión» */
+function quita(i){const f=CAR[i];if(!f)return;const cs=new Set(queda(f));let vuelve=false,tuyos=false;
+ for(const c of cs){const[a,x]=f.cs[c],t=texto(c),tr=t.trim();
+  if(c!=MED&&tr!=x&&tr!=a.trim()){COP[c]=t;tuyos=true}else if(COP[c]&&[x,a.trim()].includes(COP[c].trim()))delete COP[c];
+  if(c!=MED&&a)vuelve=true;if(tr!=a.trim()){pon(c,a);toca(c)}}
+ CAR.splice(i,1);$('sal').innerHTML='';refresca(cs);dice(`Quitado: ${f.n}.${vuelve?' Vuelve el código que tenías antes.':''}${tuyos?' Lo que cambiaste después de cargarlo no se pierde: está en «Cambiar a esa», debajo del editor.':''}`);$('b-car').focus({preventScroll:true})}
+$('cargados').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)quita(+b.dataset.q)});
+$('b-car').onclick=()=>$('i-car').click();
+/* MATLAB antiguo guarda las tildes en windows-1252 */
+const lee1=async a=>{const b=await a.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('windows-1252').decode(b)}};
+$('i-car').onchange=async e=>{const as=[...e.target.files];e.target.value='';if(!as.length)return;if(as.some(a=>a.size>2e6)){dice('Ese archivo es demasiado grande para ser código.');return}try{carga(await Promise.all(as.map(async a=>[await lee1(a),a.name])))}catch{dice('No se ha podido leer el archivo.')}};
+cod.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(TROZO.test(t)){e.preventDefault();carga([[t,'Texto pegado']])}});
+$('b-otra').onclick=()=>{const c=R.id+'/'+fic,a=COD[c]??'',b=COP[c];if(lleno(c,a))COP[c]=a;else delete COP[c];pon(c,b);toca(c);editor();guarda();pintar()};
+$('b-quita').onclick=()=>{delete COP[R.id+'/'+fic];otra();guarda()};
+/* ---------- robot elegido ---------- */
+$('ms').innerHTML=['L1, columna','L2, subida','L3, adelante','L4, tramo final'].map((t,i)=>`<label>${t} (mm)<input type="number" inputmode="numeric" id="m-L${i+1}" min="0" max="2000" step="10" value="${L[i]}"></label>`).join('');
+function elige(r){R=r;if(ROB.some(x=>!$('r-'+x.id)))pintaRobs();q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;$('msg').textContent='';$('sal').innerHTML='';
+ ROB.forEach(x=>$('r-'+x.id).setAttribute('aria-selected',x==R));const b=$('r-'+R.id);$('robs').scrollLeft=b.offsetLeft-$('robs').offsetLeft-60;
+ $('tit').textContent=R.tit();$('tk').textContent='Tu código: '+R.n;$('sec-m').hidden=!R.ex;$('b-quinv').hidden=!R.sem;clearTimeout(quitando);quitando=0;$('b-quinv').textContent='Quitar este robot';$('nota').hidden=!R.alto;
+ $('qs').innerHTML=SEIS.map(i=>{const m=LIM(i),n='q'+(i+1);return`<div class="q"><label for="n-${n}">${n}</label><input type="number" id="n-${n}" step="any" min="${-m}" max="${m}" value="0"><span>${-m}</span><button data-d="-1" data-i="${i}" id="d-${n}" aria-label="Bajar ${n}">◀</button><input type="range" id="s-${n}" aria-label="${n}" min="${-m}" max="${m}" step="1" value="0"><button data-d="1" data-i="${i}" id="u-${n}" aria-label="Subir ${n}">▶</button><span>${m}</span></div>`}).join('');
+ $('tj').innerHTML='<thead><tr><th></th>'+SEIS.map(i=>`<th><button data-j="${i}" id="b-j${i}">q${i+1}</button></th>`).join('')+'</tr></thead><tbody>'+['v<sub>x</sub>','v<sub>y</sub>','v<sub>z</sub>','w<sub>x</sub>','w<sub>y</sub>','w<sub>z</sub>'].map(n=>`<tr><th>${n}</th>${SEIS.map(()=>'<td></td>').join('')}</tr>`).join('')+'</tbody>';
+ colores();editor();todo()}
+$('robs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=ROB[+b.dataset.r];if(r==R)return;elige(r);guarda();if(location.hash.slice(1)!=r.id)location.hash=r.id});
+/* un enlace con #inv-1234 abre ese robot inventado */
+const deHash=()=>{const h=location.hash.slice(1),m=/^inv-([1-9]\d{3})$/.exec(h);if(m&&!ROB.some(r=>r.id==h)){mete(+m[1]);pintaRobs()}return ROB.find(r=>r.id==h)};
+addEventListener('hashchange',()=>{const r=deHash();if(r&&r!=R){elige(r);guarda()}});
+document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.children],i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
+/* ---------- pestañas de robots, con los inventados ---------- */
+function pintaRobs(){$('robs').innerHTML=ROB.map((r,i)=>`<button role="tab" id="r-${r.id}" data-r="${i}" aria-selected="${r==R}">${r.n}${hechoTodo(r)?' <span class="ok" aria-label="completado">✓</span>':''}</button>`).join('')+'<button id="b-inv" class="nuevo">+ Inventar robot</button>'}
+function mete(sem){let r=ROB.find(x=>x.sem==sem);if(r)return r;r=inventa(sem);if(!r)return null;ROB.push(r);CLAVES.push(...FIC.map(([k])=>r.id+'/'+k));return r}
+/* al inventar otro se van los inventados en los que no has escrito nada */
+function otroRobot(){for(let i=ROB.length-1;i>=0;i--){const r=ROB[i];if(r.sem&&!FIC.some(([k])=>lleno(r.id+'/'+k,COD[r.id+'/'+k]))&&!PRO[r.id]?.h)saca(r)}
+ let r=null;while(!r){const s=1000+Math.floor(Math.random()*9000);if(!ROB.some(x=>x.sem==s))r=mete(s)}pintaRobs();elige(r);guarda();location.hash=r.id}
+function saca(r){ROB.splice(ROB.indexOf(r),1);for(const[k]of FIC){const c=r.id+'/'+k,i=CLAVES.indexOf(c);if(i>=0)CLAVES.splice(i,1);suelta(c)}delete DHT[r.id]}
+$('robs').addEventListener('click',e=>{if(e.target.closest('#b-inv'))otroRobot()});
+let quitando=0;
+$('b-quinv').onclick=()=>{const b=$('b-quinv');if(!quitando){quitando=setTimeout(()=>{quitando=0;b.textContent='Quitar este robot'},4000);b.textContent='Pulsa otra vez: se borra también tu código';return}
+ clearTimeout(quitando);quitando=0;b.textContent='Quitar este robot';const r=R;for(const[k]of FIC){const c=r.id+'/'+k;if(COD[c]){delete COD[c];toca(c)}delete COP[c]}if(PRO[r.id]){PRO[r.id]={x:Date.now()};toca(PROG)}saca(r);pintaRobs();elige(ROB[0]);guarda();location.hash=R.id;progreso()};
+/* ---------- tabla DH para rellenar ---------- */
+const DHT={};/* robot -> {f: 7 filas de 4 casillas, m: de dónde sale la muñeca, l: cuánto se retrocede} */
+const nomL=()=>[...R.tit().split(':').pop().matchAll(/([A-Za-z]\d) (\d+)/g)].map(m=>[m[1],m[2]]),vaciaDH=()=>({f:[...Array(7)].map(()=>['','','','']),m:'X',l:''});
+function limpia(x){let mal='';const t=x.trim().replace(/,/g,'.').replace(/°/g,'').replace(/[−–]/g,'-').replace(/[A-Za-z]\w*/g,w=>{if(/^q[1-6]$/i.test(w))return w.toLowerCase();const l=nomL().find(n=>n[0].toLowerCase()==w.toLowerCase());if(l)return l[0];mal=w;return w});
+ if(mal)return[null,`«${mal}» no existe en este robot. Puedes usar q1 a q6 y ${nomL().map(l=>l[0]).join(', ')}.`];if(!t)return['0',''];
+ try{if(!/^[\w\s.+\-*/()]+$/.test(t))throw 0;const v=ML.crea({prueba:`function y = prueba()\ny = ${t.replace(/[A-Za-z]\w*/g,'7')};\nend`})('prueba',[],1)[0];if(v.t!='m'||v.d.length!=1)throw 0}catch{return[null,`No entiendo «${x}».`]}return[t,'']}
+function codigoDH(D){const c=[];let mal='';D.f.forEach((r,i)=>r.forEach((x,j)=>{const[t,m]=limpia(x);(c[i]||=[])[j]=t;if(m)mal||=`Fila ${i<6?i+'-'+(i+1):'fija'}: ${m}`}));let[l,ml]=limpia(D.l);if(ml)mal||='Muñeca: '+ml;if(mal)return{mal};
+ let n=0;D.f.slice(0,6).forEach((r,i)=>{if(r.some(x=>x.trim()))n=i+1});if(!n)return{n};const fija=D.f[6].some(x=>x.trim());
+ const A=r=>`rotaZ(${r[0]}) * tras(0,0,${r[1]}) * tras(${r[2]},0,0) * rotaX(${r[3]})`,k='XYZ'.indexOf(D.m)+1;
+ return{n,t:`function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+${nomL().map(l=>`${l[0]} = ${l[1]};`).join(' ')}
+${SEIS.map(i=>`q${i+1} = articulaciones(${i+1});`).join('\n')}
+
+% rotaZ(theta) * tras(0,0,d) * tras(a,0,0) * rotaX(alpha)
+${c.slice(0,n).map((r,i)=>`A${i}${i+1} = ${A(r)};`).join('\n')}${fija?`\nAfija = ${A(c[6])};`:''}
+
+T = cell(1,6);
+${c.slice(0,n).map((_,i)=>`T{${i+1}} = ${i?`T{${i}} * `:''}A${i}${i+1}${fija&&i==n-1?' * Afija':''};`).join('\n')}
+
+posicionTCP = T{${n}}(1:3,4);
+orientacionEulerTCP = rot2euler(T{${n}}(1:3,1:3));
+puntoMunyeca = [${k?l=='0'?'posicionTCP':`posicionTCP - (${l})*T{${n}}(1:3,${k})`:`T{${D.m}}(1:3,4)`}; 1];
+end`}}
+function pintaDH(){$('dhp').hidden=fic!='d';const D=DHT[R.id]||vaciaDH(),ls=nomL().map(l=>l[0]).join(', ');
+ $('dh-t').innerHTML='<thead><tr><th>Paso</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody>'+D.f.map((r,i)=>`<tr><th>${i<6?i+'-'+(i+1):'Fija'}</th>${r.map((x,j)=>`<td><input id="dh-${i}-${j}" value="${html(x)}" placeholder="0" aria-label="${['theta','d','a','alfa'][j]}, ${i<6?'paso '+i+'-'+(i+1):'fila fija'}" autocomplete="off" autocapitalize="off" spellcheck="false"></td>`).join('')}</tr>`).join('')+'</tbody>';
+ $('dh-m').innerHTML=['X','Y','Z'].map(x=>`<option value="${x}">el TCP, retrocediendo por su ${x}</option>`).join('')+SEIS.map(i=>`<option value="${i+1}">el origen de T{${i+1}}</option>`).join('');$('dh-m').value=D.m;$('dh-l').value=D.l;$('dh-lw').hidden=!'XYZ'.includes(D.m);
+ $('dh-a').textContent=`Usa q1 a q6 y las longitudes ${ls}. Las casillas vacías valen 0 y las filas de abajo que no uses se quedan en blanco. La fila fija es por si hace falta un giro sin motor al final.`;diceDH(D)}
+function diceDH(D){const g=codigoDH(D),e=$('dh-e');e.textContent=g.mal||(g.t&&COD[R.id+'/d']!=g.t?'El código de abajo ya no es el de esta tabla. Si cambias una casilla, se vuelve a escribir, y lo que tengas queda en «Cambiar a esa».':'');e.className=g.mal?'err':'';return g}
+function deDH(){const D=DHT[R.id]||=vaciaDH(),c=R.id+'/d',antes=codigoDH(D);D.f=D.f.map((r,i)=>r.map((_,j)=>$(`dh-${i}-${j}`).value));D.m=$('dh-m').value;D.l=$('dh-l').value;$('dh-lw').hidden=!'XYZ'.includes(D.m);
+ const g=codigoDH(D);if(g.t&&fic=='d'&&g.t!=COD[c]){if(lleno(c,COD[c])&&COD[c]!=antes.t&&COD[c]!=ultDH)COP[c]=COD[c];const y=cod.scrollTop;cod.value=ultDH=g.t;cambia();cod.scrollTop=y;otra()}else guarda();diceDH(D)}
+let ultDH='';
+['dh-t','dh-m','dh-l'].forEach(i=>$(i).addEventListener('input',deDH));
+$('dh-t').addEventListener('keydown',e=>{const m=/^dh-(\d)-(\d)$/.exec(e.target.id),d={ArrowUp:-1,ArrowDown:1,Enter:1}[e.key];if(!m||!d)return;const s=$(`dh-${+m[1]+d}-${m[2]}`);if(s){e.preventDefault();s.focus();s.select()}});
+$('b-dhv').onclick=()=>{delete DHT[R.id];pintaDH();guarda()};
+/* ---------- pistas, solo si se piden ---------- */
+let PIS={k:'',n:0,de:''};
+function listaPistas(){const n=R.t.length,tipo=i=>`q${i} ${R.t[i-1]=='P'?'es prismática: va en d':'gira: va en θ'}.`,suf=i=>`En la solución, la fila ${i-1}-${i} es así: ${R.tb[i-1][4]}`;
+ if(fic=='i')return['i',R.inv];
+ if(fic=='j')return['j',['Solo hay una columna por cada articulación que exista. Mueve los deslizadores y cuéntalas.',`Este robot tiene ${n}: tu J es de 6x${n}.`,...[...R.t].map((t,i)=>t=='P'?`Columna ${i+1}: q${i+1} es prismática. Arriba va su eje, z${i}, y abajo ceros.`:`Columna ${i+1}: q${i+1} gira. Arriba va cross(z${i}, pe-p${i}) y abajo z${i}.`)]];
+ const b=brazo(q);if(b.no&&b.er)return['er'+b.er.linea,[b.no,html(b.er.message)]];
+ if(b.no)return['0',['Pulsa las columnas de la tabla «Jacobiana»: las tres filas de abajo son el eje de cada articulación, y si son cero, es prismática o no existe.','Mueve los deslizadores de uno en uno y cuenta cuántos hacen algo.',`Hay ${n} articulaciones.`,tipo(1),suf(1)]];
+ const x=b.ex;if(b.er)return['er'+b.er.linea,[`Hay un error en la línea ${b.er.linea}.`,html(b.er.message)]];
+ if(x.ok&&!x.pero)return x.mu<0||x.mu>.05||x.avm?['mu',['El TCP y los ejes van bien. Lo que falla es la muñeca.',R.no]]:['ok',['Tu directa está bien: no hay nada que arreglar.']];
+ const y=x.ok?x.pero:x,k=y.tipo+y.i+(y.como||'')+x.ok;
+ if(y.tipo=='sigue'||y.tipo=='vacia')return[k,[y.i==1?'Empieza por T{1}.':`Vas bien hasta T{${y.i-1}}. Ahora toca T{${y.i}}.`,tipo(y.i),y.i<n?`La Z del sistema ${y.i} tiene que quedar sobre el eje de q${y.i+1}.`:'Es la última fila: tiene que acabar en el TCP.',suf(y.i)]];
+ if(y.tipo=='eje'||y.tipo=='mueve')return[k,[x.ok?'El TCP llega bien, pero hay un eje mal puesto.':'Falla uno de los ejes intermedios, antes de llegar al TCP.',`El primero que falla es el sistema ${y.i}.`,`El sistema ${y.i}: ${motivo(y)}.`,consejo(y),suf(y.de<y.i&&y.tipo=='eje'?y.de:y.i)]];
+ if(y.tipo=='tcp')return[k,['Los ejes van bien. Lo que falla es el final, el TCP.',y.mm>.05?y.gr>.05?'Falla la posición y también la orientación.':'Falla la posición, no la orientación.':'Falla la orientación, no la posición.',cuenta(b,jaco(R,q)),suf(n)]];
+ return[k,[cuenta(b,jaco(R,q))]]}
+function pintaPistas(l){$('pis').hidden=!l;$('b-pis').textContent=l&&PIS.n<l.length?'Otra pista':'Dame una pista';if(l)$('pis').innerHTML=`<p><b>Pista ${PIS.n} de ${l.length}</b></p><ol>${l.slice(0,PIS.n).map(x=>`<li>${x}</li>`).join('')}</ol><button id="b-pisx">Ocultar pistas</button>`}
+const sinPis=()=>{PIS={k:'',n:0,de:''};pintaPistas(null)};
+$('b-pis').onclick=()=>{const de=R.id+'/'+fic,[k,l]=listaPistas();if(PIS.de!=de||PIS.k!=k)PIS={k,n:0,de};if(PIS.n<l.length){PIS.n++;if(k!='ok'){const p=pro();p.p=(p.p||0)+1;toca(PROG);guarda();progreso()}}pintaPistas(l);baja_($('pis'),'nearest')};
+$('pis').addEventListener('click',e=>{if(e.target.id=='b-pisx'){pintaPistas(null)}});
+/* ---------- tu progreso: tiempo practicando, pistas y lo que ya sale a 50/50 ---------- */
+const pro=()=>PRO[R.id]||={},hechoTodo=r=>['d','i','j'].every(k=>PRO[r.id]?.h?.[k]);
+let toque=0,seg=0;['pointerdown','keydown','input'].forEach(e=>document.addEventListener(e,()=>toque=Date.now(),{passive:true}));
+/* el reloj solo corre en «Practicar», con la página a la vista, si has tocado algo hace menos de 2 minutos y aún no tienes ese fichero a 50/50 */
+setInterval(()=>{if(document.hidden||modo!='pra'||$('p-rob').hidden||Date.now()-toque>12e4)return;const p=PRO[R.id];if(p?.h?.[fic]||!lleno(R.id+'/'+fic,COD[R.id+'/'+fic]))return;const t=pro().t||={};t[fic]=(t[fic]||0)+1;if(++seg%30==0){toca(PROG);guarda();progreso()}},1000);
+function apunta(r,cu){const p=pro(),h=p.h||={},m=p.m||={},v={d:Math.min(...r.d),i:Math.min(...r.i),j:r.j};let nuevo=false;for(const k of cu){const x=r.e[k]?0:v[k];m[k]=Math.max(m[k]||0,x);if(x==r.N&&!h[k]){h[k]=Date.now();if(p.v)(p.s||={})[k]=1;nuevo=true}}toca(PROG);guarda();progreso();if(nuevo){const y=$('robs').scrollLeft;pintaRobs();$('robs').scrollLeft=y}}
+const dura=s=>s<60?'menos de 1 min':s<3600?Math.round(s/60)+' min':Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min';
+function progreso(){const cel=(p,k)=>p.h?.[k]?`<td class="ok">✓${p.t?.[k]?' '+dura(p.t[k]):''}${p.s?.[k]?'<br><small>con la solución vista</small>':''}</td>`:p.m?.[k]!=null?`<td>${p.m[k]}/50</td>`:p.t?.[k]?`<td>${dura(p.t[k])}</td>`:'<td></td>',fs=ROB.filter(r=>!r.sem||PRO[r.id]?.m||PRO[r.id]?.t),t=ROB.filter(hechoTodo).length;
+ $('pr-r').textContent=`${t} de ${fs.length} robots completos.`;$('pr-t').innerHTML='<thead><tr><th>Robot</th><th>Directa</th><th>Inversa</th><th>Jacobiana</th><th>Pistas</th></tr></thead><tbody>'+fs.map(r=>{const p=PRO[r.id]||{};return`<tr><th>${r.n}</th>${cel(p,'d')}${cel(p,'i')}${cel(p,'j')}<td>${p.p||''}</td></tr>`}).join('')+'</tbody>'}
+let borrando=0;$('b-prx').onclick=()=>{const b=$('b-prx');if(!borrando){borrando=setTimeout(()=>{borrando=0;b.textContent='Borrar progreso'},4000);b.textContent='Pulsa otra vez para borrarlo';return}clearTimeout(borrando);borrando=0;b.textContent='Borrar progreso';for(const k in PRO)PRO[k]={x:Date.now()};toca(PROG);guarda();progreso();pintaRobs()};
+/* junta el progreso de dos sitios: lo mejor de cada uno, salvo lo anterior a un borrado (x) */
+function juntaPro(o){for(const[id,b]of Object.entries(o)){if(!b||typeof b!='object')continue;const a=PRO[id];if(!a||(b.x||0)>(a.x||0)){PRO[id]=b;continue}if((a.x||0)>(b.x||0))continue;
+ for(const[c,f]of[['h',Math.min],['m',Math.max],['t',Math.max],['s',Math.max]])if(b[c]){const d=a[c]||={};for(const k in b[c])d[k]=d[k]==null?b[c][k]:f(d[k],b[c][k])}if(b.p)a.p=Math.max(a.p||0,b.p);if(b.v)a.v=1}}
+
+/* ---------- movimiento ---------- */
+let anim=0;
+$('qs').addEventListener('input',e=>{const m=/^[sn]-q(\d)$/.exec(e.target.id),v=e.target.valueAsNumber;if(!m||Number.isNaN(v))return;const i=m[1]-1;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),v));todo()});
+$('qs').addEventListener('focusout',todo);
+$('qs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),q[i]+ +b.dataset.d));todo()}});
+L.forEach((_,i)=>$('m-L'+(i+1)).addEventListener('input',e=>{const v=e.target.valueAsNumber;if(!(v>=0&&v<=2000))return;const de=codigoDH(DHT[R.id]||vaciaDH()).t;L[i]=v;toca(MED);$('tit').textContent=R.tit();if(de&&de==COD['examen/d']){COD['examen/d']=codigoDH(DHT[R.id]).t;toca('examen/d');if(fic=='d')editor()}explica();todo();guarda()}));
+$('b-home').onclick=()=>{anim++;q=q.map(()=>0);todo()};$('b-azar').onclick=()=>{anim++;q=azar();todo()};
+$('b-tapar').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.setAttribute('aria-pressed',h);e.target.textContent=h?'Ver resultados':'Tapar resultados'};
+$('tj').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){const j=+b.dataset.j;sel=sel==j?-1:j;todo()}});
+const ejesMios=()=>{ejT=!ejT;pintar();guarda()};$('b-ejt').onclick=ejesMios;$('b-ejes').onclick=()=>{if(mia)ejesMios();else{ejR=!ejR;pintar()}};
+$('b-sue').onclick=()=>{sue=!sue;pintar();guarda()};
+$('b-sil').onclick=$('b-sil2').onclick=()=>{sil=!sil;pintar();guarda()};
+$('v-rob').onclick=()=>{ver='rob';pintar()};$('v-tuy').onclick=()=>{ver='tuy';pintar()};
+$('b-otp').onclick=()=>$('b-azar').click();$('b-hom').onclick=()=>$('b-home').click();
+$('b-gra').onclick=()=>{ver='tuy';pintar();baja_($('fig'))};
+$('b-vista').onclick=()=>{[cam.a,cam.e]=INI;pintar()};$('b-frente').onclick=()=>{cam.a=0;cam.e=.03;pintar()};
+const lee=()=>{for(let i=0;i<6;i++){const v=$('g-'+i).valueAsNumber;des[i]=Number.isNaN(v)?0:v}hay=true;$('msg').textContent='';todo()};
+for(let i=0;i<6;i++)$('g-'+i).addEventListener('input',lee);
+$('b-gen').onclick=()=>{const T=ref(R,azar()).at(-1);[...col(T,3),...euler(T)].forEach((v,i)=>$('g-'+i).value=f(v,2));lee()};
+$('b-mov').onclick=()=>{lee();const T=loc(des);let v,mia=!!escrito('i');
+ try{const x=prI(mia?mot():motSol(),T);if(x.av){$('msg').innerHTML=x.av;return}v=x.v.d}catch(e){if(!(e instanceof ML.E))throw e;$('msg').textContent=`Tu inversa da un error en la línea ${e.linea}: ${e.message}`;return}
+ if(v.some(x=>!Number.isFinite(x))){$('msg').textContent='La inversa ha dado un número imposible (NaN o infinito).';return}
+ const ini=[...q],fin=SEIS.map(i=>R.t[i]=='P'?Math.max(-LIM(i),Math.min(LIM(i),v[i])):vuelta(v[i])),B=ref(R,fin).at(-1),mm=lej(col(B,3),col(T,3)),gr=angR(B,T),yo=++anim,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:700;
+ const paso=t=>{if(yo!=anim)return;const a=dur?Math.max(0,Math.min(1,(t-t0)/dur)):1;q=fin.map((x,i)=>a<1?ini[i]+(x-ini[i])*a:+f(x,2));todo();if(a<1)requestAnimationFrame(paso);else $('msg').textContent=(mia?'Con tu inversa: ':'Con la inversa correcta, porque aún no has escrito la tuya: ')+(mm<1&&gr<.1?'ha llegado a la posición deseada.':`se queda a ${f(mm)} mm y ${f(gr)}°.`+(mia?'':' El robot no puede llegar ahí con esa orientación.'))};paso(t0)};
+/* ---------- arranque ---------- */
+function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{}
+ if(d&&d.cod)g=d;Object.assign(COD,g.cod||{});Object.assign(FE,g.fe||{});Object.assign(SB,g.sb||{});Object.assign(COP,g.cop||{});if(Array.isArray(g.L)&&g.L.length==4)g.L.forEach((v,i)=>{if(v>=0&&v<=2000){L[i]=v;$('m-L'+(i+1)).value=v}});
+ if(Array.isArray(g.inv))g.inv.forEach(s=>s>=1000&&s<=9999&&mete(+s));for(const[k,v]of Object.entries(g.dht||{}))if(Array.isArray(v?.f)&&v.f.length==7&&v.f.every(r=>Array.isArray(r)&&r.length==4))DHT[k]={f:v.f.map(r=>r.map(String)),m:String(v.m),l:String(v.l)};juntaPro(g.pro||{});
+ if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
+ if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
+ try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.';V.append(p)}
+ if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
+ $('mini').parentNode.hidden=VIS.length<2;
+ pintaRobs();elige(deHash()||ROB.find(x=>x.id==g.rob)||ROB[0]);
+ if(g.q&&g.q.length==q.length){q=g.q;todo()}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
+ window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();guarda();conecta()}
+window.sim={inventa,PRO,DHT,ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script>
+</body></html>

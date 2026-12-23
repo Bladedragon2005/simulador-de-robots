@@ -86,14 +86,19 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
 .d3{position:relative;touch-action:pan-y;cursor:grab;overflow:hidden}.d3:active{cursor:grabbing}.d3 canvas{position:absolute;left:0;top:0;display:block}
 .ver{display:flex;justify-content:center;margin:8px 0 2px}.ver button{border-radius:5px 0 0 5px;min-width:110px}.ver button+button{border-radius:0 5px 5px 0;margin-left:-1px}.ver [aria-pressed=true]{position:relative;font-weight:700}
 #dif{font-size:14px;margin:0 0 10px;min-height:42px}#dif:empty{display:none}
-.lado{display:flex;flex-direction:column}.mi{margin-bottom:16px}.vis{margin-bottom:6px}.mi h3{margin:0 0 6px}#mini{height:330px;border:1px solid var(--line)}#mini-t{font-size:14px;margin:8px 0;min-height:42px;max-width:none}
+.lado{display:flex;flex-direction:column}.nuevo{color:var(--blue)}.tabs .nuevo{border-style:dashed;border-bottom:0}
+#dhp{border:1px solid var(--line);background:var(--pan);padding:8px 10px;margin-bottom:10px}#dhp summary{cursor:pointer;font-weight:700;min-height:24px}#dhp p{font-size:14px;margin:8px 0}#dh-e:empty{display:none!important}
+#dh-t{border-collapse:collapse;width:100%}#dh-t th{font-weight:400;padding:3px 6px;font-size:14px}#dh-t td{padding:2px}#dhp input,#dhp select{height:32px;border:1px solid var(--line);background:#fff;color:var(--ink);font:14px Consolas,"Courier New",monospace;padding:0 6px;border-radius:0}#dh-t input{width:100%;text-align:center}#dh-l{width:90px}#dhp select{font-family:Arial;max-width:100%}.dhm{display:flex;flex-wrap:wrap;gap:6px 12px}
+.pis{border:1px solid #d9b84a;background:#fff6dc;padding:10px 12px;margin-bottom:12px;font-size:14px}.pis p{margin:0 0 6px}.pis ol{margin:0 0 8px;padding-left:20px}.pis li{margin-bottom:5px}
+#pr-t{border-collapse:collapse;font-size:14px;width:100%;max-width:760px}#pr-t th,#pr-t td{border:1px solid var(--thin);padding:6px 8px;text-align:center;font-weight:400}#pr-t th{background:var(--pan)}#pr-t tbody th{text-align:left;white-space:nowrap}
+.mi{margin-bottom:16px}.vis{margin-bottom:6px}.mi h3{margin:0 0 6px}#mini{height:330px;border:1px solid var(--line)}#mini-t{font-size:14px;margin:8px 0;min-height:42px;max-width:none}
 #paso{padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 [hidden]{display:none!important}
-@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}.ed textarea{font-size:16px;line-height:1.5}.ed pre{font-size:16px;line-height:1.5;padding-inline:5px}.ed pre,.ed textarea{height:360px}.tec button{min-width:44px}.sal th,.sal td{padding:6px 3px;font-size:13px}.acc button{flex:1 1 40%}.lado>.acc{order:-2}.lado>.sal{order:-1}#mini{height:300px}.ver button{min-width:130px}}
+@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}.ed textarea{font-size:16px;line-height:1.5}.ed pre{font-size:16px;line-height:1.5;padding-inline:5px}.ed pre,.ed textarea{height:360px}.tec button{min-width:44px}.sal th,.sal td{padding:6px 3px;font-size:13px}.acc button{flex:1 1 40%}.lado>.acc{order:-2}.lado>.sal,.lado>.pis{order:-1}#dhp input,#dhp select{height:44px;font-size:16px}#dh-t th{padding:3px}#mini{height:300px}.ver button{min-width:130px}}
 @media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}
 </style></head><body><main>
 <div id="sinjs" style="border:2px solid #b00020;background:#fff3f3;padding:14px;margin:12px 0;font-size:16px"><b>Aquí el simulador no funciona.</b> Esto es solo una vista previa, como la de Drive o la de WhatsApp. Descarga el archivo y ábrelo con un navegador, por ejemplo Chrome.</div><script>document.getElementById('sinjs').remove()</script>
-<div class="tabs" id="robs" role="tablist" aria-label="Robot"></div>
+<div id="p-rob"><div class="tabs" id="robs" role="tablist" aria-label="Robot"></div>
 <div class="app">
 <div class="izq">
  <div class="pan pm"><h2>Posición Punto Muñeca (mm):</h2><table id="t-mun"></table></div>
@@ -107,7 +112,7 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
  <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
  <p id="dif"></p>
  <p id="nota" hidden style="font-size:14px;margin:0 0 8px">Como en robEval, este robot está dibujado girado y a 400 mm del suelo. Fíate de los números y de las flechas de colores, no de la rejilla.</p>
- <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button><button id="b-sil2" hidden>Ocultar silueta</button></div></div>
+ <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button><button id="b-sil2" hidden>Ocultar silueta</button><button id="b-quinv" hidden>Quitar este robot</button></div></div>
  <div class="jac"><div class="pan"><h2>Jacobiana:</h2><table id="tj"></table></div>
  <div><p>Pulsa una articulación en la tabla. En el dibujo verás su eje en morado y, en naranja, hacia dónde mueve el TCP.</p><pre id="why" class="num"></pre></div></div>
 </div></div>
@@ -115,6 +120,8 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
 <div class="tabs modo" role="tablist" aria-label="Modo"><button role="tab" id="m-pra">Practicar</button><button role="tab" id="m-sol">Soluciones y explicaciones</button></div>
 <div class="tabs" id="fics" role="tablist" aria-label="Fichero"></div>
 <div class="dos"><div>
+ <details id="dhp"><summary>Rellenar con una tabla DH</summary><p id="dh-a"></p><div class="scroll"><table id="dh-t"></table></div>
+  <p class="dhm"><label>La muñeca es <select id="dh-m"></select></label> <label id="dh-lw">una distancia <input id="dh-l" placeholder="0" autocomplete="off" autocapitalize="off" spellcheck="false"></label></p><p id="dh-e" aria-live="polite"></p><button id="b-dhv">Vaciar la tabla</button></details>
  <div class="ed"><pre id="num" aria-hidden="true"></pre><textarea id="cod" aria-label="Tu código de MATLAB" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
  <div class="tec" id="tec" aria-label="Símbolos"></div>
  <p style="font-size:14px;margin:6px 0 10px">Tienes <code>rotaX</code>, <code>rotaY</code>, <code>rotaZ</code> (en grados), <code>tras</code> o <code>trans</code> y <code>rot2euler</code>, como en el examen.</p>
@@ -125,14 +132,16 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
   <p id="mini-t" aria-live="polite"></p>
   <div class="row vis"><button id="b-ejt">Ocultar ejes</button><button id="b-sil">Ocultar silueta</button><button id="b-sue" hidden>Soltar piezas</button></div>
   <div class="row"><button id="b-hom">Home</button><button id="b-otp">Otra posición</button><button id="b-gra">Verlo en grande</button></div></div>
- <div class="row acc"><button class="pri" id="b-eva">Evaluar código (50 posiciones)</button><button id="b-pru">Probar en esta posición</button><button id="b-vac">Empezar de cero</button></div>
+ <div class="row acc"><button class="pri" id="b-eva">Evaluar código (50 posiciones)</button><button id="b-pru">Probar en esta posición</button><button id="b-vac">Empezar de cero</button><button id="b-pis">Dame una pista</button></div>
+ <div class="pis" id="pis" aria-live="polite" hidden></div>
  <div class="sal" id="sal" aria-live="polite"></div>
  <div class="gua"><p id="donde" aria-live="polite">Lo que escribas se guarda solo, en este navegador.</p><div class="row"><button id="b-gar">Guardar en un archivo</button><button id="b-car">Cargar archivo o .m</button><button id="b-copt" hidden>Copiar todo</button><input type="file" id="i-car" multiple aria-label="Archivo con tu código" hidden></div><p id="gmsg" aria-live="polite"></p><div id="cargados"></div></div></div></div>
 <div class="exp" id="exp"></div></section>
+<section id="sec-p"><h2>Tu progreso</h2><p id="pr-r"></p><div class="scroll"><table id="pr-t"></table></div><p style="font-size:14px;margin-top:8px">El tiempo solo cuenta mientras practicas. Las pistas y la solución también se apuntan.</p><button id="b-prx">Borrar progreso</button></section>
 <section id="sec-m"><h2>Medidas del robot del examen</h2>
 <p>Son inventadas, porque no tengo las del enunciado. Si te acuerdas de alguna, cámbiala: se actualizan el dibujo, los números y la solución.</p>
 <div class="meas" id="ms"></div>
-<p>También es una suposición que la base gire en Z, que la prismática avance hacia +Z y que la flecha roja del TCP siga la dirección del brazo.</p></section>
+<p>También es una suposición que la base gire en Z, que la prismática avance hacia +Z y que la flecha roja del TCP siga la dirección del brazo.</p></section></div>
 <p style="margin-top:28px;color:#555;font-size:13px">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB.</p></main>
 <script type="text/plain" id="sol-extra1-d">
 function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
@@ -1302,7 +1311,99 @@ J(:,2) = [cross(z1, pe-p1); z1];   % giro
 J(:,3) = [z2; 0;0;0];              % prismatica
 J(:,4) = [cross(z3, pe-p3); z3];   % giro
 end`})[k];
-const sol=(R,k)=>R.s?$('sol-'+R.s+'-'+k).textContent.trim():solEx(k);
+/* ---------- robots inventados: de un número sale siempre el mismo robot, con su solución ---------- */
+/* se junta uno de seis brazos (los tres primeros motores, que colocan la muñeca) con una de cuatro muñecas (de 0 a 3 giros). De cada parte se sabe despejar la inversa, así que la solución es exacta */
+const BICHOS=['Lince','Tejón','Pulpo','Erizo','Halcón','Mantis','Zorro','Nutria','Búho','Gecko','Delfín','Alce','Tucán','Panda','Morsa','Hormiga','Jirafa','Puma','Avestruz','Flamenco','Foca','Mapache','Colibrí','Iguana'];
+const TONOS=[0x2f8585,0xb8653f,0x3b2c80,0xa08a30,0x7a2f55,0x3f5f7a,0x4c4166,0x4f9aa0,0xa04550,0x5d7a2f,0x8a5aa8,0x2c6676];
+const RUMBO=v=>{const i=v.findIndex(x=>Math.abs(x)>.9);return i<0?'':(v[i]>0?'+':'-')+'XYZ'[i]};
+const sg=(e,o)=>o?`${e}${o>0?'+':'-'}${Math.abs(o)}`:e,menos=(e,o)=>o?`${e} ${o>0?'-':'+'} ${Math.abs(o)}`:e;
+function inventa(sem){let s=sem*2654435761>>>0;const az=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},de=a=>a[Math.floor(az()*a.length)];
+ for(let v=0;v<400;v++){const r=intento();if(r)return r}
+ function intento(){const Ls=[],lar=(a,b)=>{const v=a+50*Math.floor(az()*((b-a)/50+1)),n='d'+(Ls.length+1);Ls.push([n,v]);return[n,v]},F=[];
+  /* fila: tipo, ángulo fijo, d fija, a, alfa */
+  const fi=(t,o,d,a,al)=>F.push({t,o,d,a,al}),B=de(['RRR','RRP','RPP','PRR','PPP','SCA']),W=de([0,1,1,2,2,3,3]),plano=B=='PRR'||B=='SCA',tum=plano&&az()<.4;
+  const codo=B=='RRR'||B=='PRR',o2=de([0,0,90]),o3=de([0,90,-90]),c3=de([0,0,90]),al3=W?de([0,90,-90]):0;let ante=null,l1,l2,la,lb,lc,s2=1;
+  if(codo){if(B=='RRR'){la=lar(200,400);fi('R',de([0,0,90]),la,0,90)}else{la=tum?null:lar(200,400);fi('P',0,la,0,0)}
+   l1=lar(150,350);fi('R',tum?90:o2,0,l1,0);l2=lar(150,300);if(W){fi('R',o3+90,0,0,90);ante=l2}else fi('R',o3,0,l2,0)}
+  else if(B=='RRP'){la=lar(200,400);fi('R',de([0,0,90]),la,0,90);fi('R',de([90,90,180]),0,0,90);lc=lar(250,350)}
+  else if(B=='RPP'){la=lar(200,400);fi('R',de([0,0,90]),la,0,0);lb=null;fi('P',90,lb,0,90);lc=lar(250,350)}
+  else if(B=='PPP'){la=lar(200,350);fi('P',90,la,0,90);lb=lar(200,300);fi('P',90,lb,0,90);lc=lar(200,300)}
+  else{la=tum?null:lar(250,400);l1=lar(200,350);fi('R',tum?90:de([0,0,90]),la,l1,0);l2=lar(150,300);s2=de([1,-1]);fi('R',tum?de([0,-90]):de([0,0,90,-90]),0,l2,s2<0?180:0);lc=null}
+  const her=()=>lar(50,150);let hv,he;
+  if(!codo){if(!W){hv=her();he=1}fi('P',c3,lc,W?0:hv,al3)}
+  if(W==1){hv=her();he=1;fi('R',de([0,90,-90]),ante,hv,0)}
+  if(W==2){fi('R',de([0,0,90,-90]),ante,0,-90);hv=her();he=1;fi('R',de([0,90,-90]),0,hv,0)}
+  if(W==3){fi('R',0,ante,0,-90);fi('R',de([0,90,-90]),0,0,90);hv=her();he=3;fi('R',0,hv,0,0)}
+  const n=F.length,V=x=>x?x[1]:0,N=x=>x?x[0]:'0',filas=q=>F.map((r,i)=>[r.t=='R'?q[i]+r.o:r.o,V(r.d)+(r.t=='P'?q[i]:0),V(r.a),r.al]);
+  let A=null;const H=filas(F.map(()=>0)).map(r=>A=A?mul(A,dh(...r)):dh(...r)),pts=[[0,0,0],...H.map(T=>col(T,3))],alto=tum?1:2,tr=[];
+  /* que en Home quede un brazo razonable: que no se meta en el suelo, no se doble sobre sí mismo ni quede hecho una bola */
+  F.forEach((r,i)=>{const z=i?col(H[i-1],2):[0,0,1];if(V(r.d))tr.push(z.map(x=>x*V(r.d)));if(V(r.a))tr.push(col(H[i],0).map(x=>x*V(r.a)))});
+  const un=v=>{const m=Math.hypot(...v);return v.map(x=>x/m)},fin=pts.at(-1);
+  if(tr.some((t,i)=>i&&dot(un(t),un(tr[i-1]))<-.5)||pts.some(p=>p[alto]<-10||Math.abs(p[0])>1000||Math.abs(p[1])>1000)||Math.hypot(...fin)<250||fin[alto]<80&&!tum||new Set(tr.map(t=>RUMBO(un(t)))).size<2)return null;
+  for(let i=2;i<pts.length;i++)for(let j=0;j<i-1;j++)if(lej(pts[i],pts[j])<60&&lej(pts[i],pts[i-1])>1)return null;
+  const nom=de(BICHOS)+' '+sem,mun=W==0&&codo?null:hv,Lt=Ls.map(([a,b])=>`${a} = ${b};`).join(' '),T0=['T{0}'],eje=he==3?'azul':'roja';
+  const th=(r,i)=>r.t=='R'?sg('q'+(i+1),r.o):String(r.o),dd=(r,i)=>r.t=='P'?'q'+(i+1)+(r.d?'+'+r.d[0]:''):N(r.d);
+  const an=(l)=>Math.max(...l.map(x=>x.length)),wt=an(F.map(th)),wd=an(F.map(dd)),wa=an(F.map(r=>N(r.a)));
+  const cab=`${Lt}\n`,qs=F.map((_,i)=>`q${i+1} = articulaciones(${i+1});`).reduce((a,x,i)=>a+x+(i%3==2&&i<n-1?'\n':' '),'').trimEnd();
+  const d=`function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+${cab}${qs}
+
+% DH (theta, d, a, alpha)
+${F.map((r,i)=>`A${i}${i+1} = rotaZ(${th(r,i)})${' '.repeat(wt-th(r,i).length)} * tras(0,0,${dd(r,i)})${' '.repeat(wd-dd(r,i).length)} * tras(${N(r.a)},0,0)${' '.repeat(wa-N(r.a).length)} * rotaX(${r.al});`).join('\n')}
+
+T = cell(1,${n});
+${F.map((_,i)=>`T{${i+1}} = ${i?`T{${i}} * `:''}A${i}${i+1};`).join('\n')}
+
+posicionTCP = T{${n}}(1:3,4);
+orientacionEulerTCP = rot2euler(T{${n}}(1:3,1:3));
+puntoMunyeca = [${mun?`posicionTCP - ${mun[0]}*T{${n}}(1:3,${he})`:'posicionTCP'}; 1];
+end`;
+  /* jacobiana, columna a columna */
+  const zs=F.map((r,i)=>i?`z${i} = T{${i}}(1:3,3);`+(r.t=='R'?`  p${i} = T{${i}}(1:3,4);`:''):'z0 = [0;0;1];      p0 = [0;0;0];');
+  const j=`function J = jacobiana(articulaciones)
+T = cinematicaDirecta(articulaciones);
+${zs.join('\n')}
+pe = T{${n}}(1:3,4);
+
+J = zeros(6,${n});
+${F.map((r,i)=>r.t=='P'?`J(:,${i+1}) = [z${i}; 0;0;0];`.padEnd(36)+'% prismatica':`J(:,${i+1}) = [cross(z${i}, pe-p${i}); z${i}];`.padEnd(36)+'% giro').join('\n')}
+end`;
+  /* inversa: primero la muñeca y luego lo que falta por girar */
+  const o=i=>F[i].o,dos=['RRR','RRP'].includes(B),cods=codo||B=='SCA',busca=n<6&&(dos||cods),sa=busca&&dos?' + g':'',sr=busca&&dos?'cosd(g)*':'',se=busca&&cods?'s*':'';
+  const ele=(r,h)=>[`c = (${r}^2 + ${h}^2 - ${l1[0]}^2 - ${l2[0]}^2) / (2*${l1[0]}*${l2[0]});`,`e = ${se}acosd(max(-1, min(1, c)));          % angulo del codo`,`b = atan2d(${h}, ${r}) - atan2d(${l2[0]}*sind(e), ${l1[0]} + ${l2[0]}*cosd(e));`];
+  const q3=codo?menos('e',W?o(2)-90:o(2)):'',brazo={
+   RRR:()=>[`q1 = ${menos('atan2d(pw(2), pw(1))'+sa,o(0))};`,`r  = ${sr}sqrt(pw(1)^2 + pw(2)^2);`,`h  = pw(3) - ${la[0]};`,...ele('r','h'),`q2 = ${menos('b',o(1))};`,`q3 = ${q3};`],
+   PRR:()=>[`q1 = pw(3)${la?' - '+la[0]:''};`,...ele('pw(1)','pw(2)'),`q2 = ${menos('b',o(1))};`,`q3 = ${q3};`],
+   RRP:()=>[`q1 = ${menos('atan2d(pw(2), pw(1))'+sa,o(0))};`,`r  = ${sr}sqrt(pw(1)^2 + pw(2)^2);`,`h  = pw(3) - ${la[0]};`,`q2 = ${menos('atan2d(h, r)',o(1)-90)};`,`q3 = sqrt(r^2 + h^2) - ${lc[0]};`],
+   RPP:()=>[`q1 = ${menos('atan2d(pw(2), pw(1))',o(0))};`,`q2 = pw(3) - ${la[0]};`,`q3 = sqrt(pw(1)^2 + pw(2)^2) - ${lc[0]};`],
+   PPP:()=>[`q1 = pw(3) - ${la[0]};`,`q2 = pw(1) - ${lb[0]};`,`q3 = pw(2) - ${lc[0]};`],
+   SCA:()=>[...ele('pw(1)','pw(2)'),`q1 = ${menos('b',o(0))};`,`q2 = ${menos('e',o(1))};`,`q3 = ${s2<0?(la?la[0]+' - ':'-')+'pw(3)':'pw(3)'+(la?' - '+la[0]:'')};`]}[B]();
+  const resto=W?['T  = cinematicaDirecta([q1 q2 q3 0 0 0]);',`rr = T{3}(1:3,1:3)' * R;`,...(W==1?[`q4 = ${menos('atan2d(rr(2,1), rr(1,1))',o(3))};`]:W==2?[`q4 = ${menos('atan2d(-rr(1,3), rr(2,3))',o(3))};`,`q5 = ${menos('atan2d(-rr(3,1), -rr(3,2))',o(4))};`]:
+   ['if sqrt(rr(1,3)^2 + rr(2,3)^2) < 1e-9     % q4 y q6 giran sobre el mismo eje',`    q4 = 0;  q5 = ${menos('atan2d(0, rr(3,3))',o(4))};  q6 = atan2d(rr(2,1), rr(1,1));`,'else',`    q5 = ${menos('atan2d(sqrt(rr(1,3)^2 + rr(2,3)^2), rr(3,3))',o(4))};`,'    q4 = atan2d(rr(2,3), rr(1,3));','    q6 = atan2d(rr(3,2), -rr(3,1));','end'])]:[];
+  const giros=F.map((r,i)=>r.t=='R'?i+1:0).filter(Boolean),qv='['+SEIS6.map(i=>i<n?'q'+(i+1):'0').join(' ')+']',cuerpo=[...brazo,...resto],sangra=(l,k)=>l.map(x=>' '.repeat(k)+x).join('\n');
+  const ini=`function q_deseada = cinematicaInversa(locDeseada)\n${cab}R = locDeseada(1:3,1:3);\np = locDeseada(1:3,4);\n\n${mun?`pw = p - ${mun[0]}*R(:,${he});`.padEnd(36)+`% muneca: retrocedo ${mun[0]} por la flecha ${eje}`:'pw = p;                             % no hay herramienta'}\n\n`,nor=giros.map(i=>`q${i} = mod(q${i} + 180, 360) - 180;`).join('\n');
+  const abre=[dos&&'for g = [0 180]',cods&&'for s = [1 -1]'].filter(Boolean),k=4*abre.length;
+  const inv=busca?`${ini}% hay varias posturas que ponen la muneca ahi: me quedo con la que da la orientacion pedida\nmejor = Inf;\n${abre.map((x,i)=>' '.repeat(4*i)+x).join('\n')}\n${sangra(cuerpo,k)}\n\n${sangra([`T = cinematicaDirecta(${qv});`,`fallo = sum(abs(T{${n}}(1:3,4) - p)) + 100*sum(abs(T{${n}}(1:3,1) - R(:,1))) + 100*sum(abs(T{${n}}(1:3,3) - R(:,3)));`,'if fallo < mejor',`    mejor = fallo;  q_deseada = ${qv};`,'end'],k)}\n${abre.map((_,i)=>' '.repeat(k-4-4*i)+'end').join('\n')}\nend`
+   :`${ini}${sangra(cuerpo,0)}\n\n${nor?nor+'\n\n':''}q_deseada = ${qv};\nend`;
+  /* explicaciones: salen de las direcciones de los ejes en Home */
+  const por=(r,i)=>{const X=RUMBO(col(H[i],0)),Z=RUMBO(col(H[i],2)),Z0=i?RUMBO(col(H[i-1],2)):'+Z',l=[r.t=='P'?`q${i+1} es prismática y va en d.`:`q${i+1} gira y va en θ.`];
+   if(r.o)l.push(`El ${r.t=='R'&&r.o>0?'+':''}${r.o} deja la X hacia ${X}.`);if(r.d)l.push(`Avanzas ${r.d[0]} por la Z, hacia ${Z0}.`);if(r.a)l.push(`Avanzas ${r.a[0]} por la X, hacia ${X}.`);
+   if(i<n-1)l.push(r.al?`α = ${r.al} lleva la Z hacia ${Z}, que es el eje de q${i+2}.`:`El eje de q${i+2} es paralelo: α = 0.`);return l.join(' ')};
+  const tI=[mun?`Retrocedes ${mun[0]} por la flecha ${eje} y llegas a la <b>muñeca</b>.`:'No hay herramienta: la muñeca es el propio TCP.',...{
+   RRR:['<b>q1</b> es la dirección de la muñeca vista desde arriba.','Queda un brazo plano de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.'],
+   PRR:['<b>q1</b> es la coordenada Z de la muñeca: solo la cambia la prismática.','En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.'],
+   RRP:['<b>q1</b> es la dirección de la muñeca vista desde arriba.','Mirando el brazo de lado, <b>q2</b> es su inclinación y <b>q3</b> su longitud menos la parte fija.'],
+   RPP:['<b>q1</b> es la dirección de la muñeca vista desde arriba.','<b>q2</b> es su altura y <b>q3</b> su distancia al eje, quitando las partes fijas.'],
+   PPP:['Cada prismática mueve una coordenada de la muñeca: se despejan sueltas.'],
+   SCA:['<b>q3</b> sale de la Z de la muñeca: solo la cambia la prismática.','En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q2</b>, y con él sale <b>q1</b>.']}[B],
+   ...(W?[W==3?ZYZ:`<code>R03'*R</code> es lo que falta por girar. De ahí ${W==1?'sale <b>q4</b>':'salen <b>q4</b> y <b>q5</b>'}.`]:[]),...(busca?['Hay varias posturas que llegan a la muñeca, pero solo una da también la orientación: se prueban y se elige esa.']:[])];
+  const ton=TONOS.map(c=>[az(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),bar=F.map((r,i)=>r.t!='P'?0:i==0&&!tum?[0,V(r.d)+200,1]:i==0||B=='SCA'?[-150,150]:[-(V(r.d)||50)-150,0]);
+  return{id:'inv-'+sem,sem,n:nom,tit:()=>`(${nom}) Longitud eslabones: ${Ls.map(x=>x.join(' ')).join(', ')}`,t:F.map(r=>r.t).join(''),lim:F.map(r=>r.t=='R'?360:150),y:tum?1:0,c:ton.slice(0,6),bar,f:filas,
+   m:T=>mun?mas(col(T.at(-1),3),col(T.at(-1),he-1),-mun[1]):col(T.at(-1),3),tb:F.map((r,i)=>[th(r,i),dd(r,i),N(r.a),String(r.al),por(r,i)]),
+   no:mun?`La muñeca está ${mun[0]} por detrás del TCP, siguiendo la flecha ${eje} al revés.`:'No hay herramienta: la muñeca es el propio TCP.',inv:tI,co:{d,i:inv,j}}}}
+const SEIS6=[0,1,2,3,4,5];
+
+const sol=(R,k)=>R.co?R.co[k]:R.s?$('sol-'+R.s+'-'+k).textContent.trim():solEx(k);
 /* todos los robots se enseñan con 6 articulaciones: descubrir cuántas tiene de verdad es parte del ejercicio */
 const SEIS=[0,1,2,3,4,5],LIM=i=>R.lim[i]??360;
 const plan=(R,k,n=6)=>{const qs=SEIS.slice(0,n).map(i=>`q${i+1} = articulaciones(${i+1});`).join('\n');return k=='d'?`function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
@@ -1331,9 +1432,10 @@ const COD={};/* 'robot/fichero' -> texto escrito por ti */
 const FE={},SB={},COP={},MED='examen/L',L0=L.join(' ');let sinSitio=false;
 /* CAR: los archivos cargados, el último primero. Cada uno es {n: su nombre, cs: {'robot/fichero': [lo que había antes, lo que traía]}} */
 let CAR=[];
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue});
+const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
-const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
+const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
 /* ficheros con los que se ejecuta: los tuyos y, si falta la directa, la correcta para que la jacobiana se pueda practicar suelta */
 const mios=()=>({cinematicaDirecta:escrito('d')||sol(R,'d'),cinematicaInversa:escrito('i')||'',jacobiana:escrito('j')||''});
@@ -1629,12 +1731,12 @@ const cod=$('cod');
 function lineas(){const n=cod.value.split('\n').length;$('num').innerHTML=[...Array(n)].map((_,i)=>i+1==malLinea?`<b>${i+1}</b>`:i+1).join('\n');$('num').scrollTop=cod.scrollTop}
 cod.addEventListener('scroll',()=>$('num').scrollTop=cod.scrollTop);
 let espera=0;/* el dibujo se rehace cuando paras de escribir */
-const cambia=()=>{const c=R.id+'/'+fic;if(!lleno(c,COD[c]))suelta(c);COD[c]=cod.value;toca(c);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';lineas();guarda();if(fic=='d'){clearTimeout(espera);espera=setTimeout(pintar,250)}};
+const cambia=()=>{const c=R.id+'/'+fic;if(!lleno(c,COD[c]))suelta(c);COD[c]=cod.value;toca(c);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';lineas();guarda();if(fic=='d'){if(document.activeElement==cod)diceDH(DHT[R.id]||vaciaDH());clearTimeout(espera);espera=setTimeout(pintar,250)}};
 cod.addEventListener('input',cambia);
 $('tec').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('tec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cod.focus();cod.setRangeText(b.textContent,cod.selectionStart,cod.selectionEnd,'end');cambia()});
 function editor(){cod.value=COD[R.id+'/'+fic]??plan(R,fic);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';cod.scrollTop=cod.scrollLeft=0;lineas();otra();
- FIC.forEach(([k])=>$('f-'+k).setAttribute('aria-selected',k==fic));$('m-pra').setAttribute('aria-selected',modo=='pra');$('m-sol').setAttribute('aria-selected',modo=='sol');$('sal').classList.toggle('sol',modo=='sol');explica()}
+ FIC.forEach(([k])=>$('f-'+k).setAttribute('aria-selected',k==fic));$('m-pra').setAttribute('aria-selected',modo=='pra');$('m-sol').setAttribute('aria-selected',modo=='sol');$('sal').classList.toggle('sol',modo=='sol');$('b-pis').hidden=modo=='sol';sinPis();pintaDH();explica()}
 function explica(){const e=$('exp');if(modo!='sol'){e.innerHTML='';e.hidden=true;return}e.hidden=false;const n=R.t.length;
  const cods=`<h3>Código correcto</h3><pre id="k-sol">${html(sol(R,fic))}</pre><div class="row acc"><button id="b-cop">Copiar</button><button id="b-ves">Evaluar la solución</button></div><p id="r-ves" aria-live="polite"></p>`;
  e.innerHTML=fic=='d'?`<p>Este robot tiene <b>${n} articulaciones</b>: ${[...R.t].map((t,i)=>`q${i+1} ${t=='P'?'prismática':'de giro'}`).join(', ')}.${n<6?` ${n==5?'La q6 no hace':`${n==4?"Las q5 y q6":"De q4 a q6"} no hacen`} nada: están para que lo descubras.`:''}</p><h3>Tabla DH</h3><div class="scroll"><table id="tdh"><thead><tr><th>Paso</th><th>θ</th><th>d</th><th>a</th><th>α</th><th>Por qué</th></tr></thead><tbody>${R.tb.map((r,i)=>`<tr><th>${i<n?i+'-'+(i+1):n+'-TCP'}</th>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${R.no}${R.tb.some(r=>r.join().includes('l1'))?' En este código l1, l2… son los d1, d2… del título.':''}</p>${cods}`
@@ -1645,7 +1747,7 @@ $('exp').addEventListener('click',async e=>{const b=e.target;if(b.id=='b-cop'){t
 const errH=(e,k)=>{const n=FIC.find(x=>x[0]==k);const otro=e.fichero&&e.fichero!=n[1];if(!otro&&k==fic){malLinea=e.linea||0;lineas()}return`<p class="err"><b>${n[2]}: error en la línea ${e.linea}${otro?' de '+html(e.fichero):''}.</b> ${html(e.message)}</p>`};
 $('b-eva').onclick=()=>{evalua();baja_($('sal'),'nearest')};
 function evalua(){malLinea=0;lineas();const cu=FIC.map(x=>x[0]).filter(escrito);if(!cu.length){$('sal').innerHTML='<p>Todavía no has escrito nada para este robot. Cambia el código de la izquierda y vuelve a evaluar.</p>'.replace('de la izquierda','del editor');return}
- const r=evaluar(mot(),cu),m=(x,k)=>!cu.includes(k)?'<td>sin escribir</td>':r.e[k]?'<td class="bad">error</td>':`<td class="${x==r.N?'ok':'bad'}">${x}/${r.N}</td>`;
+ const r=evaluar(mot(),cu);apunta(r,cu);const m=(x,k)=>!cu.includes(k)?'<td>sin escribir</td>':r.e[k]?'<td class="bad">error</td>':`<td class="${x==r.N?'ok':'bad'}">${x}/${r.N}</td>`;
  $('sal').innerHTML=`<table><tbody><tr><th>Directa: posición</th>${m(r.d[0],'d')}</tr><tr><th>Directa: orientación</th>${m(r.d[1],'d')}</tr><tr><th>Directa: muñeca</th>${m(r.d[2],'d')}</tr><tr><th>Inversa: posición</th>${m(r.i[0],'i')}</tr><tr><th>Inversa: orientación</th>${m(r.i[1],'i')}</tr><tr><th>Jacobiana</th>${m(r.j,'j')}</tr></tbody></table>`
  +cu.map(k=>r.e[k]?errH(r.e[k],k):(r.av[k]||[]).map(a=>`<p class="err">${a}</p>`).join('')).join('')+(cu.includes('d')&&!r.e.d&&r.d.every(x=>x==r.N)?ejesTuyos(mot()):'')+(cu.includes('j')&&!cu.includes('d')?'<p>Como no has escrito la directa, la jacobiana se ha probado con la correcta.</p>':'')}
 $('b-pru').onclick=()=>{prueba();baja_($('sal'),'nearest')};
@@ -1659,13 +1761,13 @@ function prueba(){malLinea=0;lineas();const S_=$('sal');if(!escrito(fic)){S_.inn
  }catch(e){if(!(e instanceof ML.E))throw e;S_.innerHTML=errH(e,fic)}}
 $('b-vac').onclick=()=>{const k=R.id+'/'+fic;if(ult!=null){const u=ult;COD[k]=u;toca(k);editor();guarda();pintar();return}const u=cod.value;delete COD[k];toca(k);editor();ult=u;$('b-vac').textContent='Deshacer';$('sal').innerHTML='';guarda();pintar()};
 $('fics').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fic=b.dataset.f;$('sal').innerHTML='';editor();guarda();todo()}});
-const ponModo=m=>{modo=m;editor();guarda();todo()};$('m-pra').onclick=()=>ponModo('pra');$('m-sol').onclick=()=>ponModo('sol');
+const ponModo=m=>{modo=m;if(m=='sol'&&!hechoTodo(R)&&!pro().v){pro().v=1;toca(PROG)}editor();guarda();todo()};$('m-pra').onclick=()=>ponModo('pra');$('m-sol').onclick=()=>ponModo('sol');
 const baja_=(e,block='start')=>e.scrollIntoView({block,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('b-ir').onclick=()=>baja_($('sec-k'));
 /* ---------- guardar: en este navegador siempre; en tu cuenta, si la página está en Claude; y en un archivo ---------- */
-const CLAVES=[...ROB.flatMap(r=>FIC.map(([k])=>r.id+'/'+k)),MED],nube={col:null,lista:false,cola:new Set(),ya:false,leyendo:false,mal:false,reloj:0,fallos:0};
-const texto=c=>c==MED?L.join(' '):COD[c]??'';
-const pon=(c,t)=>{if(c==MED){const v=t.trim().split(/\s+/).map(Number);if(v.length==4&&v.every(x=>x>=0&&x<=2000))v.forEach((x,i)=>{L[i]=x;$('m-L'+(i+1)).value=x})}else if(t)COD[c]=t;else delete COD[c]};
+const CLAVES=[...ROB.flatMap(r=>FIC.map(([k])=>r.id+'/'+k)),MED,PROG],nube={col:null,lista:false,cola:new Set(),ya:false,leyendo:false,mal:false,reloj:0,fallos:0};
+const texto=c=>c==MED?L.join(' '):c==PROG?JSON.stringify(PRO):COD[c]??'';
+const pon=(c,t)=>{if(c==PROG){try{juntaPro(JSON.parse(t)||{})}catch{}progreso();pintaRobs()}else if(c==MED){const v=t.trim().split(/\s+/).map(Number);if(v.length==4&&v.every(x=>x>=0&&x<=2000))v.forEach((x,i)=>{L[i]=x;$('m-L'+(i+1)).value=x})}else if(t)COD[c]=t;else delete COD[c]};
 function toca(c){FE[c]=Date.now();nube.cola.add(c);programa(1200)}
 function programa(ms){clearTimeout(nube.reloj);if(nube.col)nube.reloj=setTimeout(vacia,ms)}
 function donde(){$('donde').textContent=nube.col&&nube.lista&&!nube.mal?(nube.cola.size?'Guardando…':'Todo guardado: lo tendrás también si abres esta página en otro dispositivo.')
@@ -1680,12 +1782,12 @@ async function vacia(){if(nube.ya||!nube.col||!nube.lista)return;nube.ya=true;
  nube.ya=false;guarda();if(nube.cola.size&&nube.col&&(!nube.mal||nube.fallos++<4))programa(nube.mal?8000:1200)}
 /* junta lo de tu cuenta con lo de aquí: gana lo último que escribiste y, si las dos cosas habían cambiado, la otra no se pierde */
 async function sincro(){if(!nube.col||nube.leyendo)return;nube.leyendo=true;
- try{const s=await nube.col.get(),hay=new Map(s.docs.map(d=>[d.id,d.data()])),cs=new Set();
+ try{const s=await nube.col.get();for(const d of s.docs){const m=/^inv-(\d{4})_[dij]$/.exec(d.id);if(m&&d.data()?.c?.trim())mete(+m[1])}pintaRobs();const hay=new Map(s.docs.map(d=>[d.id,d.data()])),cs=new Set();
   for(const c of CLAVES){const r=hay.get(c.replace('/','_')),t=texto(c),l=FE[c]||(lleno(c,t)?1:0),b=SB[c]||0;
    if(!r||typeof r.c!='string'||!(r.t>0)){if(l)nube.cola.add(c);continue}
    if(r.c==t){FE[c]=SB[c]=r.t;nube.cola.delete(c);continue}
-   if(r.t>b){if(r.t>=l){if(l>b&&c!=MED&&lleno(c,t))COP[c]=t;pon(c,r.c);FE[c]=SB[c]=r.t;nube.cola.delete(c)}
-    else{if(c!=MED&&lleno(c,r.c))COP[c]=r.c;SB[c]=r.t;nube.cola.add(c)}cs.add(c)}
+   if(r.t>b){if(r.t>=l){if(l>b&&c!=MED&&c!=PROG&&lleno(c,t))COP[c]=t;pon(c,r.c);FE[c]=SB[c]=r.t;nube.cola.delete(c)}
+    else{if(c==PROG)pon(c,r.c);else if(c!=MED&&lleno(c,r.c))COP[c]=r.c;SB[c]=r.t;nube.cola.add(c)}cs.add(c)}
    else if(l>r.t)nube.cola.add(c)}
   nube.lista=!s.metadata?.fromCache;nube.mal=false;if(cs.size)refresca(cs)}
  catch(e){nube.mal=true;if(e?.code!='unavailable'&&e?.code!='resource_exhausted')nube.col=null}
@@ -1696,7 +1798,7 @@ async function conecta(){if(!window.claude?.use)return;window.claude.use('downlo
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(nube.reloj);vacia()}else sincro()});
 /* archivo de texto: una línea %=== … (robot/fichero) === delante de cada código */
 const TROZO=/^%=== .*\(([a-z0-9-]+\/[dijL])\) ===[ \t]*$/m,nom=c=>{const[a,k]=c.split('/');return c==MED?'medidas del examen':ROB.find(r=>r.id==a).n+' '+FIC.find(x=>x[0]==k)[2].toLowerCase()};
-const enTexto=()=>{const cs=CLAVES.filter(c=>lleno(c,texto(c)));return cs.length?'% Tu código del simulador de robots. Para recuperarlo, usa «Cargar archivo» en el simulador.\n% No cambies las líneas que empiezan por %===\n\n'+cs.map(c=>`%=== ${nom(c)} (${c}) ===\n${texto(c).trimEnd()}\n`).join('\n'):''};
+const enTexto=()=>{const cs=CLAVES.filter(c=>c!=PROG&&lleno(c,texto(c)));return cs.length?'% Tu código del simulador de robots. Para recuperarlo, usa «Cargar archivo» en el simulador.\n% No cambies las líneas que empiezan por %===\n\n'+cs.map(c=>`%=== ${nom(c)} (${c}) ===\n${texto(c).trimEnd()}\n`).join('\n'):''};
 function dice(t,copiar){$('gmsg').textContent=t;$('b-copt').hidden=!copiar}
 $('b-gar').onclick=async()=>{const t=enTexto(),n='mi_codigo_robots.txt';if(!t){dice('Todavía no has escrito nada que guardar.');return}
  if(!window.claude?.use){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dice('Busca '+n+' en tus descargas.');return}
@@ -1706,7 +1808,7 @@ $('b-copt').onclick=async()=>{try{await navigator.clipboard.writeText(enTexto())
 /* de qué fichero es un .m suelto: por el nombre de su primera función o, si no, por el del archivo */
 const cual=(t,n)=>{const m=/^[ \t]*function\b([^\n(]*(?:\([^\n)]*\))?[^\n(]*)/m.exec(t.replace(/\.\.\.[^\n]*\n/g,' '));if(!m)return null;const f=x=>/directa/i.test(x)?'d':/inversa/i.test(x)?'i':/jacob/i.test(x)?'j':null;return f(m[1].split('=').pop())||f(n)};
 function carga(as){const fs=[],no=[];
- for(let[t,n]of as){t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');const p=t.split(TROZO),cs=new Map();for(let i=1;i<p.length;i+=2)if(CLAVES.includes(p[i])&&p[i+1].trim())cs.set(p[i],p[i+1].trim());
+ for(let[t,n]of as){t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');for(const m of t.matchAll(/^%=== .*\(inv-(\d{4})\/[dij]\) ===/gm))mete(+m[1]);pintaRobs();const p=t.split(TROZO),cs=new Map();for(let i=1;i<p.length;i+=2)if(CLAVES.includes(p[i])&&p[i+1].trim())cs.set(p[i],p[i+1].trim());
   if(p.length<3){const k=cual(t,n);if(k)cs.set(R.id+'/'+k,t.trim())}if(cs.size)fs.push([n,cs]);else no.push(n)}
  const mal=no.length?(as.length>1?'No he reconocido '+no.join(', ')+'.':'No reconozco ese archivo. Tiene que ser una copia del simulador o un .m con la función cinematicaDirecta, cinematicaInversa o jacobiana.'):'';
  if(!fs.length){dice(mal);return}
@@ -1739,23 +1841,101 @@ cod.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if
 $('b-otra').onclick=()=>{const c=R.id+'/'+fic,a=COD[c]??'',b=COP[c];if(lleno(c,a))COP[c]=a;else delete COP[c];pon(c,b);toca(c);editor();guarda();pintar()};
 $('b-quita').onclick=()=>{delete COP[R.id+'/'+fic];otra();guarda()};
 /* ---------- robot elegido ---------- */
-$('robs').innerHTML=ROB.map((r,i)=>`<button role="tab" id="r-${r.id}" data-r="${i}">${r.n}</button>`).join('');
 $('ms').innerHTML=['L1, columna','L2, subida','L3, adelante','L4, tramo final'].map((t,i)=>`<label>${t} (mm)<input type="number" inputmode="numeric" id="m-L${i+1}" min="0" max="2000" step="10" value="${L[i]}"></label>`).join('');
-function elige(r){R=r;q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;$('msg').textContent='';$('sal').innerHTML='';
+function elige(r){R=r;if(ROB.some(x=>!$('r-'+x.id)))pintaRobs();q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;$('msg').textContent='';$('sal').innerHTML='';
  ROB.forEach(x=>$('r-'+x.id).setAttribute('aria-selected',x==R));const b=$('r-'+R.id);$('robs').scrollLeft=b.offsetLeft-$('robs').offsetLeft-60;
- $('tit').textContent=R.tit();$('tk').textContent='Tu código: '+R.n;$('sec-m').hidden=!R.ex;$('nota').hidden=!R.alto;
+ $('tit').textContent=R.tit();$('tk').textContent='Tu código: '+R.n;$('sec-m').hidden=!R.ex;$('b-quinv').hidden=!R.sem;clearTimeout(quitando);quitando=0;$('b-quinv').textContent='Quitar este robot';$('nota').hidden=!R.alto;
  $('qs').innerHTML=SEIS.map(i=>{const m=LIM(i),n='q'+(i+1);return`<div class="q"><label for="n-${n}">${n}</label><input type="number" id="n-${n}" step="any" min="${-m}" max="${m}" value="0"><span>${-m}</span><button data-d="-1" data-i="${i}" id="d-${n}" aria-label="Bajar ${n}">◀</button><input type="range" id="s-${n}" aria-label="${n}" min="${-m}" max="${m}" step="1" value="0"><button data-d="1" data-i="${i}" id="u-${n}" aria-label="Subir ${n}">▶</button><span>${m}</span></div>`}).join('');
  $('tj').innerHTML='<thead><tr><th></th>'+SEIS.map(i=>`<th><button data-j="${i}" id="b-j${i}">q${i+1}</button></th>`).join('')+'</tr></thead><tbody>'+['v<sub>x</sub>','v<sub>y</sub>','v<sub>z</sub>','w<sub>x</sub>','w<sub>y</sub>','w<sub>z</sub>'].map(n=>`<tr><th>${n}</th>${SEIS.map(()=>'<td></td>').join('')}</tr>`).join('')+'</tbody>';
  colores();editor();todo()}
 $('robs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=ROB[+b.dataset.r];if(r==R)return;elige(r);guarda();if(location.hash.slice(1)!=r.id)location.hash=r.id});
-addEventListener('hashchange',()=>{const r=ROB.find(x=>x.id==location.hash.slice(1));if(r&&r!=R){elige(r);guarda()}});
+/* un enlace con #inv-1234 abre ese robot inventado */
+const deHash=()=>{const h=location.hash.slice(1),m=/^inv-([1-9]\d{3})$/.exec(h);if(m&&!ROB.some(r=>r.id==h)){mete(+m[1]);pintaRobs()}return ROB.find(r=>r.id==h)};
+addEventListener('hashchange',()=>{const r=deHash();if(r&&r!=R){elige(r);guarda()}});
 document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.children],i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
+/* ---------- pestañas de robots, con los inventados ---------- */
+function pintaRobs(){$('robs').innerHTML=ROB.map((r,i)=>`<button role="tab" id="r-${r.id}" data-r="${i}" aria-selected="${r==R}">${r.n}${hechoTodo(r)?' <span class="ok" aria-label="completado">✓</span>':''}</button>`).join('')+'<button id="b-inv" class="nuevo">+ Inventar robot</button>'}
+function mete(sem){let r=ROB.find(x=>x.sem==sem);if(r)return r;r=inventa(sem);if(!r)return null;ROB.push(r);CLAVES.push(...FIC.map(([k])=>r.id+'/'+k));return r}
+/* al inventar otro se van los inventados en los que no has escrito nada */
+function otroRobot(){for(let i=ROB.length-1;i>=0;i--){const r=ROB[i];if(r.sem&&!FIC.some(([k])=>lleno(r.id+'/'+k,COD[r.id+'/'+k]))&&!PRO[r.id]?.h)saca(r)}
+ let r=null;while(!r){const s=1000+Math.floor(Math.random()*9000);if(!ROB.some(x=>x.sem==s))r=mete(s)}pintaRobs();elige(r);guarda();location.hash=r.id}
+function saca(r){ROB.splice(ROB.indexOf(r),1);for(const[k]of FIC){const c=r.id+'/'+k,i=CLAVES.indexOf(c);if(i>=0)CLAVES.splice(i,1);suelta(c)}delete DHT[r.id]}
+$('robs').addEventListener('click',e=>{if(e.target.closest('#b-inv'))otroRobot()});
+let quitando=0;
+$('b-quinv').onclick=()=>{const b=$('b-quinv');if(!quitando){quitando=setTimeout(()=>{quitando=0;b.textContent='Quitar este robot'},4000);b.textContent='Pulsa otra vez: se borra también tu código';return}
+ clearTimeout(quitando);quitando=0;b.textContent='Quitar este robot';const r=R;for(const[k]of FIC){const c=r.id+'/'+k;if(COD[c]){delete COD[c];toca(c)}delete COP[c]}if(PRO[r.id]){PRO[r.id]={x:Date.now()};toca(PROG)}saca(r);pintaRobs();elige(ROB[0]);guarda();location.hash=R.id;progreso()};
+/* ---------- tabla DH para rellenar ---------- */
+const DHT={};/* robot -> {f: 7 filas de 4 casillas, m: de dónde sale la muñeca, l: cuánto se retrocede} */
+const nomL=()=>[...R.tit().split(':').pop().matchAll(/([A-Za-z]\d) (\d+)/g)].map(m=>[m[1],m[2]]),vaciaDH=()=>({f:[...Array(7)].map(()=>['','','','']),m:'X',l:''});
+function limpia(x){let mal='';const t=x.trim().replace(/,/g,'.').replace(/°/g,'').replace(/[−–]/g,'-').replace(/[A-Za-z]\w*/g,w=>{if(/^q[1-6]$/i.test(w))return w.toLowerCase();const l=nomL().find(n=>n[0].toLowerCase()==w.toLowerCase());if(l)return l[0];mal=w;return w});
+ if(mal)return[null,`«${mal}» no existe en este robot. Puedes usar q1 a q6 y ${nomL().map(l=>l[0]).join(', ')}.`];if(!t)return['0',''];
+ try{if(!/^[\w\s.+\-*/()]+$/.test(t))throw 0;const v=ML.crea({prueba:`function y = prueba()\ny = ${t.replace(/[A-Za-z]\w*/g,'7')};\nend`})('prueba',[],1)[0];if(v.t!='m'||v.d.length!=1)throw 0}catch{return[null,`No entiendo «${x}».`]}return[t,'']}
+function codigoDH(D){const c=[];let mal='';D.f.forEach((r,i)=>r.forEach((x,j)=>{const[t,m]=limpia(x);(c[i]||=[])[j]=t;if(m)mal||=`Fila ${i<6?i+'-'+(i+1):'fija'}: ${m}`}));let[l,ml]=limpia(D.l);if(ml)mal||='Muñeca: '+ml;if(mal)return{mal};
+ let n=0;D.f.slice(0,6).forEach((r,i)=>{if(r.some(x=>x.trim()))n=i+1});if(!n)return{n};const fija=D.f[6].some(x=>x.trim());
+ const A=r=>`rotaZ(${r[0]}) * tras(0,0,${r[1]}) * tras(${r[2]},0,0) * rotaX(${r[3]})`,k='XYZ'.indexOf(D.m)+1;
+ return{n,t:`function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
+${nomL().map(l=>`${l[0]} = ${l[1]};`).join(' ')}
+${SEIS.map(i=>`q${i+1} = articulaciones(${i+1});`).join('\n')}
+
+% rotaZ(theta) * tras(0,0,d) * tras(a,0,0) * rotaX(alpha)
+${c.slice(0,n).map((r,i)=>`A${i}${i+1} = ${A(r)};`).join('\n')}${fija?`\nAfija = ${A(c[6])};`:''}
+
+T = cell(1,6);
+${c.slice(0,n).map((_,i)=>`T{${i+1}} = ${i?`T{${i}} * `:''}A${i}${i+1}${fija&&i==n-1?' * Afija':''};`).join('\n')}
+
+posicionTCP = T{${n}}(1:3,4);
+orientacionEulerTCP = rot2euler(T{${n}}(1:3,1:3));
+puntoMunyeca = [${k?l=='0'?'posicionTCP':`posicionTCP - (${l})*T{${n}}(1:3,${k})`:`T{${D.m}}(1:3,4)`}; 1];
+end`}}
+function pintaDH(){$('dhp').hidden=fic!='d';const D=DHT[R.id]||vaciaDH(),ls=nomL().map(l=>l[0]).join(', ');
+ $('dh-t').innerHTML='<thead><tr><th>Paso</th><th>θ</th><th>d</th><th>a</th><th>α</th></tr></thead><tbody>'+D.f.map((r,i)=>`<tr><th>${i<6?i+'-'+(i+1):'Fija'}</th>${r.map((x,j)=>`<td><input id="dh-${i}-${j}" value="${html(x)}" placeholder="0" aria-label="${['theta','d','a','alfa'][j]}, ${i<6?'paso '+i+'-'+(i+1):'fila fija'}" autocomplete="off" autocapitalize="off" spellcheck="false"></td>`).join('')}</tr>`).join('')+'</tbody>';
+ $('dh-m').innerHTML=['X','Y','Z'].map(x=>`<option value="${x}">el TCP, retrocediendo por su ${x}</option>`).join('')+SEIS.map(i=>`<option value="${i+1}">el origen de T{${i+1}}</option>`).join('');$('dh-m').value=D.m;$('dh-l').value=D.l;$('dh-lw').hidden=!'XYZ'.includes(D.m);
+ $('dh-a').textContent=`Usa q1 a q6 y las longitudes ${ls}. Las casillas vacías valen 0 y las filas de abajo que no uses se quedan en blanco. La fila fija es por si hace falta un giro sin motor al final.`;diceDH(D)}
+function diceDH(D){const g=codigoDH(D),e=$('dh-e');e.textContent=g.mal||(g.t&&COD[R.id+'/d']!=g.t?'El código de abajo ya no es el de esta tabla. Si cambias una casilla, se vuelve a escribir, y lo que tengas queda en «Cambiar a esa».':'');e.className=g.mal?'err':'';return g}
+function deDH(){const D=DHT[R.id]||=vaciaDH(),c=R.id+'/d',antes=codigoDH(D);D.f=D.f.map((r,i)=>r.map((_,j)=>$(`dh-${i}-${j}`).value));D.m=$('dh-m').value;D.l=$('dh-l').value;$('dh-lw').hidden=!'XYZ'.includes(D.m);
+ const g=codigoDH(D);if(g.t&&fic=='d'&&g.t!=COD[c]){if(lleno(c,COD[c])&&COD[c]!=antes.t&&COD[c]!=ultDH)COP[c]=COD[c];const y=cod.scrollTop;cod.value=ultDH=g.t;cambia();cod.scrollTop=y;otra()}else guarda();diceDH(D)}
+let ultDH='';
+['dh-t','dh-m','dh-l'].forEach(i=>$(i).addEventListener('input',deDH));
+$('dh-t').addEventListener('keydown',e=>{const m=/^dh-(\d)-(\d)$/.exec(e.target.id),d={ArrowUp:-1,ArrowDown:1,Enter:1}[e.key];if(!m||!d)return;const s=$(`dh-${+m[1]+d}-${m[2]}`);if(s){e.preventDefault();s.focus();s.select()}});
+$('b-dhv').onclick=()=>{delete DHT[R.id];pintaDH();guarda()};
+/* ---------- pistas, solo si se piden ---------- */
+let PIS={k:'',n:0,de:''};
+function listaPistas(){const n=R.t.length,tipo=i=>`q${i} ${R.t[i-1]=='P'?'es prismática: va en d':'gira: va en θ'}.`,suf=i=>`En la solución, la fila ${i-1}-${i} es así: ${R.tb[i-1][4]}`;
+ if(fic=='i')return['i',R.inv];
+ if(fic=='j')return['j',['Solo hay una columna por cada articulación que exista. Mueve los deslizadores y cuéntalas.',`Este robot tiene ${n}: tu J es de 6x${n}.`,...[...R.t].map((t,i)=>t=='P'?`Columna ${i+1}: q${i+1} es prismática. Arriba va su eje, z${i}, y abajo ceros.`:`Columna ${i+1}: q${i+1} gira. Arriba va cross(z${i}, pe-p${i}) y abajo z${i}.`)]];
+ const b=brazo(q);if(b.no&&b.er)return['er'+b.er.linea,[b.no,html(b.er.message)]];
+ if(b.no)return['0',['Pulsa las columnas de la tabla «Jacobiana»: las tres filas de abajo son el eje de cada articulación, y si son cero, es prismática o no existe.','Mueve los deslizadores de uno en uno y cuenta cuántos hacen algo.',`Hay ${n} articulaciones.`,tipo(1),suf(1)]];
+ const x=b.ex;if(b.er)return['er'+b.er.linea,[`Hay un error en la línea ${b.er.linea}.`,html(b.er.message)]];
+ if(x.ok&&!x.pero)return x.mu<0||x.mu>.05||x.avm?['mu',['El TCP y los ejes van bien. Lo que falla es la muñeca.',R.no]]:['ok',['Tu directa está bien: no hay nada que arreglar.']];
+ const y=x.ok?x.pero:x,k=y.tipo+y.i+(y.como||'')+x.ok;
+ if(y.tipo=='sigue'||y.tipo=='vacia')return[k,[y.i==1?'Empieza por T{1}.':`Vas bien hasta T{${y.i-1}}. Ahora toca T{${y.i}}.`,tipo(y.i),y.i<n?`La Z del sistema ${y.i} tiene que quedar sobre el eje de q${y.i+1}.`:'Es la última fila: tiene que acabar en el TCP.',suf(y.i)]];
+ if(y.tipo=='eje'||y.tipo=='mueve')return[k,[x.ok?'El TCP llega bien, pero hay un eje mal puesto.':'Falla uno de los ejes intermedios, antes de llegar al TCP.',`El primero que falla es el sistema ${y.i}.`,`El sistema ${y.i}: ${motivo(y)}.`,consejo(y),suf(y.de<y.i&&y.tipo=='eje'?y.de:y.i)]];
+ if(y.tipo=='tcp')return[k,['Los ejes van bien. Lo que falla es el final, el TCP.',y.mm>.05?y.gr>.05?'Falla la posición y también la orientación.':'Falla la posición, no la orientación.':'Falla la orientación, no la posición.',cuenta(b,jaco(R,q)),suf(n)]];
+ return[k,[cuenta(b,jaco(R,q))]]}
+function pintaPistas(l){$('pis').hidden=!l;$('b-pis').textContent=l&&PIS.n<l.length?'Otra pista':'Dame una pista';if(l)$('pis').innerHTML=`<p><b>Pista ${PIS.n} de ${l.length}</b></p><ol>${l.slice(0,PIS.n).map(x=>`<li>${x}</li>`).join('')}</ol><button id="b-pisx">Ocultar pistas</button>`}
+const sinPis=()=>{PIS={k:'',n:0,de:''};pintaPistas(null)};
+$('b-pis').onclick=()=>{const de=R.id+'/'+fic,[k,l]=listaPistas();if(PIS.de!=de||PIS.k!=k)PIS={k,n:0,de};if(PIS.n<l.length){PIS.n++;if(k!='ok'){const p=pro();p.p=(p.p||0)+1;toca(PROG);guarda();progreso()}}pintaPistas(l);baja_($('pis'),'nearest')};
+$('pis').addEventListener('click',e=>{if(e.target.id=='b-pisx'){pintaPistas(null)}});
+/* ---------- tu progreso: tiempo practicando, pistas y lo que ya sale a 50/50 ---------- */
+const pro=()=>PRO[R.id]||={},hechoTodo=r=>['d','i','j'].every(k=>PRO[r.id]?.h?.[k]);
+let toque=0,seg=0;['pointerdown','keydown','input'].forEach(e=>document.addEventListener(e,()=>toque=Date.now(),{passive:true}));
+/* el reloj solo corre en «Practicar», con la página a la vista, si has tocado algo hace menos de 2 minutos y aún no tienes ese fichero a 50/50 */
+setInterval(()=>{if(document.hidden||modo!='pra'||$('p-rob').hidden||Date.now()-toque>12e4)return;const p=PRO[R.id];if(p?.h?.[fic]||!lleno(R.id+'/'+fic,COD[R.id+'/'+fic]))return;const t=pro().t||={};t[fic]=(t[fic]||0)+1;if(++seg%30==0){toca(PROG);guarda();progreso()}},1000);
+function apunta(r,cu){const p=pro(),h=p.h||={},m=p.m||={},v={d:Math.min(...r.d),i:Math.min(...r.i),j:r.j};let nuevo=false;for(const k of cu){const x=r.e[k]?0:v[k];m[k]=Math.max(m[k]||0,x);if(x==r.N&&!h[k]){h[k]=Date.now();if(p.v)(p.s||={})[k]=1;nuevo=true}}toca(PROG);guarda();progreso();if(nuevo){const y=$('robs').scrollLeft;pintaRobs();$('robs').scrollLeft=y}}
+const dura=s=>s<60?'menos de 1 min':s<3600?Math.round(s/60)+' min':Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min';
+function progreso(){const cel=(p,k)=>p.h?.[k]?`<td class="ok">✓${p.t?.[k]?' '+dura(p.t[k]):''}${p.s?.[k]?'<br><small>con la solución vista</small>':''}</td>`:p.m?.[k]!=null?`<td>${p.m[k]}/50</td>`:p.t?.[k]?`<td>${dura(p.t[k])}</td>`:'<td></td>',fs=ROB.filter(r=>!r.sem||PRO[r.id]?.m||PRO[r.id]?.t),t=ROB.filter(hechoTodo).length;
+ $('pr-r').textContent=`${t} de ${fs.length} robots completos.`;$('pr-t').innerHTML='<thead><tr><th>Robot</th><th>Directa</th><th>Inversa</th><th>Jacobiana</th><th>Pistas</th></tr></thead><tbody>'+fs.map(r=>{const p=PRO[r.id]||{};return`<tr><th>${r.n}</th>${cel(p,'d')}${cel(p,'i')}${cel(p,'j')}<td>${p.p||''}</td></tr>`}).join('')+'</tbody>'}
+let borrando=0;$('b-prx').onclick=()=>{const b=$('b-prx');if(!borrando){borrando=setTimeout(()=>{borrando=0;b.textContent='Borrar progreso'},4000);b.textContent='Pulsa otra vez para borrarlo';return}clearTimeout(borrando);borrando=0;b.textContent='Borrar progreso';for(const k in PRO)PRO[k]={x:Date.now()};toca(PROG);guarda();progreso();pintaRobs()};
+/* junta el progreso de dos sitios: lo mejor de cada uno, salvo lo anterior a un borrado (x) */
+function juntaPro(o){for(const[id,b]of Object.entries(o)){if(!b||typeof b!='object')continue;const a=PRO[id];if(!a||(b.x||0)>(a.x||0)){PRO[id]=b;continue}if((a.x||0)>(b.x||0))continue;
+ for(const[c,f]of[['h',Math.min],['m',Math.max],['t',Math.max],['s',Math.max]])if(b[c]){const d=a[c]||={};for(const k in b[c])d[k]=d[k]==null?b[c][k]:f(d[k],b[c][k])}if(b.p)a.p=Math.max(a.p||0,b.p);if(b.v)a.v=1}}
+
 /* ---------- movimiento ---------- */
 let anim=0;
 $('qs').addEventListener('input',e=>{const m=/^[sn]-q(\d)$/.exec(e.target.id),v=e.target.valueAsNumber;if(!m||Number.isNaN(v))return;const i=m[1]-1;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),v));todo()});
 $('qs').addEventListener('focusout',todo);
 $('qs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),q[i]+ +b.dataset.d));todo()}});
-L.forEach((_,i)=>$('m-L'+(i+1)).addEventListener('input',e=>{const v=e.target.valueAsNumber;if(!(v>=0&&v<=2000))return;L[i]=v;toca(MED);$('tit').textContent=R.tit();explica();todo();guarda()}));
+L.forEach((_,i)=>$('m-L'+(i+1)).addEventListener('input',e=>{const v=e.target.valueAsNumber;if(!(v>=0&&v<=2000))return;const de=codigoDH(DHT[R.id]||vaciaDH()).t;L[i]=v;toca(MED);$('tit').textContent=R.tit();if(de&&de==COD['examen/d']){COD['examen/d']=codigoDH(DHT[R.id]).t;toca('examen/d');if(fic=='d')editor()}explica();todo();guarda()}));
 $('b-home').onclick=()=>{anim++;q=q.map(()=>0);todo()};$('b-azar').onclick=()=>{anim++;q=azar();todo()};
 $('b-tapar').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.setAttribute('aria-pressed',h);e.target.textContent=h?'Ver resultados':'Tapar resultados'};
 $('tj').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){const j=+b.dataset.j;sel=sel==j?-1:j;todo()}});
@@ -1777,16 +1957,17 @@ $('b-mov').onclick=()=>{lee();const T=loc(des);let v,mia=!!escrito('i');
 /* ---------- arranque ---------- */
 function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{}
  if(d&&d.cod)g=d;Object.assign(COD,g.cod||{});Object.assign(FE,g.fe||{});Object.assign(SB,g.sb||{});Object.assign(COP,g.cop||{});if(Array.isArray(g.L)&&g.L.length==4)g.L.forEach((v,i)=>{if(v>=0&&v<=2000){L[i]=v;$('m-L'+(i+1)).value=v}});
+ if(Array.isArray(g.inv))g.inv.forEach(s=>s>=1000&&s<=9999&&mete(+s));for(const[k,v]of Object.entries(g.dht||{}))if(Array.isArray(v?.f)&&v.f.length==7&&v.f.every(r=>Array.isArray(r)&&r.length==4))DHT[k]={f:v.f.map(r=>r.map(String)),m:String(v.m),l:String(v.l)};juntaPro(g.pro||{});
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
  if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.';V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
  $('mini').parentNode.hidden=VIS.length<2;
- elige(ROB.find(x=>x.id==location.hash.slice(1))||ROB.find(x=>x.id==g.rob)||ROB[0]);
+ pintaRobs();elige(deHash()||ROB.find(x=>x.id==g.rob)||ROB[0]);
  if(g.q&&g.q.length==q.length){q=g.q;todo()}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
- window.claude?.hot?.snapshot?.(()=>({...estado(),q}));guarda();conecta()}
-window.sim={ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
+ window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();guarda();conecta()}
+window.sim={inventa,PRO,DHT,ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
 </script>

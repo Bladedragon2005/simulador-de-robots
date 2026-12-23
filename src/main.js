@@ -140,7 +140,8 @@ J(:,2) = [cross(z1, pe-p1); z1];   % giro
 J(:,3) = [z2; 0;0;0];              % prismatica
 J(:,4) = [cross(z3, pe-p3); z3];   % giro
 end`})[k];
-const sol=(R,k)=>R.s?$('sol-'+R.s+'-'+k).textContent.trim():solEx(k);
+/*INVENTA*/
+const sol=(R,k)=>R.co?R.co[k]:R.s?$('sol-'+R.s+'-'+k).textContent.trim():solEx(k);
 /* todos los robots se enseñan con 6 articulaciones: descubrir cuántas tiene de verdad es parte del ejercicio */
 const SEIS=[0,1,2,3,4,5],LIM=i=>R.lim[i]??360;
 const plan=(R,k,n=6)=>{const qs=SEIS.slice(0,n).map(i=>`q${i+1} = articulaciones(${i+1});`).join('\n');return k=='d'?`function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
@@ -169,9 +170,10 @@ const COD={};/* 'robot/fichero' -> texto escrito por ti */
 const FE={},SB={},COP={},MED='examen/L',L0=L.join(' ');let sinSitio=false;
 /* CAR: los archivos cargados, el último primero. Cada uno es {n: su nombre, cs: {'robot/fichero': [lo que había antes, lo que traía]}} */
 let CAR=[];
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue});
+const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
-const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
+const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
 /* ficheros con los que se ejecuta: los tuyos y, si falta la directa, la correcta para que la jacobiana se pueda practicar suelta */
 const mios=()=>({cinematicaDirecta:escrito('d')||sol(R,'d'),cinematicaInversa:escrito('i')||'',jacobiana:escrito('j')||''});
@@ -258,12 +260,12 @@ const cod=$('cod');
 function lineas(){const n=cod.value.split('\n').length;$('num').innerHTML=[...Array(n)].map((_,i)=>i+1==malLinea?`<b>${i+1}</b>`:i+1).join('\n');$('num').scrollTop=cod.scrollTop}
 cod.addEventListener('scroll',()=>$('num').scrollTop=cod.scrollTop);
 let espera=0;/* el dibujo se rehace cuando paras de escribir */
-const cambia=()=>{const c=R.id+'/'+fic;if(!lleno(c,COD[c]))suelta(c);COD[c]=cod.value;toca(c);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';lineas();guarda();if(fic=='d'){clearTimeout(espera);espera=setTimeout(pintar,250)}};
+const cambia=()=>{const c=R.id+'/'+fic;if(!lleno(c,COD[c]))suelta(c);COD[c]=cod.value;toca(c);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';lineas();guarda();if(fic=='d'){if(document.activeElement==cod)diceDH(DHT[R.id]||vaciaDH());clearTimeout(espera);espera=setTimeout(pintar,250)}};
 cod.addEventListener('input',cambia);
 $('tec').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('tec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cod.focus();cod.setRangeText(b.textContent,cod.selectionStart,cod.selectionEnd,'end');cambia()});
 function editor(){cod.value=COD[R.id+'/'+fic]??plan(R,fic);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';cod.scrollTop=cod.scrollLeft=0;lineas();otra();
- FIC.forEach(([k])=>$('f-'+k).setAttribute('aria-selected',k==fic));$('m-pra').setAttribute('aria-selected',modo=='pra');$('m-sol').setAttribute('aria-selected',modo=='sol');$('sal').classList.toggle('sol',modo=='sol');explica()}
+ FIC.forEach(([k])=>$('f-'+k).setAttribute('aria-selected',k==fic));$('m-pra').setAttribute('aria-selected',modo=='pra');$('m-sol').setAttribute('aria-selected',modo=='sol');$('sal').classList.toggle('sol',modo=='sol');$('b-pis').hidden=modo=='sol';sinPis();pintaDH();explica()}
 function explica(){const e=$('exp');if(modo!='sol'){e.innerHTML='';e.hidden=true;return}e.hidden=false;const n=R.t.length;
  const cods=`<h3>Código correcto</h3><pre id="k-sol">${html(sol(R,fic))}</pre><div class="row acc"><button id="b-cop">Copiar</button><button id="b-ves">Evaluar la solución</button></div><p id="r-ves" aria-live="polite"></p>`;
  e.innerHTML=fic=='d'?`<p>Este robot tiene <b>${n} articulaciones</b>: ${[...R.t].map((t,i)=>`q${i+1} ${t=='P'?'prismática':'de giro'}`).join(', ')}.${n<6?` ${n==5?'La q6 no hace':`${n==4?"Las q5 y q6":"De q4 a q6"} no hacen`} nada: están para que lo descubras.`:''}</p><h3>Tabla DH</h3><div class="scroll"><table id="tdh"><thead><tr><th>Paso</th><th>θ</th><th>d</th><th>a</th><th>α</th><th>Por qué</th></tr></thead><tbody>${R.tb.map((r,i)=>`<tr><th>${i<n?i+'-'+(i+1):n+'-TCP'}</th>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${R.no}${R.tb.some(r=>r.join().includes('l1'))?' En este código l1, l2… son los d1, d2… del título.':''}</p>${cods}`
@@ -274,7 +276,7 @@ $('exp').addEventListener('click',async e=>{const b=e.target;if(b.id=='b-cop'){t
 const errH=(e,k)=>{const n=FIC.find(x=>x[0]==k);const otro=e.fichero&&e.fichero!=n[1];if(!otro&&k==fic){malLinea=e.linea||0;lineas()}return`<p class="err"><b>${n[2]}: error en la línea ${e.linea}${otro?' de '+html(e.fichero):''}.</b> ${html(e.message)}</p>`};
 $('b-eva').onclick=()=>{evalua();baja_($('sal'),'nearest')};
 function evalua(){malLinea=0;lineas();const cu=FIC.map(x=>x[0]).filter(escrito);if(!cu.length){$('sal').innerHTML='<p>Todavía no has escrito nada para este robot. Cambia el código de la izquierda y vuelve a evaluar.</p>'.replace('de la izquierda','del editor');return}
- const r=evaluar(mot(),cu),m=(x,k)=>!cu.includes(k)?'<td>sin escribir</td>':r.e[k]?'<td class="bad">error</td>':`<td class="${x==r.N?'ok':'bad'}">${x}/${r.N}</td>`;
+ const r=evaluar(mot(),cu);apunta(r,cu);const m=(x,k)=>!cu.includes(k)?'<td>sin escribir</td>':r.e[k]?'<td class="bad">error</td>':`<td class="${x==r.N?'ok':'bad'}">${x}/${r.N}</td>`;
  $('sal').innerHTML=`<table><tbody><tr><th>Directa: posición</th>${m(r.d[0],'d')}</tr><tr><th>Directa: orientación</th>${m(r.d[1],'d')}</tr><tr><th>Directa: muñeca</th>${m(r.d[2],'d')}</tr><tr><th>Inversa: posición</th>${m(r.i[0],'i')}</tr><tr><th>Inversa: orientación</th>${m(r.i[1],'i')}</tr><tr><th>Jacobiana</th>${m(r.j,'j')}</tr></tbody></table>`
  +cu.map(k=>r.e[k]?errH(r.e[k],k):(r.av[k]||[]).map(a=>`<p class="err">${a}</p>`).join('')).join('')+(cu.includes('d')&&!r.e.d&&r.d.every(x=>x==r.N)?ejesTuyos(mot()):'')+(cu.includes('j')&&!cu.includes('d')?'<p>Como no has escrito la directa, la jacobiana se ha probado con la correcta.</p>':'')}
 $('b-pru').onclick=()=>{prueba();baja_($('sal'),'nearest')};
@@ -288,13 +290,13 @@ function prueba(){malLinea=0;lineas();const S_=$('sal');if(!escrito(fic)){S_.inn
  }catch(e){if(!(e instanceof ML.E))throw e;S_.innerHTML=errH(e,fic)}}
 $('b-vac').onclick=()=>{const k=R.id+'/'+fic;if(ult!=null){const u=ult;COD[k]=u;toca(k);editor();guarda();pintar();return}const u=cod.value;delete COD[k];toca(k);editor();ult=u;$('b-vac').textContent='Deshacer';$('sal').innerHTML='';guarda();pintar()};
 $('fics').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fic=b.dataset.f;$('sal').innerHTML='';editor();guarda();todo()}});
-const ponModo=m=>{modo=m;editor();guarda();todo()};$('m-pra').onclick=()=>ponModo('pra');$('m-sol').onclick=()=>ponModo('sol');
+const ponModo=m=>{modo=m;if(m=='sol'&&!hechoTodo(R)&&!pro().v){pro().v=1;toca(PROG)}editor();guarda();todo()};$('m-pra').onclick=()=>ponModo('pra');$('m-sol').onclick=()=>ponModo('sol');
 const baja_=(e,block='start')=>e.scrollIntoView({block,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('b-ir').onclick=()=>baja_($('sec-k'));
 /* ---------- guardar: en este navegador siempre; en tu cuenta, si la página está en Claude; y en un archivo ---------- */
-const CLAVES=[...ROB.flatMap(r=>FIC.map(([k])=>r.id+'/'+k)),MED],nube={col:null,lista:false,cola:new Set(),ya:false,leyendo:false,mal:false,reloj:0,fallos:0};
-const texto=c=>c==MED?L.join(' '):COD[c]??'';
-const pon=(c,t)=>{if(c==MED){const v=t.trim().split(/\s+/).map(Number);if(v.length==4&&v.every(x=>x>=0&&x<=2000))v.forEach((x,i)=>{L[i]=x;$('m-L'+(i+1)).value=x})}else if(t)COD[c]=t;else delete COD[c]};
+const CLAVES=[...ROB.flatMap(r=>FIC.map(([k])=>r.id+'/'+k)),MED,PROG],nube={col:null,lista:false,cola:new Set(),ya:false,leyendo:false,mal:false,reloj:0,fallos:0};
+const texto=c=>c==MED?L.join(' '):c==PROG?JSON.stringify(PRO):COD[c]??'';
+const pon=(c,t)=>{if(c==PROG){try{juntaPro(JSON.parse(t)||{})}catch{}progreso();pintaRobs()}else if(c==MED){const v=t.trim().split(/\s+/).map(Number);if(v.length==4&&v.every(x=>x>=0&&x<=2000))v.forEach((x,i)=>{L[i]=x;$('m-L'+(i+1)).value=x})}else if(t)COD[c]=t;else delete COD[c]};
 function toca(c){FE[c]=Date.now();nube.cola.add(c);programa(1200)}
 function programa(ms){clearTimeout(nube.reloj);if(nube.col)nube.reloj=setTimeout(vacia,ms)}
 function donde(){$('donde').textContent=nube.col&&nube.lista&&!nube.mal?(nube.cola.size?'Guardando…':'Todo guardado: lo tendrás también si abres esta página en otro dispositivo.')
@@ -309,12 +311,12 @@ async function vacia(){if(nube.ya||!nube.col||!nube.lista)return;nube.ya=true;
  nube.ya=false;guarda();if(nube.cola.size&&nube.col&&(!nube.mal||nube.fallos++<4))programa(nube.mal?8000:1200)}
 /* junta lo de tu cuenta con lo de aquí: gana lo último que escribiste y, si las dos cosas habían cambiado, la otra no se pierde */
 async function sincro(){if(!nube.col||nube.leyendo)return;nube.leyendo=true;
- try{const s=await nube.col.get(),hay=new Map(s.docs.map(d=>[d.id,d.data()])),cs=new Set();
+ try{const s=await nube.col.get();for(const d of s.docs){const m=/^inv-(\d{4})_[dij]$/.exec(d.id);if(m&&d.data()?.c?.trim())mete(+m[1])}pintaRobs();const hay=new Map(s.docs.map(d=>[d.id,d.data()])),cs=new Set();
   for(const c of CLAVES){const r=hay.get(c.replace('/','_')),t=texto(c),l=FE[c]||(lleno(c,t)?1:0),b=SB[c]||0;
    if(!r||typeof r.c!='string'||!(r.t>0)){if(l)nube.cola.add(c);continue}
    if(r.c==t){FE[c]=SB[c]=r.t;nube.cola.delete(c);continue}
-   if(r.t>b){if(r.t>=l){if(l>b&&c!=MED&&lleno(c,t))COP[c]=t;pon(c,r.c);FE[c]=SB[c]=r.t;nube.cola.delete(c)}
-    else{if(c!=MED&&lleno(c,r.c))COP[c]=r.c;SB[c]=r.t;nube.cola.add(c)}cs.add(c)}
+   if(r.t>b){if(r.t>=l){if(l>b&&c!=MED&&c!=PROG&&lleno(c,t))COP[c]=t;pon(c,r.c);FE[c]=SB[c]=r.t;nube.cola.delete(c)}
+    else{if(c==PROG)pon(c,r.c);else if(c!=MED&&lleno(c,r.c))COP[c]=r.c;SB[c]=r.t;nube.cola.add(c)}cs.add(c)}
    else if(l>r.t)nube.cola.add(c)}
   nube.lista=!s.metadata?.fromCache;nube.mal=false;if(cs.size)refresca(cs)}
  catch(e){nube.mal=true;if(e?.code!='unavailable'&&e?.code!='resource_exhausted')nube.col=null}
@@ -325,7 +327,7 @@ async function conecta(){if(!window.claude?.use)return;window.claude.use('downlo
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(nube.reloj);vacia()}else sincro()});
 /* archivo de texto: una línea %=== … (robot/fichero) === delante de cada código */
 const TROZO=/^%=== .*\(([a-z0-9-]+\/[dijL])\) ===[ \t]*$/m,nom=c=>{const[a,k]=c.split('/');return c==MED?'medidas del examen':ROB.find(r=>r.id==a).n+' '+FIC.find(x=>x[0]==k)[2].toLowerCase()};
-const enTexto=()=>{const cs=CLAVES.filter(c=>lleno(c,texto(c)));return cs.length?'% Tu código del simulador de robots. Para recuperarlo, usa «Cargar archivo» en el simulador.\n% No cambies las líneas que empiezan por %===\n\n'+cs.map(c=>`%=== ${nom(c)} (${c}) ===\n${texto(c).trimEnd()}\n`).join('\n'):''};
+const enTexto=()=>{const cs=CLAVES.filter(c=>c!=PROG&&lleno(c,texto(c)));return cs.length?'% Tu código del simulador de robots. Para recuperarlo, usa «Cargar archivo» en el simulador.\n% No cambies las líneas que empiezan por %===\n\n'+cs.map(c=>`%=== ${nom(c)} (${c}) ===\n${texto(c).trimEnd()}\n`).join('\n'):''};
 function dice(t,copiar){$('gmsg').textContent=t;$('b-copt').hidden=!copiar}
 $('b-gar').onclick=async()=>{const t=enTexto(),n='mi_codigo_robots.txt';if(!t){dice('Todavía no has escrito nada que guardar.');return}
  if(!window.claude?.use){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dice('Busca '+n+' en tus descargas.');return}
@@ -335,7 +337,7 @@ $('b-copt').onclick=async()=>{try{await navigator.clipboard.writeText(enTexto())
 /* de qué fichero es un .m suelto: por el nombre de su primera función o, si no, por el del archivo */
 const cual=(t,n)=>{const m=/^[ \t]*function\b([^\n(]*(?:\([^\n)]*\))?[^\n(]*)/m.exec(t.replace(/\.\.\.[^\n]*\n/g,' '));if(!m)return null;const f=x=>/directa/i.test(x)?'d':/inversa/i.test(x)?'i':/jacob/i.test(x)?'j':null;return f(m[1].split('=').pop())||f(n)};
 function carga(as){const fs=[],no=[];
- for(let[t,n]of as){t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');const p=t.split(TROZO),cs=new Map();for(let i=1;i<p.length;i+=2)if(CLAVES.includes(p[i])&&p[i+1].trim())cs.set(p[i],p[i+1].trim());
+ for(let[t,n]of as){t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');for(const m of t.matchAll(/^%=== .*\(inv-(\d{4})\/[dij]\) ===/gm))mete(+m[1]);pintaRobs();const p=t.split(TROZO),cs=new Map();for(let i=1;i<p.length;i+=2)if(CLAVES.includes(p[i])&&p[i+1].trim())cs.set(p[i],p[i+1].trim());
   if(p.length<3){const k=cual(t,n);if(k)cs.set(R.id+'/'+k,t.trim())}if(cs.size)fs.push([n,cs]);else no.push(n)}
  const mal=no.length?(as.length>1?'No he reconocido '+no.join(', ')+'.':'No reconozco ese archivo. Tiene que ser una copia del simulador o un .m con la función cinematicaDirecta, cinematicaInversa o jacobiana.'):'';
  if(!fs.length){dice(mal);return}
@@ -368,23 +370,25 @@ cod.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if
 $('b-otra').onclick=()=>{const c=R.id+'/'+fic,a=COD[c]??'',b=COP[c];if(lleno(c,a))COP[c]=a;else delete COP[c];pon(c,b);toca(c);editor();guarda();pintar()};
 $('b-quita').onclick=()=>{delete COP[R.id+'/'+fic];otra();guarda()};
 /* ---------- robot elegido ---------- */
-$('robs').innerHTML=ROB.map((r,i)=>`<button role="tab" id="r-${r.id}" data-r="${i}">${r.n}</button>`).join('');
 $('ms').innerHTML=['L1, columna','L2, subida','L3, adelante','L4, tramo final'].map((t,i)=>`<label>${t} (mm)<input type="number" inputmode="numeric" id="m-L${i+1}" min="0" max="2000" step="10" value="${L[i]}"></label>`).join('');
-function elige(r){R=r;q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;$('msg').textContent='';$('sal').innerHTML='';
+function elige(r){R=r;if(ROB.some(x=>!$('r-'+x.id)))pintaRobs();q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;$('msg').textContent='';$('sal').innerHTML='';
  ROB.forEach(x=>$('r-'+x.id).setAttribute('aria-selected',x==R));const b=$('r-'+R.id);$('robs').scrollLeft=b.offsetLeft-$('robs').offsetLeft-60;
- $('tit').textContent=R.tit();$('tk').textContent='Tu código: '+R.n;$('sec-m').hidden=!R.ex;$('nota').hidden=!R.alto;
+ $('tit').textContent=R.tit();$('tk').textContent='Tu código: '+R.n;$('sec-m').hidden=!R.ex;$('b-quinv').hidden=!R.sem;clearTimeout(quitando);quitando=0;$('b-quinv').textContent='Quitar este robot';$('nota').hidden=!R.alto;
  $('qs').innerHTML=SEIS.map(i=>{const m=LIM(i),n='q'+(i+1);return`<div class="q"><label for="n-${n}">${n}</label><input type="number" id="n-${n}" step="any" min="${-m}" max="${m}" value="0"><span>${-m}</span><button data-d="-1" data-i="${i}" id="d-${n}" aria-label="Bajar ${n}">◀</button><input type="range" id="s-${n}" aria-label="${n}" min="${-m}" max="${m}" step="1" value="0"><button data-d="1" data-i="${i}" id="u-${n}" aria-label="Subir ${n}">▶</button><span>${m}</span></div>`}).join('');
  $('tj').innerHTML='<thead><tr><th></th>'+SEIS.map(i=>`<th><button data-j="${i}" id="b-j${i}">q${i+1}</button></th>`).join('')+'</tr></thead><tbody>'+['v<sub>x</sub>','v<sub>y</sub>','v<sub>z</sub>','w<sub>x</sub>','w<sub>y</sub>','w<sub>z</sub>'].map(n=>`<tr><th>${n}</th>${SEIS.map(()=>'<td></td>').join('')}</tr>`).join('')+'</tbody>';
  colores();editor();todo()}
 $('robs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=ROB[+b.dataset.r];if(r==R)return;elige(r);guarda();if(location.hash.slice(1)!=r.id)location.hash=r.id});
-addEventListener('hashchange',()=>{const r=ROB.find(x=>x.id==location.hash.slice(1));if(r&&r!=R){elige(r);guarda()}});
+/* un enlace con #inv-1234 abre ese robot inventado */
+const deHash=()=>{const h=location.hash.slice(1),m=/^inv-([1-9]\d{3})$/.exec(h);if(m&&!ROB.some(r=>r.id==h)){mete(+m[1]);pintaRobs()}return ROB.find(r=>r.id==h)};
+addEventListener('hashchange',()=>{const r=deHash();if(r&&r!=R){elige(r);guarda()}});
 document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.children],i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
+/*MEJORAS*/
 /* ---------- movimiento ---------- */
 let anim=0;
 $('qs').addEventListener('input',e=>{const m=/^[sn]-q(\d)$/.exec(e.target.id),v=e.target.valueAsNumber;if(!m||Number.isNaN(v))return;const i=m[1]-1;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),v));todo()});
 $('qs').addEventListener('focusout',todo);
 $('qs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),q[i]+ +b.dataset.d));todo()}});
-L.forEach((_,i)=>$('m-L'+(i+1)).addEventListener('input',e=>{const v=e.target.valueAsNumber;if(!(v>=0&&v<=2000))return;L[i]=v;toca(MED);$('tit').textContent=R.tit();explica();todo();guarda()}));
+L.forEach((_,i)=>$('m-L'+(i+1)).addEventListener('input',e=>{const v=e.target.valueAsNumber;if(!(v>=0&&v<=2000))return;const de=codigoDH(DHT[R.id]||vaciaDH()).t;L[i]=v;toca(MED);$('tit').textContent=R.tit();if(de&&de==COD['examen/d']){COD['examen/d']=codigoDH(DHT[R.id]).t;toca('examen/d');if(fic=='d')editor()}explica();todo();guarda()}));
 $('b-home').onclick=()=>{anim++;q=q.map(()=>0);todo()};$('b-azar').onclick=()=>{anim++;q=azar();todo()};
 $('b-tapar').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.setAttribute('aria-pressed',h);e.target.textContent=h?'Ver resultados':'Tapar resultados'};
 $('tj').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){const j=+b.dataset.j;sel=sel==j?-1:j;todo()}});
@@ -406,15 +410,16 @@ $('b-mov').onclick=()=>{lee();const T=loc(des);let v,mia=!!escrito('i');
 /* ---------- arranque ---------- */
 function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{}
  if(d&&d.cod)g=d;Object.assign(COD,g.cod||{});Object.assign(FE,g.fe||{});Object.assign(SB,g.sb||{});Object.assign(COP,g.cop||{});if(Array.isArray(g.L)&&g.L.length==4)g.L.forEach((v,i)=>{if(v>=0&&v<=2000){L[i]=v;$('m-L'+(i+1)).value=v}});
+ if(Array.isArray(g.inv))g.inv.forEach(s=>s>=1000&&s<=9999&&mete(+s));for(const[k,v]of Object.entries(g.dht||{}))if(Array.isArray(v?.f)&&v.f.length==7&&v.f.every(r=>Array.isArray(r)&&r.length==4))DHT[k]={f:v.f.map(r=>r.map(String)),m:String(v.m),l:String(v.l)};juntaPro(g.pro||{});
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
  if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.';V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
  $('mini').parentNode.hidden=VIS.length<2;
- elige(ROB.find(x=>x.id==location.hash.slice(1))||ROB.find(x=>x.id==g.rob)||ROB[0]);
+ pintaRobs();elige(deHash()||ROB.find(x=>x.id==g.rob)||ROB[0]);
  if(g.q&&g.q.length==q.length){q=g.q;todo()}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
- window.claude?.hot?.snapshot?.(()=>({...estado(),q}));guarda();conecta()}
-window.sim={ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
+ window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();guarda();conecta()}
+window.sim={inventa,PRO,DHT,ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
