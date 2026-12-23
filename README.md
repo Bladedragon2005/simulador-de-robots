@@ -8,11 +8,11 @@ Simulador en el navegador para practicar el examen de robotizados: la parte de M
 
 | Quiero | Archivo |
 |---|---|
-| Usarlo sin internet, en cualquier ordenador | [`simulador/simulador_robots.html`](simulador/simulador_robots.html): descárgalo y ábrelo con Chrome o Edge |
-| Un programa de Windows | [`simulador/SimuladorRobots.exe`](simulador/SimuladorRobots.exe) |
+| Usarlo sin internet, en cualquier ordenador | [Descargar `simulador_robots.html`](../../raw/main/simulador/simulador_robots.html) y abrirlo con Chrome o Edge |
+| Un programa de Windows | [Descargar `SimuladorRobots.exe`](../../raw/main/simulador/SimuladorRobots.exe) |
 | Ver cómo era antes | carpeta [`versiones/`](versiones), una página por versión |
 
-GitHub enseña el código de un `.html`, no la página. Para usarlo hay que descargarlo con el botón de la flecha hacia abajo. El `.exe` no está firmado, así que Windows puede avisar la primera vez.
+Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para guardarlo, o usa el botón de la flecha hacia abajo en la [página del archivo](simulador/simulador_robots.html). El `.exe` no está firmado, así que Windows puede avisar la primera vez.
 
 ## Qué tiene
 
