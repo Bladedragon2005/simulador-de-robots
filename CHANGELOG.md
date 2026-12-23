@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 0.4 (23 de diciembre, 17:59 de 2026)
+
+- Botones para ocultar los ejes y la silueta.
+- Lista de archivos cargados, cada uno con «Quitar».
+
 ## 0.3 (23 de diciembre, 10:32 de 2026)
 
 - El dibujo enseña el brazo que sale de tu tabla DH, con el robot en gris detrás.

@@ -160,7 +160,10 @@ let R=ROB[0],q=[0,0,0,0,0,0],sel=-1,des=[0,0,0,0,0,0],hay=false,fic='d',modo='pr
 const COD={};/* 'robot/fichero' -> texto escrito por ti */
 /* de cada texto: FE, cuándo lo cambiaste; SB, la última fecha igualada con tu cuenta; COP, la otra versión cuando hubo dos */
 const FE={},SB={},COP={},MED='examen/L',L0=L.join(' ');let sinSitio=false;
-const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP}));sinSitio=false}catch{sinSitio=true}donde()};
+/* CAR: los archivos cargados, el último primero. Cada uno es {n: su nombre, cs: {'robot/fichero': [lo que había antes, lo que traía]}} */
+let CAR=[];
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil});
+const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
 const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
 /* ficheros con los que se ejecuta: los tuyos y, si falta la directa, la correcta para que la jacobiana se pueda practicar suelta */
@@ -243,7 +246,7 @@ const cod=$('cod');
 function lineas(){const n=cod.value.split('\n').length;$('num').innerHTML=[...Array(n)].map((_,i)=>i+1==malLinea?`<b>${i+1}</b>`:i+1).join('\n');$('num').scrollTop=cod.scrollTop}
 cod.addEventListener('scroll',()=>$('num').scrollTop=cod.scrollTop);
 let espera=0;/* el dibujo se rehace cuando paras de escribir */
-const cambia=()=>{COD[R.id+'/'+fic]=cod.value;toca(R.id+'/'+fic);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';lineas();guarda();if(fic=='d'){clearTimeout(espera);espera=setTimeout(pintar,250)}};
+const cambia=()=>{const c=R.id+'/'+fic;if(!lleno(c,COD[c]))suelta(c);COD[c]=cod.value;toca(c);malLinea=0;ult=null;$('b-vac').textContent='Empezar de cero';lineas();guarda();if(fic=='d'){clearTimeout(espera);espera=setTimeout(pintar,250)}};
 cod.addEventListener('input',cambia);
 $('tec').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('tec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cod.focus();cod.setRangeText(b.textContent,cod.selectionStart,cod.selectionEnd,'end');cambia()});
@@ -286,7 +289,7 @@ function donde(){$('donde').textContent=nube.col&&nube.lista&&!nube.mal?(nube.co
  :sinSitio?'Este navegador no deja guardar nada: usa «Guardar en un archivo» antes de salir.'
  :nube.mal?'Ahora mismo no se puede guardar en tu cuenta, pero está guardado en este navegador.':'Lo que escribas se guarda solo, en este navegador.'}
 function otra(){$('otra').hidden=!COP[R.id+'/'+fic]}
-function refresca(cs){if(cs.has(MED)){$('tit').textContent=R.tit();explica();todo()}if(cs.has(R.id+'/'+fic)){editor();pintar()}else otra();guarda()}
+function refresca(cs){if(cs.has(MED)){$('tit').textContent=R.tit();explica();todo()}if(cs.has(R.id+'/'+fic))editor();else otra();if([...cs].some(c=>c.startsWith(R.id+'/')))pintar();guarda()}
 /* sube lo pendiente, de uno en uno */
 async function vacia(){if(nube.ya||!nube.col||!nube.lista)return;nube.ya=true;
  try{for(const c of[...nube.cola]){const t=FE[c]||=Date.now();await nube.col.doc(c.replace('/','_')).set({c:texto(c),t});SB[c]=t;if(FE[c]==t)nube.cola.delete(c)}nube.mal=false;nube.fallos=0}
@@ -319,19 +322,37 @@ $('b-gar').onclick=async()=>{const t=enTexto(),n='mi_codigo_robots.txt';if(!t){d
 $('b-copt').onclick=async()=>{try{await navigator.clipboard.writeText(enTexto());dice('Copiado. Para recuperarlo, pégalo entero en el editor.')}catch{dice('No se ha podido copiar.')}};
 /* de qué fichero es un .m suelto: por el nombre de su primera función o, si no, por el del archivo */
 const cual=(t,n)=>{const m=/^[ \t]*function\b([^\n(]*(?:\([^\n)]*\))?[^\n(]*)/m.exec(t.replace(/\.\.\.[^\n]*\n/g,' '));if(!m)return null;const f=x=>/directa/i.test(x)?'d':/inversa/i.test(x)?'i':/jacob/i.test(x)?'j':null;return f(m[1].split('=').pop())||f(n)};
-function carga(as){const cs=new Map(),no=[];
- for(let[t,n]of as){t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');const p=t.split(TROZO),a=cs.size;for(let i=1;i<p.length;i+=2)if(CLAVES.includes(p[i]))cs.set(p[i],p[i+1].trim());
-  if(p.length<3){const k=cual(t,n);if(k)cs.set(R.id+'/'+k,t.trim())}if(cs.size==a)no.push(n)}
+function carga(as){const fs=[],no=[];
+ for(let[t,n]of as){t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');const p=t.split(TROZO),cs=new Map();for(let i=1;i<p.length;i+=2)if(CLAVES.includes(p[i])&&p[i+1].trim())cs.set(p[i],p[i+1].trim());
+  if(p.length<3){const k=cual(t,n);if(k)cs.set(R.id+'/'+k,t.trim())}if(cs.size)fs.push([n,cs]);else no.push(n)}
  const mal=no.length?(as.length>1?'No he reconocido '+no.join(', ')+'.':'No reconozco ese archivo. Tiene que ser una copia del simulador o un .m con la función cinematicaDirecta, cinematicaInversa o jacobiana.'):'';
- if(!cs.size){dice(mal);return}
- const nuevos=new Set();for(const[c,x]of cs){const a=texto(c);if(!x||a.trim()==x)continue;if(c!=MED&&lleno(c,a))COP[c]=a;pon(c,x);toca(c);nuevos.add(c)}
+ if(!fs.length){dice(mal);return}
+ const nuevos=new Set();
+ for(const[n,cs]of fs){const e={n,cs:{}};
+  for(const[c,x]of cs){const a=texto(c),v=CAR.find(f=>f.cs[c])?.cs[c],igual=a.trim()==x,intacto=v&&a.trim()==v[1];
+   if(igual&&c==MED&&!v)continue;
+   /* si lo que hay viene de otro archivo y no lo has tocado, «antes» es lo que había antes de aquel */
+   const antes=intacto?v[0]:igual?COP[c]||'':c==MED||lleno(c,a)?a:'';
+   if(!igual){if(c!=MED&&lleno(c,a)&&!intacto)COP[c]=a;pon(c,x);toca(c);nuevos.add(c)}
+   suelta(c);e.cs[c]=[antes,x]}
+  if(Object.keys(e.cs).length)CAR.unshift(e)}
  const mio=[...nuevos].filter(c=>c.startsWith(R.id+'/')&&c!=MED);if(mio.length&&!mio.includes(R.id+'/'+fic))fic=mio[0].slice(-1);
  $('sal').innerHTML='';refresca(nuevos);dice((nuevos.size?'Cargado: '+[...nuevos].map(nom).join(', ')+'.':'Ya tenías todo lo que hay ahí.')+(mal?' '+mal:''))}
+/* la lista de archivos cargados. Uno deja de salir cuando ya no queda nada suyo: lo has vaciado o has cargado otro encima */
+const suelta=c=>{CAR.forEach(f=>delete f.cs[c]);CAR=CAR.filter(f=>Object.keys(f.cs).length)},queda=f=>Object.keys(f.cs).filter(c=>c==MED?texto(c)==f.cs[c][1]:lleno(c,texto(c)));
+function cargados(){const h=CAR.map((f,i)=>{const cs=queda(f);return cs.length?`<li><span>${html(f.n)}<br><small>${cs.length>3?cs.length+' códigos':cs.map(nom).join(', ')}</small></span><button data-q="${i}" aria-label="Quitar ${html(f.n)}">Quitar</button></li>`:''}).join('');pinTexto('cargados',h&&`<p>Archivos cargados</p><ul>${h}</ul>`)}
+/* quitar un archivo deja cada código como estaba antes de cargarlo. Si lo habías cambiado después, tus cambios quedan en «Hay otra versión» */
+function quita(i){const f=CAR[i];if(!f)return;const cs=new Set(queda(f));let vuelve=false,tuyos=false;
+ for(const c of cs){const[a,x]=f.cs[c],t=texto(c),tr=t.trim();
+  if(c!=MED&&tr!=x&&tr!=a.trim()){COP[c]=t;tuyos=true}else if(COP[c]&&[x,a.trim()].includes(COP[c].trim()))delete COP[c];
+  if(c!=MED&&a)vuelve=true;if(tr!=a.trim()){pon(c,a);toca(c)}}
+ CAR.splice(i,1);$('sal').innerHTML='';refresca(cs);dice(`Quitado: ${f.n}.${vuelve?' Vuelve el código que tenías antes.':''}${tuyos?' Lo que cambiaste después de cargarlo no se pierde: está en «Cambiar a esa», debajo del editor.':''}`);$('b-car').focus({preventScroll:true})}
+$('cargados').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)quita(+b.dataset.q)});
 $('b-car').onclick=()=>$('i-car').click();
 /* MATLAB antiguo guarda las tildes en windows-1252 */
 const lee1=async a=>{const b=await a.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('windows-1252').decode(b)}};
 $('i-car').onchange=async e=>{const as=[...e.target.files];e.target.value='';if(!as.length)return;if(as.some(a=>a.size>2e6)){dice('Ese archivo es demasiado grande para ser código.');return}try{carga(await Promise.all(as.map(async a=>[await lee1(a),a.name])))}catch{dice('No se ha podido leer el archivo.')}};
-cod.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(TROZO.test(t)){e.preventDefault();carga([[t,'el texto']])}});
+cod.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(TROZO.test(t)){e.preventDefault();carga([[t,'Texto pegado']])}});
 $('b-otra').onclick=()=>{const c=R.id+'/'+fic,a=COD[c]??'',b=COP[c];if(lleno(c,a))COP[c]=a;else delete COP[c];pon(c,b);toca(c);editor();guarda();pintar()};
 $('b-quita').onclick=()=>{delete COP[R.id+'/'+fic];otra();guarda()};
 /* ---------- robot elegido ---------- */
@@ -355,7 +376,8 @@ L.forEach((_,i)=>$('m-L'+(i+1)).addEventListener('input',e=>{const v=e.target.va
 $('b-home').onclick=()=>{anim++;q=q.map(()=>0);todo()};$('b-azar').onclick=()=>{anim++;q=azar();todo()};
 $('b-tapar').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.setAttribute('aria-pressed',h);e.target.textContent=h?'Ver resultados':'Tapar resultados'};
 $('tj').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){const j=+b.dataset.j;sel=sel==j?-1:j;todo()}});
-$('b-ejes').onclick=()=>{if(mia)ejT=!ejT;else ejR=!ejR;pintar()};
+const ejesMios=()=>{ejT=!ejT;pintar();guarda()};$('b-ejt').onclick=ejesMios;$('b-ejes').onclick=()=>{if(mia)ejesMios();else{ejR=!ejR;pintar()}};
+$('b-sil').onclick=$('b-sil2').onclick=()=>{sil=!sil;pintar();guarda()};
 $('v-rob').onclick=()=>{ver='rob';pintar()};$('v-tuy').onclick=()=>{ver='tuy';pintar()};
 $('b-otp').onclick=()=>$('b-azar').click();$('b-hom').onclick=()=>$('b-home').click();
 $('b-gra').onclick=()=>{ver='tuy';pintar();baja_($('fig'))};
@@ -371,14 +393,15 @@ $('b-mov').onclick=()=>{lee();const T=loc(des);let v,mia=!!escrito('i');
 /* ---------- arranque ---------- */
 function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{}
  if(d&&d.cod)g=d;Object.assign(COD,g.cod||{});Object.assign(FE,g.fe||{});Object.assign(SB,g.sb||{});Object.assign(COP,g.cop||{});if(Array.isArray(g.L)&&g.L.length==4)g.L.forEach((v,i)=>{if(v>=0&&v<=2000){L[i]=v;$('m-L'+(i+1)).value=v}});
- if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
+ if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
+ if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.';V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
- $('mini').hidden=VIS.length<2;
+ $('mini').parentNode.hidden=VIS.length<2;
  elige(ROB.find(x=>x.id==location.hash.slice(1))||ROB.find(x=>x.id==g.rob)||ROB[0]);
  if(g.q&&g.q.length==q.length){q=g.q;todo()}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
- window.claude?.hot?.snapshot?.(()=>({cod:COD,rob:R.id,modo,fic,L,q,fe:FE,sb:SB,cop:COP}));guarda();conecta()}
+ window.claude?.hot?.snapshot?.(()=>({...estado(),q}));guarda();conecta()}
 window.sim={ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }

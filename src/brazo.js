@@ -46,9 +46,10 @@ function brazo(Q){const t=escrito('d');if(!t){bu=roto=null;return{no:'Escribe tu
  if(bu)try{const x=tuya(bu.M,Q);x.T.length=Math.min(x.T.length,bu.ex.nu);return{...x,ex:bu.ex,er}}catch(e){if(!(e instanceof ML.E))throw e;er=e}
  return{er,no:`Tu directa todavía no se puede ejecutar: hay un error en la línea ${er.linea}.`}}
 const erNuevo=b=>b.er?`<span class="err">Ahora hay un error en la línea ${b.er.linea}, así que ves el último brazo que funcionó.</span> `:'';
+const LEY='En color, tu brazo. La silueta gris es el robot. ';
 /* Lo que se dice en «Practicar»: qué es cada cosa del dibujo y, si algo no se puede dibujar, por qué. Nada de si va bien o mal ni de qué arreglar: el usuario no quiere pistas ahí */
 function sinPistas(b){if(b.no)return b.no;const t=`<b>T{${b.m+1}}</b>`,no={celda:'No se puede dibujar, porque <b>T</b> no es una celda.',forma:`${t} no se dibuja, porque no es una matriz de 4x4.`,rara:`${t} no se dibuja, porque no es una matriz de giros y traslaciones.`,nan:`${t} no se dibuja, porque tiene números imposibles (NaN o infinito).`}[b.pega];
- return erNuevo(b)+(b.m?'En color, tu brazo. En gris, el robot. ':no?'':'Rellena <b>T{1}</b> y aquí irá saliendo tu brazo, fila a fila.')+(no||'')}
+ return erNuevo(b)+(b.m?sil?LEY:'Este es tu brazo, el que sale de tu directa. ':no?'':'Rellena <b>T{1}</b> y aquí irá saliendo tu brazo, fila a fila.')+(no||'')}
 /* Lo que se dice en «Soluciones y explicaciones»: el primer sistema que falla y dónde mirar */
 const fi=i=>`la fila ${i-1}-${i}`,mira=(x,c='')=>`Mira ${c}${x.de<x.i?`${c&&' '}desde ${fi(x.de)} hasta la ${x.i-1}-${x.i}`:`${c&&' en '}${fi(x.i)}`}`;
 function motivo(x){const q='q'+x.q;
@@ -57,11 +58,12 @@ function motivo(x){const q='q'+x.q;
 function consejo(x){const q='q'+x.q;
  if(x.tipo=='eje')return mira(x,x.a>.05?x.fu>.05?'':'θ y α':'θ, d y a')+'.';
  return{suelto:`¿Has puesto T{${x.i}} = T{${x.i-1}}*…?`,falta:`Falta ${q} en ${fi(x.i)}.`,reves:`Mira el signo de ${q} en ${fi(x.i)}.`,gira:`Mira si ${q} va en θ o en d en ${fi(x.i)}.`,desliza:`Mira si ${q} va en θ o en d en ${fi(x.i)}.`}[x.como]||mira(x)+'.'}
+const morada=()=>ejT?' (la línea morada)':'';
 function cuenta(b,J){if(b.no)return b.no;const x=b.ex,t=i=>`<b>T{${i}}</b>`,falla=s=>`<b class="bad">Falla ${s}:</b> `;let h;
- if(x.ok)h=x.pero?.tipo=='vacia'?`<b class="ok">El TCP llega bien</b>, pero ${t(x.pero.i)} no tiene una matriz de 4x4, y hace falta para la jacobiana.`:x.pero?`<b class="ok">El TCP llega bien</b>, pero ojo con el sistema ${x.pero.i}: ${motivo(x.pero)}${x.pero.tipo=='eje'?' (la línea morada)':''}. En la jacobiana te daría problemas.`:'<b class="ok">Tu brazo coincide con el robot'+(x.avm?'</b>, pero '+x.avm:x.mu<0?'.</b> Falta la muñeca, <b>puntoMunyeca</b>.':x.mu>.05?`</b>, pero tu muñeca está a ${f(lej(b.mu||J.mu,J.mu))} mm de la buena.`:'.</b>');
+ if(x.ok)h=x.pero?.tipo=='vacia'?`<b class="ok">El TCP llega bien</b>, pero ${t(x.pero.i)} no tiene una matriz de 4x4, y hace falta para la jacobiana.`:x.pero?`<b class="ok">El TCP llega bien</b>, pero ojo con el sistema ${x.pero.i}: ${motivo(x.pero)}${x.pero.tipo=='eje'?morada():''}. En la jacobiana te daría problemas.`:'<b class="ok">Tu brazo coincide con el robot'+(x.avm?'</b>, pero '+x.avm:x.mu<0?'.</b> Falta la muñeca, <b>puntoMunyeca</b>.':x.mu>.05?`</b>, pero tu muñeca está a ${f(lej(b.mu||J.mu,J.mu))} mm de la buena.`:'.</b>');
  else h={celda:()=>'<b>T</b> tiene que ser una celda: T = cell(1,6); T{1} = …',forma:()=>`${t(x.i)} tiene que ser una matriz de 4x4.`,rara:()=>`${t(x.i)} no es una matriz de giros y traslaciones. Mira si falta algún «*».`,nan:()=>`${t(x.i)} tiene números imposibles (NaN o infinito).`,
   sigue:()=>x.i==1?`Rellena ${t(1)} y aquí irá saliendo tu brazo, fila a fila.`:x.i==2?`El sistema 1 va bien. Sigue con ${t(2)}.`:`Hasta el sistema ${x.i-1} va bien. Sigue con ${t(x.i)}.`,
-  eje:()=>falla('el sistema '+x.i)+motivo(x)+' (la línea morada). '+consejo(x),mueve:()=>falla('el sistema '+x.i)+motivo(x)+'. '+consejo(x),
+  eje:()=>falla('el sistema '+x.i)+motivo(x)+morada()+'. '+consejo(x),mueve:()=>falla('el sistema '+x.i)+motivo(x)+'. '+consejo(x),
   tcp:()=>falla('el TCP')+`los ejes van bien, pero queda ${[x.mm>.05&&`a ${f(x.mm)} mm`,x.gr>.05&&`girado ${f(x.gr)}°`].filter(Boolean).join(' y ')}. ${mira(x,x.gr>.05?x.mm>.05?'':'θ y α':'d y a')}${x.gr>.05?', o el giro fijo del final si lo lleva':''}.`,
   sobra:()=>`Tu brazo llega bien al TCP, pero después sigue: ${t(x.i)} sobra.`,
   salida:()=>'Tu brazo llega bien'+(x.av?', pero '+x.av:!x.hay?'. Falta sacar <b>posicionTCP</b> y <b>orientacionEulerTCP</b> de la última T.':x.mm>.05?`, pero <b>posicionTCP</b> está a ${f(x.mm)} mm de su punta.`:`, pero <b>orientacionEulerTCP</b> no es la de la última T: está girada ${f(x.gr)}°.`)}[x.tipo]();

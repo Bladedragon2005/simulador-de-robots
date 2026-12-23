@@ -14,7 +14,7 @@
 .sal p{font-size:14px;margin-bottom:8px}.err{color:#b3141f}.sal .ok,.sal .bad{font-weight:700}
 .sal:not(.sol) .s-sol,.sal.sol .s-pra{display:none}
 .sal ul{margin:0 0 8px;padding-left:20px;font-size:14px}.sal li{margin-bottom:5px}
-.gua{margin-top:16px}.gua p,#otra{font-size:14px;margin:0 0 8px}#gmsg{margin:8px 0 0}#gmsg:empty{display:none}#otra{background:#fff6dc;border:1px solid #d9b84a;padding:8px}[hidden]{display:none!important}
+.gua{margin-top:16px}.gua p,#otra{font-size:14px;margin:0 0 8px}#gmsg{margin:8px 0 0}#gmsg:empty{display:none}#cargados p{margin:12px 0 4px;font-weight:700}#cargados ul{list-style:none;margin:0;padding:0;font-size:14px}#cargados li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--thin)}#cargados span{overflow-wrap:anywhere}#cargados button{flex:none}#otra{background:#fff6dc;border:1px solid #d9b84a;padding:8px}[hidden]{display:none!important}
 .exp{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.exp pre{background:var(--pan);border:1px solid var(--line);padding:12px;margin-bottom:8px}
 .exp ol{margin:0 0 14px;padding-left:22px;max-width:72ch}.exp li{margin-bottom:6px}.exp h3{margin-top:14px}
 #tdh td,#tdh th{white-space:nowrap}#tdh td:last-child{white-space:normal;text-align:left;font-size:14px;min-width:200px}#tdh{max-width:none}
@@ -24,7 +24,7 @@
 .d3{position:relative;touch-action:pan-y;cursor:grab;overflow:hidden}.d3:active{cursor:grabbing}.d3 canvas{position:absolute;left:0;top:0;display:block}
 .ver{display:flex;justify-content:center;margin:8px 0 2px}.ver button{border-radius:5px 0 0 5px;min-width:110px}.ver button+button{border-radius:0 5px 5px 0;margin-left:-1px}.ver [aria-pressed=true]{position:relative;font-weight:700}
 #dif{font-size:14px;margin:0 0 10px;min-height:42px}#dif:empty{display:none}
-.lado{display:flex;flex-direction:column}.mi{margin-bottom:16px}.mi h3{margin:0 0 6px}#mini{height:330px;border:1px solid var(--line)}#mini-t{font-size:14px;margin:8px 0;min-height:42px;max-width:none}
+.lado{display:flex;flex-direction:column}.mi{margin-bottom:16px}.vis{margin-bottom:6px}.mi h3{margin:0 0 6px}#mini{height:330px;border:1px solid var(--line)}#mini-t{font-size:14px;margin:8px 0;min-height:42px;max-width:none}
 #paso{padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}.ed textarea{font-size:16px;line-height:1.5}.ed pre{font-size:16px;line-height:1.5;padding-inline:5px}.ed pre,.ed textarea{height:360px}.tec button{min-width:44px}.sal th,.sal td{padding:6px 3px;font-size:13px}.acc button{flex:1 1 40%}.lado>.acc{order:-2}.lado>.sal{order:-1}#mini{height:300px}.ver button{min-width:130px}}
