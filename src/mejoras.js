@@ -1,14 +1,22 @@
 /* ---------- pestañas de robots, con los inventados ---------- */
-function pintaRobs(){$('robs').innerHTML=ROB.map((r,i)=>`<button role="tab" id="r-${r.id}" data-r="${i}" aria-selected="${r==R}">${r.n}${hechoTodo(r)?' <span class="ok" aria-label="completado">✓</span>':''}</button>`).join('')+'<button id="b-inv" class="nuevo">+ Inventar robot</button>'}
+let quitando=0,quiId='';/* quiId: qué se está a punto de borrar; hay que pulsar dos veces si se pierde código */
+function pintaRobs(){const t=(r,i)=>`<button role="tab" id="r-${r.id}" data-r="${i}" aria-selected="${r==R}">${r.n}${hechoTodo(r)?' <span class="ok" aria-label="completado">✓</span>':''}</button>`,inv=ROB.filter(r=>r.sem);
+ $('robs').innerHTML=ROB.map((r,i)=>r.sem?'':t(r,i)).join('')+'<button id="b-inv" class="nuevo">+ Inventar robot</button>'+(inv.length>1?`<button id="b-xinv" class="nuevo borra">${quiId=='todos'?`¿Borrar los ${inv.length}, con su código?`:'Borrar los inventados'}</button>`:'')
+ +ROB.map((r,i)=>r.sem?t(r,i)+`<button class="cie" data-x="${r.sem}" id="x-${r.id}" title="Borrar ${r.n}" aria-label="Borrar ${r.n}">${quiId==r.id?'¿Borrar?':'×'}</button>`:'').join('')}
+const conCod=r=>FIC.some(([k])=>lleno(r.id+'/'+k,COD[r.id+'/'+k]));
+function repinta(){const e=$('robs'),x=e.scrollLeft,f=e.contains(document.activeElement)&&document.activeElement.id;pintaRobs();e.scrollLeft=x;if(f&&$(f))$(f).focus({preventScroll:true})}
+const noBorro=()=>{clearTimeout(quitando);quitando=0;if(quiId){quiId='';repinta()}$('b-quinv').textContent='Borrar este robot'};
+/* la primera pulsación pregunta y la segunda borra. Si no hay nada escrito, no hace falta preguntar */
+function pideBorrar(id,rs,pregunta){if(pregunta&&quiId!=id){noBorro();quiId=id;repinta();if(id==R.id)$('b-quinv').textContent='Pulsa otra vez: se borra también tu código';quitando=setTimeout(noBorro,4000);return}
+ clearTimeout(quitando);quitando=0;quiId='';let pr=false;for(const r of rs){for(const[k]of FIC){const c=r.id+'/'+k;if(COD[c]){delete COD[c];toca(c)}delete COP[c]}if(PRO[r.id]){PRO[r.id]={x:Date.now()};pr=true}saca(r)}if(pr)toca(PROG);
+ const fuera=rs.includes(R);repinta();if(fuera){elige(ROB[0]);location.hash=R.id}$('b-quinv').textContent='Borrar este robot';guarda();progreso()}
 function mete(sem){let r=ROB.find(x=>x.sem==sem);if(r)return r;r=inventa(sem);if(!r)return null;ROB.push(r);CLAVES.push(...FIC.map(([k])=>r.id+'/'+k));return r}
 /* al inventar otro se van los inventados en los que no has escrito nada */
-function otroRobot(){for(let i=ROB.length-1;i>=0;i--){const r=ROB[i];if(r.sem&&!FIC.some(([k])=>lleno(r.id+'/'+k,COD[r.id+'/'+k]))&&!PRO[r.id]?.h)saca(r)}
+function otroRobot(){for(let i=ROB.length-1;i>=0;i--){const r=ROB[i];if(r.sem&&!conCod(r)&&!PRO[r.id]?.h)saca(r)}
  let r=null;while(!r){const s=1000+Math.floor(Math.random()*9000);if(!ROB.some(x=>x.sem==s))r=mete(s)}pintaRobs();elige(r);guarda();location.hash=r.id}
 function saca(r){ROB.splice(ROB.indexOf(r),1);for(const[k]of FIC){const c=r.id+'/'+k,i=CLAVES.indexOf(c);if(i>=0)CLAVES.splice(i,1);suelta(c)}delete DHT[r.id]}
-$('robs').addEventListener('click',e=>{if(e.target.closest('#b-inv'))otroRobot()});
-let quitando=0;
-$('b-quinv').onclick=()=>{const b=$('b-quinv');if(!quitando){quitando=setTimeout(()=>{quitando=0;b.textContent='Quitar este robot'},4000);b.textContent='Pulsa otra vez: se borra también tu código';return}
- clearTimeout(quitando);quitando=0;b.textContent='Quitar este robot';const r=R;for(const[k]of FIC){const c=r.id+'/'+k;if(COD[c]){delete COD[c];toca(c)}delete COP[c]}if(PRO[r.id]){PRO[r.id]={x:Date.now()};toca(PROG)}saca(r);pintaRobs();elige(ROB[0]);guarda();location.hash=R.id;progreso()};
+$('robs').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(e.target.closest('#b-inv'))otroRobot();else if(e.target.closest('#b-xinv'))pideBorrar('todos',ROB.filter(r=>r.sem),true);else if(x){const r=ROB.find(r=>r.sem==x.dataset.x);pideBorrar(r.id,[r],conCod(r))}});
+$('b-quinv').onclick=()=>pideBorrar(R.id,[R],conCod(R));
 /* ---------- tabla DH para rellenar ---------- */
 const DHT={};/* robot -> {f: 7 filas de 4 casillas, m: de dónde sale la muñeca, l: cuánto se retrocede} */
 const nomL=()=>[...R.tit().split(':').pop().matchAll(/([A-Za-z]\d) (\d+)/g)].map(m=>[m[1],m[2]]),vaciaDH=()=>({f:[...Array(7)].map(()=>['','','','']),m:'X',l:''});
@@ -70,7 +78,9 @@ function apunta(r,cu){const p=pro(),h=p.h||={},m=p.m||={},v={d:Math.min(...r.d),
 const dura=s=>s<60?'menos de 1 min':s<3600?Math.round(s/60)+' min':Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min';
 function progreso(){const cel=(p,k)=>p.h?.[k]?`<td class="ok">✓${p.t?.[k]?' '+dura(p.t[k]):''}${p.s?.[k]?'<br><small>con la solución vista</small>':''}</td>`:p.m?.[k]!=null?`<td>${p.m[k]}/50</td>`:p.t?.[k]?`<td>${dura(p.t[k])}</td>`:'<td></td>',fs=ROB.filter(r=>!r.sem||PRO[r.id]?.m||PRO[r.id]?.t),t=ROB.filter(hechoTodo).length;
  $('pr-r').textContent=`${t} de ${fs.length} robots completos.`;$('pr-t').innerHTML='<thead><tr><th>Robot</th><th>Directa</th><th>Inversa</th><th>Jacobiana</th><th>Pistas</th></tr></thead><tbody>'+fs.map(r=>{const p=PRO[r.id]||{};return`<tr><th>${r.n}</th>${cel(p,'d')}${cel(p,'i')}${cel(p,'j')}<td>${p.p||''}</td></tr>`}).join('')+'</tbody>'}
-let borrando=0;$('b-prx').onclick=()=>{const b=$('b-prx');if(!borrando){borrando=setTimeout(()=>{borrando=0;b.textContent='Borrar progreso'},4000);b.textContent='Pulsa otra vez para borrarlo';return}clearTimeout(borrando);borrando=0;b.textContent='Borrar progreso';for(const k in PRO)PRO[k]={x:Date.now()};toca(PROG);guarda();progreso();pintaRobs()};
+/* «Borrar progreso», uno en cada parte: solo borra lo de la suya y no toca el código */
+function botonPro(id,mia){let t=0;const b=$(id),n=()=>{clearTimeout(t);t=0;b.textContent='Borrar progreso'};b.onclick=()=>{if(!t){t=setTimeout(n,4000);b.textContent='Pulsa otra vez para borrarlo';return}n();for(const k in PRO)if(mia(k))PRO[k]={x:Date.now()};toca(PROG);guarda();progreso();progresoR();pintaRobs();pintaEjs()}}
+botonPro('b-prx',k=>!k.startsWith('rap-'));botonPro('rb-prx',k=>k.startsWith('rap-'));
 /* junta el progreso de dos sitios: lo mejor de cada uno, salvo lo anterior a un borrado (x) */
 function juntaPro(o){for(const[id,b]of Object.entries(o)){if(!b||typeof b!='object')continue;const a=PRO[id];if(!a||(b.x||0)>(a.x||0)){PRO[id]=b;continue}if((a.x||0)>(b.x||0))continue;
  for(const[c,f]of[['h',Math.min],['m',Math.max],['t',Math.max],['s',Math.max]])if(b[c]){const d=a[c]||={};for(const k in b[c])d[k]=d[k]==null?b[c][k]:f(d[k],b[c][k])}if(b.p)a.p=Math.max(a.p||0,b.p);if(b.v)a.v=1}}

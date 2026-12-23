@@ -11,6 +11,7 @@ const euler=T=>[Math.atan2(cer(T[2][1]),cer(T[2][2]))/rad,Math.asin(Math.max(-1,
 const loc=v=>mul(tras(v[0],v[1],v[2]),rotaZ(v[5]),rotaY(v[4]),rotaX(v[3])),vuelta=a=>((a+180)%360+360)%360-180;
 const angR=(A,B)=>Math.max(...[0,1,2].map(j=>{const a=col(A,j),b=col(B,j);return Math.atan2(Math.hypot(...cross(a,b)),dot(a,b))/rad}));
 const L=[400,50,300,100];
+/*RAPEJ*/
 /* ---------- robots: f = filas DH (theta, d, a, alpha), t = tipo de cada articulación, m = muñeca ---------- */
 const ultimo=k=>T=>col(T[k],3),atras=(l,j)=>T=>mas(col(T.at(-1),3),col(T.at(-1),j),-l);
 const ZYZ='Con q1, q2 y q3 sacas la orientación hasta el sistema 3. <code>R03\'*R</code> es lo que falta por girar, y de esa matriz salen q4, q5 y q6. Si q5 es 0, q4 y q6 giran sobre el mismo eje, así que se pone q4 = 0.';
@@ -170,10 +171,12 @@ const COD={};/* 'robot/fichero' -> texto escrito por ti */
 const FE={},SB={},COP={},MED='examen/L',L0=L.join(' ');let sinSitio=false;
 /* CAR: los archivos cargados, el último primero. Cada uno es {n: su nombre, cs: {'robot/fichero': [lo que había antes, lo que traía]}} */
 let CAR=[];
+/* RAP: la pestaña de RAPID. on: abierta; e: ejercicio; m: practicar o soluciones; sil: la silueta del dibujo */
+const RAP={on:false,e:'rap-l',m:'pra',sil:true};
 const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO});
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
-const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
+const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');if(k=='r')return l(t)!=l(RPLAN);return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
 /* ficheros con los que se ejecuta: los tuyos y, si falta la directa, la correcta para que la jacobiana se pueda practicar suelta */
 const mios=()=>({cinematicaDirecta:escrito('d')||sol(R,'d'),cinematicaInversa:escrito('i')||'',jacobiana:escrito('j')||''});
@@ -294,16 +297,16 @@ const ponModo=m=>{modo=m;if(m=='sol'&&!hechoTodo(R)&&!pro().v){pro().v=1;toca(PR
 const baja_=(e,block='start')=>e.scrollIntoView({block,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('b-ir').onclick=()=>baja_($('sec-k'));
 /* ---------- guardar: en este navegador siempre; en tu cuenta, si la página está en Claude; y en un archivo ---------- */
-const CLAVES=[...ROB.flatMap(r=>FIC.map(([k])=>r.id+'/'+k)),MED,PROG],nube={col:null,lista:false,cola:new Set(),ya:false,leyendo:false,mal:false,reloj:0,fallos:0};
+const CLAVES=[...ROB.flatMap(r=>FIC.map(([k])=>r.id+'/'+k)),...EJS.map(e=>e.id+'/r'),MED,PROG],nube={col:null,lista:false,cola:new Set(),ya:false,leyendo:false,mal:false,reloj:0,fallos:0};
 const texto=c=>c==MED?L.join(' '):c==PROG?JSON.stringify(PRO):COD[c]??'';
-const pon=(c,t)=>{if(c==PROG){try{juntaPro(JSON.parse(t)||{})}catch{}progreso();pintaRobs()}else if(c==MED){const v=t.trim().split(/\s+/).map(Number);if(v.length==4&&v.every(x=>x>=0&&x<=2000))v.forEach((x,i)=>{L[i]=x;$('m-L'+(i+1)).value=x})}else if(t)COD[c]=t;else delete COD[c]};
+const pon=(c,t)=>{if(c==PROG){try{juntaPro(JSON.parse(t)||{})}catch{}progreso();progresoR();pintaEjs();pintaRobs()}else if(c==MED){const v=t.trim().split(/\s+/).map(Number);if(v.length==4&&v.every(x=>x>=0&&x<=2000))v.forEach((x,i)=>{L[i]=x;$('m-L'+(i+1)).value=x})}else if(t)COD[c]=t;else delete COD[c]};
 function toca(c){FE[c]=Date.now();nube.cola.add(c);programa(1200)}
 function programa(ms){clearTimeout(nube.reloj);if(nube.col)nube.reloj=setTimeout(vacia,ms)}
-function donde(){$('donde').textContent=nube.col&&nube.lista&&!nube.mal?(nube.cola.size?'Guardando…':'Todo guardado: lo tendrás también si abres esta página en otro dispositivo.')
+function donde(){$('donde').textContent=$('rdonde').textContent=nube.col&&nube.lista&&!nube.mal?(nube.cola.size?'Guardando…':'Todo guardado: lo tendrás también si abres esta página en otro dispositivo.')
  :sinSitio?'Este navegador no deja guardar nada: usa «Guardar en un archivo» antes de salir.'
  :nube.mal?'Ahora mismo no se puede guardar en tu cuenta, pero está guardado en este navegador.':'Lo que escribas se guarda solo, en este navegador.'}
 function otra(){$('otra').hidden=!COP[R.id+'/'+fic]}
-function refresca(cs){if(cs.has(MED)){$('tit').textContent=R.tit();explica();todo()}if(cs.has(R.id+'/'+fic))editor();else otra();if([...cs].some(c=>c.startsWith(R.id+'/')))pintar();guarda()}
+function refresca(cs){if(cs.has(rc())){editorR();$('rsal').innerHTML='';if(RAP.on)calcula(true)}else otraR();if(cs.has(MED)){$('tit').textContent=R.tit();explica();todo()}if(cs.has(R.id+'/'+fic))editor();else otra();if([...cs].some(c=>c.startsWith(R.id+'/')))pintar();guarda()}
 /* sube lo pendiente, de uno en uno */
 async function vacia(){if(nube.ya||!nube.col||!nube.lista)return;nube.ya=true;
  try{for(const c of[...nube.cola]){const t=FE[c]||=Date.now();await nube.col.doc(c.replace('/','_')).set({c:texto(c),t});SB[c]=t;if(FE[c]==t)nube.cola.delete(c)}nube.mal=false;nube.fallos=0}
@@ -326,7 +329,7 @@ async function conecta(){if(!window.claude?.use)return;window.claude.use('downlo
  try{const[db,us]=await Promise.all([window.claude.use('db'),window.claude.use('user')]),id=db&&us&&await us.id();if(!id)return;nube.col=db.collection('data/users/'+id);await sincro()}catch{nube.col=null;donde()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(nube.reloj);vacia()}else sincro()});
 /* archivo de texto: una línea %=== … (robot/fichero) === delante de cada código */
-const TROZO=/^%=== .*\(([a-z0-9-]+\/[dijL])\) ===[ \t]*$/m,nom=c=>{const[a,k]=c.split('/');return c==MED?'medidas del examen':ROB.find(r=>r.id==a).n+' '+FIC.find(x=>x[0]==k)[2].toLowerCase()};
+const TROZO=/^%=== .*\(([a-z0-9-]+\/[dijLr])\) ===[ \t]*$/m,nom=c=>{const[a,k]=c.split('/');return c==MED?'medidas del examen':k=='r'?'RAPID, '+EJS.find(e=>e.id==a).n:ROB.find(r=>r.id==a).n+' '+FIC.find(x=>x[0]==k)[2].toLowerCase()};
 const enTexto=()=>{const cs=CLAVES.filter(c=>c!=PROG&&lleno(c,texto(c)));return cs.length?'% Tu código del simulador de robots. Para recuperarlo, usa «Cargar archivo» en el simulador.\n% No cambies las líneas que empiezan por %===\n\n'+cs.map(c=>`%=== ${nom(c)} (${c}) ===\n${texto(c).trimEnd()}\n`).join('\n'):''};
 function dice(t,copiar){$('gmsg').textContent=t;$('b-copt').hidden=!copiar}
 $('b-gar').onclick=async()=>{const t=enTexto(),n='mi_codigo_robots.txt';if(!t){dice('Todavía no has escrito nada que guardar.');return}
@@ -373,7 +376,7 @@ $('b-quita').onclick=()=>{delete COP[R.id+'/'+fic];otra();guarda()};
 $('ms').innerHTML=['L1, columna','L2, subida','L3, adelante','L4, tramo final'].map((t,i)=>`<label>${t} (mm)<input type="number" inputmode="numeric" id="m-L${i+1}" min="0" max="2000" step="10" value="${L[i]}"></label>`).join('');
 function elige(r){R=r;if(ROB.some(x=>!$('r-'+x.id)))pintaRobs();q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;$('msg').textContent='';$('sal').innerHTML='';
  ROB.forEach(x=>$('r-'+x.id).setAttribute('aria-selected',x==R));const b=$('r-'+R.id);$('robs').scrollLeft=b.offsetLeft-$('robs').offsetLeft-60;
- $('tit').textContent=R.tit();$('tk').textContent='Tu código: '+R.n;$('sec-m').hidden=!R.ex;$('b-quinv').hidden=!R.sem;clearTimeout(quitando);quitando=0;$('b-quinv').textContent='Quitar este robot';$('nota').hidden=!R.alto;
+ $('tit').textContent=R.tit();$('tk').textContent='Tu código: '+R.n;$('sec-m').hidden=!R.ex;$('b-quinv').hidden=!R.sem;noBorro();$('nota').hidden=!R.alto;
  $('qs').innerHTML=SEIS.map(i=>{const m=LIM(i),n='q'+(i+1);return`<div class="q"><label for="n-${n}">${n}</label><input type="number" id="n-${n}" step="any" min="${-m}" max="${m}" value="0"><span>${-m}</span><button data-d="-1" data-i="${i}" id="d-${n}" aria-label="Bajar ${n}">◀</button><input type="range" id="s-${n}" aria-label="${n}" min="${-m}" max="${m}" step="1" value="0"><button data-d="1" data-i="${i}" id="u-${n}" aria-label="Subir ${n}">▶</button><span>${m}</span></div>`}).join('');
  $('tj').innerHTML='<thead><tr><th></th>'+SEIS.map(i=>`<th><button data-j="${i}" id="b-j${i}">q${i+1}</button></th>`).join('')+'</tr></thead><tbody>'+['v<sub>x</sub>','v<sub>y</sub>','v<sub>z</sub>','w<sub>x</sub>','w<sub>y</sub>','w<sub>z</sub>'].map(n=>`<tr><th>${n}</th>${SEIS.map(()=>'<td></td>').join('')}</tr>`).join('')+'</tbody>';
  colores();editor();todo()}
@@ -381,8 +384,9 @@ $('robs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!
 /* un enlace con #inv-1234 abre ese robot inventado */
 const deHash=()=>{const h=location.hash.slice(1),m=/^inv-([1-9]\d{3})$/.exec(h);if(m&&!ROB.some(r=>r.id==h)){mete(+m[1]);pintaRobs()}return ROB.find(r=>r.id==h)};
 addEventListener('hashchange',()=>{const r=deHash();if(r&&r!=R){elige(r);guarda()}});
-document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.children],i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
+document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.querySelectorAll('[role=tab]')],i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
 /*MEJORAS*/
+/*RAPID*/
 /* ---------- movimiento ---------- */
 let anim=0;
 $('qs').addEventListener('input',e=>{const m=/^[sn]-q(\d)$/.exec(e.target.id),v=e.target.valueAsNumber;if(!m||Number.isNaN(v))return;const i=m[1]-1;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),v));todo()});
@@ -410,7 +414,7 @@ $('b-mov').onclick=()=>{lee();const T=loc(des);let v,mia=!!escrito('i');
 /* ---------- arranque ---------- */
 function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{}
  if(d&&d.cod)g=d;Object.assign(COD,g.cod||{});Object.assign(FE,g.fe||{});Object.assign(SB,g.sb||{});Object.assign(COP,g.cop||{});if(Array.isArray(g.L)&&g.L.length==4)g.L.forEach((v,i)=>{if(v>=0&&v<=2000){L[i]=v;$('m-L'+(i+1)).value=v}});
- if(Array.isArray(g.inv))g.inv.forEach(s=>s>=1000&&s<=9999&&mete(+s));for(const[k,v]of Object.entries(g.dht||{}))if(Array.isArray(v?.f)&&v.f.length==7&&v.f.every(r=>Array.isArray(r)&&r.length==4))DHT[k]={f:v.f.map(r=>r.map(String)),m:String(v.m),l:String(v.l)};juntaPro(g.pro||{});
+ if(Array.isArray(g.inv))g.inv.forEach(s=>s>=1000&&s<=9999&&mete(+s));for(const[k,v]of Object.entries(g.dht||{}))if(Array.isArray(v?.f)&&v.f.length==7&&v.f.every(r=>Array.isArray(r)&&r.length==4))DHT[k]={f:v.f.map(r=>r.map(String)),m:String(v.m),l:String(v.l)};juntaPro(g.pro||{});if(g.rap&&typeof g.rap=='object'){RAP.on=!!g.rap.on;RAP.m=g.rap.m=='sol'?'sol':'pra';RAP.sil=g.rap.sil!==false;EJ=EJS.find(e=>e.id==g.rap.e)||EJ}{const e=ejHash();if(e){EJ=e;RAP.on=true}else if(ROB.some(r=>r.id==location.hash.slice(1)))RAP.on=false}
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
  if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.';V.append(p)}
@@ -419,7 +423,7 @@ function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{
  pintaRobs();elige(deHash()||ROB.find(x=>x.id==g.rob)||ROB[0]);
  if(g.q&&g.q.length==q.length){q=g.q;todo()}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
- window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();guarda();conecta()}
-window.sim={inventa,PRO,DHT,ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
+ window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();progresoR();parte(RAP.on?2:1);guarda();conecta()}
+window.sim={RP,EJS,refs,evalR,RAP,rap:()=>({EJ,SIM,rT,rRes,rPlay}),rT:t=>{rPara();rT=t*SIM.dur;pintaR()},inventa,PRO,DHT,ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }

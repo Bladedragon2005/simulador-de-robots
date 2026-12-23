@@ -1,5 +1,11 @@
 # Historia del simulador
 
+## 0.8 (23 de diciembre, 20:52 de 2026)
+
+- Parte 2, RAPID: intérprete, robot en 3D y ocho ejercicios con corrección.
+- Borrar robots inventados. Los originales no se pueden borrar.
+- Borrar el progreso de RAPID.
+
 ## 0.7 (23 de diciembre, 20:24 de 2026)
 
 - Robots inventados sin límite, con su solución.

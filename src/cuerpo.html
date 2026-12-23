@@ -1,3 +1,4 @@
+<div class="tabs parte" id="parte" role="tablist" aria-label="Parte del examen"><button role="tab" id="pt-1">Parte 1: MATLAB</button><button role="tab" id="pt-2">Parte 2: RAPID</button></div>
 <div id="p-rob"><div class="tabs" id="robs" role="tablist" aria-label="Robot"></div>
 <div class="app">
 <div class="izq">
@@ -12,7 +13,7 @@
  <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
  <p id="dif"></p>
  <p id="nota" hidden style="font-size:14px;margin:0 0 8px">Como en robEval, este robot está dibujado girado y a 400 mm del suelo. Fíate de los números y de las flechas de colores, no de la rejilla.</p>
- <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button><button id="b-sil2" hidden>Ocultar silueta</button><button id="b-quinv" hidden>Quitar este robot</button></div></div>
+ <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button><button id="b-sil2" hidden>Ocultar silueta</button><button id="b-quinv" hidden>Borrar este robot</button></div></div>
  <div class="jac"><div class="pan"><h2>Jacobiana:</h2><table id="tj"></table></div>
  <div><p>Pulsa una articulación en la tabla. En el dibujo verás su eje en morado y, en naranja, hacia dónde mueve el TCP.</p><pre id="why" class="num"></pre></div></div>
 </div></div>
@@ -37,9 +38,29 @@
  <div class="sal" id="sal" aria-live="polite"></div>
  <div class="gua"><p id="donde" aria-live="polite">Lo que escribas se guarda solo, en este navegador.</p><div class="row"><button id="b-gar">Guardar en un archivo</button><button id="b-car">Cargar archivo o .m</button><button id="b-copt" hidden>Copiar todo</button><input type="file" id="i-car" multiple aria-label="Archivo con tu código" hidden></div><p id="gmsg" aria-live="polite"></p><div id="cargados"></div></div></div></div>
 <div class="exp" id="exp"></div></section>
-<section id="sec-p"><h2>Tu progreso</h2><p id="pr-r"></p><div class="scroll"><table id="pr-t"></table></div><p style="font-size:14px;margin-top:8px">El tiempo solo cuenta mientras practicas. Las pistas y la solución también se apuntan.</p><button id="b-prx">Borrar progreso</button></section>
+<section id="sec-p"><h2>Tu progreso</h2><p id="pr-r"></p><div class="scroll"><table id="pr-t"></table></div><p style="font-size:14px;margin-top:8px">El tiempo solo cuenta mientras practicas. Las pistas y la solución también se apuntan. Borrar el progreso no borra tu código.</p><button id="b-prx">Borrar progreso</button></section>
 <section id="sec-m"><h2>Medidas del robot del examen</h2>
 <p>Son inventadas, porque no tengo las del enunciado. Si te acuerdas de alguna, cámbiala: se actualizan el dibujo, los números y la solución.</p>
 <div class="meas" id="ms"></div>
 <p>También es una suposición que la base gire en Z, que la prismática avance hacia +Z y que la flecha roja del TCP siga la dirección del brazo.</p></section></div>
-<p style="margin-top:28px;color:#555;font-size:13px">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB.</p></main>
+<div id="p-rap" hidden><div class="tabs" id="rejs" role="tablist" aria-label="Ejercicio"></div>
+<h2 id="r-tit"></h2><div id="r-en"></div>
+<div class="tabs modo" role="tablist" aria-label="Modo"><button role="tab" id="rm-pra">Practicar</button><button role="tab" id="rm-sol">Soluciones y explicaciones</button></div>
+<div class="dos"><div>
+ <div class="ed"><pre id="rnum" aria-hidden="true"></pre><textarea id="rcod" aria-label="Tu código de RAPID" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
+ <div class="tec" id="rtec" aria-label="Símbolos"></div>
+ <p style="font-size:14px;margin:6px 0 10px"><code>Hta1</code> y <code>Hta2</code> ya existen: no hace falta declararlas. Las salidas son <code>DO1</code> a <code>DO8</code> y las entradas, <code>DI1</code> a <code>DI8</code>.</p>
+ <p id="rotra" hidden>Hay otra versión de este código, la que tenías antes. <button id="rb-otra">Cambiar a esa</button> <button id="rb-quita">Olvidarla</button></p>
+</div><div class="lado">
+ <div class="mi" id="rfig"><h3>Así lo hace tu robot</h3><div id="rv" class="d3" role="img" aria-label="El robot en 3D ejecutando tu programa"></div>
+  <p id="r-est"></p>
+  <div class="rtm"><button id="rb-play">Ver otra vez</button><input type="range" id="r-t" min="0" max="1000" value="1000" aria-label="Momento del programa"><select id="r-vel" aria-label="Velocidad"><option value="0.5">Lento</option><option value="1" selected>Normal</option><option value="2.5">Rápido</option></select></div>
+  <div class="row"><button id="rb-vis">Vista inicial</button><button id="rb-fre">De frente</button><button id="rb-sil">Ocultar silueta</button></div></div>
+ <div class="row acc"><button class="pri" id="rb-eva">Evaluar código</button><button id="rb-ver">Ver el robot</button><button id="rb-vac">Empezar de cero</button><button id="rb-pis">Dame una pista</button></div>
+ <div class="pis" id="rpis" aria-live="polite" hidden></div>
+ <div class="sal" id="rsal" aria-live="polite"></div>
+ <div class="gua"><p id="rdonde"></p><div class="row"><button id="rb-mod">Guardar este programa</button><button id="rb-car">Cargar un .mod</button><input type="file" id="ri-car" aria-label="Archivo con tu programa" hidden></div><p id="rgmsg" aria-live="polite"></p></div></div></div>
+<div class="exp" id="rexp"></div>
+<section><h2>Tu progreso en RAPID</h2><p id="rpr-r"></p><div class="scroll"><table id="rpr-t"></table></div><p style="font-size:14px;margin-top:8px">Borrar el progreso no borra tus programas.</p><button id="rb-prx">Borrar progreso</button></section>
+<section><h2>Qué es de verdad y qué no</h2><p>Los puntos, las orientaciones, las zonas y el orden de las señales se calculan como los escribes. El brazo es un dibujo orientativo y va más deprisa que uno de verdad. El camino de MoveJ también es orientativo: en el robot depende de sus motores.</p></section></div>
+<p style="margin-top:28px;color:#555;font-size:13px">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB y de RAPID.</p></main>
