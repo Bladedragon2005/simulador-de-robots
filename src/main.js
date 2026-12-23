@@ -162,7 +162,7 @@ const COD={};/* 'robot/fichero' -> texto escrito por ti */
 const FE={},SB={},COP={},MED='examen/L',L0=L.join(' ');let sinSitio=false;
 /* CAR: los archivos cargados, el último primero. Cada uno es {n: su nombre, cs: {'robot/fichero': [lo que había antes, lo que traía]}} */
 let CAR=[];
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil});
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
 const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return l(t)!=l(plan(r,k))&&l(t)!=l(plan(r,k,r.t.length))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
@@ -377,6 +377,7 @@ $('b-home').onclick=()=>{anim++;q=q.map(()=>0);todo()};$('b-azar').onclick=()=>{
 $('b-tapar').onclick=e=>{const h=document.body.classList.toggle('hide');e.target.setAttribute('aria-pressed',h);e.target.textContent=h?'Ver resultados':'Tapar resultados'};
 $('tj').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){const j=+b.dataset.j;sel=sel==j?-1:j;todo()}});
 const ejesMios=()=>{ejT=!ejT;pintar();guarda()};$('b-ejt').onclick=ejesMios;$('b-ejes').onclick=()=>{if(mia)ejesMios();else{ejR=!ejR;pintar()}};
+$('b-sue').onclick=()=>{sue=!sue;pintar();guarda()};
 $('b-sil').onclick=$('b-sil2').onclick=()=>{sil=!sil;pintar();guarda()};
 $('v-rob').onclick=()=>{ver='rob';pintar()};$('v-tuy').onclick=()=>{ver='tuy';pintar()};
 $('b-otp').onclick=()=>$('b-azar').click();$('b-hom').onclick=()=>$('b-home').click();
@@ -394,7 +395,7 @@ $('b-mov').onclick=()=>{lee();const T=loc(des);let v,mia=!!escrito('i');
 function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{}
  if(d&&d.cod)g=d;Object.assign(COD,g.cod||{});Object.assign(FE,g.fe||{});Object.assign(SB,g.sb||{});Object.assign(COP,g.cop||{});if(Array.isArray(g.L)&&g.L.length==4)g.L.forEach((v,i)=>{if(v>=0&&v<=2000){L[i]=v;$('m-L'+(i+1)).value=v}});
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
- if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
+ if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.style.padding='20px';p.textContent='Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.';V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
  $('mini').parentNode.hidden=VIS.length<2;

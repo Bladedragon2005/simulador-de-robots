@@ -49,7 +49,7 @@ const erNuevo=b=>b.er?`<span class="err">Ahora hay un error en la línea ${b.er.
 const LEY='En color, tu brazo. La silueta gris es el robot. ';
 /* Lo que se dice en «Practicar»: qué es cada cosa del dibujo y, si algo no se puede dibujar, por qué. Nada de si va bien o mal ni de qué arreglar: el usuario no quiere pistas ahí */
 function sinPistas(b){if(b.no)return b.no;const t=`<b>T{${b.m+1}}</b>`,no={celda:'No se puede dibujar, porque <b>T</b> no es una celda.',forma:`${t} no se dibuja, porque no es una matriz de 4x4.`,rara:`${t} no se dibuja, porque no es una matriz de giros y traslaciones.`,nan:`${t} no se dibuja, porque tiene números imposibles (NaN o infinito).`}[b.pega];
- return erNuevo(b)+(b.m?sil?LEY:'Este es tu brazo, el que sale de tu directa. ':no?'':'Rellena <b>T{1}</b> y aquí irá saliendo tu brazo, fila a fila.')+(no||'')}
+ return erNuevo(b)+(b.m?(sil?LEY:'Este es tu brazo, el que sale de tu directa. ')+(sue&&R.ex?'Cada pieza va pegada al sistema en el que empieza. ':''):no?'':'Rellena <b>T{1}</b> y aquí irá saliendo tu brazo, fila a fila.')+(no||'')}
 /* Lo que se dice en «Soluciones y explicaciones»: el primer sistema que falla y dónde mirar */
 const fi=i=>`la fila ${i-1}-${i}`,mira=(x,c='')=>`Mira ${c}${x.de<x.i?`${c&&' '}desde ${fi(x.de)} hasta la ${x.i-1}-${x.i}`:`${c&&' en '}${fi(x.i)}`}`;
 function motivo(x){const q='q'+x.q;

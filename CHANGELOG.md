@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 0.5 (23 de diciembre, 18:27 de 2026)
+
+- «Soltar piezas», para sacar la figura rara que salía en Home en el examen.
+
 ## 0.4 (23 de diciembre, 17:59 de 2026)
 
 - Botones para ocultar los ejes y la silueta.

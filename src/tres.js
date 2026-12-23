@@ -1,7 +1,7 @@
 /* ---------- 3D con el aspecto de robEval ---------- */
 /* hay dos dibujos con la misma cámara y la misma posición: el grande y, junto al código, el de tu brazo */
 const V=$('view'),VIS=[],INI=[-37.5*rad,30*rad],cam={a:INI[0],e:INI[1]};
-let ver='auto',ejR=false,ejT=true,sil=true,mia=false;const pistas=()=>modo=='sol';/* ver: 'auto', 'rob' o 'tuy'; ejR y ejT: «Ejes» en cada uno; sil: la silueta gris del robot; mia: arriba se ve tu brazo */
+let ver='auto',ejR=false,ejT=true,sil=true,sue=false,mia=false;const pistas=()=>modo=='sol';/* ver: 'auto', 'rob' o 'tuy'; ejR y ejT: «Ejes» en cada uno; sil: la silueta gris del robot; sue: piezas sueltas, solo en el del examen; mia: arriba se ve tu brazo */
 function montar(V,chico){
  const Ren=new THREE.WebGLRenderer({antialias:true,alpha:true}),F=document.createElement('canvas'),H=document.createElement('canvas');Ren.setPixelRatio(Math.min(devicePixelRatio,2));V.append(F,Ren.domElement,H);
  const sc=new THREE.Scene(),cm=new THREE.OrthographicCamera(-1,1,1,-1,1,30000);
@@ -55,20 +55,23 @@ function mias(b,k,J){const T=b.T,g=17*k,[s,tr]=cadena(T,g,b.ex.tipos,true);if(!T
   if(i<0){const v=sub(J.mu,e3);d=dot(v,u);if(lej(v,u.map(x=>x*d))>1)d=0}else{const v=sub(tr[i][1],tr[i][0]),n=Math.hypot(...v);u=v.map(x=>x/n);d=n-L[3];if(d>1e-6)tr[i][0]=mas(tr[i][0],u,d)}
   if(d>1e-6){s.filter(x=>x[2]==2).forEach(x=>{x[0]=mas(x[0],u,d);x[1]=mas(x[1],u,d)});tr.splice(i<0?tr.length:i,0,[e2,mas(e2,u,d),1])}}
  const fin=col(T.at(-1),3),w=b.sale?col(b.tcp&&lej(col(b.tcp,3),fin)<.05?b.tcp:T.at(-1),1):null,u=w&&tr.pop();esquinas(s,tr,g);return remate(s,u,T,k,w)}
+/* piezas sueltas: la pieza de cada articulación, pegada al sistema en el que empieza (la primera a la base, la segunda a T{1}...). Al usuario robEval le dibujó así el robot del examen, con una pieza separada y la nota bien */
+const sueltas=(real,b,J)=>real.flatMap(([a,z,c,r,e])=>{const i=Math.min(c,R.t.length-1);if(i&&!b.T[i-1])return[];if(!i)return[[a,z,c,r,e]];
+ const G=mul(b.T[i-1],invR(J.T[i-1])),pt=p=>[0,1,2].map(k=>dot(G[k].slice(0,3),p)+G[k][3]),o=pt([0,0,0]);return[[pt(a),pt(z),c,r,sub(pt(e),o)]]});
 /* sistemas que enseña «Ejes» sobre el robot: los correctos con las soluciones a la vista y, si no, los de tu directa */
 function sistemas(J,b){if(!ejR)return[[],''];if(modo=='sol')return[J.T,'Estos son los sistemas de la solución.'];
  return b.T?[b.T,'Estos son los sistemas de tu directa.']:[[],b.er?b.no:'«Ejes» enseña los sistemas T{1}, T{2}… de tu directa. Escríbela, o abre las soluciones.']}
 const pinTexto=(id,h)=>{const e=$(id);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}};
 function pintar(){const J=jaco(R,q),b=brazo(q);mia=ver=='tuy'||ver=='auto'&&modo!='sol'&&!!b.sale;const[sis,av]=mia?[ejT&&b.T||[],'']:sistemas(J,b);
  const t=pistas()?cuenta(b,J):sinPistas(b),ley=!pistas()||!sil||b.T&&b.ex.ok&&!b.ex.pero?'':LEY;pinTexto('av',av);pinTexto('dif',mia?ley+t:'');pinTexto('mini-t',t);
- pinTexto('b-ejt',ejT?'Ocultar ejes':'Ver ejes');for(const i of['b-sil','b-sil2'])pinTexto(i,sil?'Ocultar silueta':'Ver silueta');$('b-sil2').hidden=!mia;
+ pinTexto('b-ejt',ejT?'Ocultar ejes':'Ver ejes');for(const i of['b-sil','b-sil2'])pinTexto(i,sil?'Ocultar silueta':'Ver silueta');$('b-sil2').hidden=!mia;pinTexto('b-sue',sue?'Unir piezas':'Soltar piezas');$('b-sue').hidden=!R.ex;
  $('v-rob').setAttribute('aria-pressed',!mia);$('v-tuy').setAttribute('aria-pressed',mia);$('b-ejes').setAttribute('aria-pressed',mia?ejT:ejR);
  VIS.forEach(g=>{if(g.visto)g.chico?pinta(g,J,b,true,ejT&&b.T||[]):pinta(g,J,b,mia,sis)})}
 function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(m,a,b,r,e)=>g.put(m,vw(a),vw(b),r,e&&sub(vw(mas(a,e,1)),vw(a))),T=J.T,O=[0,0,0],pe=J.pe;
  const w=V.clientWidth,h=V.clientHeight;if(!w||!h)return;
  const k=R.ex?Math.max(.3,(L[0]+L[1]+L[2]+L[3])/850):1,real=piezas(T,k,mio),bien=mio&&!!b.T&&b.ex.ok&&!b.ex.pero;
  /* con otra tabla DH que también valga, tu brazo se dibuja con la forma del robot. Practicando, el gris sale siempre: si solo saliera cuando algo falla, sería una pista */
- const otra=bien&&b.T.some((A,i)=>!T[i]||!igual(A,T[i])),seg=!mio||otra?real:b.T?mias(b,k,J):[],gris=mio&&sil&&!(bien&&pistas()),som=gris?real:[];
+ const otra=bien&&b.T.some((A,i)=>!T[i]||!igual(A,T[i])),seg=mio&&sue&&R.ex&&b.T?sueltas(real,b,J):!mio||otra?real:b.T?mias(b,k,J):[],gris=mio&&sil&&!(bien&&pistas()),som=gris?real:[];
  /* límites de la caja: los de robEval, y crecen si el robot se sale. El dibujo pequeño se ajusta al brazo */
  const lo=chico?[-200,0,-200]:[-600,-100,-600],hi=chico?[200,300,200]:[600,900,600],tope=p=>p.map(v=>Math.max(-3000,Math.min(3000,v)));
  const pts=[...real.flatMap(s=>[s[0],s[1]]),...seg.flatMap(s=>[tope(s[0]),tope(s[1])]),...(hay&&!chico?[tope(des.slice(0,3))]:[])].map(vw);pts.forEach(p=>p.forEach((v,i)=>{
