@@ -1,5 +1,12 @@
 # Historia del simulador
 
+## 1.1 (23 de diciembre de 2026)
+
+- El editor de MATLAB entiende más cosas: `switch`, borrar elementos con `= []`, filtros como `x(x>15)`, `nargin` y funciones como `linspace`, `reshape`, `find`, `sort`, `cat`, `blkdiag`, `angdiff` y `num2str`.
+- «Practicar» ya no enseña el texto que decía qué articulación del robot del examen es prismática.
+- Quitado el aviso de que el giro de la base en Z era una suposición, porque ya está confirmado.
+- Título de la página y otros textos al día. La tabla de progreso cabe entera en el móvil.
+
 ## 1.0 (23 de diciembre, 21:00 de 2026)
 
 - Modo oscuro.

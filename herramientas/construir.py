@@ -23,7 +23,7 @@ for n in ['extra1','extra2','extra3','extra4','aleatorio1','aleatorio2','aleator
         sols+=f'<script type="text/plain" id="sol-{n}-{k}">\n{t.strip()}\n</script>\n'
 h=f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Simulador robot del examen</title>
+<title>Simulador de robots</title>
 <meta name="claude:search" content="Simulador de robots parecido a robEval, en el navegador. Se elige robot (examen, Cangrejo, Camaleón, Grulla, Koala, Aleatorio 1 a 4, cartesiano, antropomórfico o SCARA), se mueve en 3D y se escribe la cinemática directa, la inversa y la jacobiana en MATLAB para evaluarlas en 50 posiciones. También dibuja el brazo que sale de tu tabla DH, para ver qué eje está mal puesto. Tiene otra parte para RAPID: escribes el programa y ves al robot dibujar la pieza en 3D. Las soluciones y explicaciones están en una pestaña aparte.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{{if(JSON.parse(localStorage.getItem('simulador-robots-1'))?.osc)document.documentElement.dataset.tema='oscuro'}}catch{{}}</script>

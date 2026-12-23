@@ -1,5 +1,7 @@
 // practicando no se escapa ninguna pista: ni en los textos, ni en lo que se pinta encima del dibujo, ni al evaluar. En las soluciones siguen estando
 require('./lib.js')(async({abre})=>{const mal=[],p=await abre(1360,900,1,mal);let n=0;const ok=(c,t)=>{n++;if(!c)mal.push(t)};
+// las suposiciones del robot del examen dicen qué articulación tiene: solo con las soluciones
+ok(!/prismática avance/.test(await p.innerText('#sec-m')),'medidas: pista practicando');await p.click('#m-sol');ok(/prismática avance/.test(await p.innerText('#sec-m')),'medidas: falta en soluciones');await p.click('#m-pra');
 await p.evaluate(()=>{window.pint=[];const f=CanvasRenderingContext2D.prototype.fillText,a=CanvasRenderingContext2D.prototype.arc,d=CanvasRenderingContext2D.prototype.setLineDash;
  CanvasRenderingContext2D.prototype.fillText=function(t,...r){if(!/^bold/.test(this.font))return f.call(this,t,...r);pint.push([String(t),this.fillStyle]);return f.call(this,t,...r)};
  CanvasRenderingContext2D.prototype.fillRect=(g=>function(...r){if(/^bold/.test(this.font))pint.push(['caja',this.fillStyle]);return g.apply(this,r)})(CanvasRenderingContext2D.prototype.fillRect);
