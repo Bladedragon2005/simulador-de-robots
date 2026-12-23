@@ -1,4 +1,4 @@
-const fs=require('fs');eval(fs.readFileSync(__dirname+'/../src/ml.js','utf8').replace('const ML','global.ML'));
+const fs=require('fs');global.Tx=(k,...x)=>typeof k=='string'?k:String.raw({raw:k},...x);eval(fs.readFileSync(__dirname+'/../src/ml.js','utf8').replace('const ML','global.ML'));
 const B=require('path').resolve(__dirname,'../matlab')+'/',R={cangrejo:4,camaleon:6,grulla:5,koala:6,aleatorio1:3,aleatorio2:6,aleatorio3:6,aleatorio4:4,cartesiano:4,antropomorfico:6,scara:4};
 const N=['cinematicaDirecta','cinematicaInversa','jacobiana'];let o='pkg_dummy=1;\naddpath("/tmp/simulador-octave");tras=@trans;\n',js=[];const v=a=>'['+a.map(x=>x.toPrecision(17)).join(' ')+']';
 fs.mkdirSync('/tmp/simulador-octave',{recursive:true});for(const f of ['rotaX','rotaY','rotaZ','rot2euler','trans'])fs.copyFileSync(B+'funciones/'+f+'.m','/tmp/simulador-octave/'+f+'.m');

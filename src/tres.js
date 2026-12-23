@@ -58,12 +58,12 @@ function mias(b,k,J){const T=b.T,g=17*k,[s,tr]=cadena(T,g,b.ex.tipos,true);if(!T
 const sueltas=(real,b,J)=>real.flatMap(([a,z,c,r,e])=>{const i=[0,1,3,3][Math.min(c,3)];if(i&&!b.T[i-1])return[];if(!i)return[[a,z,c,r,e]];
  const G=mul(b.T[i-1],invR(J.T[i-1])),pt=p=>[0,1,2].map(k=>dot(G[k].slice(0,3),p)+G[k][3]),o=pt([0,0,0]);return[[pt(a),pt(z),c,r,sub(pt(e),o)]]});
 /* sistemas que enseña «Ejes» sobre el robot: los correctos con las soluciones a la vista y, si no, los de tu directa */
-function sistemas(J,b){if(!ejR)return[[],''];if(modo=='sol')return[J.T,'Estos son los sistemas de la solución.'];
- return b.T?[b.T,'Estos son los sistemas de tu directa.']:[[],b.er?b.no:'«Ejes» enseña los sistemas T{1}, T{2}… de tu directa. Escríbela, o abre las soluciones.']}
+function sistemas(J,b){if(!ejR)return[[],''];if(modo=='sol')return[J.T,Tx('Estos son los sistemas de la solución.')];
+ return b.T?[b.T,Tx('Estos son los sistemas de tu directa.')]:[[],b.er?b.no:Tx('«Ejes» enseña los sistemas T{1}, T{2}… de tu directa. Escríbela, o abre las soluciones.')]}
 const pinTexto=(id,h)=>{const e=$(id);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}};
 function pintar(){const J=jaco(R,q),b=brazo(q);mia=ver=='tuy'||ver=='auto'&&modo!='sol'&&!!b.sale;const[sis,av]=mia?[ejT&&b.T||[],'']:sistemas(J,b);
- const t=pistas()?cuenta(b,J):sinPistas(b),ley=!pistas()||!sil||b.T&&b.ex.ok&&!b.ex.pero?'':LEY;pinTexto('av',av);pinTexto('dif',mia?ley+t:'');pinTexto('mini-t',t);
- pinTexto('b-ejt',ejT?'Ocultar ejes':'Ver ejes');for(const i of['b-sil','b-sil2'])pinTexto(i,sil?'Ocultar silueta':'Ver silueta');$('b-sil2').hidden=!mia;pinTexto('b-sue',sue?'Unir piezas':'Soltar piezas');$('b-sue').hidden=!R.ex;
+ const t=pistas()?cuenta(b,J):sinPistas(b),ley=!pistas()||!sil||b.T&&b.ex.ok&&!b.ex.pero?'':LEY();pinTexto('av',av);pinTexto('dif',mia?ley+t:'');pinTexto('mini-t',t);
+ pinTexto('b-ejt',ejT?Tx('Ocultar ejes'):Tx('Ver ejes'));for(const i of['b-sil','b-sil2'])pinTexto(i,sil?Tx('Ocultar silueta'):Tx('Ver silueta'));$('b-sil2').hidden=!mia;pinTexto('b-sue',sue?Tx('Unir piezas'):Tx('Soltar piezas'));$('b-sue').hidden=!R.ex;
  $('v-rob').setAttribute('aria-pressed',!mia);$('v-tuy').setAttribute('aria-pressed',mia);$('b-ejes').setAttribute('aria-pressed',mia?ejT:ejR);
  VIS.forEach(g=>{if(g.visto)g.chico?pinta(g,J,b,true,ejT&&b.T||[]):pinta(g,J,b,mia,sis)})}
 function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(m,a,b,r,e)=>g.put(m,vw(a),vw(b),r,e&&sub(vw(mas(a,e,1)),vw(a))),T=J.T,O=[0,0,0],pe=J.pe;
@@ -98,12 +98,12 @@ function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(
  const eje=(i,a,b,out,name,paso)=>{const A=pr(a),B=pr(b),len=Math.hypot(B[0]-A[0],B[1]-A[1]);lin(a,b,ne);if(len<70)return;
   const o=[dot(out,r),-dot(out,u)],n=Math.hypot(...o)||1,ox=o[0]/n,oy=o[1]/n,al=ox<-.35?'right':ox>.35?'left':'center';
   marcas(i,paso).forEach(v=>{const p=a.slice();p[i]=v;const t=pr(p);c.strokeStyle=ne;c.setLineDash([]);c.beginPath();c.moveTo(...t);c.lineTo(t[0]+ox*6,t[1]+oy*6);c.stroke();c.textAlign=al;c.fillText(i==2&&!R.y?-v||0:v,t[0]+ox*10,t[1]+oy*12+(Math.abs(oy)>.3?3:0))});
-  const m=[(A[0]+B[0])/2,(A[1]+B[1])/2],dd=peq?28:46;c.textAlign=al;c.fillText('Eje '+name+(peq?'':' (mm)'),m[0]+ox*dd,m[1]+oy*dd+(peq?8:10))};
+  const m=[(A[0]+B[0])/2,(A[1]+B[1])/2],dd=peq?28:46;c.textAlign=al;c.fillText(Tx`Eje ${name}`+(peq?'':' (mm)'),m[0]+ox*dd,m[1]+oy*dd+(peq?8:10))};
  eje(0,[lo[0],Y,near[2]],[hi[0],Y,near[2]],[0,0,Math.sign(near[2])],'X',px);
  eje(2,[near[0],Y,lo[2]],[near[0],Y,hi[2]],[Math.sign(near[0]),0,0],R.y?'Z':'Y',px);
  const ea=[near[0],Y,far[2]],eb=[far[0],Y,near[2]],ev=pr(ea)[0]<pr(eb)[0]?ea:eb,tv=ev.slice();tv[1]=hi[1];lin(ev,tv,ne);
  marcas(1,py).forEach(v=>{const t=pr([ev[0],v,ev[2]]);c.strokeStyle=ne;c.setLineDash([]);c.beginPath();c.moveTo(...t);c.lineTo(t[0]-6,t[1]-3);c.stroke();c.textAlign='right';c.fillText(v,t[0]-9,t[1]-4)});
- {const a=pr(ev),b=pr(tv);c.save();c.translate(a[0]-(peq?39:50),(a[1]+b[1])/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText(R.y?'Eje Y (mm)':'Eje Z (mm)',0,0);c.restore()}}
+ {const a=pr(ev),b=pr(tv);c.save();c.translate(a[0]-(peq?39:50),(a[1]+b[1])/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText(R.y?Tx('Eje Y (mm)'):Tx('Eje Z (mm)'),0,0);c.restore()}}
  const cu=[0,2].map(i=>chico?Math.round((hi[i]-lo[i])/100):4);[0,2].forEach((i,k)=>{for(let j=0;j<=cu[k];j++){const v=lo[i]+(hi[i]-lo[i])*j/cu[k];i?lin([lo[0],0,v],[hi[0],0,v],chico?CT('#b9cfcd','#3f5654'):CT('#111','#8d979f'),1,chico?[]:[2,3]):lin([v,0,lo[2]],[v,0,hi[2]],chico?CT('#b9cfcd','#3f5654'):CT('#111','#8d979f'),1,chico?[]:[2,3])}});
  c.setLineDash([]);
  /* robot */
@@ -129,8 +129,8 @@ function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(
  /* un eje entero, con la flecha en su sentido positivo */
  const raya=(p,e,co,t)=>{const A=pw(mas(p,e,-330*k)),B=pw(mas(p,e,330*k)),l=lej(A,B)||1,x=(B[0]-A[0])/l,y=(B[1]-A[1])/l;n.strokeStyle=n.fillStyle=co;n.lineWidth=2;n.setLineDash([7,5]);n.beginPath();n.moveTo(...A);n.lineTo(...B);n.stroke();n.setLineDash([]);
   n.beginPath();n.moveTo(B[0]+x*9,B[1]+y*9);n.lineTo(B[0]-y*5,B[1]+x*5);n.lineTo(B[0]+y*5,B[1]-x*5);n.fill();cartel([[t,BL,co]],B[0]+x*(16+n.measureText(t).width*Math.abs(x)/2),B[1]+y*20)};
- if(malo&&x.tipo=='eje'&&sis[malo-1]){raya(enEje(malo),J.z[malo],CT('#a2149e','#e884e4'),'eje de q'+x.q);if(x.a>.05)raya(col(sis[malo-1],3),col(sis[malo-1],2),CT('#0000ff','#8aa2ff'),'tu Z')}
- if(bien&&pistas()&&b.ex.mu>.05&&b.mu)[[J.mu,CT('#444','#c3cad1'),'muñeca'],[b.mu,CT('#b3141f','#ff8a8a'),'tu muñeca']].forEach(([p,co,t],i)=>{const[x,y]=pw(tope(p));n.strokeStyle=co;n.lineWidth=2.5;n.beginPath();n.arc(x,y,6,0,7);n.stroke();cartel([[t,BL,co]],x,y+(i?18:-18))});
+ if(malo&&x.tipo=='eje'&&sis[malo-1]){raya(enEje(malo),J.z[malo],CT('#a2149e','#e884e4'),Tx('eje de q')+x.q);if(x.a>.05)raya(col(sis[malo-1],3),col(sis[malo-1],2),CT('#0000ff','#8aa2ff'),Tx('tu Z'))}
+ if(bien&&pistas()&&b.ex.mu>.05&&b.mu)[[J.mu,CT('#444','#c3cad1'),Tx('muñeca')],[b.mu,CT('#b3141f','#ff8a8a'),Tx('tu muñeca')]].forEach(([p,co,t],i)=>{const[x,y]=pw(tope(p));n.strokeStyle=co;n.lineWidth=2.5;n.beginPath();n.arc(x,y,6,0,7);n.stroke();cartel([[t,BL,co]],x,y+(i?18:-18))});
  if(sis.length){const grupo=(t,A,m)=>{const o=col(A,3),P=pw(o);let v=[0,0];[0,1,2].forEach(j=>{const e=pw(mas(o,col(A,j),50));v=[v[0]+e[0]-P[0],v[1]+e[1]-P[1]]});const c=m?[t,'#b3141f','#fff']:[t,BL,CT('#1c1c1c','#e6e9ec')],y=et.find(e=>lej(e.P,P)<9);y?y.ts.push(c):et.push({ts:[c],P,g:Math.atan2(-v[1],-v[0])})};
   grupo('0',I4);sis.forEach((A,i)=>grupo(String(i+1),A,i+1==malo));if(punta)grupo('TCP',punta,mio&&['tcp','salida'].includes(x&&x.tipo));
   /* cada cartel, al lado contrario de sus flechas; si pisa a otro, se busca un hueco cerca */

@@ -7,10 +7,10 @@ lee=lambda n:(RAIZ/n).read_text(encoding='utf-8')
 # id de la solución dentro de la página -> carpeta de matlab/. Los ids no se cambian: el código guardado depende de ellos
 CARPETA={'extra1': 'cangrejo', 'extra2': 'camaleon', 'extra3': 'grulla', 'extra4': 'koala', 'scara_v17': 'scara'}
 main=lee('src/main.js')
-for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','inventa.js'),('/*MEJORAS*/','mejoras.js'),('/*RAPEJ*/','rapej.js'),('/*RAPID*/','rapid.js'),('/*CHULETA*/','chuleta.js')]:
+for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','inventa.js'),('/*MEJORAS*/','mejoras.js'),('/*RAPEJ*/','rapej.js'),('/*RAPID*/','rapid.js'),('/*CHULETA*/','chuleta.js'),('/*AJUSTES*/','ajustes.js')]:
     assert main.count(marca)==1,marca
     t=lee('src/'+n)
-    if n=='rapej.js':x='{EJS,refs,evalR,simula,trazas,LARGO,zde,v3,HACIA,xyz,CATS}';t=f'const{x}=(()=>{{\n{t}\nreturn{x}}})();'
+    if n=='rapej.js':x='{EJS,hazEJS,refs,evalR,simula,trazas,LARGO,zde,v3,HACIA,xyz,CATS}';t=f'const{x}=(()=>{{\n{t}\nreturn{x}}})();'
     main=main.replace(marca,t)
 css='<style>\n'+lee('src/base.css')
 css+="#msg{margin:0;padding:0 8px 6px;font-size:13px}#msg:empty{display:none}.mv{padding:4px 6px 6px}.pan td input{width:92%;height:26px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:13px Arial;text-align:center;appearance:textfield;-moz-appearance:textfield;margin:0}.pan td input::-webkit-inner-spin-button{display:none}\n"+lee('src/estilos.css')+"@media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}\n"
@@ -30,6 +30,9 @@ h=f'''<!DOCTYPE html>
 {css}</style></head><body><main>
 <div id="sinjs" style="border:2px solid #b00020;background:#fff3f3;color:#1c1c1c;padding:14px;margin:12px 0;font-size:16px"><b>Aquí el simulador no funciona.</b> Esto es solo una vista previa, como la de Drive o la de WhatsApp. Descarga el archivo y ábrelo con un navegador, por ejemplo Chrome.</div><script>document.getElementById('sinjs').remove()</script>
 {lee('src/cuerpo.html')}{sols}<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const TEXTOS={lee('src/textos.json').strip()};
+{lee('src/idiomas.js')}</script>
 <script>
 {lee('src/ml.js')}</script>
 <script>

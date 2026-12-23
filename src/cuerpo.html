@@ -1,4 +1,9 @@
-<div class="cab"><div class="tabs parte" id="parte" role="tablist" aria-label="Parte del examen"><button role="tab" id="pt-1">Parte 1: MATLAB</button><button role="tab" id="pt-2">Parte 2: RAPID</button></div><div class="cabb"><button id="b-che" aria-pressed="false">Cheat mode: OFF</button><button id="b-osc"></button></div></div>
+<div class="cab"><div class="tabs parte" id="parte" role="tablist" aria-label="Parte del examen"><button role="tab" id="pt-1">Parte 1: MATLAB</button><button role="tab" id="pt-2">Parte 2: RAPID</button></div><div class="cabb"><button id="b-aj" aria-label="Ajustes" title="Ajustes" aria-expanded="false" aria-controls="aj"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 3-2 1.7a7.6 7.6 0 0 1 0 1.9l2 1.7-1.7 3-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6a7 7 0 0 1-1.7-.9l-2.5.9-1.7-3 2-1.7a7.6 7.6 0 0 1 0-1.9l-2-1.7 1.7-3 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 7a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 7z" transform="translate(0 1.75)"/></svg></button>
+ <div id="aj" role="dialog" aria-label="Ajustes" hidden><div class="ajh"><b>Ajustes</b><button id="aj-x" aria-label="Cerrar los ajustes">×</button></div>
+ <button class="sw" id="b-osc" role="switch" aria-checked="false"><span>Modo oscuro</span><i></i></button>
+ <button class="sw" id="b-che" role="switch" aria-checked="false"><span>Cheat mode<small>Abre una chuleta con fórmulas generales.</small></span><i></i></button>
+ <label class="sw" for="s-idi"><span>Idioma</span><select id="s-idi"><option value="es" lang="es" selected>Castellano</option><option value="va" lang="ca-valencia">Valencià</option><option value="en" lang="en">English</option></select></label>
+ <div class="pel"><p>Borra a la vez el progreso de MATLAB y el de RAPID: aciertos, notas, tiempos y pistas. No se puede deshacer. Tu código no se borra.</p><button id="b-todo">Borrar todo el progreso</button><p id="aj-ok" aria-live="polite"></p></div></div></div></div>
 <div id="p-rob"><div class="tabs" id="robs" role="tablist" aria-label="Robot"></div>
 <div class="app">
 <div class="izq">

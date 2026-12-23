@@ -1,6 +1,6 @@
 // prueba sin navegador: soluciones, errores y fallos metidos a propósito
 const fs=require('fs'),vm=require('vm');const c={console};vm.createContext(c);
-vm.runInContext(fs.readFileSync(__dirname+'/../src/rapi.js','utf8')+fs.readFileSync(__dirname+'/../src/rapej.js','utf8')+';this.X={RP,EJS,refs,evalR,limpio,simula,trazas}',c);
+vm.runInContext('const TEXTOS='+fs.readFileSync(__dirname+'/../src/textos.json','utf8')+';'+fs.readFileSync(__dirname+'/../src/idiomas.js','utf8')+fs.readFileSync(__dirname+'/../src/rapi.js','utf8')+fs.readFileSync(__dirname+'/../src/rapej.js','utf8')+';this.X={RP,EJS,refs,evalR,limpio,simula,trazas}',c);
 const{RP,EJS,refs,evalR,limpio}=c.X;let mal=0,n=0;const ok=(x,t)=>{n++;if(!x){mal++;console.log('MAL',t)}};
 for(const e of EJS)refs(e).forEach((r,i)=>{const v=evalR(e,r.c);ok(v.ok&&v.i==i,e.id+' '+i+' '+JSON.stringify(v.no.slice(0,3))+JSON.stringify(v.res));console.log(e.id,i,v.ok,'dur',r.S.dur.toFixed(1),'fotogramas',r.S.fr.length,'trazo',r.tr.map(t=>t.length).join())});
 // fallos: cada cambio tiene que bajar la categoría que toca y, si se dice, solo esa

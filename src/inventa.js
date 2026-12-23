@@ -28,7 +28,7 @@ function inventa(sem){let s=sem*2654435761>>>0;const az=()=>{s=s+0x6D2B79F5|0;le
   const un=v=>{const m=Math.hypot(...v);return v.map(x=>x/m)},fin=pts.at(-1);
   if(tr.some((t,i)=>i&&dot(un(t),un(tr[i-1]))<-.5)||pts.some(p=>p[alto]<-10||Math.abs(p[0])>1000||Math.abs(p[1])>1000)||Math.hypot(...fin)<250||fin[alto]<80&&!tum||new Set(tr.map(t=>RUMBO(un(t)))).size<2)return null;
   for(let i=2;i<pts.length;i++)for(let j=0;j<i-1;j++)if(lej(pts[i],pts[j])<60&&lej(pts[i],pts[i-1])>1)return null;
-  const nom=de(BICHOS)+' '+sem,mun=W==0&&codo?null:hv,Lt=Ls.map(([a,b])=>`${a} = ${b};`).join(' '),T0=['T{0}'],eje=he==3?'azul':'roja';
+  const nom=Tx(de(BICHOS))+' '+sem,mun=W==0&&codo?null:hv,Lt=Ls.map(([a,b])=>`${a} = ${b};`).join(' '),T0=['T{0}'],eje=he==3?'azul':'roja',ejeT=Tx(eje);
   const th=(r,i)=>r.t=='R'?sg('q'+(i+1),r.o):String(r.o),dd=(r,i)=>r.t=='P'?'q'+(i+1)+(r.d?'+'+r.d[0]:''):N(r.d);
   const an=(l)=>Math.max(...l.map(x=>x.length)),wt=an(F.map(th)),wd=an(F.map(dd)),wa=an(F.map(r=>N(r.a)));
   const cab=`${Lt}\n`,qs=F.map((_,i)=>`q${i+1} = articulaciones(${i+1});`).reduce((a,x,i)=>a+x+(i%3==2&&i<n-1?'\n':' '),'').trimEnd();
@@ -73,19 +73,19 @@ end`;
   const inv=busca?`${ini}% hay varias posturas que ponen la muneca ahi: me quedo con la que da la orientacion pedida\nmejor = Inf;\n${abre.map((x,i)=>' '.repeat(4*i)+x).join('\n')}\n${sangra(cuerpo,k)}\n\n${sangra([`T = cinematicaDirecta(${qv});`,`fallo = sum(abs(T{${n}}(1:3,4) - p)) + 100*sum(abs(T{${n}}(1:3,1) - R(:,1))) + 100*sum(abs(T{${n}}(1:3,3) - R(:,3)));`,'if fallo < mejor',`    mejor = fallo;  q_deseada = ${qv};`,'end'],k)}\n${abre.map((_,i)=>' '.repeat(k-4-4*i)+'end').join('\n')}\nend`
    :`${ini}${sangra(cuerpo,0)}\n\n${nor?nor+'\n\n':''}q_deseada = ${qv};\nend`;
   /* explicaciones: salen de las direcciones de los ejes en Home */
-  const por=(r,i)=>{const X=RUMBO(col(H[i],0)),Z=RUMBO(col(H[i],2)),Z0=i?RUMBO(col(H[i-1],2)):'+Z',l=[r.t=='P'?`q${i+1} es prismática y va en d.`:`q${i+1} gira y va en θ.`];
-   if(r.o)l.push(`El ${r.t=='R'&&r.o>0?'+':''}${r.o} deja la X hacia ${X}.`);if(r.d)l.push(`Avanzas ${r.d[0]} por la Z, hacia ${Z0}.`);if(r.a)l.push(`Avanzas ${r.a[0]} por la X, hacia ${X}.`);
-   if(i<n-1)l.push(r.al?`α = ${r.al} lleva la Z hacia ${Z}, que es el eje de q${i+2}.`:`El eje de q${i+2} es paralelo: α = 0.`);return l.join(' ')};
-  const tI=[mun?`Retrocedes ${mun[0]} por la flecha ${eje} y llegas a la <b>muñeca</b>.`:'No hay herramienta: la muñeca es el propio TCP.',...{
-   RRR:['<b>q1</b> es la dirección de la muñeca vista desde arriba.','Queda un brazo plano de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.'],
-   PRR:['<b>q1</b> es la coordenada Z de la muñeca: solo la cambia la prismática.','En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.'],
-   RRP:['<b>q1</b> es la dirección de la muñeca vista desde arriba.','Mirando el brazo de lado, <b>q2</b> es su inclinación y <b>q3</b> su longitud menos la parte fija.'],
-   RPP:['<b>q1</b> es la dirección de la muñeca vista desde arriba.','<b>q2</b> es su altura y <b>q3</b> su distancia al eje, quitando las partes fijas.'],
-   PPP:['Cada prismática mueve una coordenada de la muñeca: se despejan sueltas.'],
-   SCA:['<b>q3</b> sale de la Z de la muñeca: solo la cambia la prismática.','En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q2</b>, y con él sale <b>q1</b>.']}[B],
-   ...(W?[W==3?ZYZ:`<code>R03'*R</code> es lo que falta por girar. De ahí ${W==1?'sale <b>q4</b>':'salen <b>q4</b> y <b>q5</b>'}.`]:[]),...(busca?['Hay varias posturas que llegan a la muñeca, pero solo una da también la orientación: se prueban y se elige esa.']:[])];
+  const por=(r,i)=>{const X=RUMBO(col(H[i],0)),Z=RUMBO(col(H[i],2)),Z0=i?RUMBO(col(H[i-1],2)):'+Z',l=[r.t=='P'?Tx`q${i+1} es prismática y va en d.`:Tx`q${i+1} gira y va en θ.`];
+   if(r.o)l.push(Tx`El ${r.t=='R'&&r.o>0?'+':''}${r.o} deja la X hacia ${X}.`);if(r.d)l.push(Tx`Avanzas ${r.d[0]} por la Z, hacia ${Z0}.`);if(r.a)l.push(Tx`Avanzas ${r.a[0]} por la X, hacia ${X}.`);
+   if(i<n-1)l.push(r.al?Tx`α = ${r.al} lleva la Z hacia ${Z}, que es el eje de q${i+2}.`:Tx`El eje de q${i+2} es paralelo: α = 0.`);return l.join(' ')};
+  const tI=[mun?Tx`Retrocedes ${mun[0]} por la flecha ${ejeT} y llegas a la <b>muñeca</b>.`:Tx('No hay herramienta: la muñeca es el propio TCP.'),...{
+   RRR:[Tx('<b>q1</b> es la dirección de la muñeca vista desde arriba.'),Tx('Queda un brazo plano de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.')],
+   PRR:[Tx('<b>q1</b> es la coordenada Z de la muñeca: solo la cambia la prismática.'),Tx('En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.')],
+   RRP:[Tx('<b>q1</b> es la dirección de la muñeca vista desde arriba.'),Tx('Mirando el brazo de lado, <b>q2</b> es su inclinación y <b>q3</b> su longitud menos la parte fija.')],
+   RPP:[Tx('<b>q1</b> es la dirección de la muñeca vista desde arriba.'),Tx('<b>q2</b> es su altura y <b>q3</b> su distancia al eje, quitando las partes fijas.')],
+   PPP:[Tx('Cada prismática mueve una coordenada de la muñeca: se despejan sueltas.')],
+   SCA:[Tx('<b>q3</b> sale de la Z de la muñeca: solo la cambia la prismática.'),Tx('En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q2</b>, y con él sale <b>q1</b>.')]}[B],
+   ...(W?[W==3?ZYZ():Tx`<code>R03'*R</code> es lo que falta por girar. De ahí ${W==1?Tx('sale <b>q4</b>'):Tx('salen <b>q4</b> y <b>q5</b>')}.`]:[]),...(busca?[Tx('Hay varias posturas que llegan a la muñeca, pero solo una da también la orientación: se prueban y se elige esa.')]:[])];
   const ton=TONOS.map(c=>[az(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),bar=F.map((r,i)=>r.t!='P'?0:i==0&&!tum?[0,V(r.d)+200,1]:i==0||B=='SCA'?[-150,150]:[-(V(r.d)||50)-150,0]);
-  return{id:'inv-'+sem,sem,n:nom,tit:()=>`(${nom}) Longitud eslabones: ${Ls.map(x=>x.join(' ')).join(', ')}`,t:F.map(r=>r.t).join(''),lim:F.map(r=>r.t=='R'?360:150),y:tum?1:0,c:ton.slice(0,6),bar,f:filas,
+  return{id:'inv-'+sem,sem,n:nom,tit:()=>Tx`(${nom}) Longitud eslabones: ${Ls.map(x=>x.join(' ')).join(', ')}`,t:F.map(r=>r.t).join(''),lim:F.map(r=>r.t=='R'?360:150),y:tum?1:0,c:ton.slice(0,6),bar,f:filas,
    m:T=>mun?mas(col(T.at(-1),3),col(T.at(-1),he-1),-mun[1]):col(T.at(-1),3),tb:F.map((r,i)=>[th(r,i),dd(r,i),N(r.a),String(r.al),por(r,i)]),
-   no:mun?`La muñeca está ${mun[0]} por detrás del TCP, siguiendo la flecha ${eje} al revés.`:'No hay herramienta: la muñeca es el propio TCP.',inv:tI,co:{d,i:inv,j}}}}
+   no:mun?Tx`La muñeca está ${mun[0]} por detrás del TCP, siguiendo la flecha ${ejeT} al revés.`:Tx('No hay herramienta: la muñeca es el propio TCP.'),inv:tI,co:{d,i:inv,j}}}}
 const SEIS6=[0,1,2,3,4,5];

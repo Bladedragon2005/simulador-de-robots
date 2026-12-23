@@ -1,6 +1,6 @@
 # Simulador de robots
 
-Simulador en el navegador para practicar el examen de robotizados: la parte de MATLAB (cinemática directa, inversa y jacobiana) y la de RAPID. Imita el aspecto de robEval, pero no es el programa oficial.
+Simulador en el navegador para practicar el examen de robotizados: la parte de MATLAB (cinemática directa, inversa y jacobiana) y la de RAPID. Imita el aspecto de robEval, pero no es el programa oficial. Está en castellano, valenciano e inglés.
 
 ![Parte de MATLAB](capturas/matlab.png)
 
@@ -31,10 +31,13 @@ Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para 
 ![Parte de RAPID](capturas/rapid.png)
 
 **En las dos**
-- Progreso, pistas de una en una, modo oscuro y chuleta con «Cheat mode».
+- Progreso y pistas de una en una.
+- Ajustes, en la rueda de arriba a la derecha: modo oscuro, chuleta con «Cheat mode», idioma y borrar todo el progreso.
 - El código se guarda solo en el navegador, y también se puede guardar y cargar en archivos.
 
 ![Modo oscuro y chuleta](capturas/oscuro_y_chuleta.png)
+
+![Ajustes, en inglés](capturas/ajustes.png)
 
 ## Carpetas
 
@@ -60,6 +63,8 @@ Dentro de `src/`:
 | `mejoras.js` | Pestañas, tabla DH, pistas y progreso |
 | `rapi.js`, `rapej.js`, `rapid.js` | Intérprete de RAPID, ejercicios con su corrección, y la pestaña |
 | `chuleta.js` | Cheat mode |
+| `ajustes.js` | La rueda de ajustes y el cambio de idioma |
+| `idiomas.js`, `textos.json` | Las traducciones. En `textos.json`, cada frase en castellano lleva su versión en valenciano y en inglés |
 | `cuerpo.html`, `base.css`, `estilos.css` | La página y su aspecto |
 
 ## Cambiar algo
@@ -69,7 +74,7 @@ Hacen falta Python 3 y Node.
 ```
 npm install
 npm run construir     # src/ y matlab/ -> simulador/index.html y simulador_robots.html
-npm run probar        # todas las pruebas (tardan un par de minutos y usan Chrome)
+npm run probar        # todas las pruebas (tardan unos cuatro minutos y usan Chrome)
 herramientas/exe.sh   # el .exe, con Go
 ```
 

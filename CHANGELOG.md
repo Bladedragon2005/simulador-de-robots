@@ -1,5 +1,11 @@
 # Historia del simulador
 
+## 1.2 (23 de diciembre de 2026)
+
+- Rueda de ajustes arriba a la derecha, con el modo oscuro, el cheat mode, el idioma y un botón rojo para borrar a la vez el progreso de MATLAB y el de RAPID. Hay que pulsarlo dos veces y no borra el código.
+- Tres idiomas: castellano (el predeterminado), valenciano e inglés. Cambia toda la página al momento: botones, explicaciones, pistas, errores, ejercicios y comentarios de las soluciones. Los nombres de funciones y variables no cambian, porque son los del examen.
+- Pruebas nuevas que recorren todas las pantallas en cada idioma.
+
 ## 1.1 (23 de diciembre de 2026)
 
 - El editor de MATLAB entiende más cosas: `switch`, borrar elementos con `= []`, filtros como `x(x>15)`, `nargin` y funciones como `linspace`, `reshape`, `find`, `sort`, `cat`, `blkdiag`, `angdiff` y `num2str`.
