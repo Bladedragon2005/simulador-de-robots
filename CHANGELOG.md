@@ -1,5 +1,12 @@
 # Historia del simulador
 
+## 1.4 (24 de diciembre de 2026)
+
+- Al evaluar en MATLAB sale una ventana con los mismos apartados que robEval: aciertos, errores de código y la nota sobre 10, con su fórmula.
+- «Modo simplificado» en los ajustes: sin ventana, con la tabla debajo del editor y la nota sobre 10.
+- Si una función devuelve algo de otro tamaño, cuenta como error de código y no suma nada, como en robEval. Antes, una muñeca mal escrita solo quitaba la parte de la muñeca.
+- Comparado con robEval en el Antropomórfico con errores a propósito: los seis apartados y la nota coinciden.
+
 ## 1.3.2 (24 de diciembre de 2026)
 
 - La marca del autor pasa a la esquina de abajo a la derecha, junto a la tabla de progreso, en MATLAB y en RAPID.

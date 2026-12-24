@@ -178,7 +178,7 @@ let CAR=[];
 let OSC=false;const CT=(a,b)=>OSC?b:a,tono=c=>{const k=new THREE.Color(c);if(OSC){const h=k.getHSL({});if(h.l<.46)k.setHSL(h.h,h.s*.85,.46)}return k};
 const RAP={on:false,e:'rap-l',m:'pra',sil:true};
 const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined});
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
 const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return!moldes(k,6).includes(l(t))&&(k=='r'||!moldes(k,r.t.length).includes(l(t)))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
@@ -197,11 +197,14 @@ const lej=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])),cerca=(a,b,t)=>lej(a,b)<t;
 const eulOk=(e,T)=>angR(loc([0,0,0,...e]),T)<.05||euler(T).every((v,i)=>Math.abs(vuelta(v-e[i]))<.05);
 const jOk=(d,J)=>J.cols.every((c,i)=>c.every((x,r)=>Math.abs(x-d[i*6+r])<(r<3&&R.t[i]!='P'?.1:.001)));
 const alAzar=()=>SEIS.map(i=>{const n=Math.min(LIM(i),180);return -n+Math.random()*2*n}),azar=()=>alAzar().map(v=>+v.toFixed(1));
-function evaluar(M,cuales){const N=50,r={N,d:[0,0,0],i:[0,0],j:0,e:{},av:{}},Qs=[...Array(N)].map(alAzar);
- for(const k of cuales)try{for(const Q of Qs){const J=jaco(R,Q),T=J.T.at(-1);
-  if(k=='d'){const x=prD(M,Q);r.av.d=x.av.filter(Boolean);if(!x.av[0]&&cerca(x.p.d,J.pe,.05))r.d[0]++;if(!x.av[1]&&eulOk(x.e.d,T))r.d[1]++;if(!x.av[2]&&cerca(x.m.d.slice(0,3),J.mu,.05))r.d[2]++}
-  if(k=='i'){const x=prI(M,T);r.av.i=[x.av].filter(Boolean);if(!x.av){const B=ref(R,x.v.d).at(-1);if(cerca(col(B,3),J.pe,.05))r.i[0]++;if(angR(B,T)<.05)r.i[1]++}}
-  if(k=='j'){const x=prJ(M,Q,R.t.length);r.av.j=[x.av].filter(Boolean);if(!x.av&&jOk(x.v.d,J))r.j++}}}catch(e){if(!(e instanceof ML.E))throw e;r.e[k]=e}
+function evaluar(M,cuales){const N=50,r={N,d:[0,0,0],i:[0,0],j:0,e:{},ne:{d:0,i:0,j:0},av:{}},Qs=[...Array(N)].map(alAzar);
+ /* como robEval: si el código da un error o devuelve algo de otro tamaño, esa posición cuenta como error de código y no suma nada */
+ for(const k of cuales)for(let n=0;n<N;n++)try{const Q=Qs[n],J=jaco(R,Q),T=J.T.at(-1);
+  if(k=='d'){const x=prD(M,Q);r.av.d=x.av.filter(Boolean);if(r.av.d.length){r.ne.d++;continue}if(cerca(x.p.d,J.pe,.05))r.d[0]++;if(eulOk(x.e.d,T))r.d[1]++;if(cerca(x.m.d.slice(0,3),J.mu,.05))r.d[2]++}
+  if(k=='i'){const x=prI(M,T);r.av.i=[x.av].filter(Boolean);if(x.av){r.ne.i++;continue}const B=ref(R,x.v.d).at(-1);if(cerca(col(B,3),J.pe,.05))r.i[0]++;if(angR(B,T)<.05)r.i[1]++}
+  if(k=='j'){const x=prJ(M,Q,R.t.length);r.av.j=[x.av].filter(Boolean);if(x.av){r.ne.j++;continue}if(jOk(x.v.d,J))r.j++}}catch(e){if(!(e instanceof ML.E))throw e;r.e[k]||=e;r.ne[k]++;if(e.message==Tx('El código tarda demasiado.')){r.ne[k]=N-n+r.ne[k]-1;break}}
+ /* la fórmula de robEval. Lo que no está escrito cuenta 0 */
+ r.nota=(4*(r.d[0]+r.d[1])/2+4.5*(r.i[0]+r.i[1])/2+r.j+.5*r.d[2])/N;
  return r}
 /* la nota no mira los T intermedios: aquí se comparan sus ejes con los de cada motor */
 function ejesTuyos(M){const n=R.t.length,Qs=[1,2,3,4,5,6].map(alAzar),res=[];let Ts;
@@ -281,10 +284,19 @@ function explica(){const e=$('exp');if(modo!='sol'){e.innerHTML='';e.hidden=true
 $('exp').addEventListener('click',async e=>{const b=e.target;if(b.id=='b-cop'){try{await navigator.clipboard.writeText($('k-sol').textContent);b.textContent=Tx('Copiado')}catch{getSelection().selectAllChildren($('k-sol'));b.textContent=Tx('Seleccionado: usa Copiar')}setTimeout(()=>b.textContent=Tx('Copiar'),1800)}
  if(b.id=='b-ves'){const r=evaluar(motSol(),['d','i','j']);$('r-ves').innerHTML=Object.keys(r.e).length?Tx('La solución ha dado un error.'):Tx`Directa ${Math.min(...r.d)}/${r.N}, inversa ${Math.min(...r.i)}/${r.N} y jacobiana ${r.j}/${r.N}.`}});
 const errH=(e,k)=>{const n=FIC.find(x=>x[0]==k);const otro=e.fichero&&e.fichero!=n[1];if(!otro&&k==fic){malLinea=e.linea||0;lineas()}return Tx`<p class="err"><b>${Tx(n[2])}: error en la línea ${e.linea}${otro?Tx(' de ')+html(e.fichero):''}.</b> ${html(e.message)}</p>`};
+/* la ventana de la nota, con los mismos apartados que robEval. SIMP: modo simplificado, sin ventana y con la tabla debajo del editor */
+let SIMP=false;const cierraNota=()=>{if($('nota').hidden)return;const f=$('nota').contains(document.activeElement);$('nota').hidden=true;if(f)$('b-eva').focus({preventScroll:true})},verNota=()=>{$('nota').hidden=false;$('nota').scrollTop=0;$('nota-x').focus({preventScroll:true})};
+function abreNota(fi,r,cu,nt,cn){const td=(x,k,bien)=>cu.includes(k)?`<td class="${bien?'ok':'bad'}">${x}/${r.N}</td>`:Tx('<td>sin escribir</td>');
+ $('nota-c').innerHTML=`<table><tbody><tr><th colspan="2" class="gr">${Tx('Aciertos')}</th></tr>${fi.map(([n,x,k])=>`<tr><th>${n}</th>${td(x,k,x==r.N)}</tr>`).join('')}<tr><th colspan="2" class="gr">${Tx('Errores de código')}</th></tr>${[['d',Tx('Directa')],['i',Tx('Inversa')],['j',Tx('Jacobiana')]].map(([k,n])=>`<tr><th>${n}</th>${td(r.ne[k],k,!r.ne[k])}</tr>`).join('')}</tbody></table><p class="nn">${Tx('NOTA')} <b class="${cn}">${nt}</b></p><p class="fo">${Tx('Nota = directa × 0.4 + inversa × 0.45 + jacobiana × 0.1 + muñeca × 0.05')}${cu.length<3?'<br>'+Tx('Lo que no has escrito cuenta 0.'):''}</p>`;verNota()}
+$('nota-x').onclick=cierraNota;document.addEventListener('keydown',e=>{if(e.key=='Escape')cierraNota()});document.addEventListener('pointerdown',e=>{if(!e.target.closest('#nota'))cierraNota()});
+$('sal').addEventListener('click',e=>{if(e.target.id=='b-nota')verNota()});
+const ponSimp=()=>$('b-simp').setAttribute('aria-checked',SIMP);$('b-simp').onclick=()=>{SIMP=!SIMP;ponSimp();cierraNota();if($('sal').querySelector('.nt'))$('sal').innerHTML='';guarda()};
 $('b-eva').onclick=()=>{evalua();baja_($('sal'),'nearest')};
-function evalua(){malLinea=0;lineas();const cu=FIC.map(x=>x[0]).filter(escrito);if(!cu.length){$('sal').innerHTML=Tx('<p>Todavía no has escrito nada para este robot. Cambia el código del editor y vuelve a evaluar.</p>');return}
- const r=evaluar(mot(),cu);apunta(r,cu);const m=(x,k)=>!cu.includes(k)?Tx('<td>sin escribir</td>'):r.e[k]?Tx('<td class="bad">error</td>'):`<td class="${x==r.N?'ok':'bad'}">${x}/${r.N}</td>`;
- $('sal').innerHTML=Tx`<table><tbody><tr><th>Directa: posición</th>${m(r.d[0],'d')}</tr><tr><th>Directa: orientación</th>${m(r.d[1],'d')}</tr><tr><th>Directa: muñeca</th>${m(r.d[2],'d')}</tr><tr><th>Inversa: posición</th>${m(r.i[0],'i')}</tr><tr><th>Inversa: orientación</th>${m(r.i[1],'i')}</tr><tr><th>Jacobiana</th>${m(r.j,'j')}</tr></tbody></table>`
+function evalua(){cierraNota();malLinea=0;lineas();const cu=FIC.map(x=>x[0]).filter(escrito);if(!cu.length){$('sal').innerHTML=Tx('<p>Todavía no has escrito nada para este robot. Cambia el código del editor y vuelve a evaluar.</p>');return}
+ const r=evaluar(mot(),cu);apunta(r,cu);const m=(x,k)=>!cu.includes(k)?Tx('<td>sin escribir</td>'):r.ne[k]==r.N&&r.e[k]?Tx('<td class="bad">error</td>'):`<td class="${x==r.N?'ok':'bad'}">${x}/${r.N}</td>`;
+ const fi=[[Tx('Directa: posición'),r.d[0],'d'],[Tx('Directa: orientación'),r.d[1],'d'],[Tx('Directa: muñeca'),r.d[2],'d'],[Tx('Inversa: posición'),r.i[0],'i'],[Tx('Inversa: orientación'),r.i[1],'i'],[Tx('Jacobiana'),r.j,'j']],nt=f(r.nota,2),cn=r.nota>9.999?'ok':r.nota<5?'bad':'';
+ if(!SIMP)abreNota(fi,r,cu,nt,cn);
+ $('sal').innerHTML=(SIMP?`<table><tbody>${fi.map(([n,x,k])=>`<tr><th>${n}</th>${m(x,k)}</tr>`).join('')}<tr class="nt"><th>${Tx('Nota')}</th><td class="${cn}">${nt} / 10</td></tr></tbody></table>`:`<p class="nt">${Tx('Nota')}: <b class="${cn}">${nt} / 10</b> <button id="b-nota">${Tx('Ver los resultados')}</button></p>`)
  +cu.map(k=>r.e[k]?errH(r.e[k],k):(r.av[k]||[]).map(a=>`<p class="err">${a}</p>`).join('')).join('')+(cu.includes('d')&&!r.e.d&&r.d.every(x=>x==r.N)?ejesTuyos(mot()):'')+(cu.includes('j')&&!cu.includes('d')?Tx('<p>Como no has escrito la directa, la jacobiana se ha probado con la correcta.</p>'):'')}
 $('b-pru').onclick=()=>{prueba();baja_($('sal'),'nearest')};
 function prueba(){malLinea=0;lineas();const S_=$('sal');if(!escrito(fic)){S_.innerHTML=Tx('<p>Todavía no has escrito nada en este fichero.</p>');return}
@@ -379,7 +391,7 @@ $('b-quita').onclick=()=>{delete COP[R.id+'/'+fic];otra();guarda()};
 /* ---------- robot elegido ---------- */
 $('ms').innerHTML=['L1, columna','L2, subida','L3, adelante','L4, tramo final'].map((t,i)=>Tx`<label>${t} (mm)<input type="number" inputmode="numeric" id="m-L${i+1}" min="0" max="2000" step="10" value="${L[i]}"></label>`).join('');
 function elige(r){R=r;if(ROB.some(x=>!$('r-'+x.id)))pintaRobs();q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;pintaRobot()}
-function pintaRobot(){$('msg').textContent='';$('sal').innerHTML='';
+function pintaRobot(){cierraNota();$('msg').textContent='';$('sal').innerHTML='';
  ROB.forEach(x=>$('r-'+x.id).setAttribute('aria-selected',x==R));const b=$('r-'+R.id);$('robs').scrollLeft=b.offsetLeft-$('robs').offsetLeft-60;
  $('tit').textContent=R.tit();$('tk').textContent=Tx('Tu código: ')+R.n;$('sec-m').hidden=!R.ex;$('b-quinv').hidden=!R.sem;noBorro();$('nota').hidden=!R.alto;
  $('qs').innerHTML=SEIS.map(i=>{const m=LIM(i),n='q'+(i+1);return Tx`<div class="q"><label for="n-${n}">${n}</label><input type="number" id="n-${n}" step="any" min="${-m}" max="${m}" value="0"><span>${-m}</span><button data-d="-1" data-i="${i}" id="d-${n}" aria-label="Bajar ${n}">◀</button><input type="range" id="s-${n}" aria-label="${n}" min="${-m}" max="${m}" step="1" value="0"><button data-d="1" data-i="${i}" id="u-${n}" aria-label="Subir ${n}">▶</button><span>${m}</span></div>`}).join('');
@@ -427,7 +439,7 @@ function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{
  if(Array.isArray(g.inv))g.inv.forEach(s=>s>=1000&&s<=9999&&mete(+s));for(const[k,v]of Object.entries(g.dht||{}))if(Array.isArray(v?.f)&&v.f.length==7&&v.f.every(r=>Array.isArray(r)&&r.length==4))DHT[k]={f:v.f.map(r=>r.map(String)),m:String(v.m),l:String(v.l)};juntaPro(g.pro||{});if(g.rap&&typeof g.rap=='object'){RAP.on=!!g.rap.on;RAP.m=g.rap.m=='sol'?'sol':'pra';RAP.sil=g.rap.sil!==false;EJ=EJS.find(e=>e.id==g.rap.e)||EJ}{const e=ejHash();if(e){EJ=e;RAP.on=true}else if(ROB.some(r=>r.id==location.hash.slice(1)))RAP.on=false}
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
  if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
- OSC=g.osc===true;ponOsc();recogeTextos();if(IDIOMAS.includes(g.idi)&&g.idi!='es'){IDI=g.idi;textosFijos();rehazDatos()}$('s-idi').value=IDI;CHE=g.che===true;
+ OSC=g.osc===true;ponOsc();recogeTextos();if(IDIOMAS.includes(g.idi)&&g.idi!='es'){IDI=g.idi;textosFijos();rehazDatos()}$('s-idi').value=IDI;CHE=g.che===true;SIMP=g.simp===true;ponSimp();
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.id='sin3d';p.style.padding='20px';p.textContent=Tx('Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.');V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
  $('mini').parentNode.hidden=VIS.length<2;

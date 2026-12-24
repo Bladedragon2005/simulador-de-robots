@@ -2,7 +2,7 @@ const {chromium}=require('../node_modules/playwright-core'),fs=require('fs');(as
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const three=fs.readFileSync(__dirname+'/../node_modules/three/build/three.min.js','utf8');
 const abre=async(w,h,s=1)=>{const p=await(await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:s})).newPage();p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));
-await p.route('**/*',r=>{const u=r.request().url();return u.includes('three.min')?r.fulfill({contentType:'text/javascript',body:three}):u.startsWith('file')?r.continue():r.abort()});await p.goto('file://'+(process.env.SIM||require('path').resolve(__dirname,'../simulador/index.html')));await p.waitForTimeout(300);return p};
+await require('./lib_simple.js')(p);await p.route('**/*',r=>{const u=r.request().url();return u.includes('three.min')?r.fulfill({contentType:'text/javascript',body:three}):u.startsWith('file')?r.continue():r.abort()});await p.goto('file://'+(process.env.SIM||require('path').resolve(__dirname,'../simulador/index.html')));await p.waitForTimeout(300);return p};
 const CAR={'extra1': 'cangrejo', 'extra2': 'camaleon', 'extra3': 'grulla', 'extra4': 'koala', 'scara_v17': 'scara'};
 const mal=[],M=__dirname+'/../matlab/',p=await abre(390,800);p.on('pageerror',e=>mal.push('ERR '+e.message));
 const sube=async f=>{await p.setInputFiles('#i-car',f);await p.waitForTimeout(120);return p.textContent('#gmsg')},ev=async()=>{await p.click('#b-eva');const t=await p.textContent('#sal');return[(t.match(/50\/50/g)||[]).length,t]};

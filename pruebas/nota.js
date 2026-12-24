@@ -1,0 +1,19 @@
+// la ventana de la nota, el modo simplificado y la fórmula de robEval
+require('./lib.js')(async({abre})=>{const mal=[];let n=0;const ok=(x,t)=>{n++;x||mal.push(t)},p=await abre(1366,900,1,mal,false),T=s=>p.innerText(s),pon=async(f,c)=>{await p.click('#f-'+f);await p.fill('#cod',c)},sol=f=>p.evaluate(f=>sim.sol(sim.est(),f),f),eva=async()=>{await p.click('#b-eva');return(await T('#nota')).replace(/\s+/g,' ')};
+await p.click('#r-antropomorfico');await p.click('#b-eva');ok(await p.isHidden('#nota'),'sin código no sale la ventana');
+const D=await sol('d'),I=await sol('i'),J=await sol('j');await pon('d',D);let t=await eva();ok(/NOTA 4\.5/.test(t)&&/sin escribir/.test(t)&&/cuenta 0/.test(t),'solo directa: '+t);await p.keyboard.press('Escape');ok(await p.isHidden('#nota'),'Escape');ok(await p.evaluate(()=>document.activeElement.id)=='b-eva','foco');
+await pon('i',I);await pon('j',J);t=await eva();ok(/NOTA 10 /.test(t)&&(t.match(/50\/50/g)||[]).length==6&&(t.match(/ 0\/50/g)||[]).length==3&&!/cuenta 0/.test(t),'todo bien: '+t);await p.screenshot({path:'nota1.png'});
+await p.click('#nota-x');await p.click('#b-nota');ok(await p.isVisible('#nota'),'volver a verla');await p.mouse.click(5,5);ok(await p.isHidden('#nota'),'pulsar fuera');
+// los mismos errores que se probaron en robEval el 24 de diciembre: 50 50 0, 50 0, 0 y un 6.25
+const Dm=D.replace(/puntoMunyeca = \[.*/,'puntoMunyeca = [T{6}(1:3,4); 1];'),Im=I.replace(/\nend\s*$/,'\nq_deseada(6) = 0;\nend'),Jm=J.replace(/J\(:,6\) = .*/,'J(:,6) = [cross(z4, pe - p4); z4];');ok(Dm!=D&&Im!=I&&Jm!=J,'cambios');
+await pon('d',Dm);await pon('i',Im);await pon('j',Jm);t=await eva();ok(/posición 50\/50 .*orientación 50\/50 .*muñeca 0\/50 .*posición 50\/50 .*orientación 0\/50 Jacobiana 0\/50 .*NOTA 6\.25/.test(t),'como robEval: '+t);await p.screenshot({path:'nota2.png'});
+// tamaño equivocado y error al ejecutar: errores de código, y la directa entera a 0
+await p.keyboard.press('Escape');await pon('d',D.replace(/puntoMunyeca = \[.*/,'puntoMunyeca = 5;'));await pon('i',I.replace(/\nend\s*$/,'\nq_deseada = noexiste;\nend'));t=await eva();ok(/muñeca 0\/50/.test(t)&&/Errores de código Directa 50\/50 Inversa 50\/50 Jacobiana 0\/50/.test(t)&&/NOTA 0 /.test(t),'errores: '+t);ok(/puntoMunyeca/.test(await T('#sal'))&&/error en la línea/.test(await T('#sal')),'explicaciones debajo');
+// falla solo en algunas posiciones
+await pon('d',D);await pon('i',I.replace(/\nend\s*$/,'\nif q1 > 0\n q_deseada = noexiste;\nend\nend'));await pon('j',J);await eva();const c=await p.$$eval('#nota td',x=>x.map(y=>parseInt(y.textContent)));ok(c[3]>5&&c[3]<45&&c[3]+c[7]==50,'a medias: '+c);
+await p.keyboard.press('Escape');await p.click('#r-scara');ok(await p.isHidden('#nota'),'al cambiar de robot');
+// modo simplificado
+await p.click('#r-antropomorfico');await pon('i',Im);await p.click('#b-aj');await p.click('#b-simp');await p.keyboard.press('Escape');await p.click('#b-eva');ok(await p.isHidden('#nota'),'simplificado sin ventana');t=(await T('#sal')).replace(/\s+/g,' ');ok(/Jacobiana 50\/50 Nota 7\.75 \/ 10/.test(t),'tabla: '+t);await p.screenshot({path:'nota3.png'});
+await p.reload();await p.waitForTimeout(300);ok(await p.getAttribute('#b-simp','aria-checked')=='true','se recuerda');await p.click('#b-aj');await p.click('#b-simp');await p.screenshot({path:'nota6.png'});await p.selectOption('#s-idi','en');await p.click('#b-osc');await p.keyboard.press('Escape');await p.click('#b-eva');ok(/MARK\s+7\.75/.test(await T('#nota')),'inglés: '+await T('#nota'));await p.screenshot({path:'nota4.png'});
+for(const[w,h]of[[320,560],[390,844]]){await p.setViewportSize({width:w,height:h});ok(await p.evaluate(()=>{const r=document.getElementById('nota').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight}),'cabe '+w);await p.screenshot({path:'nota5.png'})}
+console.log(mal.length?'MAL\n'+mal.join('\n'):`nota: todo bien (${n})`)});

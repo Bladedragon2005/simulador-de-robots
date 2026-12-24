@@ -2,7 +2,7 @@ const {chromium}=require('../node_modules/playwright-core'),fs=require('fs');(as
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const three=fs.readFileSync(__dirname+'/../node_modules/three/build/three.min.js','utf8');
 const abre=async(w,h,s=1)=>{const p=await(await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:s})).newPage();p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));
-await p.route('**/*',r=>{const u=r.request().url();return u.includes('three.min')?r.fulfill({contentType:'text/javascript',body:three}):u.startsWith('file')?r.continue():r.abort()});await p.goto('file://'+(process.env.SIM||require('path').resolve(__dirname,'../simulador/index.html')));await p.waitForTimeout(300);return p};
+await require('./lib_simple.js')(p);await p.route('**/*',r=>{const u=r.request().url();return u.includes('three.min')?r.fulfill({contentType:'text/javascript',body:three}):u.startsWith('file')?r.continue():r.abort()});await p.goto('file://'+(process.env.SIM||require('path').resolve(__dirname,'../simulador/index.html')));await p.waitForTimeout(300);return p};
 const p=await abre(1280,900);
 const mal=[],ids=await p.evaluate(()=>sim.ROB.map(r=>r.id)),vis=q=>q.evaluate(()=>document.querySelector('main').innerText);
 // 1. en Practicar no se dice cuantas articulaciones hay ni se ve la solucion
@@ -20,7 +20,7 @@ await pr('seis filas con sobrantes','extra-3','d',d.replace('T = cell(1,5);','q6
 const c=await b.newContext({viewport:{width:390,height:800}}),o=await c.newPage();o.on('pageerror',e=>mal.push('ERR viejo '+e.message));await o.route('**/*',r=>{const u=r.request().url();return u.includes('three.min')?r.fulfill({contentType:'text/javascript',body:three}):u.startsWith('file')?r.continue():r.abort()});
 const U='file://'+(process.env.SIM||require('path').resolve(__dirname,'../simulador/index.html'));await o.goto(U);const vieja=await o.evaluate(()=>sim.plan(sim.ROB.find(r=>r.id=='scara'),'j',4));
 await o.evaluate(([v,d])=>localStorage.setItem('simulador-robots-1',JSON.stringify({cod:{'scara/j':v,'extra-1/d':d},rob:'extra-1',modo:'pra',fic:'d',L:[400,50,300,100],q:[1,2,3,4]})),[vieja,await S('extra-1','d')]);await o.reload();await o.waitForTimeout(300);
-if(await o.evaluate(()=>sim.est().n)!='Cangrejo')mal.push('no recuerda robot');await o.click('#b-eva');if(((await o.textContent('#sal')).match(/50\/50/g)||[]).length!=3)mal.push('codigo viejo');await o.click('#r-scara');await o.click('#b-eva');if(!/Todavía no/.test(await o.textContent('#sal')))mal.push('plantilla vieja');
+if(await o.evaluate(()=>sim.est().n)!='Cangrejo')mal.push('no recuerda robot');await o.click('#b-eva');if(((await o.textContent('#nota')).match(/50\/50/g)||[]).length<3)mal.push('codigo viejo');await o.click('#r-scara');await o.click('#b-eva');if(!/Todavía no/.test(await o.textContent('#sal')))mal.push('plantilla vieja');
 // 6. anchos
 for(const w of [320,360,390,768,1024,1280]){await o.setViewportSize({width:w,height:800});for(const id of ids){await o.click('#r-'+id);for(const m of ['pra','sol']){await o.click('#m-'+m);const x=await o.evaluate(()=>document.documentElement.scrollWidth-innerWidth);if(x>0)mal.push('ancho '+w+id+m+x)}}}
 // 7. clics al azar

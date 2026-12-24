@@ -19,7 +19,7 @@ Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para 
 **Parte 1: MATLAB**
 - 12 robots: el del examen, Cangrejo, Camaleón, Grulla, Koala, Aleatorio 1 a 4, Cartesiano, Antropomórfico y SCARA.
 - Robots inventados sin límite, de 3 a 6 articulaciones y con su solución. Se pueden borrar.
-- Editor que ejecuta tu código de MATLAB y lo evalúa en 50 posiciones.
+- Editor que ejecuta tu código de MATLAB y lo evalúa en 50 posiciones, con los mismos apartados que robEval y la nota sobre 10.
 - Dibujo en 3D del brazo que sale de tu tabla DH, para ver si está mal.
 - Tabla DH para rellenar, que escribe el código de la directa.
 - «Practicar» no da ninguna pista si no la pides. Las soluciones están en otra pestaña.
@@ -32,7 +32,7 @@ Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para 
 
 **En las dos**
 - Progreso y pistas de una en una.
-- Ajustes, en la rueda de arriba a la derecha: modo oscuro, chuleta con «Cheat mode», idioma y borrar todo el progreso.
+- Ajustes, en la rueda de arriba a la derecha: modo oscuro, chuleta con «Cheat mode», modo simplificado (la nota sin ventana), idioma y borrar todo el progreso.
 - El código se guarda solo en el navegador, y también se puede guardar y cargar en archivos.
 
 ![Modo oscuro y chuleta](capturas/oscuro_y_chuleta.png)

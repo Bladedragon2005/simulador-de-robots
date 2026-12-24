@@ -2,12 +2,12 @@ const {chromium}=require('../node_modules/playwright-core'),fs=require('fs');(as
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const three=fs.readFileSync(__dirname+'/../node_modules/three/build/three.min.js','utf8');
 const abre=async(w,h,s=1)=>{const p=await(await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:s})).newPage();p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));
-await p.route('**/*',r=>{const u=r.request().url();return u.includes('three.min')?r.fulfill({contentType:'text/javascript',body:three}):u.startsWith('file')?r.continue():r.abort()});await p.goto('file://'+(process.env.SIM||require('path').resolve(__dirname,'../simulador/index.html')));await p.waitForTimeout(300);return p};
+await require('./lib_simple.js')(p);await p.route('**/*',r=>{const u=r.request().url();return u.includes('three.min')?r.fulfill({contentType:'text/javascript',body:three}):u.startsWith('file')?r.continue():r.abort()});await p.goto('file://'+(process.env.SIM||require('path').resolve(__dirname,'../simulador/index.html')));await p.waitForTimeout(300);return p};
 const mal=[],U='file://'+(process.env.SIM||require('path').resolve(__dirname,'../simulador/index.html')),di=(o,t)=>{if(!o)mal.push(t)};
 // imitación de la cuenta: un almacén común para varios dispositivos
 const DB=new Map();let caido=false,escr=0;
 const disp=async(o={})=>{const c=o.ctx||await b.newContext({viewport:{width:390,height:800},acceptDownloads:true}),p=await c.newPage();p.on('pageerror',e=>mal.push('ERR '+e.message));
- await p.route('**/*',r=>{const u=r.request().url();return u.includes('three.min')?r.fulfill({contentType:'text/javascript',body:three}):u.startsWith('file')||u.startsWith('blob')?r.continue():r.abort()});
+ await require('./lib_simple.js')(p);await p.route('**/*',r=>{const u=r.request().url();return u.includes('three.min')?r.fulfill({contentType:'text/javascript',body:three}):u.startsWith('file')||u.startsWith('blob')?r.continue():r.abort()});
  if(!o.local){await p.exposeFunction('_get',()=>{if(caido)return null;return[...DB]});await p.exposeFunction('_set',(k,v)=>{if(caido)return false;escr++;DB.set(k,v);return true});await p.exposeFunction('_save',(n,t)=>{p.bajado=[n,t];return o.baja||''});
  await p.addInitScript(o=>{const E=c=>Object.assign(new Error(c),{code:c});window.claude={use:async n=>{await new Promise(r=>setTimeout(r,o.lento||50));
   if(n=='user')return{id:async()=>o.anon?null:'u_1'};if(n=='downloads')return o.sinBaja?null:{save:async({filename,data})=>{const e=await _save(filename,data);if(e)throw E(e);return{status:'saved'}}};
