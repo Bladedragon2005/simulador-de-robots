@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.3.2 (24 de diciembre de 2026)
+
+- La marca del autor pasa a la esquina de abajo a la derecha, junto a la tabla de progreso, en MATLAB y en RAPID.
+
 ## 1.3.1 (24 de diciembre de 2026)
 
 - La marca del autor, a la mitad de tamaño y centrada en la página, igual en MATLAB y en RAPID.
