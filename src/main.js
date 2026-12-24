@@ -310,11 +310,15 @@ function prueba(){malLinea=0;lineas();const S_=$('sal');if(!escrito(fic)){S_.inn
  }catch(e){if(!(e instanceof ML.E))throw e;S_.innerHTML=errH(e,fic)}}
 $('b-vac').onclick=()=>{const k=R.id+'/'+fic;if(ult!=null){const u=ult;COD[k]=u;toca(k);editor();guarda();pintar();return}const u=cod.value;delete COD[k];toca(k);editor();ult=u;$('b-vac').textContent=Tx('Deshacer');$('sal').innerHTML='';guarda();pintar()};
 /* vacía de una vez los tres ficheros y la tabla DH del robot abierto. Se puede deshacer mientras no escribas nada nuevo en él. El progreso no se toca */
-$('b-cero').onclick=()=>{const ks=FIC.map(([k])=>R.id+'/'+k),u=ultT;cierraNota();
+const cierraSeg=()=>{if($('seg').hidden)return;const f=$('seg').contains(document.activeElement);$('seg').hidden=true;if(f)$('b-cero').focus({preventScroll:true})};
+$('seg-no').onclick=cierraSeg;$('seg-si').onclick=()=>{cierraSeg();aCero()};document.addEventListener('keydown',e=>{if(e.key=='Escape')cierraSeg()});document.addEventListener('pointerdown',e=>{if(!e.target.closest('#seg'))cierraSeg()});
+/* antes de vaciar pregunta. Para recuperar, o si no hay nada que vaciar, no hace falta */
+$('b-cero').onclick=()=>{cierraNota();if(ultT||!FIC.some(([k])=>escrito(k))&&!DHT[R.id]){aCero();return}$('seg').hidden=false;$('seg-no').focus({preventScroll:true})};
+function aCero(){const ks=FIC.map(([k])=>R.id+'/'+k),u=ultT;
  if(u){for(const k of ks){if(u.cod[k]!=null)COD[k]=u.cod[k];toca(k)}if(u.dh)DHT[R.id]=u.dh;ultT=null}
  else{if(!FIC.some(([k])=>escrito(k))&&!DHT[R.id]){$('sal').innerHTML=Tx('<p>Este robot ya está de cero.</p>');return}
   const cod=Object.fromEntries(ks.map(k=>[k,COD[k]])),dh=DHT[R.id];for(const k of ks){delete COD[k];toca(k)}delete DHT[R.id];ultT={id:R.id,cod,dh}}
- editor();$('sal').innerHTML='';guarda();pintar()};
+ editor();$('sal').innerHTML='';guarda();pintar()}
 $('fics').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fic=b.dataset.f;$('sal').innerHTML='';editor();guarda();todo()}});
 const ponModo=m=>{modo=m;if(m=='sol'&&!hechoTodo(R)&&!pro().v){pro().v=1;toca(PROG)}editor();guarda();todo()};$('m-pra').onclick=()=>ponModo('pra');$('m-sol').onclick=()=>ponModo('sol');
 const baja_=(e,block='start')=>e.scrollIntoView({block,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -398,7 +402,7 @@ $('b-quita').onclick=()=>{delete COP[R.id+'/'+fic];otra();guarda()};
 /* ---------- robot elegido ---------- */
 $('ms').innerHTML=['L1, columna','L2, subida','L3, adelante','L4, tramo final'].map((t,i)=>Tx`<label>${t} (mm)<input type="number" inputmode="numeric" id="m-L${i+1}" min="0" max="2000" step="10" value="${L[i]}"></label>`).join('');
 function elige(r){R=r;if(ROB.some(x=>!$('r-'+x.id)))pintaRobs();q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;pintaRobot()}
-function pintaRobot(){cierraNota();$('msg').textContent='';$('sal').innerHTML='';
+function pintaRobot(){cierraNota();cierraSeg();$('msg').textContent='';$('sal').innerHTML='';
  ROB.forEach(x=>$('r-'+x.id).setAttribute('aria-selected',x==R));const b=$('r-'+R.id);$('robs').scrollLeft=b.offsetLeft-$('robs').offsetLeft-60;
  $('tit').textContent=R.tit();$('tk').textContent=Tx('Tu código: ')+R.n;$('sec-m').hidden=!R.ex;$('b-quinv').hidden=!R.sem;noBorro();$('nota').hidden=!R.alto;
  $('qs').innerHTML=SEIS.map(i=>{const m=LIM(i),n='q'+(i+1);return Tx`<div class="q"><label for="n-${n}">${n}</label><input type="number" id="n-${n}" step="any" min="${-m}" max="${m}" value="0"><span>${-m}</span><button data-d="-1" data-i="${i}" id="d-${n}" aria-label="Bajar ${n}">◀</button><input type="range" id="s-${n}" aria-label="${n}" min="${-m}" max="${m}" step="1" value="0"><button data-d="1" data-i="${i}" id="u-${n}" aria-label="Subir ${n}">▶</button><span>${m}</span></div>`}).join('');

@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.5.1 (24 de diciembre de 2026)
+
+- «Todo el robot de cero» pregunta antes de vaciar, con un «Sí» en rojo y un «No».
+
 ## 1.5 (24 de diciembre de 2026)
 
 - Botón «Todo el robot de cero»: vacía a la vez la directa, la inversa, la jacobiana y la tabla DH del robot abierto. Se puede deshacer y no borra el progreso.

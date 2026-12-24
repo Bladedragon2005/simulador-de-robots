@@ -2,7 +2,7 @@
 let EJ=EJS[0],SIM=null,rT=0,rPlay=0,rUlt=null,rLin=0,rEsp=0,rRes=null,rPis={k:'',n:0},rCam={a:0,e:0},rV=null;
 const rcod=$('rcod'),rc=()=>EJ.id+'/r',RPLAN=()=>Tcod('MODULE Examen\n  ! Hta1 y Hta2 ya están definidas\n\n\n  PROC main()\n\n  ENDPROC\nENDMODULE'),rpro=()=>PRO[EJ.id]||={},RESM=matchMedia('(prefers-reduced-motion:reduce)');
 /* en qué parte estás: 1, MATLAB; 2, RAPID */
-function parte(n,hash){cierraNota();RAP.on=n==2;chuVa();$('p-rob').hidden=RAP.on;$('p-rap').hidden=!RAP.on;$('pt-1').setAttribute('aria-selected',!RAP.on);$('pt-2').setAttribute('aria-selected',RAP.on);
+function parte(n,hash){cierraNota();cierraSeg();RAP.on=n==2;chuVa();$('p-rob').hidden=RAP.on;$('p-rap').hidden=!RAP.on;$('pt-1').setAttribute('aria-selected',!RAP.on);$('pt-2').setAttribute('aria-selected',RAP.on);
  if(RAP.on){if(!rV){try{rV=montaR($('rv'))}catch(e){rV={mal:true};$('rv').textContent=Tx('Este navegador no puede mostrar el 3D. Tu código y la corrección sí funcionan.');$('rv').style.cssText='height:auto;padding:16px'}}abreEj(EJ)}else rPara();
  if(hash)location.hash=RAP.on?EJ.id:R.id}
 $('parte').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.id=='pt-2')!=RAP.on){parte(b.id=='pt-2'?2:1,true);guarda()}});

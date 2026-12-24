@@ -1,4 +1,8 @@
 {
+"¿Estás seguro?":["Estàs segur?", "Are you sure?"],
+"Se vacían la directa, la inversa, la jacobiana y la tabla DH de este robot. Tu progreso no se borra.":["Es buiden la directa, la inversa, la jacobiana i la taula DH d'este robot. El teu progrés no s'esborra.", "This clears the forward, inverse and Jacobian code and the DH table of this robot. Your progress is not erased."],
+"Sí":["Sí", "Yes"],
+"No":["No", "No"],
 "Todo el robot de cero":["Tot el robot de zero", "Clear whole robot"],
 "Vacía la directa, la inversa y la jacobiana de este robot":["Buida la directa, la inversa i la jacobiana d'este robot", "Clears the forward, inverse and Jacobian code of this robot"],
 "Recuperar los tres":["Recuperar els tres", "Bring all three back"],

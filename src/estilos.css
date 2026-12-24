@@ -52,7 +52,8 @@
 @media(max-width:760px){.cab{gap:6px}#b-aj{width:44px;height:44px}#aj{top:50px}.sw select{height:44px;font-size:16px}}
 @media(max-width:760px){#pr-t th,#pr-t td{padding:6px 5px;font-size:13px}}
 .conm{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end}.conm .scroll{min-width:0;max-width:100%}.marca{width:130px;max-width:100%;aspect-ratio:520/792;margin-left:auto;background:url(MARCA) center/contain no-repeat}
-#nota{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.45);padding:12px 16px 14px;font-size:15px}
+#nota,#seg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.45);padding:12px 16px 14px;font-size:15px}
 #nota table{width:100%;border-collapse:collapse}#nota th,#nota td{border:0;background:none;padding:4px 0;font-weight:400;text-align:left}#nota td{text-align:right;font-variant-numeric:tabular-nums}#nota .gr{padding-top:10px;font-weight:700;border-bottom:1px solid var(--thin)}
 #nota .nn{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 8px;padding-top:10px;border-top:2px solid var(--line);font-size:18px;font-weight:700}#nota .nn b{font-size:30px}#nota .fo{margin:0;font-size:13px;color:var(--soft)}
 .sal .nt td,.sal .nt b{font-weight:700}.sal p.nt button{margin-left:8px}
+#seg{width:min(360px,calc(100vw - 24px))}#seg>b{font-size:18px}#seg p{margin:8px 0 14px}#seg .row{display:flex;gap:10px}#seg button{flex:1;min-height:42px}#seg-si{background:#b3141f;border-color:#b3141f;color:#fff;font-weight:700}#seg-si:hover{background:#8f0f18;border-color:#8f0f18}
