@@ -2,7 +2,7 @@
 let EJ=EJS[0],SIM=null,rT=0,rPlay=0,rUlt=null,rLin=0,rEsp=0,rRes=null,rPis={k:'',n:0},rCam={a:0,e:0},rV=null;
 const rcod=$('rcod'),rc=()=>EJ.id+'/r',RPLAN=()=>Tcod('MODULE Examen\n  ! Hta1 y Hta2 ya están definidas\n\n\n  PROC main()\n\n  ENDPROC\nENDMODULE'),rpro=()=>PRO[EJ.id]||={},RESM=matchMedia('(prefers-reduced-motion:reduce)');
 /* en qué parte estás: 1, MATLAB; 2, RAPID */
-function parte(n,hash){RAP.on=n==2;chuVa();$('p-rob').hidden=RAP.on;$('p-rap').hidden=!RAP.on;$('pt-1').setAttribute('aria-selected',!RAP.on);$('pt-2').setAttribute('aria-selected',RAP.on);
+function parte(n,hash){cierraNota();RAP.on=n==2;chuVa();$('p-rob').hidden=RAP.on;$('p-rap').hidden=!RAP.on;$('pt-1').setAttribute('aria-selected',!RAP.on);$('pt-2').setAttribute('aria-selected',RAP.on);
  if(RAP.on){if(!rV){try{rV=montaR($('rv'))}catch(e){rV={mal:true};$('rv').textContent=Tx('Este navegador no puede mostrar el 3D. Tu código y la corrección sí funcionan.');$('rv').style.cssText='height:auto;padding:16px'}}abreEj(EJ)}else rPara();
  if(hash)location.hash=RAP.on?EJ.id:R.id}
 $('parte').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.id=='pt-2')!=RAP.on){parte(b.id=='pt-2'?2:1,true);guarda()}});
@@ -10,7 +10,7 @@ const ejHash=()=>{const h=location.hash.slice(1);return h=='rapid'?EJ:EJS.find(e
 addEventListener('hashchange',()=>{const e=ejHash();if(e){if(!RAP.on||e!=EJ){EJ=e;RAP.e=e.id;parte(2);guarda()}}else if(RAP.on&&ROB.some(r=>r.id==location.hash.slice(1))){parte(1);guarda()}});
 function pintaEjs(){$('rejs').innerHTML=EJS.map((e,i)=>`<button role="tab" id="e-${e.id}" data-e="${i}" aria-selected="${e==EJ}">${e.n}${PRO[e.id]?.h?.r?Tx(' <span class="ok" aria-label="conseguido">✓</span>'):''}</button>`).join('')}
 $('rejs').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b||EJS[+b.dataset.e]==EJ)return;abreEj(EJS[+b.dataset.e]);guarda();location.hash=EJ.id});
-function abreEj(e){rPara();EJ=e;RAP.e=e.id;const foco=$('rejs').contains(document.activeElement);pintaEjs();const b=$('e-'+e.id);if(foco)b.focus({preventScroll:true});$('rejs').scrollLeft=b.offsetLeft-$('rejs').offsetLeft-60;$('r-tit').textContent=e.n;$('r-en').innerHTML=e.en;$('rsal').innerHTML='';rRes=null;rFre=false;[rCam.a,rCam.e]=e.cam.map(x=>x*rad);editorR();calcula(true)}
+function abreEj(e){cierraNota();rPara();EJ=e;RAP.e=e.id;const foco=$('rejs').contains(document.activeElement);pintaEjs();const b=$('e-'+e.id);if(foco)b.focus({preventScroll:true});$('rejs').scrollLeft=b.offsetLeft-$('rejs').offsetLeft-60;$('r-tit').textContent=e.n;$('r-en').innerHTML=e.en;$('rsal').innerHTML='';rRes=null;rFre=false;[rCam.a,rCam.e]=e.cam.map(x=>x*rad);editorR();calcula(true)}
 /* ---------- editor ---------- */
 function lineasR(){const n=rcod.value.split('\n').length,l=SIM&&!SIM.sol&&(rPlay||rT>0&&rT<SIM.dur)?lineaDe(rT):0;$('rnum').innerHTML=[...Array(n)].map((_,i)=>i+1==rLin?`<b>${i+1}</b>`:i+1==l?`<i>${i+1}</i>`:i+1).join('\n');$('rnum').scrollTop=rcod.scrollTop}
 rcod.addEventListener('scroll',()=>$('rnum').scrollTop=rcod.scrollTop);
@@ -43,12 +43,15 @@ function errorR(e){rLin=e.linea||0;lineasR();$('rsal').innerHTML=Tx`<p class="er
 const vacioR=()=>{if(lleno(rc(),rcod.value))return false;$('rsal').innerHTML=Tx('<p>Todavía no has escrito nada en este ejercicio.</p>');return true};
 $('rb-ver').onclick=()=>{if(vacioR())return;clearTimeout(rEsp);try{RP.corre(rcod.value)}catch(e){if(!(e instanceof RP.E))throw e;errorR(e);baja_($('rsal'),'nearest');return}rLin=0;$('rsal').innerHTML='';rRes=null;calcula(true);if(SIM.vacio){$('rsal').innerHTML=Tx('<p>El programa funciona, pero todavía no mueve el robot.</p>');return}baja_($('rfig'),'nearest');rAnda(0)};
 $('rb-eva').onclick=()=>{evaluaR();baja_($('rsal'),'nearest')};
-function evaluaR(){rRes=null;if(vacioR())return;clearTimeout(rEsp);rPara();let r;try{r=evalR(EJ,rcod.value)}catch(e){if(!(e instanceof RP.E))throw e;errorR(e);notaR(0,false);return}
- rLin=0;rRes=r;SIM=r.S;SIM.ink=trazas(SIM);SIM.vacio=!r.r.ev.length;SIM.var=r.i;rT=SIM.dur;cambiaSim();lineasR();notaR(r.nota,r.ok);tablaR()}
+function evaluaR(){cierraNota();rRes=null;if(vacioR())return;clearTimeout(rEsp);rPara();let r;try{r=evalR(EJ,rcod.value)}catch(e){if(!(e instanceof RP.E))throw e;errorR(e);notaR(0,false);return}
+ rLin=0;rRes=r;SIM=r.S;SIM.ink=trazas(SIM);SIM.vacio=!r.r.ev.length;SIM.var=r.i;rT=SIM.dur;cambiaSim();lineasR();notaR(r.nota,r.ok);const h=tablaR();if(!SIMP)verNota(h)}
 function notaR(n,ok){const p=rpro();(p.m||={}).r=Math.max(p.m.r||0,n);if(ok&&!p.h?.r){(p.h||={}).r=Date.now();if(p.v)(p.s||={}).r=1;const y=$('rejs').scrollLeft;pintaEjs();$('rejs').scrollLeft=y}toca(PROG);guarda();progresoR()}
 /* practicando solo salen los números, como en robEval. Con las soluciones a la vista, también qué falla */
 function tablaR(){const r=rRes,c=r.res,cel=(k,[a,b])=>`<td class="${a==b?'ok':'bad'}">${k=='tra'&&b==100&&EJ.id!='rap-p'&&EJ.id!='rap-a'?a+' %':k=='pos'?Tx`${c.np} de ${EJ.max}`:k=='cho'?(a?Tx('bien'):Tx('mal')):a+'/'+b}</td>`,pieza=!refs(EJ)[0].tr.length;
- $('rsal').innerHTML=`<table><tbody>${CATS.map(([k,n])=>`<tr><th>${k=='tra'?pieza?Tx('Piezas en su sitio'):EJ.cordon?Tx('Cordón'):Tx('Dibujo'):Tx(n)}</th>${cel(k,c[k])}</tr>`).join('')}</tbody></table>`+(r.ok?Tx('<p><b class="ok">Todo bien.</b> Este programa resuelve el ejercicio.</p>'):RAP.m=='sol'?`<ul>${r.no.slice(0,12).map(x=>`<li>${html(x.t)}</li>`).join('')}${r.no.length>12?Tx`<li>Y ${r.no.length-12} más.</li>`:''}</ul>`:'')}
+ const fi=CATS.map(([k,n])=>`<tr><th>${k=='tra'?pieza?Tx('Piezas en su sitio'):EJ.cordon?Tx('Cordón'):Tx('Dibujo'):Tx(n)}</th>${cel(k,c[k])}</tr>`).join(''),nt=f(r.nota/10,2),cn=r.nota==100?'ok':r.nota<50?'bad':'';
+ $('rsal').innerHTML=(SIMP?`<table><tbody>${fi}<tr class="nt"><th>${Tx('Nota')}</th><td class="${cn}">${nt} / 10</td></tr></tbody></table>`:`<p class="nt">${Tx('Nota')}: <b class="${cn}">${nt} / 10</b> <button id="rb-nota">${Tx('Ver los resultados')}</button></p>`)+(r.ok?Tx('<p><b class="ok">Todo bien.</b> Este programa resuelve el ejercicio.</p>'):RAP.m=='sol'?`<ul>${r.no.slice(0,12).map(x=>`<li>${html(x.t)}</li>`).join('')}${r.no.length>12?Tx`<li>Y ${r.no.length-12} más.</li>`:''}</ul>`:'');
+ return`<table><tbody>${fi}</tbody></table><p class="nn">${Tx('NOTA')} <b class="${cn}">${nt}</b></p><p class="fo">${Tx('Es orientativa: todos los apartados valen lo mismo. En el examen, RAPID lo corrige el profesor.')}</p>`}
+$('rsal').addEventListener('click',e=>{if(e.target.id=='rb-nota'&&rRes)verNota(tablaR())});
 /* ---------- pistas, solo si se piden ---------- */
 function pistasR(){if(!lleno(rc(),rcod.value))return['ini',EJ.ideas];let r;try{r=evalR(EJ,rcod.value)}catch(e){if(!(e instanceof RP.E))throw e;return['er'+e.linea+e.message,[Tx`Hay un error de escritura en la línea ${e.linea}.`,html(e.message)]]}
  if(r.ok)return['ok',[Tx('Tu programa está bien: no hay nada que arreglar.')]];const x=r.no[0],nom={tra:refs(EJ)[0].tr.length?Tx('el trazo'):Tx('las piezas'),rec:Tx('el recorrido'),tip:Tx('el tipo de movimiento'),ori:Tx('la orientación'),vel:Tx('la velocidad y precisión'),her:Tx('la herramienta')}[x.c];

@@ -1,4 +1,9 @@
 {
+"Todo el robot de cero":["Tot el robot de zero", "Clear whole robot"],
+"Vacía la directa, la inversa y la jacobiana de este robot":["Buida la directa, la inversa i la jacobiana d'este robot", "Clears the forward, inverse and Jacobian code of this robot"],
+"Recuperar los tres":["Recuperar els tres", "Bring all three back"],
+"<p>Este robot ya está de cero.</p>":["<p>Este robot ja està de zero.</p>", "<p>This robot is already empty.</p>"],
+"Es orientativa: todos los apartados valen lo mismo. En el examen, RAPID lo corrige el profesor.":["És orientativa: tots els apartats valen el mateix. En l'examen, RAPID el corregix el professor.", "This is only a guide: every part counts the same. In the exam, the teacher marks RAPID."],
 "Modo simplificado":["Mode simplificat", "Simple mode"],
 "La nota sale en una tabla debajo del editor, sin ventana.":["La nota ix en una taula davall de l'editor, sense finestra.", "Your mark appears in a table below the editor, with no window."],
 "Resultado de la evaluación":["Resultat de l'avaluació", "Check results"],

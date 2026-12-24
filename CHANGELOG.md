@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 1.5 (24 de diciembre de 2026)
+
+- Botón «Todo el robot de cero»: vacía a la vez la directa, la inversa, la jacobiana y la tabla DH del robot abierto. Se puede deshacer y no borra el progreso.
+- La ventana con el resultado sale también en RAPID, con los nueve apartados y una nota orientativa sobre 10. Con el modo simplificado, sigue en la tabla.
+
 ## 1.4 (24 de diciembre de 2026)
 
 - Al evaluar en MATLAB sale una ventana con los mismos apartados que robEval: aciertos, errores de código y la nota sobre 10, con su fórmula.

@@ -270,11 +270,12 @@ const cod=$('cod');
 function lineas(){const n=cod.value.split('\n').length;$('num').innerHTML=[...Array(n)].map((_,i)=>i+1==malLinea?`<b>${i+1}</b>`:i+1).join('\n');$('num').scrollTop=cod.scrollTop}
 cod.addEventListener('scroll',()=>$('num').scrollTop=cod.scrollTop);
 let espera=0;/* el dibujo se rehace cuando paras de escribir */
-const cambia=()=>{const c=R.id+'/'+fic;if(!lleno(c,COD[c]))suelta(c);COD[c]=cod.value;toca(c);malLinea=0;ult=null;$('b-vac').textContent=Tx('Empezar de cero');lineas();guarda();if(fic=='d'){if(document.activeElement==cod)diceDH(DHT[R.id]||vaciaDH());clearTimeout(espera);espera=setTimeout(pintar,250)}};
+let ultT=null;const ponCero=()=>{if(ultT&&(ultT.id!=R.id||DHT[R.id]||FIC.some(([k])=>escrito(k))))ultT=null;$('b-cero').textContent=ultT?Tx('Recuperar los tres'):Tx('Todo el robot de cero')};
+const cambia=()=>{const c=R.id+'/'+fic;if(!lleno(c,COD[c]))suelta(c);COD[c]=cod.value;ponCero();toca(c);malLinea=0;ult=null;$('b-vac').textContent=Tx('Empezar de cero');lineas();guarda();if(fic=='d'){if(document.activeElement==cod)diceDH(DHT[R.id]||vaciaDH());clearTimeout(espera);espera=setTimeout(pintar,250)}};
 cod.addEventListener('input',cambia);
 $('tec').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('tec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cod.focus();cod.setRangeText(b.textContent,cod.selectionStart,cod.selectionEnd,'end');cambia()});
-function editor(){chuVa();cod.value=COD[R.id+'/'+fic]??plan(R,fic);malLinea=0;ult=null;$('b-vac').textContent=Tx('Empezar de cero');cod.scrollTop=cod.scrollLeft=0;lineas();otra();
+function editor(){chuVa();ponCero();cod.value=COD[R.id+'/'+fic]??plan(R,fic);malLinea=0;ult=null;$('b-vac').textContent=Tx('Empezar de cero');cod.scrollTop=cod.scrollLeft=0;lineas();otra();
  FIC.forEach(([k])=>$('f-'+k).setAttribute('aria-selected',k==fic));$('m-pra').setAttribute('aria-selected',modo=='pra');$('m-sol').setAttribute('aria-selected',modo=='sol');$('sal').classList.toggle('sol',modo=='sol');$('me-s').hidden=modo!='sol';$('b-pis').hidden=modo=='sol';sinPis();pintaDH();explica()}
 function explica(){const e=$('exp');if(modo!='sol'){e.innerHTML='';e.hidden=true;return}e.hidden=false;const n=R.t.length;
  const cods=Tx`<h3>Código correcto</h3><pre id="k-sol">${html(sol(R,fic))}</pre><div class="row acc"><button id="b-cop">Copiar</button><button id="b-ves">Evaluar la solución</button></div><p id="r-ves" aria-live="polite"></p>`;
@@ -285,12 +286,12 @@ $('exp').addEventListener('click',async e=>{const b=e.target;if(b.id=='b-cop'){t
  if(b.id=='b-ves'){const r=evaluar(motSol(),['d','i','j']);$('r-ves').innerHTML=Object.keys(r.e).length?Tx('La solución ha dado un error.'):Tx`Directa ${Math.min(...r.d)}/${r.N}, inversa ${Math.min(...r.i)}/${r.N} y jacobiana ${r.j}/${r.N}.`}});
 const errH=(e,k)=>{const n=FIC.find(x=>x[0]==k);const otro=e.fichero&&e.fichero!=n[1];if(!otro&&k==fic){malLinea=e.linea||0;lineas()}return Tx`<p class="err"><b>${Tx(n[2])}: error en la línea ${e.linea}${otro?Tx(' de ')+html(e.fichero):''}.</b> ${html(e.message)}</p>`};
 /* la ventana de la nota, con los mismos apartados que robEval. SIMP: modo simplificado, sin ventana y con la tabla debajo del editor */
-let SIMP=false;const cierraNota=()=>{if($('nota').hidden)return;const f=$('nota').contains(document.activeElement);$('nota').hidden=true;if(f)$('b-eva').focus({preventScroll:true})},verNota=()=>{$('nota').hidden=false;$('nota').scrollTop=0;$('nota-x').focus({preventScroll:true})};
+let SIMP=false,notaM='';const cierraNota=()=>{if($('nota').hidden)return;const f=$('nota').contains(document.activeElement);$('nota').hidden=true;if(f)$(RAP.on?'rb-eva':'b-eva').focus({preventScroll:true})},verNota=h=>{$('nota-c').innerHTML=h;$('nota').hidden=false;$('nota').scrollTop=0;$('nota-x').focus({preventScroll:true})};
 function abreNota(fi,r,cu,nt,cn){const td=(x,k,bien)=>cu.includes(k)?`<td class="${bien?'ok':'bad'}">${x}/${r.N}</td>`:Tx('<td>sin escribir</td>');
- $('nota-c').innerHTML=`<table><tbody><tr><th colspan="2" class="gr">${Tx('Aciertos')}</th></tr>${fi.map(([n,x,k])=>`<tr><th>${n}</th>${td(x,k,x==r.N)}</tr>`).join('')}<tr><th colspan="2" class="gr">${Tx('Errores de código')}</th></tr>${[['d',Tx('Directa')],['i',Tx('Inversa')],['j',Tx('Jacobiana')]].map(([k,n])=>`<tr><th>${n}</th>${td(r.ne[k],k,!r.ne[k])}</tr>`).join('')}</tbody></table><p class="nn">${Tx('NOTA')} <b class="${cn}">${nt}</b></p><p class="fo">${Tx('Nota = directa × 0.4 + inversa × 0.45 + jacobiana × 0.1 + muñeca × 0.05')}${cu.length<3?'<br>'+Tx('Lo que no has escrito cuenta 0.'):''}</p>`;verNota()}
+ notaM=`<table><tbody><tr><th colspan="2" class="gr">${Tx('Aciertos')}</th></tr>${fi.map(([n,x,k])=>`<tr><th>${n}</th>${td(x,k,x==r.N)}</tr>`).join('')}<tr><th colspan="2" class="gr">${Tx('Errores de código')}</th></tr>${[['d',Tx('Directa')],['i',Tx('Inversa')],['j',Tx('Jacobiana')]].map(([k,n])=>`<tr><th>${n}</th>${td(r.ne[k],k,!r.ne[k])}</tr>`).join('')}</tbody></table><p class="nn">${Tx('NOTA')} <b class="${cn}">${nt}</b></p><p class="fo">${Tx('Nota = directa × 0.4 + inversa × 0.45 + jacobiana × 0.1 + muñeca × 0.05')}${cu.length<3?'<br>'+Tx('Lo que no has escrito cuenta 0.'):''}</p>`;verNota(notaM)}
 $('nota-x').onclick=cierraNota;document.addEventListener('keydown',e=>{if(e.key=='Escape')cierraNota()});document.addEventListener('pointerdown',e=>{if(!e.target.closest('#nota'))cierraNota()});
-$('sal').addEventListener('click',e=>{if(e.target.id=='b-nota')verNota()});
-const ponSimp=()=>$('b-simp').setAttribute('aria-checked',SIMP);$('b-simp').onclick=()=>{SIMP=!SIMP;ponSimp();cierraNota();if($('sal').querySelector('.nt'))$('sal').innerHTML='';guarda()};
+$('sal').addEventListener('click',e=>{if(e.target.id=='b-nota')verNota(notaM)});
+const ponSimp=()=>$('b-simp').setAttribute('aria-checked',SIMP);$('b-simp').onclick=()=>{SIMP=!SIMP;ponSimp();cierraNota();if($('sal').querySelector('.nt'))$('sal').innerHTML='';if(rRes)tablaR();guarda()};
 $('b-eva').onclick=()=>{evalua();baja_($('sal'),'nearest')};
 function evalua(){cierraNota();malLinea=0;lineas();const cu=FIC.map(x=>x[0]).filter(escrito);if(!cu.length){$('sal').innerHTML=Tx('<p>Todavía no has escrito nada para este robot. Cambia el código del editor y vuelve a evaluar.</p>');return}
  const r=evaluar(mot(),cu);apunta(r,cu);const m=(x,k)=>!cu.includes(k)?Tx('<td>sin escribir</td>'):r.ne[k]==r.N&&r.e[k]?Tx('<td class="bad">error</td>'):`<td class="${x==r.N?'ok':'bad'}">${x}/${r.N}</td>`;
@@ -308,6 +309,12 @@ function prueba(){malLinea=0;lineas();const S_=$('sal');if(!escrito(fic)){S_.inn
   S_.innerHTML=Tx`<table><thead><tr><th></th>${q.map((_,i)=>`<th>q${i+1}</th>`).join('')}</tr></thead><tbody><tr><th>Tuyos</th>${q.map((_,i)=>`<td>${f(x.v.d[i])}</td>`).join('')}</tr><tr><th>Robot</th>${q.map(v=>`<td>${f(v)}</td>`).join('')}</tr></tbody></table><p>${a<.05&&g<.05?Tx('<b class="ok">Está bien.</b> Con tus ángulos el TCP cae en el mismo sitio. Si son distintos de los del robot, es otra solución válida.'):Tx`<b class="bad">No llega.</b> Con tus ángulos el TCP queda a ${f(a)} mm y ${f(g)}°.`}</p>`}
  }catch(e){if(!(e instanceof ML.E))throw e;S_.innerHTML=errH(e,fic)}}
 $('b-vac').onclick=()=>{const k=R.id+'/'+fic;if(ult!=null){const u=ult;COD[k]=u;toca(k);editor();guarda();pintar();return}const u=cod.value;delete COD[k];toca(k);editor();ult=u;$('b-vac').textContent=Tx('Deshacer');$('sal').innerHTML='';guarda();pintar()};
+/* vacía de una vez los tres ficheros y la tabla DH del robot abierto. Se puede deshacer mientras no escribas nada nuevo en él. El progreso no se toca */
+$('b-cero').onclick=()=>{const ks=FIC.map(([k])=>R.id+'/'+k),u=ultT;cierraNota();
+ if(u){for(const k of ks){if(u.cod[k]!=null)COD[k]=u.cod[k];toca(k)}if(u.dh)DHT[R.id]=u.dh;ultT=null}
+ else{if(!FIC.some(([k])=>escrito(k))&&!DHT[R.id]){$('sal').innerHTML=Tx('<p>Este robot ya está de cero.</p>');return}
+  const cod=Object.fromEntries(ks.map(k=>[k,COD[k]])),dh=DHT[R.id];for(const k of ks){delete COD[k];toca(k)}delete DHT[R.id];ultT={id:R.id,cod,dh}}
+ editor();$('sal').innerHTML='';guarda();pintar()};
 $('fics').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fic=b.dataset.f;$('sal').innerHTML='';editor();guarda();todo()}});
 const ponModo=m=>{modo=m;if(m=='sol'&&!hechoTodo(R)&&!pro().v){pro().v=1;toca(PROG)}editor();guarda();todo()};$('m-pra').onclick=()=>ponModo('pra');$('m-sol').onclick=()=>ponModo('sol');
 const baja_=(e,block='start')=>e.scrollIntoView({block,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
