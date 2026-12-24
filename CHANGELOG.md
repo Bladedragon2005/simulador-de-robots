@@ -1,5 +1,11 @@
 # Historia del simulador
 
+## 1.6 (24 de diciembre de 2026)
+
+- Los robots van en grupos que se abren y se cierran: Examen, Extras, Originales e Inventados. Cada grupo dice cuántos llevas completos, y cada robot enseña tu mejor nota o ✓ si ya está.
+- Estrella en los robots inventados: los favoritos se guardan para las siguientes sesiones. Los que no tienen estrella ni código escrito se van al cerrar la página.
+- Arreglado: desde la 1.4, al elegir el Cartesiano salía la ventana de la nota sin haber evaluado, y no se veía el aviso sobre su dibujo.
+
 ## 1.5.1 (24 de diciembre de 2026)
 
 - «Todo el robot de cero» pregunta antes de vaciar, con un «Sí» en rojo y un «No».

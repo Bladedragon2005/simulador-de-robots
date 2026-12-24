@@ -18,7 +18,8 @@ Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para 
 
 **Parte 1: MATLAB**
 - 12 robots: el del examen, Cangrejo, Camaleón, Grulla, Koala, Aleatorio 1 a 4, Cartesiano, Antropomórfico y SCARA.
-- Robots inventados sin límite, de 3 a 6 articulaciones y con su solución. Se pueden borrar.
+- Robots inventados sin límite, de 3 a 6 articulaciones y con su solución. Se pueden borrar. Con la estrella se guardan en favoritos.
+- Los robots van en grupos que se abren y se cierran, con tu mejor nota en cada uno.
 - Editor que ejecuta tu código de MATLAB y lo evalúa en 50 posiciones, con los mismos apartados que robEval y la nota sobre 10.
 - Dibujo en 3D del brazo que sale de tu tabla DH, para ver si está mal.
 - Tabla DH para rellenar, que escribe el código de la directa.

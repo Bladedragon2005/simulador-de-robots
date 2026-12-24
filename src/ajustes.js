@@ -6,7 +6,7 @@ document.addEventListener('pointerdown',e=>{if(!$('aj').hidden&&!e.target.closes
 /* borrar todo el progreso, el de MATLAB y el de RAPID. La primera pulsación pregunta y la segunda borra. El código no se toca */
 let tTodo=0;const noTodo=()=>{clearTimeout(tTodo);tTodo=0;$('b-todo').textContent=Tx('Borrar todo el progreso');$('b-todo').classList.remove('ya')};
 $('b-todo').onclick=()=>{if(!tTodo){$('aj-ok').textContent='';$('b-todo').textContent=Tx('¿Seguro? Pulsa otra vez para borrarlo todo');$('b-todo').classList.add('ya');tTodo=setTimeout(noTodo,5000);return}
- noTodo();for(const k in PRO)PRO[k]={x:Date.now()};toca(PROG);guarda();progreso();progresoR();pintaRobs();pintaEjs();$('aj-ok').textContent=Tx('Todo el progreso está borrado.')};
+ noTodo();for(const k in PRO)PRO[k]={x:Date.now(),f:PRO[k].f};toca(PROG);guarda();progreso();progresoR();pintaRobs();pintaEjs();$('aj-ok').textContent=Tx('Todo el progreso está borrado.')};
 /* los datos que llevan texto (robots, ejercicios y chuleta) se hacen de nuevo en el idioma elegido */
 function rehazDatos(){const inv=ROB.filter(r=>r.sem).map(r=>inventa(r.sem));ROB.splice(0,ROB.length,...hazROB(),...inv);R=ROB.find(r=>r.id==R.id)||ROB[0];EJS.splice(0,EJS.length,...hazEJS());EJ=EJS.find(e=>e.id==EJ.id)||EJS[0];CHU=hazCHU();motK=motSK='';bu=roto=null}
 /* cambia toda la página al momento, sin recargar: se conservan el código, la posición y lo que tengas abierto */

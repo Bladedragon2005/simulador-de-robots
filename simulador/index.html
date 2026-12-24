@@ -121,6 +121,9 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
 #nota .nn{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 8px;padding-top:10px;border-top:2px solid var(--line);font-size:18px;font-weight:700}#nota .nn b{font-size:30px}#nota .fo{margin:0;font-size:13px;color:var(--soft)}
 .sal .nt td,.sal .nt b{font-weight:700}.sal p.nt button{margin-left:8px}
 #seg{width:min(360px,calc(100vw - 24px))}#seg>b{font-size:18px}#seg p{margin:8px 0 14px}#seg .row{display:flex;gap:10px}#seg button{flex:1;min-height:42px}#seg-si{background:#b3141f;border-color:#b3141f;color:#fff;font-weight:700}#seg-si:hover{background:#8f0f18;border-color:#8f0f18}
+.grp{display:contents}.grp[hidden]{display:none}.tabs small{font-size:12px;font-weight:400;color:var(--soft)}.tabs small.ok{color:var(--ok)}
+.tabs .gr{background:none;border-color:transparent;font-weight:700;padding-inline:8px}.tabs .gr:hover{background:var(--pan)}.tabs .gr.aqui{border-color:var(--blue);background:var(--bg);box-shadow:inset 0 3px var(--blue)}.gr i{display:inline-block;width:7px;height:7px;margin-left:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}.gr[aria-expanded=true] i{transform:translateX(2px) rotate(-135deg)}
+.tabs .est{font-size:16px}.tabs .est[aria-pressed=true]{color:#8a5d00}:root[data-tema=oscuro] .tabs .est[aria-pressed=true]{color:#ffc83d}.tabs .est:hover{color:var(--ink);background:var(--pan)}
 @media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}
 </style></head><body><main>
 <div id="sinjs" style="border:2px solid #b00020;background:#fff3f3;color:#1c1c1c;padding:14px;margin:12px 0;font-size:16px"><b>Aquí el simulador no funciona.</b> Esto es solo una vista previa, como la de Drive o la de WhatsApp. Descarga el archivo y ábrelo con un navegador, por ejemplo Chrome.</div><script>document.getElementById('sinjs').remove()</script>
@@ -146,8 +149,8 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
 <div class="der">
  <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
  <p id="dif"></p>
- <p id="nota" hidden style="font-size:14px;margin:0 0 8px">Como en robEval, este robot está dibujado girado y a 400 mm del suelo. Fíate de los números y de las flechas de colores, no de la rejilla.</p>
- <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button><button id="b-sil2" hidden>Ocultar silueta</button><button id="b-quinv" hidden>Borrar este robot</button></div></div>
+ <p id="n-alto" hidden style="font-size:14px;margin:0 0 8px">Como en robEval, este robot está dibujado girado y a 400 mm del suelo. Fíate de los números y de las flechas de colores, no de la rejilla.</p>
+ <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button><button id="b-sil2" hidden>Ocultar silueta</button><button id="b-fav" hidden>☆ Guardar en favoritos</button><button id="b-quinv" hidden>Borrar este robot</button></div></div>
  <div class="jac"><div class="pan"><h2>Jacobiana:</h2><table id="tj"></table></div>
  <div><p>Pulsa una articulación en la tabla. En el dibujo verás su eje en morado y, en naranja, hacia dónde mueve el TCP.</p><pre id="why" class="num"></pre></div></div>
 </div></div>
@@ -1019,6 +1022,16 @@ end
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const TEXTOS={
+"Extras":["Extres", "Extras"],
+"Originales":["Originals", "Originals"],
+"Inventados":["Inventats", "Made up"],
+"Completados":["Completats", "Done"],
+"Tu mejor nota":["La teua millor nota","Your best mark"],
+"Guardar en favoritos":["Guardar en favorits", "Save to favourites"],
+"☆ Guardar en favoritos":["☆ Guardar en favorits", "☆ Save to favourites"],
+"★ En favoritos":["★ En favorits", "★ In favourites"],
+"Borrar los que no tienen estrella":["Esborrar els que no tenen estrela", "Delete the ones without a star"],
+"Pulsa la estrella para guardar este robot. Si no, se irá al cerrar la página, a no ser que le escribas código.":["Polsa l'estrela per a guardar este robot. Si no, se n'anirà en tancar la pàgina, llevat que li escrigues codi.", "Press the star to keep this robot. If not, it goes away when you close the page, unless you write code for it."],
 "¿Estás seguro?":["Estàs segur?", "Are you sure?"],
 "Se vacían la directa, la inversa, la jacobiana y la tabla DH de este robot. Tu progreso no se borra.":["Es buiden la directa, la inversa, la jacobiana i la taula DH d'este robot. El teu progrés no s'esborra.", "This clears the forward, inverse and Jacobian code and the DH table of this robot. Your progress is not erased."],
 "Sí":["Sí", "Yes"],
@@ -3151,7 +3164,7 @@ let CAR=[];
 let OSC=false;const CT=(a,b)=>OSC?b:a,tono=c=>{const k=new THREE.Color(c);if(OSC){const h=k.getHSL({});if(h.l<.46)k.setHSL(h.h,h.s*.85,.46)}return k};
 const RAP={on:false,e:'rap-l',m:'pra',sil:true};
 const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined});
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined,gr:[...ABRE]});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
 const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return!moldes(k,6).includes(l(t))&&(k=='r'||!moldes(k,r.t.length).includes(l(t)))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
@@ -3508,7 +3521,7 @@ $('b-ir').onclick=()=>baja_($('sec-k'));
 /* ---------- guardar: en este navegador siempre; en tu cuenta, si la página está en Claude; y en un archivo ---------- */
 const CLAVES=[...ROB.flatMap(r=>FIC.map(([k])=>r.id+'/'+k)),...EJS.map(e=>e.id+'/r'),MED,PROG],nube={col:null,lista:false,cola:new Set(),ya:false,leyendo:false,mal:false,reloj:0,fallos:0};
 const texto=c=>c==MED?L.join(' '):c==PROG?JSON.stringify(PRO):COD[c]??'';
-const pon=(c,t)=>{if(c==PROG){try{juntaPro(JSON.parse(t)||{})}catch{}progreso();progresoR();pintaEjs();pintaRobs()}else if(c==MED){const v=t.trim().split(/\s+/).map(Number);if(v.length==4&&v.every(x=>x>=0&&x<=2000))v.forEach((x,i)=>{L[i]=x;$('m-L'+(i+1)).value=x})}else if(t)COD[c]=t;else delete COD[c]};
+const pon=(c,t)=>{if(c==PROG){try{juntaPro(JSON.parse(t)||{})}catch{}hayFav();progreso();progresoR();pintaEjs();pintaRobs()}else if(c==MED){const v=t.trim().split(/\s+/).map(Number);if(v.length==4&&v.every(x=>x>=0&&x<=2000))v.forEach((x,i)=>{L[i]=x;$('m-L'+(i+1)).value=x})}else if(t)COD[c]=t;else delete COD[c]};
 function toca(c){FE[c]=Date.now();nube.cola.add(c);programa(1200)}
 function programa(ms){clearTimeout(nube.reloj);if(nube.col)nube.reloj=setTimeout(vacia,ms)}
 function donde(){$('donde').textContent=$('rdonde').textContent=nube.col&&nube.lista&&!nube.mal?(nube.cola.size?Tx('Guardando…'):Tx('Todo guardado: lo tendrás también si abres esta página en otro dispositivo.'))
@@ -3523,7 +3536,7 @@ async function vacia(){if(nube.ya||!nube.col||!nube.lista)return;nube.ya=true;
  nube.ya=false;guarda();if(nube.cola.size&&nube.col&&(!nube.mal||nube.fallos++<4))programa(nube.mal?8000:1200)}
 /* junta lo de tu cuenta con lo de aquí: gana lo último que escribiste y, si las dos cosas habían cambiado, la otra no se pierde */
 async function sincro(){if(!nube.col||nube.leyendo)return;nube.leyendo=true;
- try{const s=await nube.col.get();for(const d of s.docs){const m=/^inv-(\d{4})_[dij]$/.exec(d.id);if(m&&d.data()?.c?.trim())mete(+m[1])}pintaRobs();const hay=new Map(s.docs.map(d=>[d.id,d.data()])),cs=new Set();
+ try{const s=await nube.col.get();for(const d of s.docs){const m=/^inv-(\d{4})_[dij]$/.exec(d.id);if(m&&d.data()?.c?.trim())mete(+m[1])}hayFav();pintaRobs();const hay=new Map(s.docs.map(d=>[d.id,d.data()])),cs=new Set();
   for(const c of CLAVES){const r=hay.get(c.replace('/','_')),t=texto(c),l=FE[c]||(lleno(c,t)?1:0),b=SB[c]||0;
    if(!r||typeof r.c!='string'||!(r.t>0)){if(l)nube.cola.add(c);continue}
    if(r.c==t){FE[c]=SB[c]=r.t;nube.cola.delete(c);continue}
@@ -3583,10 +3596,10 @@ $('b-otra').onclick=()=>{const c=R.id+'/'+fic,a=COD[c]??'',b=COP[c];if(lleno(c,a
 $('b-quita').onclick=()=>{delete COP[R.id+'/'+fic];otra();guarda()};
 /* ---------- robot elegido ---------- */
 $('ms').innerHTML=['L1, columna','L2, subida','L3, adelante','L4, tramo final'].map((t,i)=>Tx`<label>${t} (mm)<input type="number" inputmode="numeric" id="m-L${i+1}" min="0" max="2000" step="10" value="${L[i]}"></label>`).join('');
-function elige(r){R=r;if(ROB.some(x=>!$('r-'+x.id)))pintaRobs();q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;pintaRobot()}
+function elige(r){R=r;const g=grupo(r);if(g!='ex'&&!ABRE.has(g)||ROB.some(x=>!$('r-'+x.id))){ABRE.add(g);pintaRobs()}q=SEIS.map(()=>0);sel=-1;hay=false;des=[0,0,0,0,0,0];anim++;for(let i=0;i<6;i++)$('g-'+i).value=0;pintaRobot()}
 function pintaRobot(){cierraNota();cierraSeg();$('msg').textContent='';$('sal').innerHTML='';
- ROB.forEach(x=>$('r-'+x.id).setAttribute('aria-selected',x==R));const b=$('r-'+R.id);$('robs').scrollLeft=b.offsetLeft-$('robs').offsetLeft-60;
- $('tit').textContent=R.tit();$('tk').textContent=Tx('Tu código: ')+R.n;$('sec-m').hidden=!R.ex;$('b-quinv').hidden=!R.sem;noBorro();$('nota').hidden=!R.alto;
+ ROB.forEach(x=>$('r-'+x.id).setAttribute('aria-selected',x==R));aLaVista($('r-'+R.id));
+ $('tit').textContent=R.tit();$('tk').textContent=Tx('Tu código: ')+R.n;$('sec-m').hidden=!R.ex;$('b-quinv').hidden=!R.sem;noBorro();$('n-alto').hidden=!R.alto;pintaFav();
  $('qs').innerHTML=SEIS.map(i=>{const m=LIM(i),n='q'+(i+1);return Tx`<div class="q"><label for="n-${n}">${n}</label><input type="number" id="n-${n}" step="any" min="${-m}" max="${m}" value="0"><span>${-m}</span><button data-d="-1" data-i="${i}" id="d-${n}" aria-label="Bajar ${n}">◀</button><input type="range" id="s-${n}" aria-label="${n}" min="${-m}" max="${m}" step="1" value="0"><button data-d="1" data-i="${i}" id="u-${n}" aria-label="Subir ${n}">▶</button><span>${m}</span></div>`}).join('');
  $('tj').innerHTML='<thead><tr><th></th>'+SEIS.map(i=>`<th><button data-j="${i}" id="b-j${i}">q${i+1}</button></th>`).join('')+'</tr></thead><tbody>'+['v<sub>x</sub>','v<sub>y</sub>','v<sub>z</sub>','w<sub>x</sub>','w<sub>y</sub>','w<sub>z</sub>'].map(n=>`<tr><th>${n}</th>${SEIS.map(()=>'<td></td>').join('')}</tr>`).join('')+'</tbody>';
  colores();editor();todo()}
@@ -3594,26 +3607,37 @@ $('robs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!
 /* un enlace con #inv-1234 abre ese robot inventado */
 const deHash=()=>{const h=location.hash.slice(1),m=/^inv-([1-9]\d{3})$/.exec(h);if(m&&!ROB.some(r=>r.id==h)){mete(+m[1]);pintaRobs()}return ROB.find(r=>r.id==h)};
 addEventListener('hashchange',()=>{const r=deHash();if(r&&r!=R){elige(r);guarda()}});
-document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.querySelectorAll('[role=tab]')],i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
+document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.querySelectorAll('[role=tab]')].filter(x=>!x.closest('[hidden]')),i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
 /* ---------- pestañas de robots, con los inventados ---------- */
 let quitando=0,quiId='';/* quiId: qué se está a punto de borrar; hay que pulsar dos veces si se pierde código */
-function pintaRobs(){const t=(r,i)=>`<button role="tab" id="r-${r.id}" data-r="${i}" aria-selected="${r==R}">${r.n}${hechoTodo(r)?Tx(' <span class="ok" aria-label="completado">✓</span>'):''}</button>`,inv=ROB.filter(r=>r.sem);
- $('robs').innerHTML=ROB.map((r,i)=>r.sem?'':t(r,i)).join('')+Tx('<button id="b-inv" class="nuevo">+ Inventar robot</button>')+(inv.length>1?`<button id="b-xinv" class="nuevo borra">${quiId=='todos'?Tx`¿Borrar los ${inv.length}, con su código?`:Tx('Borrar los inventados')}</button>`:'')
- +ROB.map((r,i)=>r.sem?t(r,i)+Tx`<button class="cie" data-x="${r.sem}" id="x-${r.id}" title="Borrar ${r.n}" aria-label="Borrar ${r.n}">${quiId==r.id?Tx('¿Borrar?'):'×'}</button>`:'').join('')}
+/* los robots van en grupos que se abren y se cierran. ABRE: los que están abiertos. El del examen va suelto */
+const GRU=[['xt',()=>Tx('Extras')],['or',()=>Tx('Originales')],['in',()=>Tx('Inventados')]],ABRE=new Set(),grupo=r=>r.sem?'in':r.id=='examen'?'ex':r.id.startsWith('extra-')?'xt':'or';
+/* favoritos: PRO[id].f = [sí o no, cuándo]. Van con el progreso, así que también se guardan en la cuenta */
+const esFav=r=>!!PRO[r.id]?.f?.[0],guardado=r=>esFav(r)||conCod(r)||!!PRO[r.id]?.h&&Object.keys(PRO[r.id].h).length>0;
+const hayFav=()=>{for(const id in PRO){const m=/^inv-([1-9]\d{3})$/.exec(id);if(m&&PRO[id].f?.[0])mete(+m[1])}};
+function pintaRobs(){const t=r=>`<button role="tab" id="r-${r.id}" data-r="${ROB.indexOf(r)}" aria-selected="${r==R}">${r.n}${hechoTodo(r)?Tx(' <span class="ok" aria-label="completado">✓</span>'):PRO[r.id]?.n!=null?` <small title="${Tx('Tu mejor nota')}">${f(PRO[r.id].n,2)}</small>`:''}</button>`,inv=ROB.filter(r=>r.sem).sort((a,b)=>esFav(b)-esFav(a)),sin=inv.filter(r=>!esFav(r));
+ const ti=r=>t(r)+`<button class="cie est" data-es="${r.sem}" id="es-${r.id}" aria-pressed="${esFav(r)}" title="${Tx('Guardar en favoritos')}" aria-label="${Tx('Guardar en favoritos')}: ${r.n}">${esFav(r)?'★':'☆'}</button>`+Tx`<button class="cie" data-x="${r.sem}" id="x-${r.id}" title="Borrar ${r.n}" aria-label="Borrar ${r.n}">${quiId==r.id?Tx('¿Borrar?'):'×'}</button>`;
+ $('robs').innerHTML=t(ROB.find(r=>r.id=='examen'))+GRU.map(([g,n])=>{const rs=g=='in'?inv:ROB.filter(r=>grupo(r)==g),v=ABRE.has(g),h=rs.filter(hechoTodo).length,aqui=grupo(R)==g;
+  return`<button class="gr${aqui&&!v?' aqui':''}" id="gr-${g}" data-g="${g}" aria-expanded="${v}" aria-controls="gc-${g}">${n()}${aqui&&!v?': '+R.n:''}${rs.length?` <small${h==rs.length?' class="ok"':''} title="${Tx('Completados')}">${h}/${rs.length}</small>`:''}<i aria-hidden="true"></i></button><span class="grp" id="gc-${g}"${v?'':' hidden'}>${g=='in'?Tx('<button id="b-inv" class="nuevo">+ Inventar robot</button>')+rs.map(ti).join('')+(sin.length>1?`<button id="b-xinv" class="nuevo borra">${quiId=='todos'?Tx`¿Borrar los ${sin.length}, con su código?`:sin.length<inv.length?Tx('Borrar los que no tienen estrella'):Tx('Borrar los inventados')}</button>`:''):rs.map(t).join('')}</span>`}).join('')}
+const aLaVista=b=>{const e=b.closest('.grp[hidden]');if(e)b=e.previousElementSibling;$('robs').scrollLeft=b.offsetLeft-$('robs').offsetLeft-60};
+const pintaFav=()=>{$('b-fav').hidden=!R.sem;$('b-fav').textContent=esFav(R)?Tx('★ En favoritos'):Tx('☆ Guardar en favoritos');$('b-fav').setAttribute('aria-pressed',esFav(R))};
+function ponFav(r){(PRO[r.id]||={}).f=[esFav(r)?0:1,Date.now()];$('msg').textContent='';toca(PROG);repinta();pintaFav();guarda()}
+$('b-fav').onclick=()=>ponFav(R);
 const conCod=r=>FIC.some(([k])=>lleno(r.id+'/'+k,COD[r.id+'/'+k]));
 function repinta(){const e=$('robs'),x=e.scrollLeft,f=e.contains(document.activeElement)&&document.activeElement.id;pintaRobs();e.scrollLeft=x;if(f&&$(f))$(f).focus({preventScroll:true})}
 const noBorro=()=>{clearTimeout(quitando);quitando=0;if(quiId){quiId='';repinta()}$('b-quinv').textContent=Tx('Borrar este robot')};
 /* la primera pulsación pregunta y la segunda borra. Si no hay nada escrito, no hace falta preguntar */
-function pideBorrar(id,rs,pregunta){if(pregunta&&quiId!=id){noBorro();quiId=id;repinta();if(id==R.id)$('b-quinv').textContent=Tx('Pulsa otra vez: se borra también tu código');quitando=setTimeout(noBorro,4000);return}
+function pideBorrar(id,rs,pregunta){if(pregunta&&quiId!=id){noBorro();quiId=id;repinta();if(id==R.id)$('b-quinv').textContent=conCod(R)?Tx('Pulsa otra vez: se borra también tu código'):Tx('Pulsa otra vez para borrarlo');quitando=setTimeout(noBorro,4000);return}
  clearTimeout(quitando);quitando=0;quiId='';let pr=false;for(const r of rs){for(const[k]of FIC){const c=r.id+'/'+k;if(COD[c]){delete COD[c];toca(c)}delete COP[c]}if(PRO[r.id]){PRO[r.id]={x:Date.now()};pr=true}saca(r)}if(pr)toca(PROG);
  const fuera=rs.includes(R);repinta();if(fuera){elige(ROB[0]);location.hash=R.id}$('b-quinv').textContent=Tx('Borrar este robot');guarda();progreso()}
 function mete(sem){let r=ROB.find(x=>x.sem==sem);if(r)return r;r=inventa(sem);if(!r)return null;ROB.push(r);CLAVES.push(...FIC.map(([k])=>r.id+'/'+k));return r}
-/* al inventar otro se van los inventados en los que no has escrito nada */
-function otroRobot(){for(let i=ROB.length-1;i>=0;i--){const r=ROB[i];if(r.sem&&!conCod(r)&&!PRO[r.id]?.h)saca(r)}
- let r=null;while(!r){const s=1000+Math.floor(Math.random()*9000);if(!ROB.some(x=>x.sem==s))r=mete(s)}pintaRobs();elige(r);guarda();location.hash=r.id}
+/* al inventar otro se van los inventados sin estrella en los que no has escrito nada */
+function otroRobot(){for(let i=ROB.length-1;i>=0;i--){const r=ROB[i];if(r.sem&&!guardado(r))saca(r)}
+ let r=null;while(!r){const s=1000+Math.floor(Math.random()*9000);if(!ROB.some(x=>x.sem==s))r=mete(s)}ABRE.add('in');pintaRobs();elige(r);guarda();location.hash=r.id;$('msg').textContent=Tx('Pulsa la estrella para guardar este robot. Si no, se irá al cerrar la página, a no ser que le escribas código.')}
 function saca(r){ROB.splice(ROB.indexOf(r),1);for(const[k]of FIC){const c=r.id+'/'+k,i=CLAVES.indexOf(c);if(i>=0)CLAVES.splice(i,1);suelta(c)}delete DHT[r.id]}
-$('robs').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(e.target.closest('#b-inv'))otroRobot();else if(e.target.closest('#b-xinv'))pideBorrar('todos',ROB.filter(r=>r.sem),true);else if(x){const r=ROB.find(r=>r.sem==x.dataset.x);pideBorrar(r.id,[r],conCod(r))}});
-$('b-quinv').onclick=()=>pideBorrar(R.id,[R],conCod(R));
+$('robs').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(e.target.closest('#b-inv'))otroRobot();else if(e.target.closest('#b-xinv'))pideBorrar('todos',ROB.filter(r=>r.sem&&!esFav(r)),true);else if(x){const r=ROB.find(r=>r.sem==x.dataset.x);pideBorrar(r.id,[r],conCod(r)||esFav(r))}
+ else{const s=e.target.closest('[data-es]'),g=e.target.closest('[data-g]')?.dataset.g;if(s)ponFav(ROB.find(r=>r.sem==s.dataset.es));else if(g){ABRE.has(g)?ABRE.delete(g):ABRE.add(g);repinta();guarda();const b=$('gr-'+g),x=$('robs');if(ABRE.has(g)){const c=$('gc-'+g).lastElementChild;if(c.offsetLeft+c.offsetWidth-x.offsetLeft>x.scrollLeft+x.clientWidth)x.scrollLeft=b.offsetLeft-x.offsetLeft-8}}}});
+$('b-quinv').onclick=()=>pideBorrar(R.id,[R],conCod(R)||esFav(R));
 /* ---------- tabla DH para rellenar ---------- */
 const DHT={};/* robot -> {f: 7 filas de 4 casillas, m: de dónde sale la muñeca, l: cuánto se retrocede} */
 const nomL=()=>[...R.tit().split(':').pop().matchAll(/([A-Za-z]\d) (\d+)/g)].map(m=>[m[1],m[2]]),vaciaDH=()=>({f:[...Array(7)].map(()=>['','','','']),m:'X',l:''});
@@ -3671,16 +3695,16 @@ const pro=()=>PRO[R.id]||={},hechoTodo=r=>['d','i','j'].every(k=>PRO[r.id]?.h?.[
 let toque=0,seg=0;['pointerdown','keydown','input'].forEach(e=>document.addEventListener(e,()=>toque=Date.now(),{passive:true}));
 /* el reloj solo corre en «Practicar», con la página a la vista, si has tocado algo hace menos de 2 minutos y aún no tienes ese fichero a 50/50 */
 setInterval(()=>{if(document.hidden||modo!='pra'||$('p-rob').hidden||Date.now()-toque>12e4)return;const p=PRO[R.id];if(p?.h?.[fic]||!lleno(R.id+'/'+fic,COD[R.id+'/'+fic]))return;const t=pro().t||={};t[fic]=(t[fic]||0)+1;if(++seg%30==0){toca(PROG);guarda();progreso()}},1000);
-function apunta(r,cu){const p=pro(),h=p.h||={},m=p.m||={},v={d:Math.min(...r.d),i:Math.min(...r.i),j:r.j};let nuevo=false;for(const k of cu){const x=r.e[k]?0:v[k];m[k]=Math.max(m[k]||0,x);if(x==r.N&&!h[k]){h[k]=Date.now();if(p.v)(p.s||={})[k]=1;nuevo=true}}toca(PROG);guarda();progreso();if(nuevo){const y=$('robs').scrollLeft;pintaRobs();$('robs').scrollLeft=y}}
+function apunta(r,cu){const p=pro(),h=p.h||={},m=p.m||={},v={d:Math.min(...r.d),i:Math.min(...r.i),j:r.j};let nuevo=false;for(const k of cu){const x=r.e[k]?0:v[k];m[k]=Math.max(m[k]||0,x);if(x==r.N&&!h[k]){h[k]=Date.now();if(p.v)(p.s||={})[k]=1;nuevo=true}}if(r.nota>(p.n??-1)){p.n=Math.round(r.nota*100)/100;nuevo=true}toca(PROG);guarda();progreso();if(nuevo){const y=$('robs').scrollLeft;pintaRobs();$('robs').scrollLeft=y}}
 const dura=s=>s<60?Tx('menos de 1 min'):s<3600?Math.round(s/60)+' min':Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min';
 function progreso(){const cel=(p,k)=>p.h?.[k]?`<td class="ok">✓${p.t?.[k]?' '+dura(p.t[k]):''}${p.s?.[k]?Tx('<br><small>con la solución vista</small>'):''}</td>`:p.m?.[k]!=null?`<td>${p.m[k]}/50</td>`:p.t?.[k]?`<td>${dura(p.t[k])}</td>`:'<td></td>',fs=ROB.filter(r=>!r.sem||PRO[r.id]?.m||PRO[r.id]?.t),t=ROB.filter(hechoTodo).length;
  $('pr-r').textContent=Tx`${t} de ${fs.length} robots completos.`;$('pr-t').innerHTML=Tx('<thead><tr><th>Robot</th><th>Directa</th><th>Inversa</th><th>Jacobiana</th><th>Pistas</th></tr></thead><tbody>')+fs.map(r=>{const p=PRO[r.id]||{};return`<tr><th>${r.n}</th>${cel(p,'d')}${cel(p,'i')}${cel(p,'j')}<td>${p.p||''}</td></tr>`}).join('')+'</tbody>'}
 /* «Borrar progreso», uno en cada parte: solo borra lo de la suya y no toca el código */
-function botonPro(id,mia){let t=0;const b=$(id),n=()=>{clearTimeout(t);t=0;b.textContent=Tx('Borrar progreso')};b.onclick=()=>{if(!t){t=setTimeout(n,4000);b.textContent=Tx('Pulsa otra vez para borrarlo');return}n();for(const k in PRO)if(mia(k))PRO[k]={x:Date.now()};toca(PROG);guarda();progreso();progresoR();pintaRobs();pintaEjs()}}
+function botonPro(id,mia){let t=0;const b=$(id),n=()=>{clearTimeout(t);t=0;b.textContent=Tx('Borrar progreso')};b.onclick=()=>{if(!t){t=setTimeout(n,4000);b.textContent=Tx('Pulsa otra vez para borrarlo');return}n();for(const k in PRO)if(mia(k))PRO[k]={x:Date.now(),f:PRO[k].f};toca(PROG);guarda();progreso();progresoR();pintaRobs();pintaEjs()}}
 botonPro('b-prx',k=>!k.startsWith('rap-'));botonPro('rb-prx',k=>k.startsWith('rap-'));
 /* junta el progreso de dos sitios: lo mejor de cada uno, salvo lo anterior a un borrado (x) */
-function juntaPro(o){for(const[id,b]of Object.entries(o)){if(!b||typeof b!='object')continue;const a=PRO[id];if(!a||(b.x||0)>(a.x||0)){PRO[id]=b;continue}if((a.x||0)>(b.x||0))continue;
- for(const[c,f]of[['h',Math.min],['m',Math.max],['t',Math.max],['s',Math.max]])if(b[c]){const d=a[c]||={};for(const k in b[c])d[k]=d[k]==null?b[c][k]:f(d[k],b[c][k])}if(b.p)a.p=Math.max(a.p||0,b.p);if(b.v)a.v=1}}
+function juntaPro(o){for(const[id,b]of Object.entries(o)){if(!b||typeof b!='object')continue;const a=PRO[id];if(a?.f&&b.f)a.f=b.f=a.f[1]>b.f[1]?a.f:b.f;if(!a||(b.x||0)>(a.x||0)){PRO[id]=b;continue}if((a.x||0)>(b.x||0))continue;
+ for(const[c,f]of[['h',Math.min],['m',Math.max],['t',Math.max],['s',Math.max]])if(b[c]){const d=a[c]||={};for(const k in b[c])d[k]=d[k]==null?b[c][k]:f(d[k],b[c][k])}if(b.p)a.p=Math.max(a.p||0,b.p);if(b.v)a.v=1;if(b.n!=null)a.n=Math.max(a.n??0,b.n);if(b.f)a.f=b.f}}
 
 /* ---------- parte 2: RAPID. Pestaña con su editor, su robot en 3D y su corrección ---------- */
 let EJ=EJS[0],SIM=null,rT=0,rPlay=0,rUlt=null,rLin=0,rEsp=0,rRes=null,rPis={k:'',n:0},rCam={a:0,e:0},rV=null;
@@ -3865,7 +3889,7 @@ document.addEventListener('pointerdown',e=>{if(!$('aj').hidden&&!e.target.closes
 /* borrar todo el progreso, el de MATLAB y el de RAPID. La primera pulsación pregunta y la segunda borra. El código no se toca */
 let tTodo=0;const noTodo=()=>{clearTimeout(tTodo);tTodo=0;$('b-todo').textContent=Tx('Borrar todo el progreso');$('b-todo').classList.remove('ya')};
 $('b-todo').onclick=()=>{if(!tTodo){$('aj-ok').textContent='';$('b-todo').textContent=Tx('¿Seguro? Pulsa otra vez para borrarlo todo');$('b-todo').classList.add('ya');tTodo=setTimeout(noTodo,5000);return}
- noTodo();for(const k in PRO)PRO[k]={x:Date.now()};toca(PROG);guarda();progreso();progresoR();pintaRobs();pintaEjs();$('aj-ok').textContent=Tx('Todo el progreso está borrado.')};
+ noTodo();for(const k in PRO)PRO[k]={x:Date.now(),f:PRO[k].f};toca(PROG);guarda();progreso();progresoR();pintaRobs();pintaEjs();$('aj-ok').textContent=Tx('Todo el progreso está borrado.')};
 /* los datos que llevan texto (robots, ejercicios y chuleta) se hacen de nuevo en el idioma elegido */
 function rehazDatos(){const inv=ROB.filter(r=>r.sem).map(r=>inventa(r.sem));ROB.splice(0,ROB.length,...hazROB(),...inv);R=ROB.find(r=>r.id==R.id)||ROB[0];EJS.splice(0,EJS.length,...hazEJS());EJ=EJS.find(e=>e.id==EJ.id)||EJS[0];CHU=hazCHU();motK=motSK='';bu=roto=null}
 /* cambia toda la página al momento, sin recargar: se conservan el código, la posición y lo que tengas abierto */
@@ -3904,14 +3928,16 @@ $('b-mov').onclick=()=>{lee();const T=loc(des);let v,mia=!!escrito('i');
 /* ---------- arranque ---------- */
 function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{}
  if(d&&d.cod)g=d;Object.assign(COD,g.cod||{});Object.assign(FE,g.fe||{});Object.assign(SB,g.sb||{});Object.assign(COP,g.cop||{});if(Array.isArray(g.L)&&g.L.length==4)g.L.forEach((v,i)=>{if(v>=0&&v<=2000){L[i]=v;$('m-L'+(i+1)).value=v}});
- if(Array.isArray(g.inv))g.inv.forEach(s=>s>=1000&&s<=9999&&mete(+s));for(const[k,v]of Object.entries(g.dht||{}))if(Array.isArray(v?.f)&&v.f.length==7&&v.f.every(r=>Array.isArray(r)&&r.length==4))DHT[k]={f:v.f.map(r=>r.map(String)),m:String(v.m),l:String(v.l)};juntaPro(g.pro||{});if(g.rap&&typeof g.rap=='object'){RAP.on=!!g.rap.on;RAP.m=g.rap.m=='sol'?'sol':'pra';RAP.sil=g.rap.sil!==false;EJ=EJS.find(e=>e.id==g.rap.e)||EJ}{const e=ejHash();if(e){EJ=e;RAP.on=true}else if(ROB.some(r=>r.id==location.hash.slice(1)))RAP.on=false}
+ if(Array.isArray(g.inv))g.inv.forEach(s=>s>=1000&&s<=9999&&mete(+s));for(const[k,v]of Object.entries(g.dht||{}))if(Array.isArray(v?.f)&&v.f.length==7&&v.f.every(r=>Array.isArray(r)&&r.length==4))DHT[k]={f:v.f.map(r=>r.map(String)),m:String(v.m),l:String(v.l)};juntaPro(g.pro||{});hayFav();
+ /* los inventados sin estrella y sin nada escrito no pasan a la siguiente sesión, salvo el que tengas abierto al recargar */
+ for(const r of ROB.filter(r=>r.sem&&!guardado(r)&&r.id!=location.hash.slice(1)))saca(r);if(g.rap&&typeof g.rap=='object'){RAP.on=!!g.rap.on;RAP.m=g.rap.m=='sol'?'sol':'pra';RAP.sil=g.rap.sil!==false;EJ=EJS.find(e=>e.id==g.rap.e)||EJ}{const e=ejHash();if(e){EJ=e;RAP.on=true}else if(ROB.some(r=>r.id==location.hash.slice(1)))RAP.on=false}
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
  if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
  OSC=g.osc===true;ponOsc();recogeTextos();if(IDIOMAS.includes(g.idi)&&g.idi!='es'){IDI=g.idi;textosFijos();rehazDatos()}$('s-idi').value=IDI;CHE=g.che===true;SIMP=g.simp===true;ponSimp();
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.id='sin3d';p.style.padding='20px';p.textContent=Tx('Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.');V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
  $('mini').parentNode.hidden=VIS.length<2;
- pintaRobs();elige(deHash()||ROB.find(x=>x.id==g.rob)||ROB[0]);
+ pintaRobs();elige(deHash()||ROB.find(x=>x.id==g.rob)||ROB[0]);if(Array.isArray(g.gr)){ABRE.clear();g.gr.forEach(x=>GRU.some(y=>y[0]==x)&&ABRE.add(x));pintaRobs();aLaVista($('r-'+R.id))}
  if(g.q&&g.q.length==q.length){q=g.q;todo()}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
  window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();progresoR();parte(RAP.on?2:1);chuVa();ponChe();guarda();conecta()}
