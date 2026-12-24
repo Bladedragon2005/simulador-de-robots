@@ -113,7 +113,7 @@ function cambiaSim(){const g=rV;rMar=-1;if(!g||g.mal){estadoR();return}
  const ps=SIM.fr.map(f=>g.w(v3.m(f.f,zde(f.q),LARGO[f.hta])));for(const l of[g.todo,g.ido]){l.geometry.dispose();l.geometry=new THREE.BufferGeometry().setFromPoints(ps)}
  /* encuadre fijo durante toda la animación */
  const q=[[-90,-90,0],[90,90,0],[0,0,420],...EJ.cajas.flatMap(c=>{const r=[];for(let i=0;i<8;i++)r.push([0,1,2].map(k=>(i>>k&1?c.b:c.a)[k]));return r}),...SIM.fr.filter((_,i)=>i%6==0).flatMap(f=>[f.f,v3.m(f.f,zde(f.q),LARGO[f.hta]),brazoR(f).cod,brazoR(f).mu]),...R0[0].S.fr.filter((_,i)=>i%12==0).map(f=>f.f)];g.marco=q.map(p=>p.map(v=>Math.max(-1800,Math.min(1800,v)))).map(p=>[p[0],p[2],-p[1]]);pintaR()}
-function pintaR(){const g=rV;if(!SIM)return;$('r-t').value=Math.round(1000*rT/SIM.dur);estadoR();$('rb-sil').textContent=RAP.sil?Tx('Ocultar silueta'):Tx('Ver silueta');$('rb-sil').hidden=!refs(EJ)[0].tr.length;if(!g||g.mal||!g.marco)return;const V=g.V,W=V.clientWidth,Hh=V.clientHeight;if(!W||!Hh)return;
+function pintaR(){const g=rV;if(!SIM)return;$('r-t').value=Math.round(1000*rT/SIM.dur);estadoR();$('rb-sil').textContent=RAP.sil?Tx('Ocultar silueta'):Tx('Ver silueta');$('rb-sil').hidden=!refs(EJ)[0].tr.length;$('ley-t').hidden=!refs(EJ)[0].tr.length;$('ley-o').hidden=!refs(EJ)[0].tr.length||!RAP.sil;$('ley-t').classList.toggle('cor',!!EJ.cordon);ponLey();if(!g||g.mal||!g.marco)return;const V=g.V,W=V.clientWidth,Hh=V.clientHeight;if(!W||!Hh)return;
  const k=fotR(rT),x=SIM.fr[k],z=zde(x.q),{put}=g;
  /* robot: columna, dos brazos y muñeca. Es un dibujo orientativo, no un modelo concreto */
  const{hom,mu,cod}=brazoR(x);

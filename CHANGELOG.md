@@ -1,5 +1,11 @@
 # Historia del simulador
 
+## 1.7 (24 de diciembre de 2026)
+
+- Botón «Ver leyenda» en el dibujo del robot y en el de RAPID: dice qué es cada color (X rojo, Y verde, Z azul y las demás líneas).
+- Líneas que separan los bloques de la página, en MATLAB y en RAPID. «Guardar y cargar» tiene ahora su propio bloque, a todo el ancho.
+- En valenciano, «muñeca» es «monyica» en vez de «canell».
+
 ## 1.6 (24 de diciembre de 2026)
 
 - Los robots van en grupos que se abren y se cierran: Examen, Extras, Originales e Inventados. Cada grupo dice cuántos llevas completos, y cada robot enseña tu mejor nota o ✓ si ya está.

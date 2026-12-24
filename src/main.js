@@ -178,7 +178,7 @@ let CAR=[];
 let OSC=false;const CT=(a,b)=>OSC?b:a,tono=c=>{const k=new THREE.Color(c);if(OSC){const h=k.getHSL({});if(h.l<.46)k.setHSL(h.h,h.s*.85,.46)}return k};
 const RAP={on:false,e:'rap-l',m:'pra',sil:true};
 const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined,gr:[...ABRE]});
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined,ley:VLEY||undefined,gr:[...ABRE]});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
 const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return!moldes(k,6).includes(l(t))&&(k=='r'||!moldes(k,r.t.length).includes(l(t)))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
@@ -435,6 +435,7 @@ $('b-sil').onclick=$('b-sil2').onclick=()=>{sil=!sil;pintar();guarda()};
 $('v-rob').onclick=()=>{ver='rob';pintar()};$('v-tuy').onclick=()=>{ver='tuy';pintar()};
 $('b-otp').onclick=()=>$('b-azar').click();$('b-hom').onclick=()=>$('b-home').click();
 $('b-gra').onclick=()=>{ver='tuy';pintar();baja_($('fig'))};
+$('b-ley').onclick=$('rb-ley').onclick=()=>{VLEY=!VLEY;ponLey();guarda()};
 $('b-vista').onclick=()=>{[cam.a,cam.e]=INI;pintar()};$('b-frente').onclick=()=>{cam.a=0;cam.e=.03;pintar()};
 const lee=()=>{for(let i=0;i<6;i++){const v=$('g-'+i).valueAsNumber;des[i]=Number.isNaN(v)?0:v}hay=true;$('msg').textContent='';todo()};
 for(let i=0;i<6;i++)$('g-'+i).addEventListener('input',lee);
@@ -451,7 +452,7 @@ function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{
  /* los inventados sin estrella y sin nada escrito no pasan a la siguiente sesión, salvo el que tengas abierto al recargar */
  for(const r of ROB.filter(r=>r.sem&&!guardado(r)&&r.id!=location.hash.slice(1)))saca(r);if(g.rap&&typeof g.rap=='object'){RAP.on=!!g.rap.on;RAP.m=g.rap.m=='sol'?'sol':'pra';RAP.sil=g.rap.sil!==false;EJ=EJS.find(e=>e.id==g.rap.e)||EJ}{const e=ejHash();if(e){EJ=e;RAP.on=true}else if(ROB.some(r=>r.id==location.hash.slice(1)))RAP.on=false}
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
- if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
+ if(g.ley===true)VLEY=true;if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
  OSC=g.osc===true;ponOsc();recogeTextos();if(IDIOMAS.includes(g.idi)&&g.idi!='es'){IDI=g.idi;textosFijos();rehazDatos()}$('s-idi').value=IDI;CHE=g.che===true;SIMP=g.simp===true;ponSimp();
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.id='sin3d';p.style.padding='20px';p.textContent=Tx('Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.');V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}

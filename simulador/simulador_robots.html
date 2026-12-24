@@ -80,7 +80,7 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
 .sal p{font-size:14px;margin-bottom:8px}.err{color:var(--mal)}.sal .ok,.sal .bad{font-weight:700}
 .sal:not(.sol) .s-sol,.sal.sol .s-pra{display:none}
 .sal ul{margin:0 0 8px;padding-left:20px;font-size:14px}.sal li{margin-bottom:5px}
-.gua{margin-top:16px}.gua p,#otra{font-size:14px;margin:0 0 8px}#gmsg{margin:8px 0 0}#gmsg:empty{display:none}#cargados p{margin:12px 0 4px;font-weight:700}#cargados ul{list-style:none;margin:0;padding:0;font-size:14px}#cargados li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--thin)}#cargados span{overflow-wrap:anywhere}#cargados button{flex:none}#otra{background:var(--not);border:1px solid var(--nob);padding:8px}[hidden]{display:none!important}
+.gua p,#otra{font-size:14px;margin:0 0 8px}#gmsg{margin:8px 0 0}#gmsg:empty{display:none}#cargados p{margin:12px 0 4px;font-weight:700}#cargados ul{list-style:none;margin:0;padding:0;font-size:14px}#cargados li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--thin)}#cargados span{overflow-wrap:anywhere}#cargados button{flex:none}#otra{background:var(--not);border:1px solid var(--nob);padding:8px}[hidden]{display:none!important}
 .exp{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.exp pre{background:var(--pan);border:1px solid var(--line);padding:12px;margin-bottom:8px}
 .exp ol{margin:0 0 14px;padding-left:22px;max-width:72ch}.exp li{margin-bottom:6px}.exp h3{margin-top:14px}
 #tdh td,#tdh th{white-space:nowrap}#tdh td:last-child{white-space:normal;text-align:left;font-size:14px;min-width:200px}#tdh{max-width:none}
@@ -124,6 +124,15 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
 .grp{display:contents}.grp[hidden]{display:none}.tabs small{font-size:12px;font-weight:400;color:var(--soft)}.tabs small.ok{color:var(--ok)}
 .tabs .gr{background:none;border-color:transparent;font-weight:700;padding-inline:8px}.tabs .gr:hover{background:var(--pan)}.tabs .gr.aqui{border-color:var(--blue);background:var(--bg);box-shadow:inset 0 3px var(--blue)}.gr i{display:inline-block;width:7px;height:7px;margin-left:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}.gr[aria-expanded=true] i{transform:translateX(2px) rotate(-135deg)}
 .tabs .est{font-size:16px}.tabs .est[aria-pressed=true]{color:#8a5d00}:root[data-tema=oscuro] .tabs .est[aria-pressed=true]{color:#ffc83d}.tabs .est:hover{color:var(--ink);background:var(--pan)}
+/* la línea que separa los bloques de la página: gris, con el principio en azul como las pestañas */
+section,.gua,.pie{margin-top:32px;padding-top:24px;background:linear-gradient(90deg,var(--blue) 0 72px,transparent 0) 0 0/100% 3px no-repeat,linear-gradient(var(--line),var(--line)) 0 1px/100% 1px no-repeat}
+.gua .row{justify-content:flex-start}.gua .row button{flex:0 1 auto}.pie{max-width:none;color:var(--soft);font-size:13px}
+/* leyenda de colores */
+:root{--ex:#f00;--ey:#00c000;--ez:#00f;--tin:#1433a8;--sil:#9aa2a9}:root[data-tema=oscuro]{--ez:#6d8cff;--tin:#7da2ff;--sil:#7b858f}
+.lam{position:relative}.ley{position:absolute;left:0;bottom:8px}.ley ul,.leyr{list-style:none;margin:0;padding:0;font-size:13px}.ley ul{width:max-content;margin-bottom:6px;padding:5px 9px;background:var(--pan);border:1px solid var(--line);border-radius:5px}
+.leyr{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}.ley li,.leyr li{display:flex;align-items:center;gap:8px;line-height:1.25}.ley li{padding:3px 0}.ley li::before,.leyr li::before{content:"";flex:none;width:20px;height:4px;border-radius:2px;background:var(--c)}
+.lx{--c:var(--ex)}.ly{--c:var(--ey)}.lz{--c:var(--ez)}.lq{--c:var(--mag)}.lv{--c:var(--ora)}.ls{--c:var(--sil)}.lr{--c:var(--blue)}.lc{--c:var(--sil)}.lt{--c:var(--tin)}.lt.cor{--c:var(--ora)}.leyr .lc::before{height:1px}.leyr .ls::before,.leyr .lt::before,.ley .ls::before{height:7px}
+@media(max-width:760px){.ley{position:static;margin:6px 0}.ley ul{width:auto;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}.ley button{width:100%}}
 @media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}
 </style></head><body><main>
 <div id="sinjs" style="border:2px solid #b00020;background:#fff3f3;color:#1c1c1c;padding:14px;margin:12px 0;font-size:16px"><b>Aquí el simulador no funciona.</b> Esto es solo una vista previa, como la de Drive o la de WhatsApp. Descarga el archivo y ábrelo con un navegador, por ejemplo Chrome.</div><script>document.getElementById('sinjs').remove()</script>
@@ -147,7 +156,8 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
  <div class="row pb"><button id="b-home">Home</button><button id="b-azar">Aleatorias</button><button id="b-ejes" aria-pressed="false">Ejes</button><button id="b-tapar" aria-pressed="false">Tapar resultados</button><button id="b-ir">Ir a tu código</button><p id="av" aria-live="polite"></p></div>
 </div>
 <div class="der">
- <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
+ <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div class="lam"><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
+ <div class="ley"><ul id="ley" hidden><li class="lx">Eje X, rojo</li><li class="ly">Eje Y, verde</li><li class="lz">Eje Z, azul</li><li class="lq">Eje que pulsas</li><li class="lv">Avance del TCP</li><li class="ls" id="ley-s">El robot de verdad</li></ul><button id="b-ley" aria-expanded="false" aria-controls="ley">Ver leyenda</button></div></div>
  <p id="dif"></p>
  <p id="n-alto" hidden style="font-size:14px;margin:0 0 8px">Como en robEval, este robot está dibujado girado y a 400 mm del suelo. Fíate de los números y de las flechas de colores, no de la rejilla.</p>
  <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button><button id="b-sil2" hidden>Ocultar silueta</button><button id="b-fav" hidden>☆ Guardar en favoritos</button><button id="b-quinv" hidden>Borrar este robot</button></div></div>
@@ -173,7 +183,8 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
  <div class="row acc"><button class="pri" id="b-eva">Evaluar código (50 posiciones)</button><button id="b-pru">Probar en esta posición</button><button id="b-vac">Empezar de cero</button><button id="b-cero" title="Vacía la directa, la inversa y la jacobiana de este robot">Todo el robot de cero</button><button id="b-pis">Dame una pista</button></div>
  <div class="pis" id="pis" aria-live="polite" hidden></div>
  <div class="sal" id="sal" aria-live="polite"></div>
- <div class="gua"><p id="donde" aria-live="polite">Lo que escribas se guarda solo, en este navegador.</p><div class="row"><button id="b-gar">Guardar en un archivo</button><button id="b-car">Cargar archivo o .m</button><button id="b-copt" hidden>Copiar todo</button><input type="file" id="i-car" multiple aria-label="Archivo con tu código" hidden></div><p id="gmsg" aria-live="polite"></p><div id="cargados"></div></div></div></div>
+</div></div>
+<div class="gua"><h2>Guardar y cargar</h2><p id="donde" aria-live="polite">Lo que escribas se guarda solo, en este navegador.</p><div class="row"><button id="b-gar">Guardar en un archivo</button><button id="b-car">Cargar archivo o .m</button><button id="b-copt" hidden>Copiar todo</button><input type="file" id="i-car" multiple aria-label="Archivo con tu código" hidden></div><p id="gmsg" aria-live="polite"></p><div id="cargados"></div></div>
 <div class="exp" id="exp"></div></section>
 <section id="sec-p"><h2>Tu progreso</h2><p id="pr-r"></p><div class="conm"><div class="scroll"><table id="pr-t"></table></div><div class="marca" role="img" aria-label="BLADE"></div></div><p style="font-size:14px;margin-top:8px">El tiempo solo cuenta mientras practicas. Las pistas y la solución también se apuntan. Borrar el progreso no borra tu código.</p><button id="b-prx">Borrar progreso</button></section>
 <section id="sec-m"><h2>Medidas del robot del examen</h2>
@@ -190,17 +201,19 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
  <p id="rotra" hidden>Hay otra versión de este código, la que tenías antes. <button id="rb-otra">Cambiar a esa</button> <button id="rb-quita">Olvidarla</button></p>
 </div><div class="lado">
  <div class="mi" id="rfig"><h3>Así lo hace tu robot</h3><div id="rv" class="d3" role="img" aria-label="El robot en 3D ejecutando tu programa"></div>
+  <ul id="rley" class="leyr" hidden><li class="lx">Eje X, rojo</li><li class="ly">Eje Y, verde</li><li class="lz">Eje Z, azul</li><li class="lr">Camino ya recorrido</li><li class="lc">Camino entero</li><li class="lt" id="ley-t">Lo que dibujas</li><li class="ls" id="ley-o">Lo que hay que dibujar</li></ul>
   <p id="r-est"></p>
   <div class="rtm"><button id="rb-play">Ver otra vez</button><input type="range" id="r-t" min="0" max="1000" value="1000" aria-label="Momento del programa"><select id="r-vel" aria-label="Velocidad"><option value="0.5">Lento</option><option value="1" selected>Normal</option><option value="2.5">Rápido</option></select></div>
-  <div class="row"><button id="rb-vis">Vista inicial</button><button id="rb-fre">De frente</button><button id="rb-sil">Ocultar silueta</button></div></div>
+  <div class="row"><button id="rb-ley" aria-expanded="false" aria-controls="rley">Ver leyenda</button><button id="rb-vis">Vista inicial</button><button id="rb-fre">De frente</button><button id="rb-sil">Ocultar silueta</button></div></div>
  <div class="row acc"><button class="pri" id="rb-eva">Evaluar código</button><button id="rb-ver">Ver el robot</button><button id="rb-vac">Empezar de cero</button><button id="rb-pis">Dame una pista</button></div>
  <div class="pis" id="rpis" aria-live="polite" hidden></div>
  <div class="sal" id="rsal" aria-live="polite"></div>
- <div class="gua"><p id="rdonde"></p><div class="row"><button id="rb-mod">Guardar este programa</button><button id="rb-car">Cargar un .mod</button><input type="file" id="ri-car" aria-label="Archivo con tu programa" hidden></div><p id="rgmsg" aria-live="polite"></p></div></div></div>
+</div></div>
+<div class="gua"><h2>Guardar y cargar</h2><p id="rdonde"></p><div class="row"><button id="rb-mod">Guardar este programa</button><button id="rb-car">Cargar un .mod</button><input type="file" id="ri-car" aria-label="Archivo con tu programa" hidden></div><p id="rgmsg" aria-live="polite"></p></div>
 <div class="exp" id="rexp"></div>
 <section><h2>Tu progreso en RAPID</h2><p id="rpr-r"></p><div class="conm"><div class="scroll"><table id="rpr-t"></table></div><div class="marca" role="img" aria-label="BLADE"></div></div><p style="font-size:14px;margin-top:8px">Borrar el progreso no borra tus programas.</p><button id="rb-prx">Borrar progreso</button></section>
 <section><h2>Qué es de verdad y qué no</h2><p>Los puntos, las orientaciones, las zonas y el orden de las señales se calculan como los escribes. El brazo es un dibujo orientativo y va más deprisa que uno de verdad. El camino de MoveJ también es orientativo: en el robot depende de sus motores.</p></section></div>
-<p style="margin-top:28px;color:var(--soft);font-size:13px">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB y de RAPID.</p><aside id="chu" aria-label="Chuleta" hidden><div class="chh"><b>Chuleta</b><button id="chu-x" aria-label="Apagar el cheat mode">×</button></div><div class="tabs" id="chu-t" role="tablist" aria-label="Chuleta"></div><div id="chu-c" tabindex="0"></div></aside></main>
+<p class="pie">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB y de RAPID.</p><aside id="chu" aria-label="Chuleta" hidden><div class="chh"><b>Chuleta</b><button id="chu-x" aria-label="Apagar el cheat mode">×</button></div><div class="tabs" id="chu-t" role="tablist" aria-label="Chuleta"></div><div id="chu-c" tabindex="0"></div></aside></main>
 <script type="text/plain" id="sol-extra1-d">
 function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
 % Cangrejo (d1 350, d2 250, d3 200). P R R R, mundo con la Y hacia arriba
@@ -1028,6 +1041,19 @@ end
 </script>
 <script>
 const TEXTOS={
+"Guardar y cargar":["Guardar i carregar","Save and load"],
+"Ver leyenda":["Vore llegenda","Show colour key"],
+"Ocultar leyenda":["Amagar llegenda","Hide colour key"],
+"Eje X, rojo":["Eix X, roig","X axis, red"],
+"Eje Y, verde":["Eix Y, verd","Y axis, green"],
+"Eje Z, azul":["Eix Z, blau","Z axis, blue"],
+"Eje que pulsas":["Eix que polses","Axis you press"],
+"Avance del TCP":["Avanç del TCP","TCP movement"],
+"El robot de verdad":["El robot de veritat","The real robot"],
+"Camino ya recorrido":["Camí ja recorregut","Path done so far"],
+"Camino entero":["Camí sencer","Whole path"],
+"Lo que dibujas":["El que dibuixes","What you draw"],
+"Lo que hay que dibujar":["El que cal dibuixar","What you have to draw"],
 "Extras":["Extres", "Extras"],
 "Originales":["Originals", "Originals"],
 "Inventados":["Inventats", "Made up"],
@@ -1055,7 +1081,7 @@ const TEXTOS={
 "Errores de código":["Errors de codi", "Code errors"],
 "NOTA":["NOTA", "MARK"],
 "Nota":["Nota", "Mark"],
-"Nota = directa × 0.4 + inversa × 0.45 + jacobiana × 0.1 + muñeca × 0.05":["Nota = directa × 0.4 + inversa × 0.45 + jacobiana × 0.1 + canell × 0.05", "Mark = forward × 0.4 + inverse × 0.45 + Jacobian × 0.1 + wrist × 0.05"],
+"Nota = directa × 0.4 + inversa × 0.45 + jacobiana × 0.1 + muñeca × 0.05":["Nota = directa × 0.4 + inversa × 0.45 + jacobiana × 0.1 + monyica × 0.05", "Mark = forward × 0.4 + inverse × 0.45 + Jacobian × 0.1 + wrist × 0.05"],
 "Lo que no has escrito cuenta 0.":["El que no has escrit compta 0.", "Anything you have not written counts as 0."],
 "Cerrar":["Tancar", "Close"],
 "BLADE":["BLADE","BLADE"],
@@ -1066,11 +1092,11 @@ const TEXTOS={
 "Sigues subiendo L2 en la misma dirección.":["Continues pujant L2 en la mateixa direcció.","You keep going up L2 in the same direction."],
 "La prismática avanza por Z. El -90 deja la X hacia delante, por donde avanzas L3.":["La prismàtica avança per Z. El -90 deixa la X cap avant, per on avances L3.","The prismatic joint moves along Z. The -90 points X forward, the way you move L3."],
 "El último motor también gira en Z: el tramo final se inclina. Avanzas L4 hasta el TCP.":["L'últim motor també gira en Z: el tram final s'inclina. Avances L4 fins al TCP.","The last motor also turns around Z: the last part tilts. You move L4 to reach the TCP."],
-"Todos los ejes son paralelos, así que α es 0 en todas las filas. La muñeca es el origen de T{3}, donde empieza el último tramo.":["Tots els eixos són paral·lels, així que α és 0 en totes les files. El canell és l'origen de T{3}, on comença l'últim tram.","All the axes are parallel, so α is 0 in every row. The wrist is the origin of T{3}, where the last part starts."],
+"Todos los ejes son paralelos, así que α es 0 en todas las filas. La muñeca es el origen de T{3}, donde empieza el último tramo.":["Tots els eixos són paral·lels, així que α és 0 en totes les files. La monyica és l'origen de T{3}, on comença l'últim tram.","All the axes are parallel, so α is 0 in every row. The wrist is the origin of T{3}, where the last part starts."],
 "<b>q3</b> es directamente la Z del TCP: solo la cambia la prismática.":["<b>q3</b> és directament la Z del TCP: només la canvia la prismàtica.","<b>q3</b> is just the Z of the TCP: only the prismatic joint changes it."],
-"Retrocedes L4 por la flecha roja y llegas a la <b>muñeca</b>.":["Retrocedixes L4 per la fletxa roja i arribes al <b>canell</b>.","Go back L4 along the red arrow and you reach the <b>wrist</b>."],
-"Queda un brazo plano de dos tramos: la columna y el codo. La distancia de la base a la muñeca solo depende de <b>q2</b>. Hay dos soluciones, una con el codo a cada lado, y vale cualquiera.":["Queda un braç pla de dos trams: la columna i el colze. La distància de la base al canell només depén de <b>q2</b>. Hi ha dos solucions, una amb el colze a cada costat, i val qualsevol.","What is left is a flat arm with two parts: the column and the elbow. The distance from the base to the wrist only depends on <b>q2</b>. There are two solutions, one with the elbow on each side, and both are fine."],
-"<b>q1</b> es la dirección de la muñeca menos lo que desvía el codo.":["<b>q1</b> és la direcció del canell menys el que desvia el colze.","<b>q1</b> is the direction of the wrist minus the angle added by the elbow."],
+"Retrocedes L4 por la flecha roja y llegas a la <b>muñeca</b>.":["Retrocedixes L4 per la fletxa roja i arribes a la <b>monyica</b>.","Go back L4 along the red arrow and you reach the <b>wrist</b>."],
+"Queda un brazo plano de dos tramos: la columna y el codo. La distancia de la base a la muñeca solo depende de <b>q2</b>. Hay dos soluciones, una con el codo a cada lado, y vale cualquiera.":["Queda un braç pla de dos trams: la columna i el colze. La distància de la base a la monyica només depén de <b>q2</b>. Hi ha dos solucions, una amb el colze a cada costat, i val qualsevol.","What is left is a flat arm with two parts: the column and the elbow. The distance from the base to the wrist only depends on <b>q2</b>. There are two solutions, one with the elbow on each side, and both are fine."],
+"<b>q1</b> es la dirección de la muñeca menos lo que desvía el codo.":["<b>q1</b> és la direcció de la monyica menys el que desvia el colze.","<b>q1</b> is the direction of the wrist minus the angle added by the elbow."],
 "El ángulo de la flecha roja es q1+q2+q4: restando sale <b>q4</b>.":["L'angle de la fletxa roja és q1+q2+q4: restant ix <b>q4</b>.","The angle of the red arrow is q1+q2+q4: subtract and you get <b>q4</b>."],
 "Cangrejo":["Cranc","Crab"],
 "(Cangrejo) Longitud eslabones: d1 350, d2 250, d3 200":["(Cranc) Longitud dels braços: d1 350, d2 250, d3 200","(Crab) Link lengths: d1 350, d2 250, d3 200"],
@@ -1078,7 +1104,7 @@ const TEXTOS={
 "El -90 deshace el giro anterior: en Home el brazo va hacia la X del mundo.":["El -90 desfà el gir anterior: en Home el braç va cap a la X del món.","The -90 undoes the last turn: at Home the arm goes towards the world X."],
 "No avanzas. El +90 y α = 90 llevan la Z a lo largo del último tramo, que es el eje de q4.":["No avances. El +90 i α = 90 porten la Z al llarg de l'últim tram, que és l'eix de q4.","You do not move. The +90 and α = 90 put Z along the last part, which is the axis of q4."],
 "Avanzas d3 hasta el TCP. α = -90 devuelve la Z a su dirección lateral.":["Avances d3 fins al TCP. α = -90 torna la Z a la seua direcció lateral.","You move d3 to the TCP. α = -90 puts Z back in its sideways direction."],
-"Este también está tumbado: la Y del mundo va hacia arriba. La muñeca es el origen de T{3}, en el segundo codo.":["Este també està tombat: la Y del món va cap amunt. El canell és l'origen de T{3}, en el segon colze.","This one also lies on its side: the world Y points up. The wrist is the origin of T{3}, at the second elbow."],
+"Este también está tumbado: la Y del mundo va hacia arriba. La muñeca es el origen de T{3}, en el segundo codo.":["Este també està tombat: la Y del món va cap amunt. La monyica és l'origen de T{3}, en el segon colze.","This one also lies on its side: the world Y points up. The wrist is the origin of T{3}, at the second elbow."],
 "<b>q1</b> es directamente la Z del TCP: solo la cambia la prismática.":["<b>q1</b> és directament la Z del TCP: només la canvia la prismàtica.","<b>q1</b> is just the Z of the TCP: only the prismatic joint changes it."],
 "El último tramo va al revés que la flecha verde. Su ángulo es <b>q2+q3</b>.":["L'últim tram va al revés que la fletxa verda. El seu angle és <b>q2+q3</b>.","The last part goes the opposite way to the green arrow. Its angle is <b>q2+q3</b>."],
 "Retrocedes d3 por ese tramo y llegas al codo. El ángulo del codo visto desde el hombro es <b>q2</b>, y restando sale <b>q3</b>.":["Retrocedixes d3 per eixe tram i arribes al colze. L'angle del colze vist des del muscle és <b>q2</b>, i restant ix <b>q3</b>.","Go back d3 along that part and you reach the elbow. The angle of the elbow seen from the shoulder is <b>q2</b>; subtract and you get <b>q3</b>."],
@@ -1087,13 +1113,13 @@ const TEXTOS={
 "(Camaleón) Longitud eslabones: d1 400, d2 350, d3 100":["(Camaleó) Longitud dels braços: d1 400, d2 350, d3 100","(Chameleon) Link lengths: d1 400, d2 350, d3 100"],
 "Subes d1. El motor 2 es horizontal: α = 90 tumba la Z.":["Puges d1. El motor 2 és horitzontal: α = 90 tomba la Z.","You go up d1. Motor 2 is horizontal: α = 90 lays Z down."],
 "No avanzas. El +90 y α = 90 llevan la Z a lo largo del brazo, por donde se estira la prismática.":["No avances. El +90 i α = 90 porten la Z al llarg del braç, per on s'estira la prismàtica.","You do not move. The +90 and α = 90 put Z along the arm, the way the prismatic joint stretches."],
-"Avanzas d2 más lo que se estire, hasta la muñeca. q4 gira en ese mismo eje: α = 0.":["Avances d2 més el que s'estire, fins al canell. q4 gira en eixe mateix eix: α = 0.","You move d2 plus how much it stretches, up to the wrist. q4 turns around that same axis: α = 0."],
+"Avanzas d2 más lo que se estire, hasta la muñeca. q4 gira en ese mismo eje: α = 0.":["Avances d2 més el que s'estire, fins a la monyica. q4 gira en eixe mateix eix: α = 0.","You move d2 plus how much it stretches, up to the wrist. q4 turns around that same axis: α = 0."],
 "La Z pasa al eje de q5.":["La Z passa a l'eix de q5.","Z moves to the axis of q5."],
 "La Z pasa al eje de la herramienta.":["La Z passa a l'eix de la ferramenta.","Z moves to the axis of the tool."],
 "Avanzas d3 hasta el TCP.":["Avances d3 fins al TCP.","You move d3 to the TCP."],
-"La muñeca es el origen de T{5}, en la punta del brazo, donde se cruzan q4, q5 y q6.":["El canell és l'origen de T{5}, en la punta del braç, on es creuen q4, q5 i q6.","The wrist is the origin of T{5}, at the end of the arm, where q4, q5 and q6 cross."],
-"Retrocedes d3 por la flecha azul: ya tienes la <b>muñeca</b>.":["Retrocedixes d3 per la fletxa blava: ja tens el <b>canell</b>.","Go back d3 along the blue arrow: now you have the <b>wrist</b>."],
-"<b>q1</b> es la dirección de la muñeca vista desde arriba.":["<b>q1</b> és la direcció del canell vista des de dalt.","<b>q1</b> is the direction of the wrist seen from above."],
+"La muñeca es el origen de T{5}, en la punta del brazo, donde se cruzan q4, q5 y q6.":["La monyica és l'origen de T{5}, en la punta del braç, on es creuen q4, q5 i q6.","The wrist is the origin of T{5}, at the end of the arm, where q4, q5 and q6 cross."],
+"Retrocedes d3 por la flecha azul: ya tienes la <b>muñeca</b>.":["Retrocedixes d3 per la fletxa blava: ja tens la <b>monyica</b>.","Go back d3 along the blue arrow: now you have the <b>wrist</b>."],
+"<b>q1</b> es la dirección de la muñeca vista desde arriba.":["<b>q1</b> és la direcció de la monyica vista des de dalt.","<b>q1</b> is the direction of the wrist seen from above."],
 "Mirando el brazo de lado, <b>q2</b> es su inclinación y <b>q3</b> es su longitud menos d2.":["Mirant el braç de costat, <b>q2</b> és la seua inclinació i <b>q3</b> és la seua longitud menys d2.","Looking at the arm from the side, <b>q2</b> is its tilt and <b>q3</b> is its length minus d2."],
 "Grulla":["Grua","Crane"],
 "(Grulla) Longitud eslabones: d1 400, d2 250, d3 150":["(Grua) Longitud dels braços: d1 400, d2 250, d3 150","(Crane) Link lengths: d1 400, d2 250, d3 150"],
@@ -1101,9 +1127,9 @@ const TEXTOS={
 "Subes lo que suba la prismática. El 90 y α = 90 llevan la Z hacia fuera, por donde se estira el brazo.":["Puges el que puge la prismàtica. El 90 i α = 90 porten la Z cap a fora, per on s'estira el braç.","You go up as much as the prismatic joint does. The 90 and α = 90 point Z outwards, the way the arm stretches."],
 "Avanzas d2 más lo que se estire. El 90 y α = 90 ponen la Z de lado, que es el eje de q4.":["Avances d2 més el que s'estire. El 90 i α = 90 posen la Z de costat, que és l'eix de q4.","You move d2 plus how much it stretches. The 90 and α = 90 turn Z sideways, which is the axis of q4."],
 "No avanzas. El +90 y α = -90 dejan la Z a lo largo de la herramienta, que en Home mira hacia abajo.":["No avances. El +90 i α = -90 deixen la Z al llarg de la ferramenta, que en Home mira cap avall.","You do not move. The +90 and α = -90 leave Z along the tool, which points down at Home."],
-"La muñeca es el origen de T{4}, donde se cruzan q4 y q5.":["El canell és l'origen de T{4}, on es creuen q4 i q5.","The wrist is the origin of T{4}, where q4 and q5 cross."],
-"<b>q1</b> es la dirección de la muñeca vista desde arriba. Es única porque el brazo nunca se encoge hasta pasar al otro lado del eje.":["<b>q1</b> és la direcció del canell vista des de dalt. És única perquè el braç mai s'encongix fins a passar a l'altre costat de l'eix.","<b>q1</b> is the direction of the wrist seen from above. There is only one, because the arm never gets so short that it goes to the other side of the axis."],
-"<b>q2</b> es la altura de la muñeca menos d1, y <b>q3</b> es su distancia al eje menos d2.":["<b>q2</b> és l'altura del canell menys d1, i <b>q3</b> és la seua distància a l'eix menys d2.","<b>q2</b> is the height of the wrist minus d1, and <b>q3</b> is its distance to the axis minus d2."],
+"La muñeca es el origen de T{4}, donde se cruzan q4 y q5.":["La monyica és l'origen de T{4}, on es creuen q4 i q5.","The wrist is the origin of T{4}, where q4 and q5 cross."],
+"<b>q1</b> es la dirección de la muñeca vista desde arriba. Es única porque el brazo nunca se encoge hasta pasar al otro lado del eje.":["<b>q1</b> és la direcció de la monyica vista des de dalt. És única perquè el braç mai s'encongix fins a passar a l'altre costat de l'eix.","<b>q1</b> is the direction of the wrist seen from above. There is only one, because the arm never gets so short that it goes to the other side of the axis."],
+"<b>q2</b> es la altura de la muñeca menos d1, y <b>q3</b> es su distancia al eje menos d2.":["<b>q2</b> és l'altura de la monyica menys d1, i <b>q3</b> és la seua distància a l'eix menys d2.","<b>q2</b> is the height of the wrist minus d1, and <b>q3</b> is its distance to the axis minus d2."],
 "<b>q4</b> es la inclinación de la flecha azul en el plano del brazo. Vale 0 cuando mira hacia abajo.":["<b>q4</b> és la inclinació de la fletxa blava en el pla del braç. Val 0 quan mira cap avall.","<b>q4</b> is the tilt of the blue arrow in the plane of the arm. It is 0 when the arrow points down."],
 "<b>q5</b> es lo que falta por girar la flecha roja: sale de <code>R04'*R</code>.":["<b>q5</b> és el que falta per girar la fletxa roja: ix de <code>R04'*R</code>.","<b>q5</b> is how much the red arrow still has to turn: it comes from <code>R04'*R</code>."],
 "Koala":["Coala","Koala"],
@@ -1111,17 +1137,17 @@ const TEXTOS={
 "El ascensor sube por la Z. q2 gira en ese mismo eje: α = 0.":["L'ascensor puja per la Z. q2 gira en eixe mateix eix: α = 0.","The lift goes up along Z. q2 turns around that same axis: α = 0."],
 "Avanzas d2 hasta el codo. Su eje también es vertical: α = 0.":["Avances d2 fins al colze. El seu eix també és vertical: α = 0.","You move d2 to the elbow. Its axis is also vertical: α = 0."],
 "No avanzas. El +90 y α = 90 llevan la Z a lo largo del segundo tramo, que es el eje de q4.":["No avances. El +90 i α = 90 porten la Z al llarg del segon tram, que és l'eix de q4.","You do not move. The +90 and α = 90 put Z along the second part, which is the axis of q4."],
-"Avanzas d3 hasta la muñeca. La Z pasa al eje de q5.":["Avances d3 fins al canell. La Z passa a l'eix de q5.","You move d3 to the wrist. Z moves to the axis of q5."],
+"Avanzas d3 hasta la muñeca. La Z pasa al eje de q5.":["Avances d3 fins a la monyica. La Z passa a l'eix de q5.","You move d3 to the wrist. Z moves to the axis of q5."],
 "Avanzas d4 hasta el TCP.":["Avances d4 fins al TCP.","You move d4 to the TCP."],
-"La muñeca es el origen de T{5}, donde se cruzan q4, q5 y q6. La columna del dibujo es fija: lo que sube y baja es el brazo.":["El canell és l'origen de T{5}, on es creuen q4, q5 i q6. La columna del dibuix és fixa: el que puja i baixa és el braç.","The wrist is the origin of T{5}, where q4, q5 and q6 cross. The column in the drawing does not move: the arm is what goes up and down."],
-"Retrocedes d4 por la flecha azul: ya tienes la <b>muñeca</b>.":["Retrocedixes d4 per la fletxa blava: ja tens el <b>canell</b>.","Go back d4 along the blue arrow: now you have the <b>wrist</b>."],
-"<b>q1</b> es la altura de la muñeca menos d1: solo la cambia el ascensor.":["<b>q1</b> és l'altura del canell menys d1: només la canvia l'ascensor.","<b>q1</b> is the height of the wrist minus d1: only the lift changes it."],
+"La muñeca es el origen de T{5}, donde se cruzan q4, q5 y q6. La columna del dibujo es fija: lo que sube y baja es el brazo.":["La monyica és l'origen de T{5}, on es creuen q4, q5 i q6. La columna del dibuix és fixa: el que puja i baixa és el braç.","The wrist is the origin of T{5}, where q4, q5 and q6 cross. The column in the drawing does not move: the arm is what goes up and down."],
+"Retrocedes d4 por la flecha azul: ya tienes la <b>muñeca</b>.":["Retrocedixes d4 per la fletxa blava: ja tens la <b>monyica</b>.","Go back d4 along the blue arrow: now you have the <b>wrist</b>."],
+"<b>q1</b> es la altura de la muñeca menos d1: solo la cambia el ascensor.":["<b>q1</b> és l'altura de la monyica menys d1: només la canvia l'ascensor.","<b>q1</b> is the height of the wrist minus d1: only the lift changes it."],
 "Visto desde arriba queda un brazo plano de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>. Hay dos soluciones, una con el codo a cada lado, y vale cualquiera.":["Vist des de dalt queda un braç pla de dos trams. El teorema del cosinus dona el colze, <b>q3</b>, i amb ell ix <b>q2</b>. Hi ha dos solucions, una amb el colze a cada costat, i val qualsevol.","Seen from above, what is left is a flat arm with two parts. The law of cosines gives the elbow, <b>q3</b>, and with it you get <b>q2</b>. There are two solutions, one with the elbow on each side, and both are fine."],
 "Aleatorio 1":["Aleatori 1","Random 1"],
 "(Aleatorio1) Longitud eslabones: d1 400, d2 300, d3 200":["(Aleatori1) Longitud dels braços: d1 400, d2 300, d3 200","(Random1) Link lengths: d1 400, d2 300, d3 200"],
 "Avanzas d2. En Home, el motor 3 vuelve a ser vertical, pero mirando hacia abajo: otro α = 90.":["Avances d2. En Home, el motor 3 torna a ser vertical, però mirant cap avall: un altre α = 90.","You move d2. At Home, motor 3 is vertical again, but pointing down: another α = 90."],
 "Avanzas d3 hasta el TCP. Ya no hay más motores.":["Avances d3 fins al TCP. Ja no hi ha més motors.","You move d3 to the TCP. There are no more motors."],
-"No hay herramienta: la muñeca es el propio TCP.":["No hi ha ferramenta: el canell és el mateix TCP.","There is no tool: the wrist is the TCP itself."],
+"No hay herramienta: la muñeca es el propio TCP.":["No hi ha ferramenta: la monyica és el mateix TCP.","There is no tool: the wrist is the TCP itself."],
 "Al TCP le quitas el último brazo (d3 por la flecha roja) y la altura d1. Queda <b>x2</b>, la dirección del brazo de 300.":["Al TCP li lleves l'últim braç (d3 per la fletxa roja) i l'altura d1. Queda <b>x2</b>, la direcció del braç de 300.","From the TCP, take away the last arm (d3 along the red arrow) and the height d1. You get <b>x2</b>, the direction of the 300 arm."],
 "<b>q2</b> sale de la altura de x2 y de la flecha azul.":["<b>q2</b> ix de l'altura de x2 i de la fletxa blava.","<b>q2</b> comes from the height of x2 and from the blue arrow."],
 "<b>q1</b> es hacia dónde apunta el brazo visto desde arriba.":["<b>q1</b> és cap a on apunta el braç vist des de dalt.","<b>q1</b> is where the arm points, seen from above."],
@@ -1131,24 +1157,24 @@ const TEXTOS={
 "Subes d1 y tumbas la Z para el motor 2.":["Puges d1 i tombes la Z per al motor 2.","You go up d1 and lay Z down for motor 2."],
 "Avanzas d2 hasta el codo.":["Avances d2 fins al colze.","You move d2 to the elbow."],
 "No avanzas. α = 90 pone la Z a lo largo del brazo de 200, que es el eje de q4.":["No avances. α = 90 posa la Z al llarg del braç de 200, que és l'eix de q4.","You do not move. α = 90 puts Z along the 200 arm, which is the axis of q4."],
-"La muñeca es el origen de T{5}, donde se cruzan q4, q5 y q6.":["El canell és l'origen de T{5}, on es creuen q4, q5 i q6.","The wrist is the origin of T{5}, where q4, q5 and q6 cross."],
-"La distancia del hombro a la muñeca solo depende del codo: de ahí sale <b>q3</b>.":["La distància del muscle al canell només depén del colze: d'ahí ix <b>q3</b>.","The distance from the shoulder to the wrist only depends on the elbow: that gives <b>q3</b>."],
-"<b>q2</b> sale de la altura de la muñeca y <b>q1</b> de su dirección vista desde arriba.":["<b>q2</b> ix de l'altura del canell i <b>q1</b> de la seua direcció vista des de dalt.","<b>q2</b> comes from the height of the wrist and <b>q1</b> from its direction seen from above."],
+"La muñeca es el origen de T{5}, donde se cruzan q4, q5 y q6.":["La monyica és l'origen de T{5}, on es creuen q4, q5 i q6.","The wrist is the origin of T{5}, where q4, q5 and q6 cross."],
+"La distancia del hombro a la muñeca solo depende del codo: de ahí sale <b>q3</b>.":["La distància del muscle a la monyica només depén del colze: d'ahí ix <b>q3</b>.","The distance from the shoulder to the wrist only depends on the elbow: that gives <b>q3</b>."],
+"<b>q2</b> sale de la altura de la muñeca y <b>q1</b> de su dirección vista desde arriba.":["<b>q2</b> ix de l'altura de la monyica i <b>q1</b> de la seua direcció vista des de dalt.","<b>q2</b> comes from the height of the wrist and <b>q1</b> from its direction seen from above."],
 "Aleatorio 3":["Aleatori 3","Random 3"],
 "(Aleatorio3) Longitud eslabones: d1 300, d2 40, d3 200, d4 75":["(Aleatori3) Longitud dels braços: d1 300, d2 40, d3 200, d4 75","(Random3) Link lengths: d1 300, d2 40, d3 200, d4 75"],
 "Subes d1. El +90 y el -90 dejan la Z hacia -X, que es hacia donde avanza la prismática.":["Puges d1. El +90 i el -90 deixen la Z cap a -X, que és cap a on avança la prismàtica.","You go up d1. The +90 and the -90 point Z towards -X, which is where the prismatic joint moves."],
 "La prismática avanza por esa Z. q3 gira en el mismo eje: α = 0.":["La prismàtica avança per eixa Z. q3 gira en el mateix eix: α = 0.","The prismatic joint moves along that Z. q3 turns around the same axis: α = 0."],
 "No avanzas. La Z se pone a lo largo del brazo de 200 (eje de q4).":["No avances. La Z es posa al llarg del braç de 200 (eix de q4).","You do not move. Z goes along the 200 arm (axis of q4)."],
-"La muñeca es el origen de T{5}.":["El canell és l'origen de T{5}.","The wrist is the origin of T{5}."],
-"Retrocedes d4 por la flecha azul hasta la <b>muñeca</b>.":["Retrocedixes d4 per la fletxa blava fins al <b>canell</b>.","Go back d4 along the blue arrow to the <b>wrist</b>."],
-"La altura de la muñeca solo depende de <b>q3</b>: altura = d1 + d3·cos(q3).":["L'altura del canell només depén de <b>q3</b>: altura = d1 + d3·cos(q3).","The height of the wrist only depends on <b>q3</b>: height = d1 + d3·cos(q3)."],
+"La muñeca es el origen de T{5}.":["La monyica és l'origen de T{5}.","The wrist is the origin of T{5}."],
+"Retrocedes d4 por la flecha azul hasta la <b>muñeca</b>.":["Retrocedixes d4 per la fletxa blava fins a la <b>monyica</b>.","Go back d4 along the blue arrow to the <b>wrist</b>."],
+"La altura de la muñeca solo depende de <b>q3</b>: altura = d1 + d3·cos(q3).":["L'altura de la monyica només depén de <b>q3</b>: altura = d1 + d3·cos(q3).","The height of the wrist only depends on <b>q3</b>: height = d1 + d3·cos(q3)."],
 "Visto desde arriba hay un triángulo rectángulo: un lado es d3·sen(q3) y el otro es lo que ha avanzado la prismática. De ahí salen <b>q2</b> y <b>q1</b>.":["Vist des de dalt hi ha un triangle rectangle: un costat és d3·sin(q3) i l'altre és el que ha avançat la prismàtica. D'ahí ixen <b>q2</b> i <b>q1</b>.","Seen from above there is a right triangle: one side is d3·sin(q3) and the other is how far the prismatic joint has moved. That gives <b>q2</b> and <b>q1</b>."],
 "Aleatorio 4":["Aleatori 4","Random 4"],
 "(Aleatorio4) Longitud eslabones: d1 400, d2 300, d3 20, d4 200, d5 100":["(Aleatori4) Longitud dels braços: d1 400, d2 300, d3 20, d4 200, d5 100","(Random4) Link lengths: d1 400, d2 300, d3 20, d4 200, d5 100"],
 "Subes l1 y avanzas l2 hacia la Y del mundo: por eso el +90. α = 90 pone la Z en la dirección de la prismática.":["Puges l1 i avances l2 cap a la Y del món: per això el +90. α = 90 posa la Z en la direcció de la prismàtica.","You go up l1 and move l2 towards the world Y: that is why there is a +90. α = 90 puts Z in the direction of the prismatic joint."],
 "El +90 hace que el brazo de 200 suba en Home. α = 90 lleva la Z al eje de q4.":["El +90 fa que el braç de 200 puge en Home. α = 90 porta la Z a l'eix de q4.","The +90 makes the 200 arm point up at Home. α = 90 takes Z to the axis of q4."],
 "Avanzas l5 hasta el TCP.":["Avances l5 fins al TCP.","You move l5 to the TCP."],
-"La muñeca está 200 por detrás del TCP, siguiendo la flecha roja.":["El canell està 200 per darrere del TCP, seguint la fletxa roja.","The wrist is 200 behind the TCP, following the red arrow."],
+"La muñeca está 200 por detrás del TCP, siguiendo la flecha roja.":["La monyica està 200 per darrere del TCP, seguint la fletxa roja.","The wrist is 200 behind the TCP, following the red arrow."],
 "Retrocedes l5 por la flecha roja y llegas al eje del motor 4.":["Retrocedixes l5 per la fletxa roja i arribes a l'eix del motor 4.","Go back l5 along the red arrow and you reach the axis of motor 4."],
 "El eje de la prismática es horizontal y perpendicular a la flecha azul. De ahí salen <b>dos valores posibles de q1</b>.":["L'eix de la prismàtica és horitzontal i perpendicular a la fletxa blava. D'ahí ixen <b>dos valors possibles de q1</b>.","The axis of the prismatic joint is horizontal and at 90° to the blue arrow. That gives <b>two possible values for q1</b>."],
 "Para cada uno calculas dónde estaría el carro. Vale el que lo deja a la altura l1 y a la distancia l2.":["Per a cada un calcules on estaria el carro. Val el que el deixa a l'altura l1 i a la distància l2.","For each one, work out where the slide would be. The right one puts it at height l1 and distance l2."],
@@ -1160,7 +1186,7 @@ const TEXTOS={
 "La segunda avanza en X. Ahora la Z pasa a la Y del mundo.":["La segona avança en X. Ara la Z passa a la Y del món.","The second one moves along X. Now Z goes to the world Y."],
 "La tercera avanza en Y. α = 180 da la vuelta a la Z, porque la herramienta mira hacia -Y.":["La tercera avança en Y. α = 180 fa la volta a la Z, perquè la ferramenta mira cap a -Y.","The third one moves along Y. α = 180 turns Z around, because the tool points towards -Y."],
 "La herramienta avanza l4 y gira sobre sí misma.":["La ferramenta avança l4 i gira sobre si mateixa.","The tool moves l4 and turns around itself."],
-"La muñeca es el origen de T{3}, donde empieza la herramienta.":["El canell és l'origen de T{3}, on comença la ferramenta.","The wrist is the origin of T{3}, where the tool starts."],
+"La muñeca es el origen de T{3}, donde empieza la herramienta.":["La monyica és l'origen de T{3}, on comença la ferramenta.","The wrist is the origin of T{3}, where the tool starts."],
 "Cada prismática mueve un eje, así que se despejan sueltas: <b>q1</b> con la Z, <b>q2</b> con la X y <b>q3</b> con la Y del TCP.":["Cada prismàtica mou un eix, així que s'aïllen per separat: <b>q1</b> amb la Z, <b>q2</b> amb la X i <b>q3</b> amb la Y del TCP.","Each prismatic joint moves one axis, so you solve them one by one: <b>q1</b> with the Z, <b>q2</b> with the X and <b>q3</b> with the Y of the TCP."],
 "En la Y hay que contar que la herramienta va hacia atrás: por eso se suma l4.":["En la Y cal comptar que la ferramenta va cap arrere: per això se suma l4.","In Y, remember that the tool goes backwards: that is why you add l4."],
 "<b>q4</b> es el ángulo de la flecha roja, que gira en el plano XZ.":["<b>q4</b> és l'angle de la fletxa roja, que gira en el pla XZ.","<b>q4</b> is the angle of the red arrow, which turns in the XZ plane."],
@@ -1169,16 +1195,16 @@ const TEXTOS={
 "Subes l1 y tumbas la Z para el hombro.":["Puges l1 i tombes la Z per al muscle.","You go up l1 and lay Z down for the shoulder."],
 "El +90 pone el brazo vertical en Home. El codo es paralelo al hombro: α = 0.":["El +90 posa el braç vertical en Home. El colze és paral·lel al muscle: α = 0.","The +90 makes the arm vertical at Home. The elbow is parallel to the shoulder: α = 0."],
 "No avanzas. La Z se pone a lo largo del antebrazo (eje de q4).":["No avances. La Z es posa al llarg de l'avantbraç (eix de q4).","You do not move. Z goes along the forearm (axis of q4)."],
-"Avanzas l3 hasta la muñeca. La Z pasa al eje de q5.":["Avances l3 fins al canell. La Z passa a l'eix de q5.","You move l3 to the wrist. Z moves to the axis of q5."],
+"Avanzas l3 hasta la muñeca. La Z pasa al eje de q5.":["Avances l3 fins a la monyica. La Z passa a l'eix de q5.","You move l3 to the wrist. Z moves to the axis of q5."],
 "Avanzas l4 hasta el TCP.":["Avances l4 fins al TCP.","You move l4 to the TCP."],
-"Retrocedes l4 por la flecha azul hasta la <b>muñeca</b>.":["Retrocedixes l4 per la fletxa blava fins al <b>canell</b>.","Go back l4 along the blue arrow to the <b>wrist</b>."],
+"Retrocedes l4 por la flecha azul hasta la <b>muñeca</b>.":["Retrocedixes l4 per la fletxa blava fins a la <b>monyica</b>.","Go back l4 along the blue arrow to the <b>wrist</b>."],
 "Queda un brazo plano de dos tramos (300 y 200). El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.":["Queda un braç pla de dos trams (300 i 200). El teorema del cosinus dona el colze, <b>q3</b>, i amb ell ix <b>q2</b>.","What is left is a flat arm with two parts (300 and 200). The law of cosines gives the elbow, <b>q3</b>, and with it you get <b>q2</b>."],
 "(Scara) Longitud eslabones: d1 400, d2 300, d3 200, d4 300":["(Scara) Longitud dels braços: d1 400, d2 300, d3 200, d4 300","(Scara) Link lengths: d1 400, d2 300, d3 200, d4 300"],
 "Subes l1 y avanzas l2. α = 180 pone la Z hacia abajo.":["Puges l1 i avances l2. α = 180 posa la Z cap avall.","You go up l1 and move l2. α = 180 points Z down."],
 "Avanzas l3. Todos los ejes siguen paralelos.":["Avances l3. Tots els eixos continuen paral·lels.","You move l3. All the axes are still parallel."],
 "La prismática baja por esa Z.":["La prismàtica baixa per eixa Z.","The prismatic joint goes down along that Z."],
 "La herramienta baja l4 y gira sobre sí misma.":["La ferramenta baixa l4 i gira sobre si mateixa.","The tool goes down l4 and turns around itself."],
-"La muñeca está l4 por encima del TCP, siguiendo la flecha azul al revés.":["El canell està l4 per damunt del TCP, seguint la fletxa blava al revés.","The wrist is l4 above the TCP, following the blue arrow backwards."],
+"La muñeca está l4 por encima del TCP, siguiendo la flecha azul al revés.":["La monyica està l4 per damunt del TCP, seguint la fletxa blava al revés.","The wrist is l4 above the TCP, following the blue arrow backwards."],
 "<b>q3</b> sale de la altura del TCP.":["<b>q3</b> ix de l'altura del TCP.","<b>q3</b> comes from the height of the TCP."],
 "Visto desde arriba es un brazo plano de dos tramos: el teorema del coseno da el codo, <b>q2</b>.":["Vist des de dalt és un braç pla de dos trams: el teorema del cosinus dona el colze, <b>q2</b>.","Seen from above it is a flat arm with two parts: the law of cosines gives the elbow, <b>q2</b>."],
 "<b>q1</b> es la dirección del TCP menos lo que desvía el codo.":["<b>q1</b> és la direcció del TCP menys el que desvia el colze.","<b>q1</b> is the direction of the TCP minus the angle added by the elbow."],
@@ -1251,14 +1277,14 @@ const TEXTOS={
 "<td class=\"bad\">mal</td>":["<td class=\"bad\">mal</td>","<td class=\"bad\">wrong</td>"],
 "Directa: posición":["Directa: posició","Forward: position"],
 "Directa: orientación":["Directa: orientació","Forward: orientation"],
-"Directa: muñeca":["Directa: canell","Forward: wrist"],
+"Directa: muñeca":["Directa: monyica","Forward: wrist"],
 "Inversa: posición":["Inversa: posició","Inverse: position"],
 "Inversa: orientación":["Inversa: orientació","Inverse: orientation"],
 "<p>Como no has escrito la directa, la jacobiana se ha probado con la correcta.</p>":["<p>Com que no has escrit la directa, la jacobiana s'ha provat amb la correcta.</p>","<p>You have not written the forward kinematics, so the Jacobian was tested with the correct one.</p>"],
 "<p>Todavía no has escrito nada en este fichero.</p>":["<p>Encara no has escrit res en este fitxer.</p>","<p>You have not written anything in this file yet.</p>"],
 "Tuyo":["Teu","Yours"],
 "Correcto":["Correcte","Correct"],
-"Muñeca":["Canell","Wrist"],
+"Muñeca":["Monyica","Wrist"],
 "Tu J":["La teua J","Your J"],
 "<b class=\"ok\">Está bien.</b>":["<b class=\"ok\">Està bé.</b>","<b class=\"ok\">It is right.</b>"],
 "En rojo, lo que no coincide con la tabla «Jacobiana» de arriba.":["En roig, el que no coincidix amb la taula «Jacobiana» de dalt.","In red, what does not match the “Jacobian” table above."],
@@ -1356,8 +1382,8 @@ const TEXTOS={
 "<b class=\"ok\">El TCP llega bien</b>, pero ojo con el sistema {}: {}{}. En la jacobiana te daría problemas.":["<b class=\"ok\">El TCP arriba bé</b>, però atenció al sistema {}: {}{}. En la jacobiana et donaria problemes.","<b class=\"ok\">The TCP is right</b>, but look at frame {}: {}{}. It would give you trouble in the Jacobian."],
 "<b class=\"ok\">Tu brazo coincide con el robot":["<b class=\"ok\">El teu braç coincidix amb el robot","<b class=\"ok\">Your arm matches the robot"],
 "</b>, pero ":["</b>, però ","</b>, but "],
-".</b> Falta la muñeca, <b>puntoMunyeca</b>.":[".</b> Falta el canell, <b>puntoMunyeca</b>.",".</b> The wrist, <b>puntoMunyeca</b>, is missing."],
-"</b>, pero tu muñeca está a {} mm de la buena.":["</b>, però el teu canell està a {} mm del bo.","</b>, but your wrist is {} mm away from the right one."],
+".</b> Falta la muñeca, <b>puntoMunyeca</b>.":[".</b> Falta la monyica, <b>puntoMunyeca</b>.",".</b> The wrist, <b>puntoMunyeca</b>, is missing."],
+"</b>, pero tu muñeca está a {} mm de la buena.":["</b>, però la teua monyica està a {} mm de la bona.","</b>, but your wrist is {} mm away from the right one."],
 "<b>T</b> tiene que ser una celda: T = cell(1,6); T{1} = …":["<b>T</b> ha de ser una cel·la: T = cell(1,6); T{1} = …","<b>T</b> must be a cell: T = cell(1,6); T{1} = …"],
 "{} tiene que ser una matriz de 4x4.":["{} ha de ser una matriu de 4x4.","{} must be a 4x4 matrix."],
 "{} no es una matriz de giros y traslaciones. Mira si falta algún «*».":["{} no és una matriu de girs i translacions. Mira si falta algun «*».","{} is not a matrix of turns and moves. Check if a “*” is missing."],
@@ -1391,8 +1417,8 @@ const TEXTOS={
 "Eje Z (mm)":["Eix Z (mm)","Z axis (mm)"],
 "eje de q":["eix de q","axis of q"],
 "tu Z":["la teua Z","your Z"],
-"muñeca":["canell","wrist"],
-"tu muñeca":["el teu canell","your wrist"],
+"muñeca":["monyica","wrist"],
+"tu muñeca":["la teua monyica","your wrist"],
 "Falta cerrar un paréntesis.":["Falta tancar un parèntesi.","A “)” is missing."],
 "MATLAB no admite la letra «{}» en los nombres.":["MATLAB no admet la lletra «{}» en els noms.","MATLAB does not allow the letter “{}” in names."],
 "Falta cerrar las comillas.":["Falta tancar les cometes.","The closing quote is missing."],
@@ -1513,21 +1539,21 @@ const TEXTOS={
 "Avanzas {} por la X, hacia {}.":["Avances {} per la X, cap a {}.","You move {} along X, towards {}."],
 "α = {} lleva la Z hacia {}, que es el eje de q{}.":["α = {} porta la Z cap a {}, que és l'eix de q{}.","α = {} points Z towards {}, which is the axis of q{}."],
 "El eje de q{} es paralelo: α = 0.":["L'eix de q{} és paral·lel: α = 0.","The axis of q{} is parallel: α = 0."],
-"Retrocedes {} por la flecha {} y llegas a la <b>muñeca</b>.":["Retrocedixes {} per la fletxa {} i arribes al <b>canell</b>.","Go back {} along the {} arrow and you reach the <b>wrist</b>."],
+"Retrocedes {} por la flecha {} y llegas a la <b>muñeca</b>.":["Retrocedixes {} per la fletxa {} i arribes a la <b>monyica</b>.","Go back {} along the {} arrow and you reach the <b>wrist</b>."],
 "Queda un brazo plano de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.":["Queda un braç pla de dos trams. El teorema del cosinus dona el colze, <b>q3</b>, i amb ell ix <b>q2</b>.","What is left is a flat arm with two parts. The law of cosines gives the elbow, <b>q3</b>, and with it you get <b>q2</b>."],
-"<b>q1</b> es la coordenada Z de la muñeca: solo la cambia la prismática.":["<b>q1</b> és la coordenada Z del canell: només la canvia la prismàtica.","<b>q1</b> is the Z of the wrist: only the prismatic joint changes it."],
+"<b>q1</b> es la coordenada Z de la muñeca: solo la cambia la prismática.":["<b>q1</b> és la coordenada Z de la monyica: només la canvia la prismàtica.","<b>q1</b> is the Z of the wrist: only the prismatic joint changes it."],
 "En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q3</b>, y con él sale <b>q2</b>.":["En el pla XY queda un braç de dos trams. El teorema del cosinus dona el colze, <b>q3</b>, i amb ell ix <b>q2</b>.","In the XY plane there is an arm with two parts. The law of cosines gives the elbow, <b>q3</b>, and with it you get <b>q2</b>."],
 "Mirando el brazo de lado, <b>q2</b> es su inclinación y <b>q3</b> su longitud menos la parte fija.":["Mirant el braç de costat, <b>q2</b> és la seua inclinació i <b>q3</b> la seua longitud menys la part fixa.","Looking at the arm from the side, <b>q2</b> is its tilt and <b>q3</b> its length minus the fixed part."],
 "<b>q2</b> es su altura y <b>q3</b> su distancia al eje, quitando las partes fijas.":["<b>q2</b> és la seua altura i <b>q3</b> la seua distància a l'eix, llevant les parts fixes.","<b>q2</b> is its height and <b>q3</b> its distance to the axis, without the fixed parts."],
-"Cada prismática mueve una coordenada de la muñeca: se despejan sueltas.":["Cada prismàtica mou una coordenada del canell: s'aïllen per separat.","Each prismatic joint moves one coordinate of the wrist: you solve them one by one."],
-"<b>q3</b> sale de la Z de la muñeca: solo la cambia la prismática.":["<b>q3</b> ix de la Z del canell: només la canvia la prismàtica.","<b>q3</b> comes from the Z of the wrist: only the prismatic joint changes it."],
+"Cada prismática mueve una coordenada de la muñeca: se despejan sueltas.":["Cada prismàtica mou una coordenada de la monyica: s'aïllen per separat.","Each prismatic joint moves one coordinate of the wrist: you solve them one by one."],
+"<b>q3</b> sale de la Z de la muñeca: solo la cambia la prismática.":["<b>q3</b> ix de la Z de la monyica: només la canvia la prismàtica.","<b>q3</b> comes from the Z of the wrist: only the prismatic joint changes it."],
 "En el plano XY queda un brazo de dos tramos. El teorema del coseno da el codo, <b>q2</b>, y con él sale <b>q1</b>.":["En el pla XY queda un braç de dos trams. El teorema del cosinus dona el colze, <b>q2</b>, i amb ell ix <b>q1</b>.","In the XY plane there is an arm with two parts. The law of cosines gives the elbow, <b>q2</b>, and with it you get <b>q1</b>."],
 "<code>R03'*R</code> es lo que falta por girar. De ahí {}.":["<code>R03'*R</code> és el que falta per girar. D'ahí {}.","<code>R03'*R</code> is the turn that is still missing. From there {}."],
 "sale <b>q4</b>":["ix <b>q4</b>","you get <b>q4</b>"],
 "salen <b>q4</b> y <b>q5</b>":["ixen <b>q4</b> i <b>q5</b>","you get <b>q4</b> and <b>q5</b>"],
-"Hay varias posturas que llegan a la muñeca, pero solo una da también la orientación: se prueban y se elige esa.":["Hi ha diverses postures que arriben al canell, però només una dona també l'orientació: es proven i es tria eixa.","There are several poses that reach the wrist, but only one also gives the orientation: try them all and keep that one."],
+"Hay varias posturas que llegan a la muñeca, pero solo una da también la orientación: se prueban y se elige esa.":["Hi ha diverses postures que arriben a la monyica, però només una dona també l'orientació: es proven i es tria eixa.","There are several poses that reach the wrist, but only one also gives the orientation: try them all and keep that one."],
 "({}) Longitud eslabones: {}":["({}) Longitud dels braços: {}","({}) Link lengths: {}"],
-"La muñeca está {} por detrás del TCP, siguiendo la flecha {} al revés.":["El canell està {} per darrere del TCP, seguint la fletxa {} al revés.","The wrist is {} behind the TCP, following the {} arrow backwards."],
+"La muñeca está {} por detrás del TCP, siguiendo la flecha {} al revés.":["La monyica està {} per darrere del TCP, seguint la fletxa {} al revés.","The wrist is {} behind the TCP, following the {} arrow backwards."],
 "completado":["completat","done"],
 "+ Inventar robot":["+ Inventar robot","+ Make a robot"],
 "¿Borrar los {}, con su código?":["Esborrar els {}, amb el seu codi?","Delete all {}, with their code?"],
@@ -1540,7 +1566,7 @@ const TEXTOS={
 "No entiendo «{}».":["No entenc «{}».","“{}” is not valid."],
 "Fila {}: {}":["Fila {}: {}","Row {}: {}"],
 "fija":["fixa","fixed"],
-"Muñeca: ":["Canell: ","Wrist: "],
+"Muñeca: ":["Monyica: ","Wrist: "],
 "Paso":["Pas","Step"],
 "Fija":["Fixa","Fixed"],
 "fila fija":["fila fixa","fixed row"],
@@ -1561,7 +1587,7 @@ const TEXTOS={
 "Mueve los deslizadores de uno en uno y cuenta cuántos hacen algo.":["Mou els lliscadors d'un en un i compta quants fan alguna cosa.","Move the sliders one by one and count how many do something."],
 "Hay {} articulaciones.":["Hi ha {} articulacions.","There are {} joints."],
 "Hay un error en la línea {}.":["Hi ha un error en la línia {}.","There is an error on line {}."],
-"El TCP y los ejes van bien. Lo que falla es la muñeca.":["El TCP i els eixos van bé. El que falla és el canell.","The TCP and the axes are right. The problem is the wrist."],
+"El TCP y los ejes van bien. Lo que falla es la muñeca.":["El TCP i els eixos van bé. El que falla és la monyica.","The TCP and the axes are right. The problem is the wrist."],
 "Tu directa está bien: no hay nada que arreglar.":["La teua directa està bé: no hi ha res a arreglar.","Your forward kinematics is right: there is nothing to fix."],
 "Empieza por T{1}.":["Comença per T{1}.","Start with T{1}."],
 "Vas bien hasta T{{}}. Ahora toca T{{}}.":["Vas bé fins a T{{}}. Ara toca T{{}}.","You are right up to T{{}}. Now do T{{}}."],
@@ -1903,16 +1929,16 @@ const TEXTOS={
 "Empieza en T{1}: no hay T{0}.":["Comença en T{1}: no hi ha T{0}.","Start at T{1}: there is no T{0}."],
 "Las tres salidas":["Les tres eixides","The three outputs"],
 "El 3 es el último sistema: pon el que toque.":["El 3 és l'últim sistema: posa el que toque.","The 3 is the last frame: write the one you need."],
-"Si la muñeca no es el origen de ningún T":["Si el canell no és l'origen de cap T","If the wrist is not the origin of any T"],
+"Si la muñeca no es el origen de ningún T":["Si la monyica no és l'origen de cap T","If the wrist is not the origin of any T"],
 "Retrocedes desde el TCP lo que mida el último tramo.":["Retrocedixes des del TCP el que mesure l'últim tram.","Go back from the TCP the length of the last part."],
 "1. Sacar los datos":["1. Traure les dades","1. Get the data"],
-"2. Ir a la muñeca":["2. Anar al canell","2. Go to the wrist"],
+"2. Ir a la muñeca":["2. Anar a la monyica","2. Go to the wrist"],
 "Retrocedes el último tramo por la flecha que lo sigue. Si es la X, usa R(:,1).":["Retrocedixes l'últim tram per la fletxa que el seguix. Si és la X, usa R(:,1).","Go back the last part along the arrow that follows it. If it is X, use R(:,1)."],
 "3. Los motores del brazo":["3. Els motors del braç","3. The motors of the arm"],
 "Mira cuál de estos casos es.<br><b>Giro de base:</b>":["Mira quin d'estos casos és.<br><b>Gir de base:</b>","See which of these cases it is.<br><b>Turn at the base:</b>"],
 "<b>Prismática:</b> es una resta.":["<b>Prismàtica:</b> és una resta.","<b>Prismatic:</b> it is a subtraction."],
-"<b>Brazo plano de dos tramos:</b> teorema del coseno. x e y son la muñeca vista desde el primer motor.":["<b>Braç pla de dos trams:</b> teorema del cosinus. x i y són el canell vist des del primer motor.","<b>Flat arm with two parts:</b> law of cosines. x and y are the wrist seen from the first motor."],
-"4. Muñeca de tres giros":["4. Canell de tres girs","4. Wrist with three turns"],
+"<b>Brazo plano de dos tramos:</b> teorema del coseno. x e y son la muñeca vista desde el primer motor.":["<b>Braç pla de dos trams:</b> teorema del cosinus. x i y són la monyica vista des del primer motor.","<b>Flat arm with two parts:</b> law of cosines. x and y are the wrist seen from the first motor."],
+"4. Muñeca de tres giros":["4. Monyica de tres girs","4. Wrist with three turns"],
 "Es lo que falta por girar desde el sistema 3.":["És el que falta per girar des del sistema 3.","It is the turn that is still missing from frame 3."],
 "Vale si la fila de q4 tiene alpha -90 y la de q5 tiene 90.":["Val si la fila de q4 té alpha -90 i la de q5 té 90.","It works if the row of q4 has alpha -90 and the row of q5 has 90."],
 "5. La salida":["5. L'eixida","5. The output"],
@@ -1983,7 +2009,7 @@ const TEXTOS={
 "Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB y de RAPID.":["Imitació de robEval feta per a practicar. No és el programa oficial de l'assignatura: el teu codi s'executa ací amb un intèrpret propi que entén les coses bàsiques de MATLAB i de RAPID.","A copy of robEval made for practice. It is not the official program of the course: your code runs here with its own interpreter, which understands the basics of MATLAB and RAPID."],
 "Ir a tu código":["Anar al teu codi","Go to your code"],
 "Jacobiana:":["Jacobiana:","Jacobian:"],
-"La muñeca es":["El canell és","The wrist is"],
+"La muñeca es":["La monyica és","The wrist is"],
 "Lento":["Lent","Slow"],
 "Los puntos, las orientaciones, las zonas y el orden de las señales se calculan como los escribes. El brazo es un dibujo orientativo y va más deprisa que uno de verdad. El camino de MoveJ también es orientativo: en el robot depende de sus motores.":["Els punts, les orientacions, les zones i l'orde dels senyals es calculen com els escrius. El braç és un dibuix orientatiu i va més de pressa que un de veritat. El camí de MoveJ també és orientatiu: en el robot depén dels seus motors.","The points, the orientations, the zones and the order of the signals are worked out just as you write them. The arm is only a guide and it moves faster than a real one. The MoveJ path is also only a guide: on the robot it depends on its motors."],
 "Medidas del robot del examen":["Mesures del robot de l'examen","Sizes of the exam robot"],
@@ -1995,7 +2021,7 @@ const TEXTOS={
 "Otra posición":["Una altra posició","Another position"],
 "Parte 1: MATLAB":["Part 1: MATLAB","Part 1: MATLAB"],
 "Parte 2: RAPID":["Part 2: RAPID","Part 2: RAPID"],
-"Posición Punto Muñeca (mm):":["Posició del canell (mm):","Wrist point position (mm):"],
+"Posición Punto Muñeca (mm):":["Posició de la monyica (mm):","Wrist point position (mm):"],
 "Posición TCP (mm):":["Posició TCP (mm):","TCP position (mm):"],
 "Posición articulaciones:":["Posició de les articulacions:","Joint positions:"],
 "Practicar":["Practicar","Practise"],
@@ -2037,24 +2063,24 @@ const TEXTOS={
 "%prismatica":["%prismatica","%prismatic"],
 "%giro":["%gir","%turn"],
 "%q1+q2+q4, flecha x":["%q1+q2+q4, fletxa x","%q1+q2+q4, x arrow"],
-"%muneca":["%canell","%wrist"],
-"%del codo a la muneca":["%del colze al canell","%from the elbow to the wrist"],
-"%la muneca con q1 = 0":["%el canell amb q1 = 0","%the wrist with q1 = 0"],
+"%muneca":["%monyica","%wrist"],
+"%del codo a la muneca":["%del colze a la monyica","%from the elbow to the wrist"],
+"%la muneca con q1 = 0":["%la monyica amb q1 = 0","%the wrist with q1 = 0"],
 "%entre -180 y 180":["%entre -180 i 180","%between -180 and 180"],
 "%angulo del codo":["%angle del colze","%angle of the elbow"],
 "%q4 y q6 giran sobre el mismo eje":["%q4 i q6 giren sobre el mateix eix","%q4 and q6 turn around the same axis"],
-"%muneca: retrocedo {} por la flecha azul":["%canell: retrocedisc {} per la fletxa blava","%wrist: go back {} along the blue arrow"],
-"%muneca: retrocedo {} por la flecha roja":["%canell: retrocedisc {} per la fletxa roja","%wrist: go back {} along the red arrow"],
+"%muneca: retrocedo {} por la flecha azul":["%monyica: retrocedisc {} per la fletxa blava","%wrist: go back {} along the blue arrow"],
+"%muneca: retrocedo {} por la flecha roja":["%monyica: retrocedisc {} per la fletxa roja","%wrist: go back {} along the red arrow"],
 "%no hay herramienta":["%no hi ha ferramenta","%there is no tool"],
-"%hay varias posturas que ponen la muneca ahi: me quedo con la que da la orientacion pedida":["%hi ha diverses postures que posen el canell ahi: em quede amb la que dona l'orientacio demanada","%several poses put the wrist there: keep the one that gives the orientation you want"],
-"%1) centro de la muneca: retrocedo {} por el eje z de la herramienta":["%1) centre del canell: retrocedisc {} per l'eix z de la ferramenta","%1) centre of the wrist: go back {} along the z axis of the tool"],
+"%hay varias posturas que ponen la muneca ahi: me quedo con la que da la orientacion pedida":["%hi ha diverses postures que posen la monyica ahi: em quede amb la que dona l'orientacio demanada","%several poses put the wrist there: keep the one that gives the orientation you want"],
+"%1) centro de la muneca: retrocedo {} por el eje z de la herramienta":["%1) centre de la monyica: retrocedisc {} per l'eix z de la ferramenta","%1) centre of the wrist: go back {} along the z axis of the tool"],
 "%1) direccion del brazo de 300: p = hombro + d2*x2 + d3*x3":["%1) direccio del brac de 300: p = muscle + d2*x2 + d3*x3","%1) direction of the 300 arm: p = shoulder + d2*x2 + d3*x3"],
-"%1) muneca: retrocedo {} por la flecha azul":["%1) canell: retrocedisc {} per la fletxa blava","%1) wrist: go back {} along the blue arrow"],
-"%2) q1: direccion de la muneca vista desde arriba":["%2) q1: direccio del canell vista des de dalt","%2) q1: direction of the wrist seen from above"],
+"%1) muneca: retrocedo {} por la flecha azul":["%1) monyica: retrocedisc {} per la fletxa blava","%1) wrist: go back {} along the blue arrow"],
+"%2) q1: direccion de la muneca vista desde arriba":["%2) q1: direccio de la monyica vista des de dalt","%2) q1: direction of the wrist seen from above"],
 "%2) q1: hacia donde mira el robot visto desde arriba":["%2) q1: cap a on mira el robot vist des de dalt","%2) q1: where the robot points, seen from above"],
 "%2) q1: la altura solo la cambia el ascensor":["%2) q1: l'altura nomes la canvia l'ascensor","%2) q1: only the lift changes the height"],
 "%2) q2: x2 = (c2*c1, c2*s1, s2)  y  z3 = (s2*c1, s2*s1, -c2)":["%2) q2: x2 = (c2*c1, c2*s1, s2)  i  z3 = (s2*c1, s2*s1, -c2)","%2) q2: x2 = (c2*c1, c2*s1, s2)  and  z3 = (s2*c1, s2*s1, -c2)"],
-"%2) q3: la altura de la muneca solo depende de q3 -> w(3) = d3*cos(q3)":["%2) q3: l'altura del canell nomes depen de q3 -> w(3) = d3*cos(q3)","%2) q3: the height of the wrist only depends on q3 -> w(3) = d3*cos(q3)"],
+"%2) q3: la altura de la muneca solo depende de q3 -> w(3) = d3*cos(q3)":["%2) q3: l'altura de la monyica nomes depen de q3 -> w(3) = d3*cos(q3)","%2) q3: the height of the wrist only depends on q3 -> w(3) = d3*cos(q3)"],
 "%3) brazo plano de 2 eslabones (l2 y l3) en el plano vertical de q1":["%3) brac pla de 2 trams (l2 i l3) en el pla vertical de q1","%3) flat arm with 2 links (l2 and l3) in the vertical plane of q1"],
 "%3) las dos prismaticas: altura y distancia al eje":["%3) les dos prismatiques: altura i distancia a l'eix","%3) the two prismatic joints: height and distance to the axis"],
 "%3) q1: direccion horizontal del brazo":["%3) q1: direccio horitzontal del brac","%3) q1: horizontal direction of the arm"],
@@ -2067,24 +2093,24 @@ const TEXTOS={
 "%4) q4: inclinacion de la herramienta en el plano del brazo":["%4) q4: inclinacio de la ferramenta en el pla del brac","%4) q4: tilt of the tool in the plane of the arm"],
 "%4x1 homogeneo (10/10 en v17)":["%4x1 homogeni (10/10 en v17)","%4x1, with a 1 at the end (10/10 in v17)"],
 "%5) q5: lo que falta por girar alrededor de la herramienta":["%5) q5: el que falta per girar al voltant de la ferramenta","%5) q5: the turn that is still missing around the tool"],
-"%Camaleon (R R P R R R). Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%Camaleo (R R P R R R). Desacoblament: canell -> q1,q2,q3; orientacio -> q4,q5,q6","%Chameleon (R R P R R R). In two steps: wrist -> q1,q2,q3; orientation -> q4,q5,q6"],
-"%Camaleon (d1 400, d2 350, d3 100). R R P R R R, brazo telescopico con muneca":["%Camaleo (d1 400, d2 350, d3 100). R R P R R R, brac telescopic amb canell","%Chameleon (d1 400, d2 350, d3 100). R R P R R R, telescopic arm with a wrist"],
+"%Camaleon (R R P R R R). Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%Camaleo (R R P R R R). Desacoblament: monyica -> q1,q2,q3; orientacio -> q4,q5,q6","%Chameleon (R R P R R R). In two steps: wrist -> q1,q2,q3; orientation -> q4,q5,q6"],
+"%Camaleon (d1 400, d2 350, d3 100). R R P R R R, brazo telescopico con muneca":["%Camaleo (d1 400, d2 350, d3 100). R R P R R R, brac telescopic amb monyica","%Chameleon (d1 400, d2 350, d3 100). R R P R R R, telescopic arm with a wrist"],
 "%Camaleon: R R P R R R -> J de 6x6":["%Camaleo: R R P R R R -> J de 6x6","%Chameleon: R R P R R R -> 6x6 J"],
 "%Cangrejo (P R R R)":["%Cranc (P R R R)","%Crab (P R R R)"],
 "%Cangrejo (d1 350, d2 250, d3 200). P R R R, mundo con la Y hacia arriba":["%Cranc (d1 350, d2 250, d3 200). P R R R, mon amb la Y cap amunt","%Crab (d1 350, d2 250, d3 200). P R R R, world with Y up"],
 "%Cangrejo: P R R R -> J de 6x4":["%Cranc: P R R R -> J de 6x4","%Crab: P R R R -> 6x4 J"],
 "%Grulla (R P P R R)":["%Grua (R P P R R)","%Crane (R P P R R)"],
-"%Grulla (d1 400, d2 250, d3 150). R P P R R, brazo cilindrico con muneca de dos giros":["%Grua (d1 400, d2 250, d3 150). R P P R R, brac cilindric amb canell de dos girs","%Crane (d1 400, d2 250, d3 150). R P P R R, cylindrical arm with a wrist of two turns"],
+"%Grulla (d1 400, d2 250, d3 150). R P P R R, brazo cilindrico con muneca de dos giros":["%Grua (d1 400, d2 250, d3 150). R P P R R, brac cilindric amb monyica de dos girs","%Crane (d1 400, d2 250, d3 150). R P P R R, cylindrical arm with a wrist of two turns"],
 "%Grulla: R P P R R -> J de 6x5":["%Grua: R P P R R -> J de 6x5","%Crane: R P P R R -> 6x5 J"],
-"%Koala (P R R R R R). Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%Coala (P R R R R R). Desacoblament: canell -> q1,q2,q3; orientacio -> q4,q5,q6","%Koala (P R R R R R). In two steps: wrist -> q1,q2,q3; orientation -> q4,q5,q6"],
-"%Koala (d1 350, d2 250, d3 200, d4 100). P R R R R R, ascensor con brazo horizontal y muneca":["%Coala (d1 350, d2 250, d3 200, d4 100). P R R R R R, ascensor amb brac horitzontal i canell","%Koala (d1 350, d2 250, d3 200, d4 100). P R R R R R, lift with a horizontal arm and a wrist"],
+"%Koala (P R R R R R). Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%Coala (P R R R R R). Desacoblament: monyica -> q1,q2,q3; orientacio -> q4,q5,q6","%Koala (P R R R R R). In two steps: wrist -> q1,q2,q3; orientation -> q4,q5,q6"],
+"%Koala (d1 350, d2 250, d3 200, d4 100). P R R R R R, ascensor con brazo horizontal y muneca":["%Coala (d1 350, d2 250, d3 200, d4 100). P R R R R R, ascensor amb brac horitzontal i monyica","%Koala (d1 350, d2 250, d3 200, d4 100). P R R R R R, lift with a horizontal arm and a wrist"],
 "%Koala: P R R R R R -> J de 6x6":["%Coala: P R R R R R -> J de 6x6","%Koala: P R R R R R -> 6x6 J"],
-"%Muneca: en Home (20,300,500) = 200 por debajo del TCP siguiendo el ultimo brazo (x4)":["%Canell: en Home (20,300,500) = 200 per davall del TCP seguint l'ultim brac (x4)","%Wrist: at Home (20,300,500) = 200 below the TCP following the last arm (x4)"],
+"%Muneca: en Home (20,300,500) = 200 por debajo del TCP siguiendo el ultimo brazo (x4)":["%Monyica: en Home (20,300,500) = 200 per davall del TCP seguint l'ultim brac (x4)","%Wrist: at Home (20,300,500) = 200 below the TCP following the last arm (x4)"],
 "%TCP = (q2 + l2,  q3 + l3 - l4,  q1 + l1): cada deslizador mueve un eje":["%TCP = (q2 + l2,  q3 + l3 - l4,  q1 + l1): cada lliscador mou un eix","%TCP = (q2 + l2,  q3 + l3 - l4,  q1 + l1): each slider moves one axis"],
 "%altura sobre el hombro":["%altura sobre el muscle","%height above the shoulder"],
 "%angulo del codo (en Home b = -90)":["%angle del colze (en Home b = -90)","%angle of the elbow (at Home b = -90)"],
-"%centro de la muneca":["%centre del canell","%centre of the wrist"],
-"%centro de la muneca, 4x1":["%centre del canell, 4x1","%centre of the wrist, 4x1"],
+"%centro de la muneca":["%centre de la monyica","%centre of the wrist"],
+"%centro de la muneca, 4x1":["%centre de la monyica, 4x1","%centre of the wrist, 4x1"],
 "%codo \"positivo\" (en Home c3 = 1)":["%colze \"positiu\" (en Home c3 = 1)","%\"positive\" elbow (at Home c3 = 1)"],
 "%columna 3x1":["%columna 3x1","%3x1 column"],
 "%direccion del brazo de 200":["%direccio del brac de 200","%direction of the 200 arm"],
@@ -2118,25 +2144,25 @@ const TEXTOS={
 "%robEval v17 - Aleatorio1. Se usa la posicion Y la orientacion deseadas.":["%robEval v17 - Aleatori1. S'usa la posicio I l'orientacio desitjades.","%robEval v17 - Random1. It uses the target position AND orientation."],
 "%robEval v17 - Aleatorio1: 3 de revolucion -> J de 6x3":["%robEval v17 - Aleatori1: 3 de revolucio -> J de 6x3","%robEval v17 - Random1: 3 revolute -> 6x3 J"],
 "%robEval v17 - Aleatorio2 (d1 400, d2 300, d3 200, d4 100). 6 de revolucion.":["%robEval v17 - Aleatori2 (d1 400, d2 300, d3 200, d4 100). 6 de revolucio.","%robEval v17 - Random2 (d1 400, d2 300, d3 200, d4 100). 6 revolute."],
-"%robEval v17 - Aleatorio2. Desacoplo: posicion de la muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%robEval v17 - Aleatori2. Desacoblament: posicio del canell -> q1,q2,q3; orientacio -> q4,q5,q6","%robEval v17 - Random2. In two steps: wrist position -> q1,q2,q3; orientation -> q4,q5,q6"],
+"%robEval v17 - Aleatorio2. Desacoplo: posicion de la muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%robEval v17 - Aleatori2. Desacoblament: posicio de la monyica -> q1,q2,q3; orientacio -> q4,q5,q6","%robEval v17 - Random2. In two steps: wrist position -> q1,q2,q3; orientation -> q4,q5,q6"],
 "%robEval v17 - Aleatorio2: 6 de revolucion -> J de 6x6":["%robEval v17 - Aleatori2: 6 de revolucio -> J de 6x6","%robEval v17 - Random2: 6 revolute -> 6x6 J"],
 "%robEval v17 - Aleatorio3 (d1 300, d2 40, d3 200, d4 75). q2 es PRISMATICA.":["%robEval v17 - Aleatori3 (d1 300, d2 40, d3 200, d4 75). q2 es PRISMATICA.","%robEval v17 - Random3 (d1 300, d2 40, d3 200, d4 75). q2 is PRISMATIC."],
-"%robEval v17 - Aleatorio3. Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%robEval v17 - Aleatori3. Desacoblament: canell -> q1,q2,q3; orientacio -> q4,q5,q6","%robEval v17 - Random3. In two steps: wrist -> q1,q2,q3; orientation -> q4,q5,q6"],
+"%robEval v17 - Aleatorio3. Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%robEval v17 - Aleatori3. Desacoblament: monyica -> q1,q2,q3; orientacio -> q4,q5,q6","%robEval v17 - Random3. In two steps: wrist -> q1,q2,q3; orientation -> q4,q5,q6"],
 "%robEval v17 - Aleatorio3: R P R R R R -> J de 6x6":["%robEval v17 - Aleatori3: R P R R R R -> J de 6x6","%robEval v17 - Random3: R P R R R R -> 6x6 J"],
 "%robEval v17 - Aleatorio4 (R P R R). Se usa la orientacion deseada.":["%robEval v17 - Aleatori4 (R P R R). S'usa l'orientacio desitjada.","%robEval v17 - Random4 (R P R R). It uses the target orientation."],
 "%robEval v17 - Aleatorio4 (l1 400, l2 300, l3 20, l4 200, l5 100). R P R R (4 articulaciones)":["%robEval v17 - Aleatori4 (l1 400, l2 300, l3 20, l4 200, l5 100). R P R R (4 articulacions)","%robEval v17 - Random4 (l1 400, l2 300, l3 20, l4 200, l5 100). R P R R (4 joints)"],
 "%robEval v17 - Aleatorio4: R P R R -> J de 6x4":["%robEval v17 - Aleatori4: R P R R -> J de 6x4","%robEval v17 - Random4: R P R R -> 6x4 J"],
 "%robEval v17 - Antropomorfico (l1 100, l2 300, l3 200, l4 50). 6 de revolucion.":["%robEval v17 - Antropomorfic (l1 100, l2 300, l3 200, l4 50). 6 de revolucio.","%robEval v17 - Anthropomorphic (l1 100, l2 300, l3 200, l4 50). 6 revolute."],
-"%robEval v17 - Antropomorfico. Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%robEval v17 - Antropomorfic. Desacoblament: canell -> q1,q2,q3; orientacio -> q4,q5,q6","%robEval v17 - Anthropomorphic. In two steps: wrist -> q1,q2,q3; orientation -> q4,q5,q6"],
+"%robEval v17 - Antropomorfico. Desacoplo: muneca -> q1,q2,q3; orientacion -> q4,q5,q6":["%robEval v17 - Antropomorfic. Desacoblament: monyica -> q1,q2,q3; orientacio -> q4,q5,q6","%robEval v17 - Anthropomorphic. In two steps: wrist -> q1,q2,q3; orientation -> q4,q5,q6"],
 "%robEval v17 - Antropomorfico: 6 de revolucion -> J de 6x6":["%robEval v17 - Antropomorfic: 6 de revolucio -> J de 6x6","%robEval v17 - Anthropomorphic: 6 revolute -> 6x6 J"],
 "%robEval v17 - Cartesiano (P P P R)":["%robEval v17 - Cartesia (P P P R)","%robEval v17 - Cartesian (P P P R)"],
 "%robEval v17 - Cartesiano (l1 30, l2 30, l3 30, l4 250). P P P R (4 articulaciones)":["%robEval v17 - Cartesia (l1 30, l2 30, l3 30, l4 250). P P P R (4 articulacions)","%robEval v17 - Cartesian (l1 30, l2 30, l3 30, l4 250). P P P R (4 joints)"],
 "%robEval v17 - Cartesiano: P P P R -> J de 6x4":["%robEval v17 - Cartesia: P P P R -> J de 6x4","%robEval v17 - Cartesian: P P P R -> 6x4 J"],
-"%sin herramienta: muneca = TCP":["%sense ferramenta: canell = TCP","%no tool: wrist = TCP"],
+"%sin herramienta: muneca = TCP":["%sense ferramenta: monyica = TCP","%no tool: wrist = TCP"],
 "%singularidad: q5 = 0":["%singularitat: q5 = 0","%singularity: q5 = 0"],
 "%ultimo giro":["%ultim gir","%last turn"],
-"%vector desde (0,0,300) hasta la muneca":["%vector des de (0,0,300) fins al canell","%vector from (0,0,300) to the wrist"],
-"%vector hombro -> muneca":["%vector muscle -> canell","%vector shoulder -> wrist"],
+"%vector desde (0,0,300) hasta la muneca":["%vector des de (0,0,300) fins a la monyica","%vector from (0,0,300) to the wrist"],
+"%vector hombro -> muneca":["%vector muscle -> monyica","%vector shoulder -> wrist"],
 "%1. Coger el rotulador":["%1. Agafar el retolador","%1. Pick up the pen"],
 "%100 por encima":["%100 per damunt","%100 above"],
 "%lo engancho":["%l'enganxe","%lock it"],
@@ -3170,7 +3196,7 @@ let CAR=[];
 let OSC=false;const CT=(a,b)=>OSC?b:a,tono=c=>{const k=new THREE.Color(c);if(OSC){const h=k.getHSL({});if(h.l<.46)k.setHSL(h.h,h.s*.85,.46)}return k};
 const RAP={on:false,e:'rap-l',m:'pra',sil:true};
 const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined,gr:[...ABRE]});
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined,ley:VLEY||undefined,gr:[...ABRE]});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
 const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return!moldes(k,6).includes(l(t))&&(k=='r'||!moldes(k,r.t.length).includes(l(t)))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
@@ -3289,6 +3315,8 @@ function cuenta(b,J){if(b.no)return b.no;const x=b.ex,t=i=>`<b>T{${i}}</b>`,fall
 /* ---------- 3D con el aspecto de robEval ---------- */
 /* hay dos dibujos con la misma cámara y la misma posición: el grande y, junto al código, el de tu brazo */
 const V=$('view'),VIS=[],INI=[-37.5*rad,30*rad],cam={a:INI[0],e:INI[1]};
+/* la leyenda de colores: la misma opción vale para el dibujo de MATLAB y el de RAPID */
+let VLEY=false;const ponLey=()=>{for(const[b,l]of[['b-ley','ley'],['rb-ley','rley']]){$(l).hidden=!VLEY;$(b).textContent=VLEY?Tx('Ocultar leyenda'):Tx('Ver leyenda');$(b).setAttribute('aria-expanded',VLEY)}};
 let ver='auto',ejR=false,ejT=true,sil=true,sue=false,mia=false;const pistas=()=>modo=='sol';/* ver: 'auto', 'rob' o 'tuy'; ejR y ejT: «Ejes» en cada uno; sil: la silueta gris del robot; sue: piezas sueltas, solo en el del examen; mia: arriba se ve tu brazo */
 function montar(V,chico){
  const Ren=new THREE.WebGLRenderer({antialias:true,alpha:true}),F=document.createElement('canvas'),H=document.createElement('canvas');Ren.setPixelRatio(Math.min(devicePixelRatio,2));V.append(F,Ren.domElement,H);
@@ -3351,7 +3379,7 @@ function sistemas(J,b){if(!ejR)return[[],''];if(modo=='sol')return[J.T,Tx('Estos
 const pinTexto=(id,h)=>{const e=$(id);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}};
 function pintar(){const J=jaco(R,q),b=brazo(q);mia=ver=='tuy'||ver=='auto'&&modo!='sol'&&!!b.sale;const[sis,av]=mia?[ejT&&b.T||[],'']:sistemas(J,b);
  const t=pistas()?cuenta(b,J):sinPistas(b),ley=!pistas()||!sil||b.T&&b.ex.ok&&!b.ex.pero?'':LEY();pinTexto('av',av);pinTexto('dif',mia?ley+t:'');pinTexto('mini-t',t);
- pinTexto('b-ejt',ejT?Tx('Ocultar ejes'):Tx('Ver ejes'));for(const i of['b-sil','b-sil2'])pinTexto(i,sil?Tx('Ocultar silueta'):Tx('Ver silueta'));$('b-sil2').hidden=!mia;pinTexto('b-sue',sue?Tx('Unir piezas'):Tx('Soltar piezas'));$('b-sue').hidden=!R.ex;
+ pinTexto('b-ejt',ejT?Tx('Ocultar ejes'):Tx('Ver ejes'));for(const i of['b-sil','b-sil2'])pinTexto(i,sil?Tx('Ocultar silueta'):Tx('Ver silueta'));$('b-sil2').hidden=!mia;$('ley-s').hidden=!mia||!sil;ponLey();pinTexto('b-sue',sue?Tx('Unir piezas'):Tx('Soltar piezas'));$('b-sue').hidden=!R.ex;
  $('v-rob').setAttribute('aria-pressed',!mia);$('v-tuy').setAttribute('aria-pressed',mia);$('b-ejes').setAttribute('aria-pressed',mia?ejT:ejR);
  VIS.forEach(g=>{if(g.visto)g.chico?pinta(g,J,b,true,ejT&&b.T||[]):pinta(g,J,b,mia,sis)})}
 function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(m,a,b,r,e)=>g.put(m,vw(a),vw(b),r,e&&sub(vw(mas(a,e,1)),vw(a))),T=J.T,O=[0,0,0],pe=J.pe;
@@ -3827,7 +3855,7 @@ function cambiaSim(){const g=rV;rMar=-1;if(!g||g.mal){estadoR();return}
  const ps=SIM.fr.map(f=>g.w(v3.m(f.f,zde(f.q),LARGO[f.hta])));for(const l of[g.todo,g.ido]){l.geometry.dispose();l.geometry=new THREE.BufferGeometry().setFromPoints(ps)}
  /* encuadre fijo durante toda la animación */
  const q=[[-90,-90,0],[90,90,0],[0,0,420],...EJ.cajas.flatMap(c=>{const r=[];for(let i=0;i<8;i++)r.push([0,1,2].map(k=>(i>>k&1?c.b:c.a)[k]));return r}),...SIM.fr.filter((_,i)=>i%6==0).flatMap(f=>[f.f,v3.m(f.f,zde(f.q),LARGO[f.hta]),brazoR(f).cod,brazoR(f).mu]),...R0[0].S.fr.filter((_,i)=>i%12==0).map(f=>f.f)];g.marco=q.map(p=>p.map(v=>Math.max(-1800,Math.min(1800,v)))).map(p=>[p[0],p[2],-p[1]]);pintaR()}
-function pintaR(){const g=rV;if(!SIM)return;$('r-t').value=Math.round(1000*rT/SIM.dur);estadoR();$('rb-sil').textContent=RAP.sil?Tx('Ocultar silueta'):Tx('Ver silueta');$('rb-sil').hidden=!refs(EJ)[0].tr.length;if(!g||g.mal||!g.marco)return;const V=g.V,W=V.clientWidth,Hh=V.clientHeight;if(!W||!Hh)return;
+function pintaR(){const g=rV;if(!SIM)return;$('r-t').value=Math.round(1000*rT/SIM.dur);estadoR();$('rb-sil').textContent=RAP.sil?Tx('Ocultar silueta'):Tx('Ver silueta');$('rb-sil').hidden=!refs(EJ)[0].tr.length;$('ley-t').hidden=!refs(EJ)[0].tr.length;$('ley-o').hidden=!refs(EJ)[0].tr.length||!RAP.sil;$('ley-t').classList.toggle('cor',!!EJ.cordon);ponLey();if(!g||g.mal||!g.marco)return;const V=g.V,W=V.clientWidth,Hh=V.clientHeight;if(!W||!Hh)return;
  const k=fotR(rT),x=SIM.fr[k],z=zde(x.q),{put}=g;
  /* robot: columna, dos brazos y muñeca. Es un dibujo orientativo, no un modelo concreto */
  const{hom,mu,cod}=brazoR(x);
@@ -3922,6 +3950,7 @@ $('b-sil').onclick=$('b-sil2').onclick=()=>{sil=!sil;pintar();guarda()};
 $('v-rob').onclick=()=>{ver='rob';pintar()};$('v-tuy').onclick=()=>{ver='tuy';pintar()};
 $('b-otp').onclick=()=>$('b-azar').click();$('b-hom').onclick=()=>$('b-home').click();
 $('b-gra').onclick=()=>{ver='tuy';pintar();baja_($('fig'))};
+$('b-ley').onclick=$('rb-ley').onclick=()=>{VLEY=!VLEY;ponLey();guarda()};
 $('b-vista').onclick=()=>{[cam.a,cam.e]=INI;pintar()};$('b-frente').onclick=()=>{cam.a=0;cam.e=.03;pintar()};
 const lee=()=>{for(let i=0;i<6;i++){const v=$('g-'+i).valueAsNumber;des[i]=Number.isNaN(v)?0:v}hay=true;$('msg').textContent='';todo()};
 for(let i=0;i<6;i++)$('g-'+i).addEventListener('input',lee);
@@ -3938,7 +3967,7 @@ function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{
  /* los inventados sin estrella y sin nada escrito no pasan a la siguiente sesión, salvo el que tengas abierto al recargar */
  for(const r of ROB.filter(r=>r.sem&&!guardado(r)&&r.id!=location.hash.slice(1)))saca(r);if(g.rap&&typeof g.rap=='object'){RAP.on=!!g.rap.on;RAP.m=g.rap.m=='sol'?'sol':'pra';RAP.sil=g.rap.sil!==false;EJ=EJS.find(e=>e.id==g.rap.e)||EJ}{const e=ejHash();if(e){EJ=e;RAP.on=true}else if(ROB.some(r=>r.id==location.hash.slice(1)))RAP.on=false}
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
- if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
+ if(g.ley===true)VLEY=true;if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
  OSC=g.osc===true;ponOsc();recogeTextos();if(IDIOMAS.includes(g.idi)&&g.idi!='es'){IDI=g.idi;textosFijos();rehazDatos()}$('s-idi').value=IDI;CHE=g.che===true;SIMP=g.simp===true;ponSimp();
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.id='sin3d';p.style.padding='20px';p.textContent=Tx('Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.');V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}

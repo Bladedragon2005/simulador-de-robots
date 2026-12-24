@@ -1,6 +1,8 @@
 /* ---------- 3D con el aspecto de robEval ---------- */
 /* hay dos dibujos con la misma cámara y la misma posición: el grande y, junto al código, el de tu brazo */
 const V=$('view'),VIS=[],INI=[-37.5*rad,30*rad],cam={a:INI[0],e:INI[1]};
+/* la leyenda de colores: la misma opción vale para el dibujo de MATLAB y el de RAPID */
+let VLEY=false;const ponLey=()=>{for(const[b,l]of[['b-ley','ley'],['rb-ley','rley']]){$(l).hidden=!VLEY;$(b).textContent=VLEY?Tx('Ocultar leyenda'):Tx('Ver leyenda');$(b).setAttribute('aria-expanded',VLEY)}};
 let ver='auto',ejR=false,ejT=true,sil=true,sue=false,mia=false;const pistas=()=>modo=='sol';/* ver: 'auto', 'rob' o 'tuy'; ejR y ejT: «Ejes» en cada uno; sil: la silueta gris del robot; sue: piezas sueltas, solo en el del examen; mia: arriba se ve tu brazo */
 function montar(V,chico){
  const Ren=new THREE.WebGLRenderer({antialias:true,alpha:true}),F=document.createElement('canvas'),H=document.createElement('canvas');Ren.setPixelRatio(Math.min(devicePixelRatio,2));V.append(F,Ren.domElement,H);
@@ -63,7 +65,7 @@ function sistemas(J,b){if(!ejR)return[[],''];if(modo=='sol')return[J.T,Tx('Estos
 const pinTexto=(id,h)=>{const e=$(id);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}};
 function pintar(){const J=jaco(R,q),b=brazo(q);mia=ver=='tuy'||ver=='auto'&&modo!='sol'&&!!b.sale;const[sis,av]=mia?[ejT&&b.T||[],'']:sistemas(J,b);
  const t=pistas()?cuenta(b,J):sinPistas(b),ley=!pistas()||!sil||b.T&&b.ex.ok&&!b.ex.pero?'':LEY();pinTexto('av',av);pinTexto('dif',mia?ley+t:'');pinTexto('mini-t',t);
- pinTexto('b-ejt',ejT?Tx('Ocultar ejes'):Tx('Ver ejes'));for(const i of['b-sil','b-sil2'])pinTexto(i,sil?Tx('Ocultar silueta'):Tx('Ver silueta'));$('b-sil2').hidden=!mia;pinTexto('b-sue',sue?Tx('Unir piezas'):Tx('Soltar piezas'));$('b-sue').hidden=!R.ex;
+ pinTexto('b-ejt',ejT?Tx('Ocultar ejes'):Tx('Ver ejes'));for(const i of['b-sil','b-sil2'])pinTexto(i,sil?Tx('Ocultar silueta'):Tx('Ver silueta'));$('b-sil2').hidden=!mia;$('ley-s').hidden=!mia||!sil;ponLey();pinTexto('b-sue',sue?Tx('Unir piezas'):Tx('Soltar piezas'));$('b-sue').hidden=!R.ex;
  $('v-rob').setAttribute('aria-pressed',!mia);$('v-tuy').setAttribute('aria-pressed',mia);$('b-ejes').setAttribute('aria-pressed',mia?ejT:ejR);
  VIS.forEach(g=>{if(g.visto)g.chico?pinta(g,J,b,true,ejT&&b.T||[]):pinta(g,J,b,mia,sis)})}
 function pinta(g,J,b,mio,sis){const{V,F,H,Ren,sc,cm,P,M,luz,suelo,chico}=g,put=(m,a,b,r,e)=>g.put(m,vw(a),vw(b),r,e&&sub(vw(mas(a,e,1)),vw(a))),T=J.T,O=[0,0,0],pe=J.pe;

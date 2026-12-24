@@ -18,7 +18,8 @@
  <div class="row pb"><button id="b-home">Home</button><button id="b-azar">Aleatorias</button><button id="b-ejes" aria-pressed="false">Ejes</button><button id="b-tapar" aria-pressed="false">Tapar resultados</button><button id="b-ir">Ir a tu código</button><p id="av" aria-live="polite"></p></div>
 </div>
 <div class="der">
- <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
+ <div class="fig" id="fig"><h1 id="tit"></h1><div class="ver" role="group" aria-label="Qué se dibuja"><button id="v-rob" aria-pressed="true">El robot</button><button id="v-tuy" aria-pressed="false">Tu brazo</button></div><div class="lam"><div id="view" class="d3" role="img" aria-label="Robot en 3D"></div>
+ <div class="ley"><ul id="ley" hidden><li class="lx">Eje X, rojo</li><li class="ly">Eje Y, verde</li><li class="lz">Eje Z, azul</li><li class="lq">Eje que pulsas</li><li class="lv">Avance del TCP</li><li class="ls" id="ley-s">El robot de verdad</li></ul><button id="b-ley" aria-expanded="false" aria-controls="ley">Ver leyenda</button></div></div>
  <p id="dif"></p>
  <p id="n-alto" hidden style="font-size:14px;margin:0 0 8px">Como en robEval, este robot está dibujado girado y a 400 mm del suelo. Fíate de los números y de las flechas de colores, no de la rejilla.</p>
  <div class="row"><button id="b-vista">Vista inicial</button><button id="b-frente">De frente</button><button id="b-sil2" hidden>Ocultar silueta</button><button id="b-fav" hidden>☆ Guardar en favoritos</button><button id="b-quinv" hidden>Borrar este robot</button></div></div>
@@ -44,7 +45,8 @@
  <div class="row acc"><button class="pri" id="b-eva">Evaluar código (50 posiciones)</button><button id="b-pru">Probar en esta posición</button><button id="b-vac">Empezar de cero</button><button id="b-cero" title="Vacía la directa, la inversa y la jacobiana de este robot">Todo el robot de cero</button><button id="b-pis">Dame una pista</button></div>
  <div class="pis" id="pis" aria-live="polite" hidden></div>
  <div class="sal" id="sal" aria-live="polite"></div>
- <div class="gua"><p id="donde" aria-live="polite">Lo que escribas se guarda solo, en este navegador.</p><div class="row"><button id="b-gar">Guardar en un archivo</button><button id="b-car">Cargar archivo o .m</button><button id="b-copt" hidden>Copiar todo</button><input type="file" id="i-car" multiple aria-label="Archivo con tu código" hidden></div><p id="gmsg" aria-live="polite"></p><div id="cargados"></div></div></div></div>
+</div></div>
+<div class="gua"><h2>Guardar y cargar</h2><p id="donde" aria-live="polite">Lo que escribas se guarda solo, en este navegador.</p><div class="row"><button id="b-gar">Guardar en un archivo</button><button id="b-car">Cargar archivo o .m</button><button id="b-copt" hidden>Copiar todo</button><input type="file" id="i-car" multiple aria-label="Archivo con tu código" hidden></div><p id="gmsg" aria-live="polite"></p><div id="cargados"></div></div>
 <div class="exp" id="exp"></div></section>
 <section id="sec-p"><h2>Tu progreso</h2><p id="pr-r"></p><div class="conm"><div class="scroll"><table id="pr-t"></table></div><div class="marca" role="img" aria-label="BLADE"></div></div><p style="font-size:14px;margin-top:8px">El tiempo solo cuenta mientras practicas. Las pistas y la solución también se apuntan. Borrar el progreso no borra tu código.</p><button id="b-prx">Borrar progreso</button></section>
 <section id="sec-m"><h2>Medidas del robot del examen</h2>
@@ -61,14 +63,16 @@
  <p id="rotra" hidden>Hay otra versión de este código, la que tenías antes. <button id="rb-otra">Cambiar a esa</button> <button id="rb-quita">Olvidarla</button></p>
 </div><div class="lado">
  <div class="mi" id="rfig"><h3>Así lo hace tu robot</h3><div id="rv" class="d3" role="img" aria-label="El robot en 3D ejecutando tu programa"></div>
+  <ul id="rley" class="leyr" hidden><li class="lx">Eje X, rojo</li><li class="ly">Eje Y, verde</li><li class="lz">Eje Z, azul</li><li class="lr">Camino ya recorrido</li><li class="lc">Camino entero</li><li class="lt" id="ley-t">Lo que dibujas</li><li class="ls" id="ley-o">Lo que hay que dibujar</li></ul>
   <p id="r-est"></p>
   <div class="rtm"><button id="rb-play">Ver otra vez</button><input type="range" id="r-t" min="0" max="1000" value="1000" aria-label="Momento del programa"><select id="r-vel" aria-label="Velocidad"><option value="0.5">Lento</option><option value="1" selected>Normal</option><option value="2.5">Rápido</option></select></div>
-  <div class="row"><button id="rb-vis">Vista inicial</button><button id="rb-fre">De frente</button><button id="rb-sil">Ocultar silueta</button></div></div>
+  <div class="row"><button id="rb-ley" aria-expanded="false" aria-controls="rley">Ver leyenda</button><button id="rb-vis">Vista inicial</button><button id="rb-fre">De frente</button><button id="rb-sil">Ocultar silueta</button></div></div>
  <div class="row acc"><button class="pri" id="rb-eva">Evaluar código</button><button id="rb-ver">Ver el robot</button><button id="rb-vac">Empezar de cero</button><button id="rb-pis">Dame una pista</button></div>
  <div class="pis" id="rpis" aria-live="polite" hidden></div>
  <div class="sal" id="rsal" aria-live="polite"></div>
- <div class="gua"><p id="rdonde"></p><div class="row"><button id="rb-mod">Guardar este programa</button><button id="rb-car">Cargar un .mod</button><input type="file" id="ri-car" aria-label="Archivo con tu programa" hidden></div><p id="rgmsg" aria-live="polite"></p></div></div></div>
+</div></div>
+<div class="gua"><h2>Guardar y cargar</h2><p id="rdonde"></p><div class="row"><button id="rb-mod">Guardar este programa</button><button id="rb-car">Cargar un .mod</button><input type="file" id="ri-car" aria-label="Archivo con tu programa" hidden></div><p id="rgmsg" aria-live="polite"></p></div>
 <div class="exp" id="rexp"></div>
 <section><h2>Tu progreso en RAPID</h2><p id="rpr-r"></p><div class="conm"><div class="scroll"><table id="rpr-t"></table></div><div class="marca" role="img" aria-label="BLADE"></div></div><p style="font-size:14px;margin-top:8px">Borrar el progreso no borra tus programas.</p><button id="rb-prx">Borrar progreso</button></section>
 <section><h2>Qué es de verdad y qué no</h2><p>Los puntos, las orientaciones, las zonas y el orden de las señales se calculan como los escribes. El brazo es un dibujo orientativo y va más deprisa que uno de verdad. El camino de MoveJ también es orientativo: en el robot depende de sus motores.</p></section></div>
-<p style="margin-top:28px;color:var(--soft);font-size:13px">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB y de RAPID.</p><aside id="chu" aria-label="Chuleta" hidden><div class="chh"><b>Chuleta</b><button id="chu-x" aria-label="Apagar el cheat mode">×</button></div><div class="tabs" id="chu-t" role="tablist" aria-label="Chuleta"></div><div id="chu-c" tabindex="0"></div></aside></main>
+<p class="pie">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB y de RAPID.</p><aside id="chu" aria-label="Chuleta" hidden><div class="chh"><b>Chuleta</b><button id="chu-x" aria-label="Apagar el cheat mode">×</button></div><div class="tabs" id="chu-t" role="tablist" aria-label="Chuleta"></div><div id="chu-c" tabindex="0"></div></aside></main>
