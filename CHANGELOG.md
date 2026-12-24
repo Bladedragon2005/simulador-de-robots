@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.3.1 (24 de diciembre de 2026)
+
+- La marca del autor, a la mitad de tamaño y centrada en la página, igual en MATLAB y en RAPID.
+
 ## 1.3 (24 de diciembre de 2026)
 
 - Marca del autor, BLADE, con su dibujo, junto a «Tu progreso» en MATLAB y en RAPID. Se ve en claro y en oscuro, y en el móvil sale debajo de la tabla.

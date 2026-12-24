@@ -1,6 +1,6 @@
 {
   "name": "simulador-robots",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": true,
   "description": "Simulador de robots en el navegador para practicar cinemática y RAPID",
   "scripts": {
