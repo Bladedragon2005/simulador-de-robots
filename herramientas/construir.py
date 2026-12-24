@@ -1,6 +1,6 @@
 # Junta las piezas de src/ y las soluciones de matlab/ en una sola página: simulador/index.html
 # Uso: python3 herramientas/construir.py [otra_ruta.html]
-import re, sys
+import base64, re, sys
 from pathlib import Path
 RAIZ=Path(__file__).resolve().parent.parent
 lee=lambda n:(RAIZ/n).read_text(encoding='utf-8')
@@ -14,6 +14,9 @@ for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','i
     main=main.replace(marca,t)
 css='<style>\n'+lee('src/base.css')
 css+="#msg{margin:0;padding:0 8px 6px;font-size:13px}#msg:empty{display:none}.mv{padding:4px 6px 6px}.pan td input{width:92%;height:26px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:13px Arial;text-align:center;appearance:textfield;-moz-appearance:textfield;margin:0}.pan td input::-webkit-inner-spin-button{display:none}\n"+lee('src/estilos.css')+"@media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}\n"
+# la marca del autor va dentro de la página, para que funcione sin internet
+assert css.count('url(MARCA)')==1
+css=css.replace('url(MARCA)','url(data:image/webp;base64,'+base64.b64encode((RAIZ/'src/marca.webp').read_bytes()).decode()+')')
 sols=''
 for n in ['extra1','extra2','extra3','extra4','aleatorio1','aleatorio2','aleatorio3','aleatorio4','cartesiano','antropomorfico','scara_v17']:
     for k,fn in [('d','cinematicaDirecta'),('i','cinematicaInversa'),('j','jacobiana')]:

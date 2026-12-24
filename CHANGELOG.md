@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.3 (24 de diciembre de 2026)
+
+- Marca del autor, BLADE, con su dibujo, junto a «Tu progreso» en MATLAB y en RAPID. Se ve en claro y en oscuro, y en el móvil sale debajo de la tabla.
+
 ## 1.2 (23 de diciembre de 2026)
 
 - Rueda de ajustes arriba a la derecha, con el modo oscuro, el cheat mode, el idioma y un botón rojo para borrar a la vez el progreso de MATLAB y el de RAPID. Hay que pulsarlo dos veces y no borra el código.

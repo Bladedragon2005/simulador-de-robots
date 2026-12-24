@@ -1,4 +1,5 @@
 {
+"BLADE":["BLADE","BLADE"],
 "Con q1, q2 y q3 sacas la orientación hasta el sistema 3. <code>R03'*R</code> es lo que falta por girar, y de esa matriz salen q4, q5 y q6. Si q5 es 0, q4 y q6 giran sobre el mismo eje, así que se pone q4 = 0.":["Amb q1, q2 i q3 traus l'orientació fins al sistema 3. <code>R03'*R</code> és el que falta per girar, i d'eixa matriu ixen q4, q5 i q6. Si q5 és 0, q4 i q6 giren sobre el mateix eix, així que es posa q4 = 0.","With q1, q2 and q3 you get the orientation up to frame 3. <code>R03'*R</code> is the turn that is still missing, and q4, q5 and q6 come from that matrix. If q5 is 0, q4 and q6 turn around the same axis, so we set q4 = 0."],
 "Examen":["Examen","Exam"],
 "(Examen) Longitud eslabones: L1 {}, L2 {}, L3 {}, L4 {}":["(Examen) Longitud dels braços: L1 {}, L2 {}, L3 {}, L4 {}","(Exam) Link lengths: L1 {}, L2 {}, L3 {}, L4 {}"],
