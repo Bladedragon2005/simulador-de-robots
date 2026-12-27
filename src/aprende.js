@@ -97,6 +97,7 @@ function triang(o){const{l1,l2,p}=o,W=o.W||440,H=o.H||320,R=l1+l2,al=Math.atan2(
   D.b([0,0],8);D.b(p,5,'fp');D.t(p,o.P||'P','fl',14,-8)},o.alt)}
 /*APRETXT*/
 /*APRELETR*/
+/*APRETEO*/
 /*APREMAS*/
 /*APREPROB*/
 /*APRERES*/

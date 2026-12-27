@@ -1,5 +1,13 @@
 # Historia del simulador
 
+## 1.13 (27 de diciembre de 2026)
+
+- Enlaces «(ir a la teoría)» en los cálculos de directa, jacobiana e inversa: llevan a la explicación del método que se usa (seno y coseno, producto vectorial, atan2, matrices, derivadas...).
+- Al pulsar uno aparece abajo un botón, «Volver al ejercicio», que devuelve al mismo punto. Solo sale entonces, y se puede quitar.
+- Cajas «Dicho fácil»: lo más difícil, explicado con un ejemplo sencillo, y tres dibujos nuevos.
+- Conceptos básicos: apartado nuevo de derivar, y explicados la suma de dos ángulos, s² + c² = 1, el arccos y cómo se hace la inversa de una matriz.
+- Prueba nueva, `teoria.js`: pulsa todos los enlaces y comprueba que se vuelve al mismo sitio.
+
 ## 1.12.1 (27 de diciembre de 2026)
 
 - Quitado el texto del pie de la página.
