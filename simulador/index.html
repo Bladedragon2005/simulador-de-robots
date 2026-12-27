@@ -1056,6 +1056,98 @@ end
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const TEXTOS={
+"Qué significa cada letra":["Què significa cada lletra", "What each letter means"],
+"el ángulo que ha girado el motor de ese número":["l'angle que ha girat el motor d'eixe número", "the angle turned by the motor with that number"],
+"lo que ha avanzado la corredera de ese número":["el que ha avançat la corredora d'eixe número", "how far the slider with that number has moved"],
+"es una forma corta de escribir un coseno y un seno:":["és una forma curta d'escriure un cosinus i un sinus:", "is a short way to write a cosine and a sine:"],
+"El {} no es un solo número: son el {} y el {}. Quiere decir que sumas esos dos ángulos antes de hacer el coseno o el seno.":["El {} no és un sol número: són el {} i el {}. Vol dir que sumes eixos dos angles abans de fer el cosinus o el sinus.","{} is not a single number: it is {} and {}. It means you add those two angles before taking the cosine or the sine."],
+"Los cambios como cos(q + 90°) = −sen q están en la tabla de «Conceptos básicos», apartado 1.":["Els canvis com cos(q + 90°) = −sin q estan en la taula de «Conceptes bàsics», apartat 1.","Changes like cos(q + 90°) = −sin q are in the table in “Basic ideas”, section 1."],
+"Dos letras juntas se multiplican:":["Dos lletres juntes es multipliquen:", "Two letters together are multiplied:"],
+"es solo una abreviatura, para no repetir la suma":["és només una abreviatura, per a no repetir la suma", "is just an abbreviation, so you do not repeat the sum"],
+"las cuatro columnas de la tabla: lo que giras sobre la z de antes, lo que avanzas por ella, lo que avanzas por la x nueva y lo que giras sobre ella":["les quatre columnes de la taula: el que gires sobre la z d'abans, el que avances per ella, el que avances per la x nova i el que gires sobre ella", "the four columns of the table: how much you turn about the previous z, how far you move along it, how far you move along the new x and how much you turn about it"],
+"los ejes y el origen del sistema de ese número, vistos desde el sistema 0, que es el fijo":["els eixos i l'origen del sistema d'eixe número, vistos des del sistema 0, que és el fix", "the axes and the origin of the system with that number, seen from system 0, which is the fixed one"],
+"la posición de la punta: sus tres números son x, y, z":["la posició de la punta: els seus tres números són x, y, z", "the position of the tip: its three numbers are x, y, z"],
+"hacia dónde mira el eje de un motor y un punto por donde pasa. El motor 1 usa z₀ y o₀, el motor 2 usa z₁ y o₁, y así":["cap a on mira l'eix d'un motor i un punt per on passa. El motor 1 usa z₀ i o₀, el motor 2 usa z₁ i o₁, i així", "where the axis of a motor points and a point it goes through. Motor 1 uses z₀ and o₀, motor 2 uses z₁ and o₁, and so on"],
+"la posición de la punta, la que sale en la directa":["la posició de la punta, la que ix en la directa", "the position of the tip, the one from the forward kinematics"],
+"la velocidad de la punta y su velocidad de giro, si solo se mueve ese motor":["la velocitat de la punta i la seua velocitat de gir, si només es mou eixe motor", "the velocity of the tip and its turning velocity, if only that motor moves"],
+"la jacobiana: una columna por motor, con la v arriba y la ω abajo":["la jacobiana: una columna per motor, amb la v dalt i la ω baix", "the Jacobian: one column per motor, with v at the top and ω at the bottom"],
+"el producto vectorial. Está explicado en «Conceptos básicos», apartado 9":["el producte vectorial. Està explicat en «Conceptes bàsics», apartat 9", "the cross product. It is explained in “Basic ideas”, section 9"],
+"las coordenadas de la punta. Es lo que te dan":["les coordenades de la punta. És el que et donen", "the coordinates of the tip. This is what you are given"],
+"el ángulo de una flecha que avanza b y sube a. Está en «Conceptos básicos», apartado 3":["l'angle d'una fletxa que avança b i puja a. Està en «Conceptes bàsics», apartat 3", "the angle of an arrow that goes b along and a up. It is in “Basic ideas”, section 3"],
+"el ángulo que tiene ese coseno. El ± es porque hay dos: uno positivo y otro negativo":["l'angle que té eixe cosinus. El ± és perquè n'hi ha dos: un positiu i un altre negatiu", "the angle that has that cosine. The ± is because there are two: one positive and one negative"],
+"la distancia en línea recta de la base a la punta":["la distància en línia recta de la base a la punta", "the straight distance from the base to the tip"],
+"la distancia en línea recta del hombro a la punta":["la distància en línia recta del muscle a la punta", "the straight distance from the shoulder to the tip"],
+"lo que se separa la punta del eje z₀":["el que se separa la punta de l'eix z₀", "how far the tip is from axis z₀"],
+"los ángulos del triángulo: α es la dirección de la punta, β lo que se separa el primer tramo de ella y γ el ángulo de dentro del codo":["els angles del triangle: α és la direcció de la punta, β el que se separa el primer tram d'ella i γ l'angle de dins del colze", "the angles of the triangle: α is the direction of the tip, β is how far the first link is from it and γ is the inside angle of the elbow"],
+"lo que se aleja la punta de la columna, visto desde arriba":["el que s'allunya la punta de la columna, vist des de dalt", "how far the tip is from the column, seen from above"],
+"lo que sube la punta contando desde el hombro":["el que puja la punta comptant des del muscle", "how far up the tip is, counting from the shoulder"],
+"el valor de q₂ sin el signo":["el valor de q₂ sense el signe", "the value of q₂ without the sign"],
+"las longitudes de los dos tramos: 105 y 75 mm":["les longituds dels dos trams: 105 i 75 mm", "the lengths of the two links: 105 and 75 mm"],
+"el giro del sistema 0 al 3, el del 3 al 6 y el que te piden para la herramienta":["el gir del sistema 0 al 3, el del 3 al 6 i el que et demanen per a la ferramenta", "the rotation from system 0 to 3, from 3 to 6, and the one you are asked for the tool"],
+"la matriz con las filas cambiadas por columnas. En un giro, es su inversa":["la matriu amb les files canviades per columnes. En un gir, és la seua inversa", "the matrix with rows and columns swapped. For a rotation, it is its inverse"],
+"la casilla de la fila 2 y la columna 3 de R₃₆. Con los otros números es igual: primero la fila y después la columna":["la casella de la fila 2 i la columna 3 de R₃₆. Amb els altres números és igual: primer la fila i després la columna", "the cell in row 2 and column 3 of R₃₆. It is the same with the other numbers: first the row, then the column"],
+"el centro de la muñeca, donde se cruzan los tres últimos ejes":["el centre de la monyica, on es creuen els tres últims eixos", "the centre of the wrist, where the last three axes meet"],
+"las medidas fijas de la muñeca: hasta su centro y de ahí a la punta":["les mesures fixes de la monyica: fins al seu centre i d'ací a la punta", "the fixed sizes of the wrist: up to its centre and from there to the tip"],
+"los dos puntos de la pieza que te dan":["els dos punts de la peça que et donen", "the two points of the part that you are given"],
+"hacia dónde mira el eje del motor 1":["cap a on mira l'eix del motor 1", "where the axis of motor 1 points"],
+"el coseno y el seno de θ. Con la α es igual":["el cosinus i el sinus de θ. Amb la α és igual", "the cosine and the sine of θ. It is the same with α"],
+"las medidas fijas del robot, las que marca el dibujo":["les mesures fixes del robot, les que marca el dibuix", "the fixed sizes of the robot, the ones marked in the drawing"],
+"la longitud del primer tramo":["la longitud del primer tram", "the length of the first link"],
+"la longitud del segundo tramo":["la longitud del segon tram", "the length of the second link"],
+"la altura de la columna, del suelo al hombro":["l'altura de la columna, de terra al muscle", "the height of the column, from the floor to the shoulder"],
+"el tramo del hombro al codo":["el tram del muscle al colze", "the link from the shoulder to the elbow"],
+"el tramo del codo a la punta":["el tram del colze a la punta", "the link from the elbow to the tip"],
+"la altura hasta el sistema 1":["l'altura fins al sistema 1", "the height up to system 1"],
+"lo que falta de altura con la corredera 2 a cero":["el que falta d'altura amb la corredora 2 a zero", "the rest of the height with slider 2 at zero"],
+"lo que sale el brazo con la corredera 3 a cero":["el que ix el braç amb la corredora 3 a zero", "how far the arm sticks out with slider 3 at zero"],
+"la altura del hombro":["l'altura del muscle", "the height of the shoulder"],
+"la altura del brazo, 119 mm":["l'altura del braç, 119 mm", "the height of the arm, 119 mm"],
+"el primer tramo, 105 mm":["el primer tram, 105 mm", "the first link, 105 mm"],
+"el segundo tramo, 75 mm":["el segon tram, 75 mm", "the second link, 75 mm"],
+"lo que baja la herramienta con la corredera a cero, 72 mm":["el que baixa la ferramenta amb la corredora a zero, 72 mm", "how far down the tool goes with the slider at zero, 72 mm"],
+"el primer trozo por la recta z₀":["el primer tros per la recta z₀", "the first piece along the line z₀"],
+"el segundo trozo por la misma recta, con la corredera 2 a cero":["el segon tros per la mateixa recta, amb la corredora 2 a zero", "the second piece along the same line, with slider 2 at zero"],
+"el tramo que cuelga de la recta hasta el motor 3":["el tram que penja de la recta fins al motor 3", "the link that hangs from the line down to motor 3"],
+"del motor 3 a la punta, con la corredera 4 a cero":["del motor 3 a la punta, amb la corredora 4 a zero", "from motor 3 to the tip, with slider 4 at zero"],
+"el último tramo, del motor 3 a la punta":["l'últim tram, del motor 3 a la punta", "the last link, from motor 3 to the tip"],
+"lo que avanza la corredera 1 cuando está a cero":["el que avança la corredora 1 quan està a zero", "how far along slider 1 is when it is at zero"],
+"del eje de la corredera 1 al eje vertical":["de l'eix de la corredora 1 a l'eix vertical", "from the axis of slider 1 to the vertical axis"],
+"el primer trozo de bajada":["el primer tros de baixada", "the first piece going down"],
+"el segundo trozo de bajada, con la corredera 3 a cero":["el segon tros de baixada, amb la corredora 3 a zero", "the second piece going down, with slider 3 at zero"],
+"el tramo del eje vertical al motor 4":["el tram de l'eix vertical al motor 4", "the link from the vertical axis to motor 4"],
+"el último tramo, del motor 4 a la punta":["l'últim tram, del motor 4 a la punta", "the last link, from motor 4 to the tip"],
+"De dónde sale cada letra, fila a fila":["D'on ix cada lletra, fila a fila", "Where each letter comes from, row by row"],
+"Un tramo de longitud ℓ, girado un ángulo q, es el lado largo de un triángulo con un ángulo recto. Avanza ℓ·cos q y sube ℓ·sen q. Por eso salen productos como ℓ·c y ℓ·s.":["Un tram de longitud ℓ, girat un angle q, és el costat llarg d'un triangle amb un angle recte. Avança ℓ·cos q i puja ℓ·sin q. Per això ixen productes com ℓ·c i ℓ·s.", "A link of length ℓ, turned by an angle q, is the long side of a triangle with a right angle. It goes ℓ·cos q along and ℓ·sin q up. That is why you get products like ℓ·c and ℓ·s."],
+"Para hacerlo sin equivocarte, vas de un sistema al siguiente. La x nueva es cos θ · x + sen θ · y, con los ejes de antes. La posición es la de antes más lo que avanzas.":["Per a fer-ho sense equivocar-te, vas d'un sistema al següent. La x nova és cos θ · x + sin θ · y, amb els eixos d'abans. La posició és la d'abans més el que avances.", "To do it without mistakes, go from one system to the next. The new x is cos θ · x + sin θ · y, with the previous axes. The position is the previous one plus how far you move."],
+"θ = 0, así que la x no gira:":["θ = 0, així que la x no gira:", "θ = 0, so the x does not turn:"],
+"La z no cambia, porque α = 0:":["La z no canvia, perquè α = 0:", "The z does not change, because α = 0:"],
+"La z cambia, porque α no es 0:":["La z canvia, perquè α no és 0:", "The z changes, because α is not 0:"],
+"Las dos multiplicaciones se juntan con la fórmula de la suma de ángulos: cos(a + b) = cos a · cos b − sen a · sen b, y sen(a + b) = sen a · cos b + cos a · sen b. Por eso aparece el subíndice doble.":["Les dos multiplicacions s'ajunten amb la fórmula de la suma d'angles: cos(a + b) = cos a · cos b − sin a · sin b, i sin(a + b) = sin a · cos b + cos a · sin b. Per això apareix el subíndex doble.", "The two products come together with the sum of angles formula: cos(a + b) = cos a · cos b − sin a · sin b, and sin(a + b) = sin a · cos b + cos a · sin b. That is why the double subscript appears."],
+"Se usa que s² + c² = 1 cuando los dos son del mismo ángulo.":["S'usa que s² + c² = 1 quan els dos són del mateix angle.", "Here you use s² + c² = 1 when both are of the same angle."],
+"Gira en el sitio: no avanza nada, así que la posición es la misma.":["Gira en el lloc: no avança gens, així que la posició és la mateixa.", "It turns on the spot: it does not move, so the position is the same."],
+"La posición:":["La posició:", "The position:"],
+"Ese último origen es la punta. Lo que se repite se saca fuera y queda la fórmula de arriba:":["Eixe últim origen és la punta. El que es repetix es trau fora i queda la fórmula de dalt:", "That last origin is the tip. Take out what is repeated and you get the formula above:"],
+"Ese último origen es la punta, y es la fórmula de arriba.":["Eixe últim origen és la punta, i és la fórmula de dalt.", "That last origin is the tip, and it is the formula above."],
+"Son la matriz de «La receta» con los datos de cada fila. En la primera, θ = q₁, así que cos θ es c₁ y sen θ es s₁. Como α = 0, cos α = 1 y sen α = 0. Y a = ℓ₁ y d = 0.":["Són la matriu de «La recepta» amb les dades de cada fila. En la primera, θ = q₁, així que cos θ és c₁ i sin θ és s₁. Com que α = 0, cos α = 1 i sin α = 0. I a = ℓ₁ i d = 0.", "They are the matrix in “The recipe” with the data of each row. In the first one, θ = q₁, so cos θ is c₁ and sin θ is s₁. As α = 0, cos α = 1 and sin α = 0. And a = ℓ₁ and d = 0."],
+"De dónde sale cada casilla con letras":["D'on ix cada casella amb lletres", "Where each cell with letters comes from"],
+"Los ejes z, los orígenes o y la punta p con letras son los que salen en la directa de este robot, fila a fila. Hay dos formas de llegar a la jacobiana.":["Els eixos z, els orígens o i la punta p amb lletres són els que ixen en la directa d'este robot, fila a fila. Hi ha dos maneres d'arribar a la jacobiana.", "The axes z, the origins o and the tip p with letters are the ones from the forward kinematics of this robot, row by row. There are two ways to get the Jacobian."],
+"Primera forma: el producto vectorial":["Primera forma: el producte vectorial", "First way: the cross product"],
+"Es la misma cuenta que con números. Restas p − o y haces z × (p − o), fila a fila.":["És el mateix compte que amb números. Restes p − o i fas z × (p − o), fila a fila.", "It is the same sum as with numbers. Subtract p − o and do z × (p − o), row by row."],
+"Es una corredera: arriba va su z y abajo, ceros. No hay que calcular nada.":["És una corredora: dalt va la seua z i baix, zeros. No cal calcular res.", "It is a slider: its z goes at the top and zeros at the bottom. There is nothing to work out."],
+"Segunda forma: derivando":["Segona forma: derivant", "Second way: taking derivatives"],
+"Escribes la posición de la punta con letras y sin paréntesis:":["Escrius la posició de la punta amb lletres i sense parèntesis:", "Write the position of the tip with letters and without brackets:"],
+"En la columna de cada motor derivas respecto a su q. Solo hay tres reglas. El coseno pasa a menos seno: c a −s. El seno pasa a coseno: s a c. Y lo que no lleva esa q desaparece, porque su derivada es 0. Si el ángulo es una suma, como q₁ + q₂, se deriva igual con las dos q.":["En la columna de cada motor derives respecte a la seua q. Només hi ha tres regles. El cosinus passa a menys sinus: c a −s. El sinus passa a cosinus: s a c. I el que no porta eixa q desapareix, perquè la seua derivada és 0. Si l'angle és una suma, com q₁ + q₂, es deriva igual amb les dos q.", "In the column of each motor you take the derivative with respect to its q. There are only three rules. Cosine becomes minus sine: c to −s. Sine becomes cosine: s to c. And anything without that q disappears, because its derivative is 0. If the angle is a sum, like q₁ + q₂, it works the same with both."],
+"Las tres filas de abajo no salen derivando. Ahí pones la z del motor si es de giro, y ceros si es una corredera.":["Les tres files de baix no ixen derivant. Ací poses la z del motor si és de gir, i zeros si és una corredora.", "The three bottom rows do not come from derivatives. There you put the z of the motor if it turns, and zeros if it is a slider."],
+"queda":["queda", "leaves"],
+"pasa a":["passa a", "becomes"],
+"no lleva esa q, así que 0":["no porta eixa q, així que 0", "does not have that q, so 0"],
+"La q de una corredera no lleva seno ni coseno: su derivada es 1.":["La q d'una corredora no porta sinus ni cosinus: la seua derivada és 1.", "The q of a slider has no sine or cosine: its derivative is 1."],
+"De dónde sale, paso a paso:":["D'on ix, pas a pas:", "Where it comes from, step by step:"],
+"Pasas los cuadrados al otro lado y divides por lo que multiplica al coseno:":["Passes els quadrats a l'altre costat i dividixes pel que multiplica el cosinus:", "Move the squares to the other side and divide by what multiplies the cosine:"],
+"La matriz sale de multiplicar los giros de las tres filas de la tabla. Mira la tercera columna: arriba está c₄c₅ y en medio s₄c₅. Si divides la segunda entre la primera, c₅ se va y queda s₄/c₄, que es la tangente de q₄. Por eso q₄ es un atan2 de esas dos casillas. La q₆ sale igual con la tercera fila.":["La matriu ix de multiplicar els girs de les tres files de la taula. Mira la tercera columna: dalt està c₄c₅ i en mig s₄c₅. Si dividixes la segona entre la primera, c₅ se'n va i queda s₄/c₄, que és la tangent de q₄. Per això q₄ és un atan2 d'eixes dos caselles. La q₆ ix igual amb la tercera fila.", "The matrix comes from multiplying the rotations of the three rows of the table. Look at the third column: c₄c₅ is at the top and s₄c₅ in the middle. If you divide the second by the first, c₅ goes away and s₄/c₄ is left, which is the tangent of q₄. That is why q₄ is an atan2 of those two cells. q₆ comes out the same way with the third row."],
+"Cómo se escriben cortos":["Com s'escriuen curts", "How to write them short"],
+"En los problemas salen muchos senos y cosenos, y se escriben con una letra y un número. El número dice de qué motor es el ángulo:":["En els problemes ixen molts sinus i cosinus, i s'escriuen amb una lletra i un número. El número diu de quin motor és l'angle:", "In the problems there are many sines and cosines, and they are written with a letter and a number. The number says which motor the angle belongs to:"],
+"Ejemplo: con q₁ = 30° y q₂ = 60°, c₁₂ = cos(30° + 60°) = cos(90°) = 0. No es c₁·c₂ ni c₁ + c₂: primero sumas los ángulos y después haces el coseno.":["Exemple: amb q₁ = 30° i q₂ = 60°, c₁₂ = cos(30° + 60°) = cos(90°) = 0. No és c₁·c₂ ni c₁ + c₂: primer sumes els angles i després fas el cosinus.", "Example: with q₁ = 30° and q₂ = 60°, c₁₂ = cos(30° + 60°) = cos(90°) = 0. It is not c₁·c₂ or c₁ + c₂: first add the angles, then take the cosine."],
 "Resultado":["Resultat", "Result"],
 "Primera parte":["Primera part", "First part"],
 "Segunda parte":["Segona part", "Second part"],
@@ -1115,7 +1207,7 @@ const TEXTOS={
 "La tabla, con las medidas del dibujo.":["La taula, amb les mesures del dibuix.", "The table, with the sizes in the drawing."],
 "La matriz del 0 al 2 con q₁ = 45° y q₂ = −45°.":["La matriu del 0 al 2 amb q₁ = 45° i q₂ = −45°.", "The matrix from 0 to 2 with q₁ = 45° and q₂ = −45°."],
 "La jacobiana de 6×2.":["La jacobiana de 6×2.", "The 6×2 Jacobian."],
-"Las fórmulas de q₁ y q₂ para una punta (x, y).":["Les fórmules de q₁ i q₂ per a una punta (x, y).", "The formulas for q₁ and q₂ for a tip at (x, y)."],
+"Las fórmulas de q₁ y q₂ para la punta que te dan.":["Les fórmules de q₁ i q₂ per a la punta que et donen.", "The formulas for q₁ and q₂ for the tip you are given."],
 "Con el + sale una solución y con el − sale la otra. Usa la misma q₂ en las dos fórmulas.":["Amb el + ix una solució i amb el − ix l'altra. Usa la mateixa q₂ en les dos fórmules.", "The + gives one solution and the − gives the other. Use the same q₂ in both formulas."],
 "Las fórmulas de la inversa. Hay dos soluciones.":["Les fórmules de la inversa. Hi ha dos solucions.", "The inverse formulas. There are two solutions."],
 "Qué motor cambia la altura Z.":["Quin motor canvia l'altura Z.", "Which motor changes the height Z."],
@@ -4734,7 +4826,7 @@ const EXPL={
  'q17':()=>Tx('La tabla, con las medidas del dibujo.'),
  'q18':()=>Tx('La matriz del 0 al 2 con q₁ = 45° y q₂ = −45°.'),
  'q19':()=>Tx('La jacobiana de 6×2.'),
- 'q20':()=>Tx('Las fórmulas de q₁ y q₂ para una punta (x, y).'),
+ 'q20':()=>Tx('Las fórmulas de q₁ y q₂ para la punta que te dan.'),
  'q20b':()=>Tx('Con el + sale una solución y con el − sale la otra. Usa la misma q₂ en las dos fórmulas.'),
  'q21':()=>Tx('Las fórmulas de la inversa. Hay dos soluciones.'),
  'q22':()=>Tx('Qué motor cambia la altura Z.'),
@@ -4759,9 +4851,164 @@ const EXPL={
  'sis':()=>Tx('Sistema'),
  'x6':()=>Tx('Resultado'),
  'x7':()=>Tx('Primera parte'),
- 'x8':()=>Tx('Segunda parte')
+ 'x8':()=>Tx('Segunda parte'),
+ 'L0':()=>Tx('Qué significa cada letra'),
+ 'Lq':()=>Tx('el ángulo que ha girado el motor de ese número'),
+ 'Lp':()=>Tx('lo que ha avanzado la corredera de ese número'),
+ 'Lc':()=>Tx('es una forma corta de escribir un coseno y un seno:'),
+ 'Lm':()=>Tx('Dos letras juntas se multiplican:'),
+ 'La':()=>Tx('es solo una abreviatura, para no repetir la suma'),
+ 'D13':()=>Tx('Los cambios como cos(q + 90°) = −sen q están en la tabla de «Conceptos básicos», apartado 1.'),
+ 'Lt':()=>Tx('las cuatro columnas de la tabla: lo que giras sobre la z de antes, lo que avanzas por ella, lo que avanzas por la x nueva y lo que giras sobre ella'),
+ 'Lx':()=>Tx('los ejes y el origen del sistema de ese número, vistos desde el sistema 0, que es el fijo'),
+ 'LP':()=>Tx('la posición de la punta: sus tres números son x, y, z'),
+ 'Lz':()=>Tx('hacia dónde mira el eje de un motor y un punto por donde pasa. El motor 1 usa z₀ y o₀, el motor 2 usa z₁ y o₁, y así'),
+ 'Lpp':()=>Tx('la posición de la punta, la que sale en la directa'),
+ 'Lv':()=>Tx('la velocidad de la punta y su velocidad de giro, si solo se mueve ese motor'),
+ 'LJ':()=>Tx('la jacobiana: una columna por motor, con la v arriba y la ω abajo'),
+ 'Lk':()=>Tx('el producto vectorial. Está explicado en «Conceptos básicos», apartado 9'),
+ 'Lxy':()=>Tx('las coordenadas de la punta. Es lo que te dan'),
+ 'Lat':()=>Tx('el ángulo de una flecha que avanza b y sube a. Está en «Conceptos básicos», apartado 3'),
+ 'Lar':()=>Tx('el ángulo que tiene ese coseno. El ± es porque hay dos: uno positivo y otro negativo'),
+ 'Lr':()=>Tx('la distancia en línea recta de la base a la punta'),
+ 'Lr2':()=>Tx('la distancia en línea recta del hombro a la punta'),
+ 'Lr3':()=>Tx('lo que se separa la punta del eje z₀'),
+ 'Lab':()=>Tx('los ángulos del triángulo: α es la dirección de la punta, β lo que se separa el primer tramo de ella y γ el ángulo de dentro del codo'),
+ 'Lss':()=>Tx('lo que se aleja la punta de la columna, visto desde arriba'),
+ 'Lh':()=>Tx('lo que sube la punta contando desde el hombro'),
+ 'Labs':()=>Tx('el valor de q₂ sin el signo'),
+ 'La1':()=>Tx('las longitudes de los dos tramos: 105 y 75 mm'),
+ 'LR':()=>Tx('el giro del sistema 0 al 3, el del 3 al 6 y el que te piden para la herramienta'),
+ 'LT':()=>Tx('la matriz con las filas cambiadas por columnas. En un giro, es su inversa'),
+ 'Lrr':()=>Tx('la casilla de la fila 2 y la columna 3 de R₃₆. Con los otros números es igual: primero la fila y después la columna'),
+ 'Lpm':()=>Tx('el centro de la muñeca, donde se cruzan los tres últimos ejes'),
+ 'L46':()=>Tx('las medidas fijas de la muñeca: hasta su centro y de ahí a la punta'),
+ 'LB':()=>Tx('los dos puntos de la pieza que te dan'),
+ 'Lbz':()=>Tx('hacia dónde mira el eje del motor 1'),
+ 'Lco':()=>Tx('el coseno y el seno de θ. Con la α es igual'),
+ 'Ln':()=>Tx('las medidas fijas del robot, las que marca el dibujo'),
+ 'rr.l1':()=>Tx('la longitud del primer tramo'),
+ 'rr.l2':()=>Tx('la longitud del segundo tramo'),
+ 'codo.l1':()=>Tx('la altura de la columna, del suelo al hombro'),
+ 'codo.l2':()=>Tx('el tramo del hombro al codo'),
+ 'codo.l3':()=>Tx('el tramo del codo a la punta'),
+ 'cil.l1':()=>Tx('la altura hasta el sistema 1'),
+ 'cil.l2':()=>Tx('lo que falta de altura con la corredera 2 a cero'),
+ 'cil.l3':()=>Tx('lo que sale el brazo con la corredera 3 a cero'),
+ 'esf.l1':()=>Tx('la altura del hombro'),
+ 'scara.l1':()=>Tx('la altura del brazo, 119 mm'),
+ 'scara.l2':()=>Tx('el primer tramo, 105 mm'),
+ 'scara.l3':()=>Tx('el segundo tramo, 75 mm'),
+ 'scara.l4':()=>Tx('lo que baja la herramienta con la corredera a cero, 72 mm'),
+ 'rprp.l1':()=>Tx('el primer trozo por la recta z₀'),
+ 'rprp.l2':()=>Tx('el segundo trozo por la misma recta, con la corredera 2 a cero'),
+ 'rprp.l3':()=>Tx('el tramo que cuelga de la recta hasta el motor 3'),
+ 'rprp.l4':()=>Tx('del motor 3 a la punta, con la corredera 4 a cero'),
+ 'rpr.l4':()=>Tx('el último tramo, del motor 3 a la punta'),
+ 'prpr.l1':()=>Tx('lo que avanza la corredera 1 cuando está a cero'),
+ 'prpr.l2':()=>Tx('del eje de la corredera 1 al eje vertical'),
+ 'prpr.l3':()=>Tx('el primer trozo de bajada'),
+ 'prpr.l4':()=>Tx('el segundo trozo de bajada, con la corredera 3 a cero'),
+ 'prpr.l5':()=>Tx('el tramo del eje vertical al motor 4'),
+ 'prpr.l6':()=>Tx('el último tramo, del motor 4 a la punta'),
+ 'D0':()=>Tx('De dónde sale cada letra, fila a fila'),
+ 'D1':()=>Tx('Un tramo de longitud ℓ, girado un ángulo q, es el lado largo de un triángulo con un ángulo recto. Avanza ℓ·cos q y sube ℓ·sen q. Por eso salen productos como ℓ·c y ℓ·s.'),
+ 'D2':()=>Tx('Para hacerlo sin equivocarte, vas de un sistema al siguiente. La x nueva es cos θ · x + sen θ · y, con los ejes de antes. La posición es la de antes más lo que avanzas.'),
+ 'D3':()=>Tx('θ = 0, así que la x no gira:'),
+ 'D4':()=>Tx('La z no cambia, porque α = 0:'),
+ 'D5':()=>Tx('La z cambia, porque α no es 0:'),
+ 'D6':()=>Tx('Las dos multiplicaciones se juntan con la fórmula de la suma de ángulos: cos(a + b) = cos a · cos b − sen a · sen b, y sen(a + b) = sen a · cos b + cos a · sen b. Por eso aparece el subíndice doble.'),
+ 'D7':()=>Tx('Se usa que s² + c² = 1 cuando los dos son del mismo ángulo.'),
+ 'D8':()=>Tx('Gira en el sitio: no avanza nada, así que la posición es la misma.'),
+ 'D9':()=>Tx('La posición:'),
+ 'D10':()=>Tx('Ese último origen es la punta. Lo que se repite se saca fuera y queda la fórmula de arriba:'),
+ 'D11':()=>Tx('Ese último origen es la punta, y es la fórmula de arriba.'),
+ 'D12':()=>Tx('Son la matriz de «La receta» con los datos de cada fila. En la primera, θ = q₁, así que cos θ es c₁ y sen θ es s₁. Como α = 0, cos α = 1 y sen α = 0. Y a = ℓ₁ y d = 0.'),
+ 'K0':()=>Tx('De dónde sale cada casilla con letras'),
+ 'K1':()=>Tx('Los ejes z, los orígenes o y la punta p con letras son los que salen en la directa de este robot, fila a fila. Hay dos formas de llegar a la jacobiana.'),
+ 'K2':()=>Tx('Primera forma: el producto vectorial'),
+ 'K3':()=>Tx('Es la misma cuenta que con números. Restas p − o y haces z × (p − o), fila a fila.'),
+ 'K4':()=>Tx('Es una corredera: arriba va su z y abajo, ceros. No hay que calcular nada.'),
+ 'K5':()=>Tx('Segunda forma: derivando'),
+ 'K6':()=>Tx('Escribes la posición de la punta con letras y sin paréntesis:'),
+ 'K7':()=>Tx('En la columna de cada motor derivas respecto a su q. Solo hay tres reglas. El coseno pasa a menos seno: c a −s. El seno pasa a coseno: s a c. Y lo que no lleva esa q desaparece, porque su derivada es 0. Si el ángulo es una suma, como q₁ + q₂, se deriva igual con las dos q.'),
+ 'K8':()=>Tx('Las tres filas de abajo no salen derivando. Ahí pones la z del motor si es de giro, y ceros si es una corredera.'),
+ 'K9':()=>Tx('queda'),
+ 'K10':()=>Tx('pasa a'),
+ 'K11':()=>Tx('no lleva esa q, así que 0'),
+ 'K12':()=>Tx('La q de una corredera no lleva seno ni coseno: su derivada es 1.'),
+ 'I1':()=>Tx('De dónde sale, paso a paso:'),
+ 'I2':()=>Tx('Pasas los cuadrados al otro lado y divides por lo que multiplica al coseno:'),
+ 'I3':()=>Tx('La matriz sale de multiplicar los giros de las tres filas de la tabla. Mira la tercera columna: arriba está c₄c₅ y en medio s₄c₅. Si divides la segunda entre la primera, c₅ se va y queda s₄/c₄, que es la tangente de q₄. Por eso q₄ es un atan2 de esas dos casillas. La q₆ sale igual con la tercera fila.'),
+ 'T1':()=>Tx('Cómo se escriben cortos'),
+ 'T2':()=>Tx('En los problemas salen muchos senos y cosenos, y se escriben con una letra y un número. El número dice de qué motor es el ángulo:'),
+ 'T3':()=>Tx('Ejemplo: con q₁ = 30° y q₂ = 60°, c₁₂ = cos(30° + 60°) = cos(90°) = 0. No es c₁·c₂ ni c₁ + c₂: primero sumas los ángulos y después haces el coseno.')
 };
 const xp=k=>EXPL[k](),PX=(...k)=>k.map(x=>P(xp(x))).join('');
+
+/* ---------- cuentas con letras: qué significa cada una, la posición fila a fila y la jacobiana por los dos caminos ---------- */
+/* una expresión es una lista de sumandos {k: número, f: factores}. lee: de texto a lista; esc: de lista a texto */
+const TRI=x=>/^[sc]\d/.test(x),peso=x=>x[0]=='l'?0:x[0]=='q'?1:2,ordF=(a,b)=>peso(a)-peso(b)||a.slice(1).localeCompare(b.slice(1))||a.localeCompare(b);
+const junta=p=>{const m=new Map();for(const{k,f}of p){const g=[...f].sort(ordF),i=g.join('*'),v=m.get(i);v?v.k+=k:m.set(i,{k,f:g})}return[...m.values()].filter(t=>t.k)};
+const masL=(...p)=>junta(p.flat()),porL=(a,b)=>junta(a.flatMap(x=>b.map(y=>({k:x.k*y.k,f:[...x.f,...y.f]})))),negL=p=>p.map(t=>({...t,k:-t.k}));
+const leeL=(s,def={})=>{const t=trozos(s);let i=0;const at=()=>{const x=t[i++];if(x=='('){const v=su();i++;return v}if(x=='-')return negL(at());return/^\d/.test(x)?junta([{k:+x,f:[]}]):def[x]?leeL(def[x],def):[{k:1,f:[x]}]},pr=()=>{let v=at();while(t[i]=='*'){i++;v=porL(v,at())}return v},su=()=>{let v=pr();while(t[i]=='+'||t[i]=='-')v=t[i++]=='+'?masL(v,pr()):masL(v,negL(pr()));return v};return su()};
+const escL=p=>p.length?p.map(({k,f},i)=>(k<0?'-':i?'+':'')+[...(Math.abs(k)!=1||!f.length?[Math.abs(k)]:[]),...f].join('*')).join(''):'0';
+/* s² + c² = 1 */
+const pitL=p=>{p=junta(p);for(const a of p)for(const x of new Set(a.f.filter(x=>x[0]=='s'&&TRI(x)))){const c='c'+x.slice(1),sin=(f,y)=>{const g=[...f];for(let n=0;n<2;n++){const i=g.indexOf(y);if(i<0)return null;g.splice(i,1)}return g},r=sin(a.f,x);if(!r)continue;const b=p.find(t=>t.k==a.k&&(z=>z&&z.join()==r.join())(sin(t.f,c)));if(b)return pitL([...p.filter(t=>t!=a&&t!=b),{k:a.k,f:r}])}return p};
+/* derivada respecto a q_i. En cada sumando solo hay un factor con esa q */
+const conQ=(x,i)=>x=='q'+i||TRI(x)&&x.slice(1).includes(i),derL=(t,i)=>{const j=t.f.findIndex(x=>conQ(x,i));if(j<0)return null;const x=t.f[j],f=[...t.f];if(x[0]=='q')f.splice(j,1);else f[j]=(x[0]=='s'?'c':'s')+x.slice(1);return{k:x[0]=='c'?-t.k:t.k,f:f.sort(ordF)}};
+const cruL=(a,b)=>[[1,2],[2,0],[0,1]].map(([i,j])=>masL(porL(a[i],b[j]),negL(porL(a[j],b[i]))));
+const vL=v=>`(${v.map(p=>Q(typeof p=='string'?p:escL(p))).join(', ')})`,uL=p=>{const t=Q(escL(p));return p.length>1||p[0]?.k<0?`(${t})`:t};
+/* ejes x y z de cada sistema, con letras. La prueba los compara con las matrices */
+const EJL={
+ rr:{x:['c1 s1 0','c12 s12 0'],z:['0 0 1','0 0 1']},
+ codo:{x:['-s1 c1 0','-s1*c2 c1*c2 s2','-s1*c23 c1*c23 s23'],z:['c1 s1 0','c1 s1 0','c1 s1 0']},
+ cil:{x:['c1 s1 0','c1 s1 0','c1 s1 0'],z:['0 0 1','-s1 c1 0','-s1 c1 0']},
+ esf:{x:['c1 s1 0','c1*s2 s1*s2 c2','c1*s2 s1*s2 c2'],z:['-s1 c1 0','c1*c2 s1*c2 -s2','c1*c2 s1*c2 -s2']},
+ scara:{x:['c1 s1 0','c12 s12 0','c12 s12 0','c12*c4+s12*s4 s12*c4-c12*s4 0'],z:['0 0 1','0 0 -1','0 0 -1','0 0 -1']},
+ rprp:{x:['c1 s1 0','c1 s1 0','-s3*c1 -s3*s1 c3','-s3*c1 -s3*s1 c3'],z:['0 0 1','s1 -c1 0','c3*c1 c3*s1 s3','c3*c1 c3*s1 s3']},
+ prpr:{x:['1 0 0','-s2 0 c2','-s2 0 c2','-s24 0 c24'],z:['0 -1 0','0 -1 0','0 -1 0','0 -1 0']},
+ rpr:{x:['c1 s1 0','c1 s1 0','c3*c1 c3*s1 s3'],z:['0 0 1','s1 -c1 0','s1 -c1 0']}};
+/* todos los sistemas de un robot con letras: x, y, z, origen */
+const sisL=id=>{const r=RB[id],v=s=>s.split(' ').map(x=>leeL(x)),S=[{x:v('1 0 0'),y:v('0 1 0'),z:v('0 0 1'),o:v('0 0 0')}];r.dh.forEach((f,i)=>{const x=v(EJL[id].x[i]),z=v(EJL[id].z[i]),d=leeL(f[1]),a=leeL(f[2]),A=S[i];S.push({x,z,y:cruL(z,x).map(pitL),d,a,o:A.o.map((o,k)=>masL(o,porL(d,A.z[k]),porL(a,x[k])))})});return S};
+/* coseno y seno de θ, que es q, q + 90° o q − 90° */
+const csL=t=>{const m=/^q(\d)([+-]90)?$/.exec(t),n=m[1];return m[2]=='+90'?['-s'+n,'c'+n]:m[2]=='-90'?['s'+n,'-c'+n]:['c'+n,'s'+n]};
+const igL=(a,b)=>a.map(escL).join()==b.map(escL).join();
+/* la posición con letras, de un sistema al siguiente */
+const pasoLetras=id=>{const r=RB[id],S=sisL(id),n=r.dh.length,ej=(l,i)=>`<i>${l}</i><sub>${i}</sub>`,cosL=t=>`cos(${t})`,senL=t=>`${Tx('sen')}(${t})`,P0=r.p.map(s=>leeL(s,r.def)),igual=S[n].o.every((o,k)=>escL(o)==escL(leeL(r.p[k])));
+ return`<h4>${xp('D0')}</h4>`+PX('D1','D2')+`<ol class="rec">${r.dh.map(([t,d,a,al],i)=>{const A=S[i],B=S[i+1],T=`<b>${Tx`Fila ${i+1}: del ${i} al ${i+1}`}.</b> `;if(d=='0'&&a=='0'&&i==n-1)return`<li>${T}${xp('D8')}</li>`;let h='';
+  if(t=='0')h+=P(xp('D3'))+cuen(`${ej('x',i+1)} = ${ej('x',i)} = ${vL(B.x)}`);
+  else{const[c,s]=csL(t).map(x=>leeL(x)),X=[0,1,2].map(k=>masL(porL(c,A.x[k]),porL(s,A.y[k]))),R=X.map(pitL),L=[`cos θ = ${cosL(Qg(t))} = ${Q(escL(c))}`,`${Tx('sen')} θ = ${senL(Qg(t))} = ${Q(escL(s))}`],dif=!igL(R,B.x);if(i)L.push(`${ej('y',i)} = ${ej('z',i)} × ${ej('x',i)} = ${vL(A.y)}`);L.push(`${ej('x',i+1)} = ${uL(c)}·${vL(A.x)} + ${uL(s)}·${vL(A.y)} = ${vL(R)}`);if(dif)L.push(`${ej('x',i+1)} = ${vL(B.x)}`);h+=P(`θ = ${Qg(t)}.`)+cuen(...L)+(/90/.test(t)?PX('D13'):'')+(i&&cruL(A.z,A.x).some((p,k)=>escL(p)!=escL(A.y[k]))?PX('D7'):'')+(dif?PX('D6'):'')}
+  if(al=='0')h+=P(`${xp('D4')} ${z_(i+1)} = ${vL(B.z)}`);else if(al=='180')h+=P(xp('l180'))+cuen(`${z_(i+1)} = ${vL(B.z)}`);else h+=P(`${xp('D5')} α = ${al.replace('-','−')}°.`)+cuen(`${z_(i+1)} = ${al=='90'?`${ej('x',i+1)} × ${z_(i)} = ${vL(B.x)} × ${vL(A.z)}`:`${z_(i)} × ${ej('x',i+1)} = ${vL(A.z)} × ${vL(B.x)}`} = ${vL(B.z)}`)+(cruL(al=='90'?B.x:A.z,al=='90'?A.z:B.x).some((p,k)=>escL(p)!=escL(B.z[k]))?PX('D7'):'');
+  const M=[];if(d!='0')M.push([B.d,A.z]);if(a!='0')M.push([B.a,B.x]);
+  h+=M.length?P(xp('D9'))+cuen(`${o_(i+1)} = ${o_(i)}${d!='0'?` + d·${z_(i)}`:''}${a!='0'?` + a·${ej('x',i+1)}`:''}`,`${o_(i+1)} = ${[vL(A.o),...M.map(([k,v])=>`${uL(k)}·${vL(v)}`)].join(' + ')}`,`${o_(i+1)} = ${vL(B.o)}`):P(xp('a0'));return`<li>${T}${h}</li>`}).join('')}</ol>`+(igual?PX('D11'):PX('D10')+cuen(`<i>P</i> = ${vL(r.p)}`,...Object.entries(r.def||{}).map(([k,v])=>`<i>${k}</i> = ${Q(v)}`)))};
+/* la jacobiana con letras, por los dos caminos */
+const jacLetras=id=>{const r=RB[id],S=sisL(id),n=r.dh.length,p=S[n].o,xyz='xyz',fin=(q,s)=>escL(q)==escL(leeL(s))?'':` = ${Q(s)}`,abr=Object.entries(r.def||{}).map(([k,v])=>`<i>${k}</i> = ${Q(v)}`);
+ return`<h3>${xp('K0')}</h3>`+PX('K1')+tabla([Tx('Motor'),Tx('su z'),Tx('su origen')],[...r.T].map((_,i)=>[i+1,`${z_(i)} = ${vL(S[i].z)}`,`${o_(i)} = ${vL(S[i].o)}`]))+P(`<i>p</i> = ${vL(p)}`)+(abr.length?P(`${xp('La').replace(/^./,c=>c.toUpperCase())}: ${abr.join(', ')}`):'')+
+ `<h4>${xp('K2')}</h4>`+PX('K3')+`<ol class="rec">${[...r.T].map((t,i)=>{const z=S[i].z,T=`<b>${Tx`Columna ${i+1}`}.</b> `;if(t=='P')return`<li>${T}${xp('K4')}${cuen(`${v_(i+1)} = ${z_(i)} = ${vL(z)}`,`${w_(i+1)} = (0, 0, 0)`)}</li>`;
+  const d=p.map((q,k)=>pitL(masL(q,negL(S[i].o[k])))),C=cruL(z,d),R=C.map(pitL),pit=C.some((c,k)=>escL(c)!=escL(R[k]));
+  return`<li>${T}${cuen(`<i>p</i> − ${o_(i)} = ${vL(d)}`,`${v_(i+1)} = ${z_(i)} × (<i>p</i> − ${o_(i)})`,...[[1,2],[2,0],[0,1]].map(([a,b],k)=>`${xyz[k]}: ${uL(z[a])}·${uL(d[b])} − ${uL(z[b])}·${uL(d[a])} = ${Q(escL(R[k]))}${fin(R[k],r.J[i][k])}`),`${w_(i+1)} = ${z_(i)} = ${vL(z)}`)}${pit?PX('D7'):''}</li>`}).join('')}</ol>`+
+ `<h4>${xp('K5')}</h4>`+PX('K6')+cuen(...p.map((q,k)=>`<i>${xyz[k]}</i> = ${Q(escL(q))}`))+PX('K7')+(r.T.includes('P')?PX('K12'):'')+`<ol class="rec">${[...r.T].map((_,i)=>`<li><b>${Tx`Columna ${i+1}`}, ${Q('q'+(i+1))}.</b>${cuen(...p.map((q,k)=>{const D=q.map(t=>derL(t,i+1)),R=D.filter(Boolean);if(!R.length)return`${xyz[k]}: ${xp('K11')}`;return`${xyz[k]}: ${q.map((t,j)=>D[j]?`${Q(escL([t]))} ${xp('K10')} ${Q(escL([D[j]]))}`:'').filter(Boolean).join('; ')}. ${xp('K9')[0].toUpperCase()+xp('K9').slice(1)} ${Q(escL(junta(R)))}${fin(junta(R),r.J[i][k])}`}))}</li>`).join('')}</ol>`+PX('K8')};
+/* qué significa cada letra. kind: d directa, j jacobiana; solo salen las que se usan en ese problema */
+const cajaL=f=>`<h3>${xp('L0')}</h3>`+tabla(null,f);
+const filTri=t=>{const s=[...new Set(t.flatMap(trozos).filter(TRI).map(x=>x.slice(1)))].sort((a,b)=>a.length-b.length||a-b);return s.map((n,i)=>{const a=[...n].map(k=>Q('q'+k)).join(' + ');return[`${Q('c'+n)}, ${Q('s'+n)}`,`${n.length>1||!i?xp('Lc').replace(/^./,x=>x.toUpperCase())+' ':''}${Q('c'+n)} = cos${n.length>1?`(${a})`:' '+a}, ${Q('s'+n)} = ${Tx('sen')}${n.length>1?`(${a})`:' '+a}.${n.length>1?' '+Tx`El ${n} no es un solo número: son el ${n[0]} y el ${n[1]}. Quiere decir que sumas esos dos ángulos antes de hacer el coseno o el seno.`:''}`]})};
+const filEl=id=>RB[id].l.map((_,i)=>[Q('l'+(i+1)),xp(EXPL[id+'.l'+(i+1)]?id+'.l'+(i+1):'rprp.l'+(i+1))]);
+const leyenda=(id,k)=>{const r=RB[id],g=t=>[...r.T].map((x,i)=>x==t?Q('q'+(i+1)):'').filter(Boolean).join(', '),f=[[g('R'),xp('Lq')]],E=EJL[id];if(g('P'))f.push([g('P'),xp('Lp')]);const tr=[...r.p,...E.x.slice(0,r.dh.at(-1)[1]=='0'&&r.dh.at(-1)[2]=='0'?-1:undefined),...E.z,...Object.values(r.def||{}),...r.J.flat(),...(k=='d'?r.dh.filter((h,i)=>/q/.test(h[0])&&(h[1]!='0'||h[2]!='0'||i<r.dh.length-1)).flatMap(h=>csL(h[0])):[])].flatMap(s=>s.split(' '));
+ const tt=id=='cil'||id=='esf'?null:id=='codo'?['l2*c2','l2','c2',2]:id=='prpr'?['l5*c2','l5','c2',2]:id=='scara'?['l2*c1','l2','c1',1]:id=='rr'?['l1*c1','l1','c1',1]:['l4*c3','l4','c3',3];
+ f.push(...filEl(id),...filTri(tr));if(tt)f.push([Q(tt[0]),`${xp('Lm')} ${Q(tt[1])} · cos ${Q('q'+tt[3])}`]);for(const[a,v]of Object.entries(r.def||{}))f.push([`<i>${a}</i>`,`${xp('La')}: ${Q(v)}`]);
+ if(k=='d')f.push(['θ, d, a, α',xp('Lt')],['<i>x</i><sub>1</sub>, <i>z</i><sub>1</sub>, <i>o</i><sub>1</sub>…',xp('Lx')],['<i>P</i>',xp('LP')]);
+ else f.push(['<i>z</i>, <i>o</i>',xp('Lz')],['<i>p</i>',xp('Lpp')],['×',xp('Lk')],['<i>v</i>, <i>ω</i>',xp('Lv')],['<i>J</i>',xp('LJ')]);return cajaL(f)};
+/* las letras de los problemas de inversa */
+const LEYI={
+ rr:()=>[[`<i>p</i><sub>x</sub>, <i>p</i><sub>y</sub>`,xp('Lxy')],[`${Q('q1')}, ${Q('q2')}`,xp('Lq')],...filEl('rr'),['<i>r</i>',xp('Lr')],['α, β, γ',xp('Lab')],...arcs()],
+ codo:()=>[['<i>x</i>, <i>y</i>, <i>z</i>',xp('Lxy')],[`${Q('q1')}, ${Q('q2')}, ${Q('q3')}`,xp('Lq')],...filEl('codo'),['<i>s</i>',xp('Lss')],['<i>h</i>',xp('Lh')],['<i>r</i>',xp('Lr2')],['α, β, γ',xp('Lab')],...arcs()],
+ cil:()=>[['<i>x</i>, <i>y</i>, <i>z</i>',xp('Lxy')],[Q('q1'),xp('Lq')],[`${Q('q2')}, ${Q('q3')}`,xp('Lp')],...filEl('cil'),['<i>s</i>',xp('Lss')],arcs()[0]],
+ esf:()=>[['<i>x</i>, <i>y</i>, <i>z</i>',xp('Lxy')],[`${Q('q1')}, ${Q('q2')}`,xp('Lq')],[Q('q3'),xp('Lp')],...filEl('esf'),['<i>s</i>',xp('Lss')],['<i>h</i>',xp('Lh')],arcs()[0]],
+ scara:()=>[['<i>p</i><sub>x</sub>, <i>p</i><sub>y</sub>, <i>p</i><sub>z</sub>',xp('Lxy')],[`${Q('q1')}, ${Q('q2')}`,xp('Lq')],[Q('q3'),xp('Lp')],['<i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>',xp('La1')],[`|${Q('q2')}|`,xp('Labs')],...arcs()],
+ mun:()=>[[`${Q('q4')}, ${Q('q5')}, ${Q('q6')}`,xp('Lq')],[`${Q('l4')}, ${Q('l6')}`,xp('L46')],['<i>p</i><sub>m</sub>',xp('Lpm')],['<i>R</i><sub>03</sub>, <i>R</i><sub>36</sub>, <i>R</i>',xp('LR')],['ᵀ',xp('LT')],['<i>r</i><sub>23</sub>',xp('Lrr')],...filTri(['c4','c5','c6']),arcs()[0]]};
+const arcs=()=>[['atan2(a, b)',xp('Lat')],['± arccos',xp('Lar')]];
+/* el teorema del coseno, despejado sin saltarse pasos */
+const despeja=(r2,a,b,q)=>PX('I1')+cuen(`<i>r</i>² = ${a}² + ${b}² − 2·${a}·${b}·cos γ`,`γ = 180° − ${q}, cos γ = −cos ${q}`,`<i>r</i>² = ${a}² + ${b}² + 2·${a}·${b}·cos ${q}`,`<i>r</i>² = ${r2}`)+PX('I2')+cuen(`2·${a}·${b}·cos ${q} = <i>r</i>² − ${a}² − ${b}²`,`cos ${q} = (<i>r</i>² − ${a}² − ${b}²) / (2·${a}·${b})`);
 
 /* los textos de las cuatro pestañas de estudio. Cada función devuelve [id, título, contenido] de cada apartado */
 const T0=(R,p=[0,0,0])=>R.map((f,i)=>i<3?[...f.slice(0,3),p[i]]:f),M3=M=>M.slice(0,3).map(f=>f.slice(0,3)),R3=M=>mat(M3(M),num,RGBO),T4=M=>mat(M,num,RGBO),S3=F=>mat(F,x=>pinta1(x),RGBO),Q=s=>pinta1(s),Qg=s=>pinta1(s,true);
@@ -4781,19 +5028,19 @@ const andar=(r,q)=>{const S=SR(r,q),e=ent(r,q);return`<ol class="rec">${r.dh.map
 /* la posición con letras, cambiando cada letra por su número */
 const conNum=(r,q)=>{const e=ent(r,q),D=Object.entries(r.def||{}),T=[...new Set([...D.map(x=>x[1]),...r.p].flatMap(trozos).filter(x=>/^[sc]\d/.test(x)))];return PX('s2')+cuen(...T.map(x=>{const n=[...x.slice(1)];return`${Q(x)} = ${x[0]=='s'?Tx('sen'):'cos'}(${n.map((k,i)=>i&&q[k-1]<0?`(${num(q[k-1])}°)`:num(q[k-1])+'°').join(' + ')}) = ${num(vale(x,e))}`}))+PX('s3')+cuen(...D.map(([k,s])=>`<i>${k}</i> = ${Q(s)} = ${sust(s,e)} = ${num(vale(s,e))}`),...r.p.map((s,i)=>`<i>${'xyz'[i]}</i> = ${Q(s)}${/[a-z]/i.test(s)?` = ${sust(s,e)} = ${num(vale(s,e))}`:''}`))+PX('s4')};
 /* un problema de directa completo: dibujo, ejes, filas de la tabla, posición con letras y con números */
-function probD(id,en,zs,por_,fin){const r=RB[id],n=r.dh.length,S=SR(r,r.q),q0=r.q0;const X=S.map(s=>[colM(s,0),colM(s,2),colM(s,3)]),cam_=i=>{const[,d,a]=filaN(r,i-1,r.q);return sumaP(X[i-1][2],[d,X[i-1][1]],[a,X[i][0]])};return enun(en+dat(r))+`<h3>${xp('idea')}</h3>`+PX(id+'.i')+viva(id,'d')+
+function probD(id,en,zs,por_,fin){const r=RB[id],n=r.dh.length,S=SR(r,r.q),q0=r.q0;const X=S.map(s=>[colM(s,0),colM(s,2),colM(s,3)]),cam_=i=>{const[,d,a]=filaN(r,i-1,r.q);return sumaP(X[i-1][2],[d,X[i-1][1]],[a,X[i][0]])};return enun(en+dat(r))+leyenda(id,'d')+`<h3>${xp('idea')}</h3>`+PX(id+'.i')+viva(id,'d')+
  `<h3>${Tx('Paso 1. Las z')}</h3>`+PX('d1')+`<div class="dosc"><div class="fg">${fig(r,q0,{z:1,zs:1,op:.45,alt:Tx('Los ejes z del robot')})}</div><div>${P(zs)}</div></div>`+
  `<h3>${Tx('Paso 2. De un sistema al siguiente')}</h3>`+PX('d2')+P(Tx('Cada dibujo es una fila. En naranja, lo que avanzas por la z de antes (d). En morado, lo que avanzas por la x nueva (a).'))+
  tira(...r.dh.map((f,i)=>tarj(Tx`Fila ${i+1}: del ${i} al ${i+1}`,fig(r,q0,{W:340,H:265,sr:[i,i+1],foco:i,op:.32,alt:Tx`Sistemas ${i} y ${i+1}`}),`<p class="fila">θ = ${Qg(f[0])} <span>d = ${Q(f[1])}</span> <span>a = ${Q(f[2])}</span> <span>α = ${Qg(f[3])}</span></p>`+P(por_[i]))))+
  `<h3>${Tx('Paso 3. La tabla')}</h3>`+PX('d3')+tDH(r)+
- `<h3>${Tx('Paso 4. Dónde está la punta')}</h3>`+PX(id+'.p')+P(Tx('Con letras, es la cuarta columna del producto de todas las matrices:'))+ec(letr('<i>P</i> = '),mat(r.p.map(x=>[x]),x=>pinta1(x)))+(r.def?P(Tx('donde ')+Object.entries(r.def).map(([k,v])=>`<i>${k}</i> = ${Q(v)}`).join(', ')+'.'):'')+
+ `<h3>${Tx('Paso 4. Dónde está la punta')}</h3>`+PX(id+'.p')+P(Tx('Con letras, es la cuarta columna del producto de todas las matrices:'))+ec(letr('<i>P</i> = '),mat(r.p.map(x=>[x]),x=>pinta1(x)))+(r.def?P(Tx('donde ')+Object.entries(r.def).map(([k,v])=>`<i>${k}</i> = ${Q(v)}`).join(', ')+'.'):'')+pasoLetras(id)+
  `<h4>${xp('d7')}</h4>`+PX('d4')+ec(letr('<i>o</i><sub>i</sub> = <i>o</i><sub>i−1</sub> + d·<i>z</i><sub>i−1</sub> + a·<i>x</i><sub>i</sub>'))+PX('d5')+P(Tx`Con los datos ${qs(r)} y ${ls(r)}, se llega también andando de sistema en sistema:`)+andar(r,r.q)+
  tabla(['',Tx('hacia dónde va su x'),Tx('hacia dónde va su z'),xp('d6'),Tx('Origen')],X.map(([x,z,o],i)=>[i,vec(x),vec(z),i?cam_(i):xp('d8'),vec(o)]))+P(`<b><i>P</i> = ${vec(colM(S[n],3))}.</b> `+(fin||''))+`<h4>${xp('s1')}</h4>`+conNum(r,r.q)}
 /* un problema de jacobiana: una tarjeta por columna */
-function probJ(id,en,extra=''){const r=RB[id],S=SR(r,r.q),p=colM(S.at(-1),3),J=jacN(r,r.q);return enun(en+dat(r))+`<h3>${xp('idea')}</h3>`+PX(id+'.i')+viva(id,'j')+`<h3>${Tx('Paso 1. Lo que sacas de la directa')}</h3>`+PX('j1')+P(Tx`De cada matriz solo te hacen falta dos columnas: la tercera (z) y la cuarta (o). Con ${qs(r)} y ${ls(r)}:`)+
+function probJ(id,en,extra=''){const r=RB[id],S=SR(r,r.q),p=colM(S.at(-1),3),J=jacN(r,r.q);return enun(en+dat(r))+leyenda(id,'j')+`<h3>${xp('idea')}</h3>`+PX(id+'.i')+viva(id,'j')+`<h3>${Tx('Paso 1. Lo que sacas de la directa')}</h3>`+PX('j1')+P(Tx`De cada matriz solo te hacen falta dos columnas: la tercera (z) y la cuarta (o). Con ${qs(r)} y ${ls(r)}:`)+
  tabla([Tx('Motor'),Tx('Tipo'),Tx('su z'),Tx('su origen')],[...r.T].map((t,i)=>[i+1,t=='R'?Tx('giro'):Tx('corredera'),`${z_(i)} = ${vec(colM(S[i],2))}`,`${o_(i)} = ${vec(colM(S[i],3))}`]))+P(`<i>p</i> = ${vec(p)}`)+
  `<h3>${Tx('Paso 2. Una columna por motor')}</h3>`+PX('j2','c2')+tira(...[...r.T].map((t,i)=>{const z=colM(S[i],2),d=mas(p,colM(S[i],3),-1);return tarj(Tx`Columna ${i+1}`,fig(r,r.q,{W:340,H:265,col:i,op:.4,alt:Tx`Movimiento del motor ${i+1}`}),PX(id+'.'+(i+1))+(t=='R'?PX('c3')+`<p class="cta"><i>p</i> − ${o_(i)} = ${vec(p)} − ${vec(colM(S[i],3))} = ${vec(d)}<br>${v_(i+1)} = ${z_(i)} × (<i>p</i> − ${o_(i)}) = ${vec(z)} × ${vec(d)}<br>${cruzP(z,d).join('<br>')}<br>${v_(i+1)} = ${vec(cruz(z,d))}<br>${w_(i+1)} = ${z_(i)} = ${vec(z)}</p>`:`<p class="cta">${v_(i+1)} = ${z_(i)} = ${vec(z)}<br>${w_(i+1)} = (0, 0, 0)</p>`))}))+
- `<h3>${Tx('Paso 3. Juntarlas')}</h3>`+PX('j3')+ec(letr('<i>J</i> = '),mat([0,1,2,3,4,5].map(k=>J.map(c=>c[k])),num))+P(Tx('Y con letras, para cualquier posición:'))+PX('j4')+ec(letr('<i>J</i> = '),mat([0,1,2,3,4,5].map(k=>r.J.map(c=>c[k])),x=>pinta1(x)))+(r.def?P(Tx('donde ')+Object.entries(r.def).map(([k,v])=>`<i>${k}</i> = ${Q(v)}`).join(', ')+'.'):'')+extra}
+ `<h3>${Tx('Paso 3. Juntarlas')}</h3>`+PX('j3')+ec(letr('<i>J</i> = '),mat([0,1,2,3,4,5].map(k=>J.map(c=>c[k])),num))+P(Tx('Y con letras, para cualquier posición:'))+PX('j4')+ec(letr('<i>J</i> = '),mat([0,1,2,3,4,5].map(k=>r.J.map(c=>c[k])),x=>pinta1(x)))+(r.def?P(Tx('donde ')+Object.entries(r.def).map(([k,v])=>`<i>${k}</i> = ${Q(v)}`).join(', ')+'.'):'')+jacLetras(id)+extra}
 
 /* ---------- conceptos básicos ---------- */
 const PZ={p:[[0,0],[3,0],[3,1],[1,1],[1,3],[0,3]],n:['P','Q','R','','U','']};
@@ -4813,7 +5060,7 @@ const APB=()=>[
  tabla(['',...[0,30,45,60,90,180,-90].map(a=>num(a)+'°')],[['cos',...[0,30,45,60,90,180,-90].map(a=>num(Math.cos(a*G)))],[Tx('sen'),...[0,30,45,60,90,180,-90].map(a=>num(Math.sin(a*G)))]])+PX('b11')+'</div></div>'+
  P(Tx('En la tabla DH aparecen muchos ángulos como q + 90°. Se simplifican así:'))+tabla(['','q + 90°','q − 90°','q + 180°','−q'],[['cos','−sen q','sen q','−cos q','cos q'],[Tx('sen'),'cos q','−cos q','−sen q','−sen q']].map(f=>f.map(x=>Tx(x))))+
  ojo(Tx('Para no equivocarte, prueba con q = 0. Por ejemplo, cos(0 + 90°) = 0 y −sen 0 = 0: cuadra.'))+
- P(Tx('Se escribe corto: s₁ es el seno de q₁, c₁ es el coseno de q₁ y c₁₂ es el coseno de q₁ + q₂.'))],
+ `<h3>${xp('T1')}</h3>`+PX('T2')+tabla(null,filTri(['c1','c2','c12']))+PX('T3')],
 ['tramo',Tx('2. Un tramo inclinado'),`<div class="dosc"><div class="fg">${plano2(440,280,-.4,4.6,-.4,3,D=>{D.f([0,0],[4.5,0],'cg','x',1.4);D.f([0,0],[0,2.9],'cg','y',1.4);const p=[4*cosd(35),4*sind(35)];D.l([p[0],0],p,'cy',3,'6 4');D.l([0,0],[p[0],0],'cx',3);D.l([0,0],p,'te1',8);D.b([0,0],7);D.b(p,5,'fp');D.a([0,0],56,0,35,'cz','q',1.35);D.t([p[0]/2,0],Tx('ℓ cos q'),'cx',0,17);D.t([p[0],p[1]/2],Tx('ℓ sen q'),'cy',36);D.t([p[0]/2,p[1]/2],'ℓ','fl',-10,-16)},Tx('Un tramo de longitud ℓ girado q'))}</div><div>`+P(Tx('Un tramo de longitud ℓ girado un ángulo q avanza ℓ cos q en x y ℓ sen q en y. Es la cuenta que más vas a repetir.'))+P(Tx('Si detrás va otro tramo, su ángulo es la suma de los dos: ℓ₂ cos(q₁ + q₂). Los avances se suman.'))+resu(Tx('Con ℓ = 2 y q = 30° avanzas √3 en x y 1 en y.'))+'</div></div>'],
 ['trian',Tx('3. Triángulos para la inversa'),PX('b3')+tira(tarj(Tx('Pitágoras y tangente'),triR(),P(Tx('Con un ángulo recto: 5² = 4² + 3². El ángulo sale de lo que sube y lo que avanza: α = atan2(3, 4).'))),
  tarj(Tx('Teorema del coseno'),triC(),P('<i>c</i>² = <i>a</i>² + <i>b</i>² − 2<i>ab</i> cos γ')+P(Tx('Sirve para cualquier triángulo. γ es el ángulo que está enfrente de c. Se despeja así:'))+P('cos γ = (<i>a</i>² + <i>b</i>² − <i>c</i>²) / (2<i>ab</i>)')),
@@ -4860,12 +5107,12 @@ const APD=()=>[
 ['receta',Tx('La receta'),`<h3>${xp('rd1')}</h3>`+PX('rd2','rd3')+`<h3>${xp('rd4')}</h3><ul class="rec">${['rd5','rd6','rd7','rd8'].map(k=>`<li>${xp(k)}</li>`).join('')}</ul><h3>${xp('rd9')}</h3>`+`<ol class="rec"><li>${Tx('<b>Las z.</b> Una en el eje de cada motor, en el sentido positivo que marque la flecha. La z₀ es la del motor 1, la z₁ la del motor 2, y así. La última va en la punta, igual que la anterior.')}</li><li>${Tx('<b>Las x.</b> Cada x es perpendicular a la z de antes y a la suya, y las corta a las dos.')}</li><li>${Tx('<b>Los orígenes.</b> Donde se cruzan la x y su z.')}</li><li>${Tx('<b>La tabla.</b> Una fila por motor: θ, d, a, α, en ese orden.')}</li><li>${Tx('<b>La punta.</b> Multiplicas las matrices, o vas andando de origen en origen.')}</li></ol>`+
  `<h3>${Tx('Qué es cada número de la fila')}</h3>`+parDH()+`<h3>${Tx('Cómo elegir la x')}</h3>`+PX('rd10')+
  tabla([Tx('Las dos z'),Tx('Qué haces'),Tx('Qué sale')],[[Tx('Se cortan'),Tx('La x va perpendicular a las dos, desde el corte.'),'a = 0'],[Tx('Son paralelas'),Tx('La x va de una a otra. Eliges a qué altura.'),'α = 0° / 180°'],[Tx('Son la misma recta'),Tx('Todo libre: el origen, donde te venga bien, y la x, la que simplifique la fila siguiente.'),'a = 0, α = 0° / 180°'],[Tx('Se cruzan sin tocarse'),Tx('La x va por la recta más corta entre las dos.'),Tx('a = esa distancia')]])+
- `<h3>${Tx('La matriz de una fila')}</h3>`+PX('rd11')+ec(letr('<i>A</i> = '),mat([['cθ','−sθ·cα','sθ·sα','a·cθ'],['sθ','cθ·cα','−cθ·sα','a·sθ'],['0','sα','cα','d'],['0','0','0','1']],x=>x,RGBO))+
+ `<h3>${Tx('La matriz de una fila')}</h3>`+PX('rd11')+ec(letr('<i>A</i> = '),mat([['cθ','−sθ·cα','sθ·sα','a·cθ'],['sθ','cθ·cα','−cθ·sα','a·sθ'],['0','sα','cα','d'],['0','0','0','1']],x=>x,RGBO))+cajaL([['cθ, sθ',xp('Lco')],['θ, d, a, α',xp('Lt')],['ℓ',xp('Ln')],['q',`${xp('Lq')} / ${xp('Lp')}`]])+
  PX('rd12')+P(xp('rd13'))+ojo(Tx('Si la q es de una corredera, la θ de esa fila es un número. Si es de un giro, la d es un número. Nunca hay dos q en la misma fila.'))],
 ['rr',Tx('1. Robot RR plano'),probD('rr',Tx('Robot plano de dos giros, con tramos de longitud ℓ₁ y ℓ₂. Coloca los sistemas, saca la tabla DH y calcula la posición de la punta.'),
  Tx('Los dos motores giran en el plano del papel, así que las dos z salen hacia ti. En el dibujo se ven como un punto con un círculo. La x₀ es horizontal.'),
  [Tx('Las z son paralelas: la x₁ va del motor 1 al 2 y mide ℓ₁. El ángulo de x₀ a x₁ es justo q₁. Todo está en el mismo plano, así que d = 0.'),Tx('Lo mismo con el segundo tramo. La z₂ va en la punta, paralela a z₁.')])+
- `<h3>${Tx('Las matrices enteras')}</h3>`+ec(letr(A_(0,1)+' = '),S3([['c1','-s1','0','l1*c1'],['s1','c1','0','l1*s1'],['0','0','1','0'],['0','0','0','1']]),letr(A_(1,2)+' = '),S3([['c2','-s2','0','l2*c2'],['s2','c2','0','l2*s2'],['0','0','1','0'],['0','0','0','1']]))+P(Tx('Al multiplicarlas, c₁c₂ − s₁s₂ se junta en c₁₂, y s₁c₂ + c₁s₂ se junta en s₁₂:'))+ec(letr(A_(0,2)+' = '),S3([['c12','-s12','0','l1*c1+l2*c12'],['s12','c12','0','l1*s1+l2*s12'],['0','0','1','0'],['0','0','0','1']]))],
+ `<h3>${Tx('Las matrices enteras')}</h3>`+PX('D12')+ec(letr(A_(0,1)+' = '),S3([['c1','-s1','0','l1*c1'],['s1','c1','0','l1*s1'],['0','0','1','0'],['0','0','0','1']]),letr(A_(1,2)+' = '),S3([['c2','-s2','0','l2*c2'],['s2','c2','0','l2*s2'],['0','0','1','0'],['0','0','0','1']]))+P(Tx('Al multiplicarlas, c₁c₂ − s₁s₂ se junta en c₁₂, y s₁c₂ + c₁s₂ se junta en s₁₂:'))+ec(letr(A_(0,2)+' = '),S3([['c12','-s12','0','l1*c1+l2*c12'],['s12','c12','0','l1*s1+l2*s12'],['0','0','1','0'],['0','0','0','1']]))],
 ['codo',Tx('2. Brazo con codo (RRR)'),probD('codo',Tx('Una columna de altura ℓ₁ que gira y dos tramos ℓ₂ y ℓ₃ que suben y bajan. Con todo a cero, el brazo está estirado hacia y₀.'),
  Tx('La z₀ sube por la columna. El hombro y el codo giran sobre ejes horizontales, paralelos entre sí: z₁ y z₂.'),
  [Tx('z₀ y z₁ se cortan en el hombro: subes ℓ₁ y a = 0. La x₁ va por el brazo, que está a 90° de x₀. Por eso θ = q₁ + 90°. De z₀ a z₁ hay 90° sobre x₁.'),Tx('z₁ y z₂ son paralelas. La x₂ sigue el brazo: a = ℓ₂.'),Tx('Igual que la anterior, hasta la punta: a = ℓ₃.')])],
@@ -4897,14 +5144,13 @@ function figBP(o={}){const{B,P,z,x}=BP,L=lienzo({a:-62,e:26},o.W||460,o.H||330,2
  if(o.m==2)for(const v of[B,P])L.flecha(v,mas(v,x,.7),'cv','v',3.2);
  return L.fin(o.m?.4:1,o.alt||xp('bp18'))}
 const probBP=()=>{const{B,P,z,x}=BP,vB=BP.v('B'),vP=BP.v('P'),J=v=>letr(`<i>J</i><sub>${v==vB?'B':'P'}</sub> = `)+mat([...v.map((a,i)=>[a,x[i]]),[0,0],[0,0],[1,0]]),n=k=>`<i>${k}</i>`,o={W:340,H:265},VB=mas(vB,x),VP=mas(vP,x),d=mas(P,B,-1);
- return enun(xp('bp1'))+`<div class="dosc"><div class="fg">${figBP()}</div><div><h3>${xp('bp2')}</h3>`+PX('bp3','c2')+`</div></div><h3>${xp('bp4')}</h3>`+
+ return enun(xp('bp1'))+cajaL([['<i>B</i>, <i>P</i>',xp('LB')],['<i>z</i>',xp('Lbz')],[`${Q('q1')}, ${Q('q2')}`,`${xp('Lq')} / ${xp('Lp')}`],['×',xp('Lk')],['<i>v</i>, <i>ω</i>',xp('Lv')],['<i>J</i>',xp('LJ')]])+`<div class="dosc"><div class="fg">${figBP()}</div><div><h3>${xp('bp2')}</h3>`+PX('bp3','c2')+`</div></div><h3>${xp('bp4')}</h3>`+
  tira(tarj(xp('bp5'),figBP({...o,m:1,pt:'B'}),PX('bp6')+`<p class="cta">v = ${n('z')} × ${n('B')} = ${vec(z)} × ${vec(B)}<br>${cruzP(z,B).join('<br>')}<br>v = ${vec(vB)}<br>ω = ${vec(z)}</p>`),tarj(xp('bp7'),figBP({...o,m:1,pt:'P'}),PX('bp8')+`<p class="cta">v = ${n('z')} × ${n('P')} = ${vec(z)} × ${vec(P)}<br>${cruzP(z,P).join('<br>')}<br>v = ${vec(vP)}<br>ω = ${vec(z)}</p>`),tarj(xp('bp9'),figBP({...o,m:2}),PX('bp10')+`<p class="cta">v = ${vec(x)}<br>ω = (0, 0, 0)</p>`))+
  `<div class="ec">${J(vB)}${J(vP)}</div>`+PX('bp11')+`<h3>${xp('bp12')}</h3>`+PX('bp13')+ec(letr(`${v_('B')} = 1·${vec(vB)} + 1·${vec(x)} = ${vec(VB)}`))+ec(letr(`${v_('P')} = 1·${vec(vP)} + 1·${vec(x)} = ${vec(VP)}`))+PX('bp14')+ec(letr(`${v_('P')} − ${v_('B')} = ${vec(mas(VP,VB,-1))}`))+ec(letr(`<i>ω</i> × (<i>P</i> − <i>B</i>) = ${vec(z)} × ${vec(d)} = ${vec(cruz(z,d))}`))+PX('bp15')};
 const APJ=()=>[
 ['receta',Tx('La receta'),`<h3>${xp('rj1')}</h3>`+PX('rj2')+`<h3>${xp('rj3')}</h3>`+PX('rj4','rj5')+P(Tx('La columna i dice cómo se mueve la punta si solo se mueve el motor i. Arriba, los tres números de la velocidad; abajo, los tres del giro.'))+tabla([Tx('El motor i es'),Tx('Arriba (v)'),Tx('Abajo (ω)')],[[Tx('un giro'),'z<sub>i−1</sub> × (<i>p</i> − <i>o</i><sub>i−1</sub>)','z<sub>i−1</sub>'],[Tx('una corredera'),'z<sub>i−1</sub>','(0, 0, 0)']])+
  `<h3>${xp('rd9')}</h3><ol class="rec"><li>${Tx('Haz la directa. De cada matriz del 0 al i, coge la tercera columna (z) y la cuarta (o).')}</li><li>${Tx('p es la cuarta columna de la última matriz.')}</li><li>${Tx('Para cada motor, usa la z y la o del sistema de antes. Para el motor 1, z₀ = (0, 0, 1) y o₀ = (0, 0, 0).')}</li><li>${Tx('Resta, haz el producto vectorial y escribe la columna. Seis filas, tantas columnas como motores.')}</li></ol>`+ojo(Tx('Solo cuenta el índice de antes: la columna 2 usa z₁ y o₁, no z₂.'))+`<h3>${xp('rj6')}</h3>`+PX('rj7','rj8')],
 ['rr',Tx('1. Robot RR plano'),probJ('rr',Tx('Saca la jacobiana de 6×2 del robot plano de dos giros, con tramos ℓ₁ y ℓ₂.'),
- `<h3>${Tx('Otra forma: derivando')}</h3>`+P(Tx('Las tres primeras filas también salen derivando la posición. Cada columna, respecto a su q. Recuerda: la derivada de cos es −sen, y la de sen es cos.'))+tabla(['','∂ / ∂<i>q</i><sub>1</sub>','∂ / ∂<i>q</i><sub>2</sub>'],[[`<i>x</i> = ${Q('l1*c1+l2*c12')}`,Q('-l1*s1-l2*s12'),Q('-l2*s12')],[`<i>y</i> = ${Q('l1*s1+l2*s12')}`,Q('l1*c1+l2*c12'),Q('l2*c12')]])+P(Tx('Sale lo mismo. Las filas del giro no salen derivando: ahí pones la z de cada motor.'))+
  `<h3>${Tx('Cuándo se bloquea')}</h3>`+P(Tx('Con las dos primeras filas, el determinante es ℓ₁·ℓ₂·sen q₂. Vale 0 con q₂ = 0° o 180°: el brazo estirado o plegado no puede moverse hacia dentro ni hacia fuera.')))],
 ['codo',Tx('2. Brazo con codo (RRR)'),probJ('codo',Tx('Jacobiana del brazo con columna, hombro y codo, el del problema 2 de la directa.'),ojo(Tx('Las columnas 2 y 3 tienen el mismo giro, (c₁, s₁, 0), porque el hombro y el codo tienen los ejes paralelos.')))],
 ['cil',Tx('3. Cilíndrico (RPP)'),probJ('cil',Tx('Jacobiana del robot con un giro y dos correderas.'),ojo(Tx('Solo el motor 1 gira la pieza: las correderas llevan ceros abajo.')))],
@@ -4921,7 +5167,7 @@ const PUN=[1.5,Math.sqrt(3)/2],PG=[cosd(22)+cosd(97),sind(22)+sind(97)],W1=(o)=>
 const cuentaRR=(X,Y,a,b,L1,L2)=>tabla(null,[[Tx('Distancia al punto'),`<i>r</i>² = ${X}² + ${Y}²`],[Tx('Coseno del codo'),`cos ${b} = (<i>r</i>² − ${L1}² − ${L2}²) / (2·${L1}·${L2})`],[Tx('Ángulo del codo'),`${b} = ± arccos( … )`],[Tx('Primer ángulo'),`${a} = atan2(${Y}, ${X}) − atan2(${L2}·sen ${b}, ${L1} + ${L2}·cos ${b})`.replace('sen',Tx('sen'))]]);
 /* RPR: la directa y, a partir de sus ecuaciones, la inversa */
 const probRPR=()=>{const y='<i>y</i>',x='<i>x</i>',r=RB.rpr,q=n=>Q('q'+n),se=Tx('sen');return probD('rpr',xp('pr1'),xp('pr2'),[Tx('Son la misma recta: el origen es libre y se pone a ℓ₁. Con q₁ = 0, la x₁ es igual que la x₀.'),Tx('Avanzas ℓ₂ + q₂ por la z₁. Luego, la recta más corta hasta z₂ baja ℓ₃: esa es la x₂. De z₁ a z₂ hay 90° sobre ella.'),xp('pr3')])+
- `<h3>${xp('pr4')}</h3>`+PX('pr5')+ec(letr(`${x} = ${Q(r.p[0])}`))+ec(letr(`${y} = ${Q(r.p[1])}`))+ec(letr(`<i>z</i> = ${Q(r.p[2])}`))+PX('pr6')+
+ cajaL([['<i>x</i>, <i>y</i>, <i>z</i>',xp('Lxy')],['<i>r</i>',xp('Lr3')],...arcs()])+`<h3>${xp('pr4')}</h3>`+PX('pr5')+ec(letr(`${x} = ${Q(r.p[0])}`))+ec(letr(`${y} = ${Q(r.p[1])}`))+ec(letr(`<i>z</i> = ${Q(r.p[2])}`))+PX('pr6')+
  `<h3>${xp('pr7')}</h3>`+PX('pr8','v7')+ec(letr(`<i>r</i> = ± √(${x}² + ${y}²)`))+ec(letr(`${q(1)} = atan2(${y}/<i>r</i>, ${x}/<i>r</i>)`))+PX('pr9')+
  `<h3>${xp('pr10')}</h3>`+PX('pr11')+ec(letr(`cos ${q(3)} = (<i>r</i> − ${Q('l3')}) / ${Q('l4')}`))+ec(letr(`${q(3)} = ± arccos((<i>r</i> − ${Q('l3')}) / ${Q('l4')})`))+
  `<h3>${xp('pr12')}</h3>`+PX('pr13')+ec(letr(`${q(2)} = <i>z</i> − ${Q('l1')} − ${Q('l2')} − ${Q('l4')}·${se} ${q(3)}`))+ojo(xp('pr14'))+
@@ -4929,39 +5175,39 @@ const probRPR=()=>{const y='<i>y</i>',x='<i>x</i>',r=RB.rpr,q=n=>Q('q'+n),se=Tx(
  tira(tarj(Tx('Solución 1'),fig(r,[90,1,90],{W:340,H:265,P:1,alt:Tx('Solución 1')}),P(`${q(1)} = 90°, ${q(2)} = 1, ${q(3)} = 90°`)),tarj(Tx('Solución 2'),fig(r,[90,3,-90],{W:340,H:265,P:1,alt:Tx('Solución 2')}),P(`${q(1)} = 90°, ${q(2)} = 3, ${q(3)} = −90°`)))+P(xp('pr17'))};
 const APV=()=>{const i=(t,n)=>`<i>${t}</i><sub>${n}</sub>`,l=n=>i('ℓ',n),q=n=>i('q',n),px=i('p','x'),py=i('p','y'),pz=i('p','z'),dos=(o)=>triang({l1:1,l2:1,p:PUN,...o});return[
 ['receta',Tx('La receta'),`<h3>${xp('rd1')}</h3>`+PX('ri1','ri2')+`<h3>${xp('ri3')}</h3><ul class="rec"><li>${xp('ri4')}</li><li>${xp('ri5')}</li></ul><h3>${xp('rd9')}</h3><ol class="rec"><li>${Tx('Mira qué motor sale solo. La altura suele depender de una corredera, y el giro de la base sale mirando el robot desde arriba.')}</li><li>${Tx('Dibuja el robot desde arriba y de lado. Lo que queda es casi siempre un triángulo.')}</li><li>${Tx('Resuelve el triángulo con Pitágoras, el teorema del coseno y atan2.')}</li><li>${Tx('Escribe todas las soluciones. Con dos tramos y dos giros siempre hay dos: codo a un lado y al otro.')}</li><li>${Tx('Comprueba: mete los ángulos en la directa y tiene que salir el punto.')}</li></ol>`+PX('ri6')+tabla([xp('ri7'),xp('ri8')],[['<i>x</i> = <i>r</i>·cos <i>q</i>, <i>y</i> = <i>r</i>·'+Tx('sen')+' <i>q</i>',xp('ri9')],[xp('ri10'),xp('ri11')],[xp('ri12'),xp('ri13')]])+ojo(Tx('Si el coseno sale mayor que 1 o menor que −1, el punto está fuera del alcance.'))],
-['rr',Tx('1. Robot RR plano'),enun(Tx('Te dan la punta (pₓ, p_y) del robot plano de dos giros. Encuentra q₁ y q₂.').replace('p_y','p<sub>y</sub>').replace('pₓ','p<sub>x</sub>'))+PX('irr')+
+['rr',Tx('1. Robot RR plano'),enun(Tx('Te dan la punta (pₓ, p_y) del robot plano de dos giros. Encuentra q₁ y q₂.').replace('p_y','p<sub>y</sub>').replace('pₓ','p<sub>x</sub>'))+cajaL(LEYI.rr())+PX('irr')+
  `<div class="viva" data-v="inv"><div class="fg gr"></div><div class="man"><p>${Tx('Mueve el punto. En fuerte, una solución; en claro, la otra.')}</p><div class="des"></div><div class="row"><button data-p="0">(3/2, √3/2)</button><button data-p="1">(1, 1)</button><button data-p="2">(0, √3)</button></div><div class="liv"></div></div></div>`+
  `<h3>${Tx('Paso 1. El triángulo')}</h3><div class="dosc">${W1(dos({p:PG,tri:'r',q:true,al:1,alt:Tx('Triángulo del robot plano')}))}<div>`+P(Tx('Los lados son ℓ₁, ℓ₂ y la distancia r de la base a la punta. α es la dirección de la punta y β lo que se separa el primer tramo de esa dirección. γ es el ángulo de dentro del codo.'))+P(`<i>r</i>² = ${px}² + ${py}²`)+`</div></div>`+
- `<h3>${Tx('Paso 2. El codo')}</h3>`+P(Tx('Teorema del coseno: r² = ℓ₁² + ℓ₂² − 2ℓ₁ℓ₂ cos γ. Como q₂ = 180° − γ, el coseno cambia de signo:'))+ec(letr(`cos ${q(2)} = (${px}² + ${py}² − ${l(1)}² − ${l(2)}²) / (2${l(1)}${l(2)})`))+P(Tx('Sale q₂ con + y con −. Son las dos posturas.'))+
+ `<h3>${Tx('Paso 2. El codo')}</h3>`+P(Tx('Teorema del coseno: r² = ℓ₁² + ℓ₂² − 2ℓ₁ℓ₂ cos γ. Como q₂ = 180° − γ, el coseno cambia de signo:'))+ec(letr(`cos ${q(2)} = (${px}² + ${py}² − ${l(1)}² − ${l(2)}²) / (2${l(1)}${l(2)})`))+despeja(`${px}² + ${py}²`,l(1),l(2),q(2))+P(Tx('Sale q₂ con + y con −. Son las dos posturas.'))+
  `<h3>${Tx('Paso 3. El primer tramo')}</h3>`+ec(letr(`${q(1)} = atan2(${py}, ${px}) − atan2(${l(2)}·${Tx('sen')} ${q(2)}, ${l(1)} + ${l(2)}·cos ${q(2)})`))+P(Tx('El primer atan2 es α y el segundo es β. Con q₂ negativa, β sale negativa y se suma sola.'))+PX('v1')+
  `<h3>${Tx('Con números')}</h3>`+P(Tx('ℓ₁ = ℓ₂ = 1 y la punta en (3/2, √3/2):'))+tabla(null,[['<i>r</i>²','9/4 + 3/4 = 3'],[`cos ${q(2)}`,'(3 − 1 − 1) / 2 = 1/2'],[q(2),'60° / −60°'],['α','atan2(√3/2, 3/2) = 30°'],['β','atan2(1·√3/2, 1 + 1·1/2) = atan2(√3/2, 3/2) = 30° / −30°'],[`${q(1)} = α − β`,'30° − 30° = 0° / 30° − (−30°) = 60°']])+PX('v3','v2')+
  tira(tarj(Tx('Solución 1'),dos({q:true,n1:'',W:360,H:250,alt:Tx('Solución 1')}),P(`${q(1)} = 0°, ${q(2)} = 60°`)),tarj(Tx('Solución 2'),dos({s:[-1],q:true,W:360,H:250,alt:Tx('Solución 2')}),P(`${q(1)} = 60°, ${q(2)} = −60°`)))+
  P(Tx('(0°, 60°) y (60°, −60°). Comprobación de la primera: x = cos 0° + cos 60° = 3/2, y = sen 0° + sen 60° = √3/2.'))],
-['codo',Tx('2. Brazo con codo (RRR)'),enun(Tx('El brazo con columna ℓ₁ y tramos ℓ₂ y ℓ₃ del problema 2 de la directa. Te dan la punta (x, y, z) y piden los tres ángulos.'))+PX('icodo')+
+['codo',Tx('2. Brazo con codo (RRR)'),enun(Tx('El brazo con columna ℓ₁ y tramos ℓ₂ y ℓ₃ del problema 2 de la directa. Te dan la punta (x, y, z) y piden los tres ángulos.'))+cajaL(LEYI.codo())+PX('icodo')+
  `<div class="dosc">${W1(plano2(440,300,-2.4,1.2,-.5,2,D=>{D.f([0,0],[1.1,0],'cg','x₀',1.4);D.f([0,0],[0,1.9],'cg','y₀',1.4);const p=[-1.7,.98];D.l([0,0],p,'te1',8);D.l(p,[p[0],0],'cg',1.4,'5 4');D.a([0,0],44,90,150,'cz','q₁',1.4);D.b([0,0],8);D.b(p,5,'fp');D.t(p,'P','fl',-14,-8);D.t([p[0]/2,p[1]/2],'s','cv',0,18)},Tx('El brazo desde arriba')))}<div><h3>${Tx('Paso 1. Desde arriba')}</h3>`+P(Tx('Con q₁ = 0 el brazo mira a y₀. Al girar, va hacia las x negativas. Por eso el atan2 lleva −x arriba y la y abajo.'))+ec(letr(`${q(1)} = atan2(−<i>x</i>, <i>y</i>)`))+ec(letr('<i>s</i> = √(<i>x</i>² + <i>y</i>²)'))+`</div></div>`+
- `<div class="dosc">${W1(dos({ex:'s',ey:'h',L1:'ℓ₂',L2:'ℓ₃',n1:'q₂',n2:'q₃',p:PG,tri:'r',q:true,alt:Tx('El brazo de lado')}))}<div><h3>${Tx('Paso 2. De lado')}</h3>`+P(Tx('Desde el hombro, la punta está a s en horizontal y a h = z − ℓ₁ en vertical. Es el mismo triángulo que el robot RR:'))+cuentaRR('<i>s</i>','<i>h</i>',q(2),q(3),l(2),l(3))+`</div></div>`+
+ `<div class="dosc">${W1(dos({ex:'s',ey:'h',L1:'ℓ₂',L2:'ℓ₃',n1:'q₂',n2:'q₃',p:PG,tri:'r',q:true,alt:Tx('El brazo de lado')}))}<div><h3>${Tx('Paso 2. De lado')}</h3>`+P(Tx('Desde el hombro, la punta está a s en horizontal y a h = z − ℓ₁ en vertical. Es el mismo triángulo que el robot RR:'))+cuentaRR('<i>s</i>','<i>h</i>',q(2),q(3),l(2),l(3))+`</div></div>`+despeja('<i>s</i>² + <i>h</i>²',l(2),l(3),q(3))+
  `<h3>${Tx('Con números')}</h3>`+P(Tx('Todas las cotas valen 1 y la punta está en (−3/2, 0, 1 + √3/2):'))+tabla(null,[[q(1),'atan2(3/2, 0) = 90°'],['<i>s</i>','√((−3/2)² + 0²) = 3/2'],['<i>h</i>','1 + √3/2 − 1 = √3/2'],['<i>r</i>²','9/4 + 3/4 = 3'],[`cos ${q(3)}`,'(3 − 1 − 1) / 2 = 1/2'],[q(3),'60° / −60°'],[q(2),'30° − 30° = 0° / 30° − (−30°) = 60°']])+PX('v4')+P(Tx('(90°, 0°, 60°) con el codo abajo y (90°, 60°, −60°) con el codo arriba.'))+
  ojo(Tx('Hay otras dos posturas con la base girada 180° y el brazo echado hacia atrás. Si te piden todas, son cuatro.'))],
-['cil',Tx('3. Cilíndrico (RPP)'),enun(Tx('El robot del problema 3 de la directa: base que gira, corredera que sube y corredera que sale. Te dan (x, y, z).'))+P(Tx('No hay triángulo raro: cada motor sale solo.')+' '+xp('icil'))+
+['cil',Tx('3. Cilíndrico (RPP)'),enun(Tx('El robot del problema 3 de la directa: base que gira, corredera que sube y corredera que sale. Te dan (x, y, z).'))+cajaL(LEYI.cil())+P(Tx('No hay triángulo raro: cada motor sale solo.')+' '+xp('icil'))+
  tira(tarj(Tx('Desde arriba'),plano2(400,270,-2.4,1.2,-.5,2,D=>{D.f([0,0],[1.1,0],'cg','x₀',1.4);D.f([0,0],[0,1.9],'cg','y₀',1.4);const p=[-1.7,.98];D.l([0,0],p,'te1',8);D.a([0,0],40,90,150,'cz','q₁',1.4);D.b([0,0],8);D.b(p,5,'fp');D.t([p[0]/2,p[1]/2],'s','cv',0,18)},Tx('El brazo desde arriba')),ec(letr(`${q(1)} = atan2(−<i>x</i>, <i>y</i>)`))),
  tarj(Tx('De lado'),plano2(400,270,-.5,3,-.2,3.2,D=>{D.f([0,0],[2.9,0],'cg','s',1.4);D.l([0,0],[0,1],'te1',9);D.l([0,1],[0,2.6],'te2',9);D.l([0,2.6],[1.2,2.6],'te1',9);D.l([1.2,2.6],[2.2,2.6],'te2',9);D.b([2.2,2.6],5,'fp');D.t([0,.5],'ℓ₁','fl',-20);D.t([0,1.8],'ℓ₂+q₂','fl',32);D.t([1.1,2.6],'ℓ₃+q₃','fl',0,-16);D.t([2.2,2.6],'P','fl',14,-8)},Tx('El brazo de lado')),ec(letr(`${q(2)} = <i>z</i> − ${l(1)} − ${l(2)}`))+ec(letr(`${q(3)} = √(<i>x</i>² + <i>y</i>²) − ${l(3)}`))))+
  `<h3>${Tx('Con números')}</h3>`+P(Tx('Las cotas valen 1 y la punta está en (−2, 0, 3):'))+P(Tx('q₁ = atan2(2, 0) = 90°, q₂ = 3 − 1 − 1 = 1 y q₃ = 2 − 1 = 1. Son los datos con los que salía ese punto en la directa.'))],
-['esf',Tx('4. Esférico (RRP)'),enun(Tx('El robot del problema 4 de la directa: dos giros en el hombro, a altura ℓ₁, y una corredera. Te dan (x, y, z).'))+PX('iesf')+
+['esf',Tx('4. Esférico (RRP)'),enun(Tx('El robot del problema 4 de la directa: dos giros en el hombro, a altura ℓ₁, y una corredera. Te dan (x, y, z).'))+cajaL(LEYI.esf())+PX('iesf')+
  `<div class="dosc">${W1(plano2(440,290,-.4,2.6,-.3,2,D=>{D.f([0,0],[2.5,0],'cg','s',1.4);D.l([0,0],[0,.7],'te1',9);const p=[1.9,1.7];D.l([0,.7],p,'te2',8);D.l([0,.7],[1.9,.7],'cx',2.4,'6 4');D.l([1.9,.7],p,'cy',2.4,'6 4');D.a([0,.7],52,0,Math.atan2(1,1.9)/G,'cz','−q₂',1.5);D.b([0,.7],8);D.b(p,5,'fp');D.t(p,'P','fl',14,-8);D.t([0,.35],'ℓ₁','fl',-20);D.t([1,.7],'s','cx',0,16);D.t([1.9,1.2],'h','cy',14);D.t([.95,1.2],'q₃','fl',-8,-14)},Tx('El brazo de lado')))}<div>`+P(Tx('Desde arriba, con q₁ = 0 el brazo mira a x₀, así que el atan2 es el normal. De lado hay un triángulo con ángulo recto.'))+
  tabla(null,[[q(1),'atan2(<i>y</i>, <i>x</i>)'],['<i>s</i>','√(<i>x</i>² + <i>y</i>²)'],['<i>h</i>',`<i>z</i> − ${l(1)}`],[q(2),'−atan2(<i>h</i>, <i>s</i>)'],[q(3),'√(<i>s</i>² + <i>h</i>²)']])+P(Tx('El menos de q₂ es porque en este robot q₂ positiva baja el brazo.'))+'</div></div>'+
  `<h3>${Tx('Con números')}</h3>`+P(Tx('ℓ₁ = 1 y la punta está en (0, 1, 2):'))+PX('v6')+cuen('<i>s</i> = √(0² + 1²) = 1','<i>h</i> = 2 − 1 = 1',`${q(1)} = atan2(1, 0) = 90°`,`${q(2)} = −atan2(1, 1) = −45°`,`${q(3)} = √(1² + 1²) = √2`)+P(Tx('q₁ = atan2(1, 0) = 90°. Con s = 1 y h = 1, q₂ = −45° y q₃ = √2.'))],
-['scara',Tx('5. SCARA, el del examen de 2019'),enun(Tx('Encuentra las dos soluciones del SCARA de tramos a₁ = 105 y a₂ = 75 mm para una punta (pₓ, p_y, p_z).').replace('pₓ','p<sub>x</sub>').replace('p_y','p<sub>y</sub>').replace('p_z','p<sub>z</sub>'))+P(Tx('Visto desde arriba es el robot RR: la corredera y el giro final no mueven la punta en el plano.'))+
+['scara',Tx('5. SCARA, el del examen de 2019'),enun(Tx('Encuentra las dos soluciones del SCARA de tramos a₁ = 105 y a₂ = 75 mm para una punta (pₓ, p_y, p_z).').replace('pₓ','p<sub>x</sub>').replace('p_y','p<sub>y</sub>').replace('p_z','p<sub>z</sub>'))+cajaL(LEYI.scara())+P(Tx('Visto desde arriba es el robot RR: la corredera y el giro final no mueven la punta en el plano.'))+
  tira(tarj(Tx('Solución 1, q₂ positiva'),triang({l1:105,l2:75,p:[105,75],s:[1],q:true,L1:'a₁',L2:'a₂',W:340,H:260,alt:Tx('Solución 1')}),''),tarj(Tx('Solución 2, q₂ negativa'),triang({l1:105,l2:75,p:[105,75],s:[-1],q:true,L1:'a₁',L2:'a₂',W:340,H:260,alt:Tx('Solución 2')}),''))+
  (()=>{const a=i('a',1),b=i('a',2),D=`(${px}² + ${py}² − ${a}² − ${b}²) / (2${a}${b})`,f=s=>`atan2(${py}, ${px}) ${s} atan2(${b}·${Tx('sen')}|${q(2)}|, ${a} + ${b}·cos ${q(2)})`;return tabla(['',Tx('Solución 1'),Tx('Solución 2')],[[q(1),f('−'),f('+')],[q(2),`arccos ${D}`,`−arccos ${D}`],[q(3),`47 − ${pz}`,`47 − ${pz}`]])})()+
- P(Tx('La q₃ sale de la altura de la directa: z = 119 − 72 − q₃.'))+`<h3>${Tx('Con números')}</h3>`+P(Tx('Para la punta en (105, 75, 20):'))+PX('v5')+cuen(`${q(3)} = 47 − 20 = 27`)+
+ despeja(`${px}² + ${py}²`,'<i>a</i><sub>1</sub>','<i>a</i><sub>2</sub>',q(2))+P(Tx('La q₃ sale de la altura de la directa: z = 119 − 72 − q₃.'))+`<h3>${Tx('Con números')}</h3>`+P(Tx('Para la punta en (105, 75, 20):'))+PX('v5')+cuen(`${q(3)} = 47 − 20 = 27`)+
  (()=>{const v=dosT(105,75,[105,75],-1);return P(Tx`cos q₂ = 0, así que q₂ = ±90°. Las soluciones son (0°, 90°, 27) y (${v[0].toFixed(1)}°, −90°, 27).`)})()],
 ['rpr',xp('pr0'),probRPR()],
-['mun',xp('pr00'),PX('imun')+P(Tx('Si los tres últimos ejes se cortan en un punto, se parte en dos problemas de tres motores.'))+
+['mun',xp('pr00'),PX('imun')+cajaL(LEYI.mun())+P(Tx('Si los tres últimos ejes se cortan en un punto, se parte en dos problemas de tres motores.'))+
  `<ol class="rec"><li>${Tx('<b>El punto de la muñeca.</b> Desde la punta, retrocedes ℓ₆ por la z de la herramienta: p_m = p − ℓ₆·z.').replace('p_m','p<sub>m</sub>')}</li><li>${Tx('<b>Los motores 1, 2 y 3.</b> Llevan el brazo a ese punto. Es uno de los problemas de arriba.')}</li><li>${Tx('<b>Lo que falta girar.</b> Calculas el giro del 0 al 3 con esos ángulos y despejas: R₃₆ = (R₀₃)ᵀ · R.')}</li><li>${Tx('<b>Los motores 4, 5 y 6.</b> Comparas esa matriz con la de la muñeca, casilla a casilla.')}</li></ol>`+
  `<h3>${Tx('La muñeca de los ejercicios de clase')}</h3><div class="dosc">${W1(fig(RB.mun,[0,0,0],{qs:1,cotas:1,P:1,alt:Tx('Muñeca de tres giros')}).replace(/q<tspan dy="3.5" font-size="10">(\d)/g,(_,n)=>`q<tspan dy="3.5" font-size="10">${+n+3}`).replace(/ℓ<tspan dy="3.5" font-size="10">(\d)/g,(_,n)=>`ℓ<tspan dy="3.5" font-size="10">${n==1?4:6}`))}<div>`+
  tabla(['','θ','d','a','α'],[['4','<i>q</i><sub>4</sub> + 180°','<i>ℓ</i><sub>4</sub>','0','−90°'],['5','<i>q</i><sub>5</sub> − 90°','0','0','90°'],['6','<i>q</i><sub>6</sub>','<i>ℓ</i><sub>6</sub>','0','0']])+`</div></div>`+
  (()=>{const u=x=>pinta1(x).replace(/<sub>(\d)<\/sub>/g,(_,n)=>`<sub>${+n+3}</sub>`);return ec(letr('<i>R</i><sub>36</sub> = '),mat(RB.mun.R,u,RGBO))})()+
- P(Tx('La tercera columna y la tercera fila tienen un solo producto. De ahí salen los tres:'))+tabla(null,[['<i>q</i><sub>5</sub>','arcsen <i>r</i><sub>33</sub>'.replace('arcsen',Tx('arcsen'))],['<i>q</i><sub>4</sub>','atan2(<i>r</i><sub>23</sub>, <i>r</i><sub>13</sub>)'],['<i>q</i><sub>6</sub>','atan2(−<i>r</i><sub>32</sub>, <i>r</i><sub>31</sub>)']])+
+ PX('I3')+P(Tx('La tercera columna y la tercera fila tienen un solo producto. De ahí salen los tres:'))+tabla(null,[['<i>q</i><sub>5</sub>','arcsen <i>r</i><sub>33</sub>'.replace('arcsen',Tx('arcsen'))],['<i>q</i><sub>4</sub>','atan2(<i>r</i><sub>23</sub>, <i>r</i><sub>13</sub>)'],['<i>q</i><sub>6</sub>','atan2(−<i>r</i><sub>32</sub>, <i>r</i><sub>31</sub>)']])+
  P(Tx('Hay otra solución con la misma orientación: q₅ pasa a 180° − q₅, y a q₄ y a q₆ les sumas 180°.'))+
  ojo(Tx('Si r₃₃ es 1 o −1, los motores 4 y 6 quedan en la misma recta y hacen lo mismo. Solo puedes sacar la suma o la resta: eliges uno, por ejemplo q₄ = 0, y calculas el otro.'))]]};
 const APR={b:[()=>Tx('Conceptos básicos'),APB],d:[()=>Tx('Directa'),APD],j:[()=>Tx('Jacobiana'),APJ],i:[()=>Tx('Inversa'),APV]};
@@ -5007,7 +5253,7 @@ const RESP=(()=>{
  'j.rp':()=>{const{B,P:p,z:e,x:u}=BP,b=BP.v('B'),v=BP.v('P'),J=(n,w)=>letr(`<i>J</i><sub>${n}</sub> = `)+mat([...w.map((t,i)=>[t,u[i]]),[0,0],[0,0],[1,0]]),d=mas(p,B,-1);return[
   ['a',a('1,25 puntos'),xp('q30'),`<div class="ec">${J('B',b)}${J('P',v)}</div>`+PX('bp11')],
   ['b',uno(),xp('q31'),P(`${v_('B')} = ${vec(mas(b,u))}, ${v_('P')} = ${vec(mas(v,u))}`)+cuen(`${v_('P')} − ${v_('B')} = ${vec(mas(v,b,-1))}`,`<i>ω</i> × (<i>P</i> − <i>B</i>) = ${vec(e)} × ${vec(d)} = ${vec(cruz(e,d))}`)],['c',a('0,25 puntos'),xp('q32'),PX('bp17')]]},
- 'i.rr':()=>[['x0','',xp('q20'),tabla(null,[[q(2),`± arccos((${x}² + ${y}² − ${l(1)}² − ${l(2)}²) / (2·${l(1)}·${l(2)}))`],[q(1),`atan2(${y}, ${x}) − atan2(${l(2)}·${se()} ${q(2)}, ${l(1)} + ${l(2)}·cos ${q(2)})`]])+PX('q20b')]],
+ 'i.rr':()=>[['x0','',xp('q20'),tabla(null,[[q(2),`± arccos((${px}² + ${py}² − ${l(1)}² − ${l(2)}²) / (2·${l(1)}·${l(2)}))`],[q(1),`atan2(${py}, ${px}) − atan2(${l(2)}·${se()} ${q(2)}, ${l(1)} + ${l(2)}·cos ${q(2)})`]])+PX('q20b')]],
  'i.codo':()=>[['x0','',xp('q34'),tabla(null,[[q(1),`atan2(−${x}, ${y})`],['<i>s</i>',`√(${x}² + ${y}²)`],['<i>h</i>',`${z} − ${l(1)}`],[q(3),`± arccos((<i>s</i>² + <i>h</i>² − ${l(2)}² − ${l(3)}²) / (2·${l(2)}·${l(3)}))`],[q(2),`atan2(<i>h</i>, <i>s</i>) − atan2(${l(3)}·${se()} ${q(3)}, ${l(2)} + ${l(3)}·cos ${q(3)})`]])],['x5','','(−3/2, 0, 1 + √3/2)',P(Tx('(90°, 0°, 60°) con el codo abajo y (90°, 60°, −60°) con el codo arriba.'))]],
  'i.cil':()=>[['x0','',xp('q34'),tabla(null,[[q(1),`atan2(−${x}, ${y})`],[q(2),`${z} − ${l(1)} − ${l(2)}`],[q(3),`√(${x}² + ${y}²) − ${l(3)}`]])],['x5','','(−2, 0, 3)',P(`${q(1)} = 90°, ${q(2)} = 1, ${q(3)} = 1`)]],
  'i.esf':()=>[['x0','',xp('q34'),tabla(null,[[q(1),`atan2(${y}, ${x})`],['<i>s</i>',`√(${x}² + ${y}²)`],['<i>h</i>',`${z} − ${l(1)}`],[q(2),'−atan2(<i>h</i>, <i>s</i>)'],[q(3),'√(<i>s</i>² + <i>h</i>²)']])],['x5','','(0, 1, 2)',P(`${q(1)} = 90°, ${q(2)} = −45°, ${q(3)} = √2`)]],
@@ -5042,6 +5288,7 @@ $('p-apr').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(
 /* hoja para la chuleta: solo lo general */
 const hojaP=()=>[Tx('Problemas'),[
  [Tx('Senos y cosenos'),tabla(['','cos',Tx('sen')],[0,30,45,60,90,180].map(a=>[num(a)+'°',num(Math.cos(a*G)),num(Math.sin(a*G))]))],
+ [xp('T1'),tabla(null,filTri(['c1','c12']))],
  [Tx('Sumar 90°'),tabla(['','cos',Tx('sen')],[['q + 90°',Tx('−sen q'),'cos q'],['q − 90°',Tx('sen q'),Tx('−cos q')]])],
  [Tx('Giros'),Tx('Las columnas son los ejes ya girados. Sobre los ejes de la pieza, detrás. Sobre los fijos, delante.')],
  [Tx('Fila de la tabla DH'),Tx('θ y d, sobre la z de antes. a y α, sobre la x nueva.')],
@@ -5052,7 +5299,7 @@ const hojaP=()=>[Tx('Problemas'),[
  [Tx('Dos tramos, a la inversa'),Tx('cos q₂ = (r² − ℓ₁² − ℓ₂²) / (2ℓ₁ℓ₂), con + y −. q₁ = atan2(y, x) − atan2(ℓ₂ sen q₂, ℓ₁ + ℓ₂ cos q₂).')]]];
 
 
-return{APR,RB,EST,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,EUL,RBent:ent}})();
+return{APR,RB,EST,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,EUL,RBent:ent,sisL,escL,cruL,derL}})();
 /* ---------- parte 2: RAPID. Pestaña con su editor, su robot en 3D y su corrección ---------- */
 let EJ=EJS[0],SIM=null,rT=0,rPlay=0,rUlt=null,rLin=0,rEsp=0,rRes=null,rPis={k:'',n:0},rCam={a:0,e:0},rV=null;
 const rcod=$('rcod'),rc=()=>EJ.id+'/r',RPLAN=()=>Tcod('MODULE Examen\n  ! Hta1 y Hta2 ya están definidas\n\n\n  PROC main()\n\n  ENDPROC\nENDMODULE'),rpro=()=>PRO[EJ.id]||={},RESM=matchMedia('(prefers-reduced-motion:reduce)');

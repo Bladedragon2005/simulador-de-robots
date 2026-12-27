@@ -66,7 +66,7 @@ Dentro de `src/`:
 | `brazo.js` | Averigua qué falla en tu directa |
 | `inventa.js` | Inventa robots |
 | `mejoras.js` | Pestañas, tabla DH, pistas y progreso |
-| `aprende.js`, `apretxt.js`, `apremas.js`, `apreprob.js`, `apreres.js`, `aprepag.js` | Pestañas de estudio: robots y dibujos, explicaciones, conceptos básicos, problemas, respuestas por apartados, y la página |
+| `aprende.js`, `apretxt.js`, `apreletr.js`, `apremas.js`, `apreprob.js`, `apreres.js`, `aprepag.js` | Pestañas de estudio: robots y dibujos, explicaciones, cuentas con letras, conceptos básicos, problemas, respuestas por apartados, y la página |
 | `rapi.js`, `rapej.js`, `rapid.js` | Intérprete de RAPID, ejercicios con su corrección, y la pestaña |
 | `chuleta.js` | Cheat mode |
 | `ajustes.js` | La rueda de ajustes y el cambio de idioma |

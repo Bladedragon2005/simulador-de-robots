@@ -21,6 +21,7 @@ $('p-apr').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(
 /* hoja para la chuleta: solo lo general */
 const hojaP=()=>[Tx('Problemas'),[
  [Tx('Senos y cosenos'),tabla(['','cos',Tx('sen')],[0,30,45,60,90,180].map(a=>[num(a)+'°',num(Math.cos(a*G)),num(Math.sin(a*G))]))],
+ [xp('T1'),tabla(null,filTri(['c1','c12']))],
  [Tx('Sumar 90°'),tabla(['','cos',Tx('sen')],[['q + 90°',Tx('−sen q'),'cos q'],['q − 90°',Tx('sen q'),Tx('−cos q')]])],
  [Tx('Giros'),Tx('Las columnas son los ejes ya girados. Sobre los ejes de la pieza, detrás. Sobre los fijos, delante.')],
  [Tx('Fila de la tabla DH'),Tx('θ y d, sobre la z de antes. a y α, sobre la x nueva.')],

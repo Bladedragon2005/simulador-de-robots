@@ -1,5 +1,11 @@
 # Historia del simulador
 
+## 1.12 (27 de diciembre de 2026)
+
+- Cada problema de estudio empieza con qué significa cada letra: q, ℓ, c₁, c₁₂, r, atan2 y las demás. No se da nada por sabido.
+- Directa: de dónde sale cada término de la posición con letras, fila a fila. Jacobiana: la cuenta con letras en todos los robots, con el producto vectorial y derivando. Inversa: el teorema del coseno, despejado paso a paso.
+- La prueba `aprende.js` comprueba las cuentas con letras y que toda letra que sale esté explicada.
+
 ## 1.11 (27 de diciembre de 2026)
 
 - Cada problema de estudio termina con las respuestas tal como las pide su ejercicio: de qué examen o modelo sale, el apartado, los puntos y el resultado. Los que no son de un examen lo dicen.

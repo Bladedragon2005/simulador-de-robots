@@ -96,6 +96,7 @@ function triang(o){const{l1,l2,p}=o,W=o.W||440,H=o.H||320,R=l1+l2,al=Math.atan2(
     if(o.q!==false){if(!o.tri||o.q)D.a([0,0],o.tri?34:42,0,q1,'cz',o.n1||'q₁',1.45);if(o.al)D.a([0,0],50,0,al,'cx','α',1.18);D.a(c,36,q1,q1+q2,'cz',o.n2||'q₂',1.45)}o.al?D.t([c[0]*.74,c[1]*.74],o.L1||'ℓ₁','fl',9,15):D.t([c[0]/2,c[1]/2],o.L1||'ℓ₁','fl',-12,-13);D.t([(c[0]+p[0])/2,(c[1]+p[1])/2],o.L2||'ℓ₂','fl',15,-9)}D.b(c,g?4:7)}
   D.b([0,0],8);D.b(p,5,'fp');D.t(p,o.P||'P','fl',14,-8)},o.alt)}
 /*APRETXT*/
+/*APRELETR*/
 /*APREMAS*/
 /*APREPROB*/
 /*APRERES*/
