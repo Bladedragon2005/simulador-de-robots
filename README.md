@@ -49,12 +49,23 @@ Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para 
 
 ![Ajustes, en inglés](capturas/ajustes.png)
 
+## Guías para estudiar
+
+Se leen aquí mismo. Cada ejercicio lleva su solución debajo.
+
+| Guía | Qué enseña |
+|---|---|
+| [Curso desde cero](guias/curso.md) | Matrices, tabla DH, directa, inversa, jacobiana, robEval y RAPID, con ejercicios resueltos |
+| [Robots Aleatorio](guias/aleatorios.md) | Método paso a paso y solución de los Aleatorio 1 a 4, el Cartesiano y el Antropomórfico. El código está en [`matlab/`](matlab) |
+| [RAPID: 7 ejercicios](guias/rapid.md) | Ejercicios de escribir, coger, apilar y soldar, resueltos |
+
 ## Carpetas
 
 | Carpeta | Qué hay |
 |---|---|
 | `simulador/` | La versión actual, lista para usar |
 | `versiones/` | Las páginas anteriores, de la 0.1 a la 0.8 (necesitan internet) |
+| `guias/` | El curso y las guías, con sus dibujos |
 | `src/` | El código del simulador |
 | `matlab/` | Las soluciones en MATLAB de cada robot y las funciones de giro y traslación |
 | `pruebas/` | Las pruebas automáticas |

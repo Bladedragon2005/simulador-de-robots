@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## Guías (27 de diciembre de 2026)
+
+- Carpeta nueva, `guias/`: el curso desde cero, la guía de los robots Aleatorio con sus soluciones y los 7 ejercicios de RAPID. El simulador no cambia.
+
 ## 1.17.1 (27 de diciembre de 2026)
 
 - La barra de Prácticas, Problemas y Test y el índice de temas se quedan fijos al bajar, también en Problemas y en el móvil. En pantallas muy bajas no, para dejar sitio.
