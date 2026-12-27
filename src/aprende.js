@@ -70,7 +70,7 @@ function fig(r,q,o={},cam={}){const W=o.W||460,H=o.H||330,S=SR(r,q),O=S.map(s=>c
  if(o.qs)[...r.T].forEach((t,i)=>{const z=eje(i,2);if(t=='R')L.arco(mas(O[i],z,U*(r===RB.rr?0:1.25)),z,U*1.35,sub('q',i+1));else{const d=filaN(r,i,q)[1],s=uni(cruz(z,L.cam)),A=mas(mas(O[i],z,d*.5-U*.9),s,-U*1.25*(r.lad?.[i]||1));L.flecha(A,mas(A,z,U*2),'fq',sub('q',i+1))}});
  if(o.foco!=null){const i=o.foco,[,d]=filaN(r,i,q),A=mas(O[i],eje(i,2),d);L.linea(O[i],A,'fdd');L.linea(A,O[i+1],'faa')}
  const pe=(i,g,l=2.5,et=true)=>{for(const[k,c]of[[2,'cz'],[0,'cx'],[1,'cy']])if(k!=1||o.y||n==0)L.flecha(O[i],mas(O[i],eje(i,k),U*l),c,et?sub('xyz'[k],i):'',g)};
- const lis=o.sr||[];/* en cada fila salen los dos sistemas que la definen; los demás no estorban */lis.forEach((i,k)=>pe(i,o.foco!=null&&i==o.foco?1.8:2.8,o.foco!=null&&i==o.foco?2.1:2.7));
+ const lis=o.sr||[];/* en cada fila salen los dos sistemas que la definen; los demás no estorban */lis.forEach((i,k)=>pe(i,o.lar||(o.foco!=null&&i==o.foco?1.8:2.8),o.foco!=null&&i==o.foco?2.1:2.7));
  if(o.zs)for(let i=0;i<=n;i++){const igual=i&&i<n+1&&largo(mas(O[i],O[i-1],-1))<1e-6&&Math.abs(punto(eje(i,2),eje(i-1,2)))>.99;if(i==n||igual)continue;L.flecha(O[i],mas(O[i],eje(i,2),U*2.7),'cz',sub('z',i))}
  if(o.col!=null){const i=o.col,J=jacN(r,q)[i],z=eje(i,2),v=J.slice(0,3),m=Math.max(...jacN(r,q).map(c=>largo(c.slice(0,3))),1e-9);L.linea(mas(O[i],z,-U*2.6),mas(O[i],z,U*3.2),'fm','stroke-dasharray="6 4"');L.flecha(O[i],mas(O[i],z,U*2.6),'cm',sub('z',i),3);if(r.T[i]=='R'&&largo(mas(pf,O[i],-1))>1e-6)L.flecha(O[i],pf,'cg','',1.8);if(largo(v)>1e-9)L.flecha(pf,mas(pf,v,U*3.6/(r.T[i]=='P'?1:m)),'cv',sub('v',i+1),3.2);else L.texto(pf,sub('v',i+1)+'<tspan dy="-3.5"> = 0</tspan>','cv',30,-10)}
  if(o.P)L.texto(pf,'P','fl',12,14);
@@ -98,4 +98,5 @@ function triang(o){const{l1,l2,p}=o,W=o.W||440,H=o.H||320,R=l1+l2,al=Math.atan2(
 /*APRETXT*/
 /*APREMAS*/
 /*APREPROB*/
+/*APRERES*/
 /*APREPAG*/

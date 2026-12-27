@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 1.11 (27 de diciembre de 2026)
+
+- Cada problema de estudio termina con las respuestas tal como las pide su ejercicio: de qué examen o modelo sale, el apartado, los puntos y el resultado. Los que no son de un examen lo dicen.
+- Añadidos los apartados que faltaban: los dibujos del ejercicio 1, las justificaciones de la tabla DH y los eslabones y ejes del SCARA de 2019.
+
 ## 1.10 (27 de diciembre de 2026)
 
 - Las cuentas de las pestañas de estudio van paso a paso: productos vectoriales fila a fila, cómo cambian los ejes en cada fila de la tabla DH, matrices con giros de 90° sin multiplicar, y cada fórmula con los números puestos.
