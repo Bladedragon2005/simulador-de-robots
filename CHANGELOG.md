@@ -1,5 +1,12 @@
 # Historia del simulador
 
+## 1.9 (27 de diciembre de 2026)
+
+- Las pestañas de estudio explican mucho más: qué te piden, cómo se mueve cada robot, qué hace cada motor y de dónde sale cada fórmula.
+- Dos ejercicios nuevos: inversa de un robot RPR, despejada paso a paso desde la directa, y jacobiana de un robot RP para dos puntos.
+- La tabla de «Dónde está la punta» enseña la cuenta con la que se llega a cada origen.
+- Los apartados que siguen un modelo de examen llevan una ★, y arriba pone que son para papel.
+
 ## 1.8 (27 de diciembre de 2026)
 
 - Cuatro pestañas nuevas para aprender a resolver problemas en papel: «Conceptos básicos», «Directa», «Jacobiana» e «Inversa». Los ejercicios están resueltos paso a paso, de fácil a difícil, con dibujos 3D que se pueden girar y mover.

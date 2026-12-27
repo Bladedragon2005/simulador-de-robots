@@ -1,9 +1,11 @@
 /* ---------- la página: fila de apartados, dibujos que se mueven y botones de anterior y siguiente ---------- */
 const EST={},CAMS=new WeakMap();let secs=[];
+/* apartados que son modelos del examen de problemas, con el número de ejercicio */
+const MODELO={b:{homog:1,cadena:1},d:{rprp:2,prpr:2},i:{rpr:3},j:{rp:4}};
 const secDe=k=>secs.find(s=>s[0]==EST[k])||secs[0];
 function pintaAp(k,sube){secs=APR[k][1]();const s=secDe(k),i=secs.indexOf(s);EST[k]=s[0];const foco=$('ap-t').contains(document.activeElement);
- $('ap-t').innerHTML=secs.map(x=>`<button role="tab" id="ap-${x[0]}" data-s="${x[0]}" aria-selected="${x==s}">${x[1]}</button>`).join('');const b=$('ap-'+s[0]);if(foco)b.focus({preventScroll:true});$('ap-t').scrollLeft=b.offsetLeft-$('ap-t').offsetLeft-60;
- $('ap-c').innerHTML=`<h2>${s[1]}</h2>${s[2]}<div class="row sig">${i?`<button data-s="${secs[i-1][0]}">← ${secs[i-1][1]}</button>`:''}${secs[i+1]?`<button class="pri" data-s="${secs[i+1][0]}">${secs[i+1][1]} →</button>`:''}</div>`;
+ $('ap-t').innerHTML=secs.map(x=>`<button role="tab" id="ap-${x[0]}" data-s="${x[0]}" aria-selected="${x==s}">${MODELO[k][x[0]]?'★ ':''}${x[1]}</button>`).join('');const b=$('ap-'+s[0]);if(foco)b.focus({preventScroll:true});$('ap-t').scrollLeft=b.offsetLeft-$('ap-t').offsetLeft-60;
+ $('ap-c').innerHTML=`<p class="papel">${Tx('Para el examen de problemas, en papel. Aquí no se programa nada: todas las cuentas se hacen a mano. ★ = modelo de examen.')}</p><h2>${s[1]}</h2>${MODELO[k][s[0]]?`<p class="modelo">★ ${Tx`Modelo de examen: ejercicio ${MODELO[k][s[0]]}`}</p>`:''}${s[2]}<div class="row sig">${i?`<button data-s="${secs[i-1][0]}">← ${secs[i-1][1]}</button>`:''}${secs[i+1]?`<button class="pri" data-s="${secs[i+1][0]}">${secs[i+1][1]} →</button>`:''}</div>`;
  $('ap-c').querySelectorAll('.viva').forEach(enciende);if(sube)scrollTo({top:Math.max(0,$('p-apr').getBoundingClientRect().top+scrollY-70),behavior:'instant'})}
 /* arrastrar para girar la vista */
 function gira(e,cam,hazlo){let a=null;e.classList.add('gira');e.addEventListener('pointerdown',v=>{a=[v.clientX,v.clientY];e.setPointerCapture(v.pointerId)});e.addEventListener('pointermove',v=>{if(!a)return;cam.a-=(v.clientX-a[0])*.5;cam.e=Math.max(2,Math.min(88,cam.e+(v.clientY-a[1])*.4));a=[v.clientX,v.clientY];hazlo()});for(const n of['pointerup','pointercancel'])e.addEventListener(n,()=>a=null)}

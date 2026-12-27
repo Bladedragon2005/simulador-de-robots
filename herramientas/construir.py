@@ -12,7 +12,7 @@ for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','i
     t=lee('src/'+n)
     if n=='rapej.js':x='{EJS,hazEJS,refs,evalR,simula,trazas,LARGO,zde,v3,HACIA,xyz,CATS}';t=f'const{x}=(()=>{{\n{t}\nreturn{x}}})();'
     if n=='aprende.js':
-        for m,x in [('/*APREMAS*/','apremas.js'),('/*APREPROB*/','apreprob.js'),('/*APREPAG*/','aprepag.js')]:
+        for m,x in [('/*APRETXT*/','apretxt.js'),('/*APREMAS*/','apremas.js'),('/*APREPROB*/','apreprob.js'),('/*APREPAG*/','aprepag.js')]:
             assert t.count(m)==1,m
             t=t.replace(m,lee('src/'+x))
         x='{APR,RB,EST,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,EUL,RBent:ent}';t=f'const APRE=(()=>{{\n{t}\nreturn{x}}})();'
