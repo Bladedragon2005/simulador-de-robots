@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 1.10 (27 de diciembre de 2026)
+
+- Las cuentas de las pestañas de estudio van paso a paso: productos vectoriales fila a fila, cómo cambian los ejes en cada fila de la tabla DH, matrices con giros de 90° sin multiplicar, y cada fórmula con los números puestos.
+- La prueba `aprende.js` lee las igualdades escritas en la página y las vuelve a calcular.
+
 ## 1.9 (27 de diciembre de 2026)
 
 - Las pestañas de estudio explican mucho más: qué te piden, cómo se mueve cada robot, qué hace cada motor y de dónde sale cada fórmula.
