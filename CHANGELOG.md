@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.12.1 (27 de diciembre de 2026)
+
+- Quitado el texto del pie de la página.
+
 ## 1.12 (27 de diciembre de 2026)
 
 - Cada problema de estudio empieza con qué significa cada letra: q, ℓ, c₁, c₁₂, r, atan2 y las demás. No se da nada por sabido.

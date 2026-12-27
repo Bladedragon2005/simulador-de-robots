@@ -125,8 +125,8 @@ input[type=range]::-webkit-slider-thumb{width:26px;height:42px}input[type=range]
 .tabs .gr{background:none;border-color:transparent;font-weight:700;padding-inline:8px}.tabs .gr:hover{background:var(--pan)}.tabs .gr.aqui{border-color:var(--blue);background:var(--bg);box-shadow:inset 0 3px var(--blue)}.gr i{display:inline-block;width:7px;height:7px;margin-left:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}.gr[aria-expanded=true] i{transform:translateX(2px) rotate(-135deg)}
 .tabs .est{font-size:16px}.tabs .est[aria-pressed=true]{color:#8a5d00}:root[data-tema=oscuro] .tabs .est[aria-pressed=true]{color:#ffc83d}.tabs .est:hover{color:var(--ink);background:var(--pan)}
 /* la línea que separa los bloques de la página: gris, con el principio en azul como las pestañas */
-section,.gua,.pie{margin-top:32px;padding-top:24px;background:linear-gradient(90deg,var(--blue) 0 72px,transparent 0) 0 0/100% 3px no-repeat,linear-gradient(var(--line),var(--line)) 0 1px/100% 1px no-repeat}
-.gua .row{justify-content:flex-start}.gua .row button{flex:0 1 auto}.pie{max-width:none;color:var(--soft);font-size:13px}
+section,.gua{margin-top:32px;padding-top:24px;background:linear-gradient(90deg,var(--blue) 0 72px,transparent 0) 0 0/100% 3px no-repeat,linear-gradient(var(--line),var(--line)) 0 1px/100% 1px no-repeat}
+.gua .row{justify-content:flex-start}.gua .row button{flex:0 1 auto}
 /* leyenda de colores */
 :root{--ex:#f00;--ey:#00c000;--ez:#00f;--tin:#1433a8;--sil:#9aa2a9}:root[data-tema=oscuro]{--ez:#6d8cff;--tin:#7da2ff;--sil:#7b858f}
 .lam{position:relative}.ley{position:absolute;left:0;bottom:8px}.ley ul,.leyr{list-style:none;margin:0;padding:0;font-size:13px}.ley ul{width:max-content;margin-bottom:6px;padding:5px 9px;background:var(--pan);border:1px solid var(--line);border-radius:5px}
@@ -234,7 +234,7 @@ section,.gua,.pie{margin-top:32px;padding-top:24px;background:linear-gradient(90
 <section><h2>Tu progreso en RAPID</h2><p id="rpr-r"></p><div class="conm"><div class="scroll"><table id="rpr-t"></table></div><div class="marca" role="img" aria-label="BLADE"></div></div><p style="font-size:14px;margin-top:8px">Borrar el progreso no borra tus programas.</p><button id="rb-prx">Borrar progreso</button></section>
 <section><h2>Qué es de verdad y qué no</h2><p>Los puntos, las orientaciones, las zonas y el orden de las señales se calculan como los escribes. El brazo es un dibujo orientativo y va más deprisa que uno de verdad. El camino de MoveJ también es orientativo: en el robot depende de sus motores.</p></section></div>
 <div id="p-apr" hidden><div class="tabs" id="ap-t" role="tablist" aria-label="Apartado"></div><div id="ap-c"></div></div>
-<p class="pie">Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB y de RAPID.</p><aside id="chu" aria-label="Chuleta" hidden><div class="chh"><b>Chuleta</b><button id="chu-x" aria-label="Apagar el cheat mode">×</button></div><div class="tabs" id="chu-t" role="tablist" aria-label="Chuleta"></div><div id="chu-c" tabindex="0"></div></aside></main>
+<aside id="chu" aria-label="Chuleta" hidden><div class="chh"><b>Chuleta</b><button id="chu-x" aria-label="Apagar el cheat mode">×</button></div><div class="tabs" id="chu-t" role="tablist" aria-label="Chuleta"></div><div id="chu-c" tabindex="0"></div></aside></main>
 <script type="text/plain" id="sol-extra1-d">
 function [T, posicionTCP, orientacionEulerTCP, puntoMunyeca] = cinematicaDirecta(articulaciones)
 % Cangrejo (d1 350, d2 250, d3 200). P R R R, mundo con la Y hacia arriba
@@ -2752,7 +2752,6 @@ const TEXTOS={
 "Guardar este programa":["Guardar este programa","Save this program"],
 "Hay otra versión de este código, la que tenías antes.":["Hi ha una altra versió d'este codi, la que tenies abans.","There is another version of this code, the one you had before."],
 "Home":["Home","Home"],
-"Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB y de RAPID.":["Imitació de robEval feta per a practicar. No és el programa oficial de l'assignatura: el teu codi s'executa ací amb un intèrpret propi que entén les coses bàsiques de MATLAB i de RAPID.","A copy of robEval made for practice. It is not the official program of the course: your code runs here with its own interpreter, which understands the basics of MATLAB and RAPID."],
 "Ir a tu código":["Anar al teu codi","Go to your code"],
 "Jacobiana:":["Jacobiana:","Jacobian:"],
 "La muñeca es":["La monyica és","The wrist is"],

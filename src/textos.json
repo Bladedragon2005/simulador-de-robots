@@ -1689,7 +1689,6 @@
 "Guardar este programa":["Guardar este programa","Save this program"],
 "Hay otra versión de este código, la que tenías antes.":["Hi ha una altra versió d'este codi, la que tenies abans.","There is another version of this code, the one you had before."],
 "Home":["Home","Home"],
-"Imitación de robEval hecha para practicar. No es el programa oficial de la asignatura: tu código se ejecuta aquí con un intérprete propio que entiende lo básico de MATLAB y de RAPID.":["Imitació de robEval feta per a practicar. No és el programa oficial de l'assignatura: el teu codi s'executa ací amb un intèrpret propi que entén les coses bàsiques de MATLAB i de RAPID.","A copy of robEval made for practice. It is not the official program of the course: your code runs here with its own interpreter, which understands the basics of MATLAB and RAPID."],
 "Ir a tu código":["Anar al teu codi","Go to your code"],
 "Jacobiana:":["Jacobiana:","Jacobian:"],
 "La muñeca es":["La monyica és","The wrist is"],
