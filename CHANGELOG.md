@@ -1,5 +1,13 @@
 # Historia del simulador
 
+## 1.8 (27 de diciembre de 2026)
+
+- Cuatro pestañas nuevas para aprender a resolver problemas en papel: «Conceptos básicos», «Directa», «Jacobiana» e «Inversa». Los ejercicios están resueltos paso a paso, de fácil a difícil, con dibujos 3D que se pueden girar y mover.
+- Directa y jacobiana de siete robots: RR plano, brazo con codo, cilíndrico, esférico, SCARA, RPRP y PRPR. Inversa de los cinco primeros y de la muñeca de tres giros.
+- «Conceptos básicos»: senos y cosenos, triángulos, matrices, giros, cambios de sistema y producto vectorial.
+- La chuleta tiene una hoja «Problemas». Todo funciona en los tres idiomas y en modo oscuro.
+- Prueba nueva, `pruebas/aprende.js`: comprueba cada tabla, posición, jacobiana e inversa por varios caminos distintos.
+
 ## 1.7 (24 de diciembre de 2026)
 
 - Botón «Ver leyenda» en el dibujo del robot y en el de RAPID: dice qué es cada color (X rojo, Y verde, Z azul y las demás líneas).

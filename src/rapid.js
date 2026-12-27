@@ -2,12 +2,13 @@
 let EJ=EJS[0],SIM=null,rT=0,rPlay=0,rUlt=null,rLin=0,rEsp=0,rRes=null,rPis={k:'',n:0},rCam={a:0,e:0},rV=null;
 const rcod=$('rcod'),rc=()=>EJ.id+'/r',RPLAN=()=>Tcod('MODULE Examen\n  ! Hta1 y Hta2 ya están definidas\n\n\n  PROC main()\n\n  ENDPROC\nENDMODULE'),rpro=()=>PRO[EJ.id]||={},RESM=matchMedia('(prefers-reduced-motion:reduce)');
 /* en qué parte estás: 1, MATLAB; 2, RAPID */
-function parte(n,hash){cierraNota();cierraSeg();RAP.on=n==2;chuVa();$('p-rob').hidden=RAP.on;$('p-rap').hidden=!RAP.on;$('pt-1').setAttribute('aria-selected',!RAP.on);$('pt-2').setAttribute('aria-selected',RAP.on);
+function parte(n,hash){cierraNota();cierraSeg();AP=NOMAP[n]?n:'';RAP.on=n==2;chuVa();$('p-rob').hidden=RAP.on||!!AP;$('p-rap').hidden=!RAP.on;$('p-apr').hidden=!AP;for(const b of $('parte').querySelectorAll('button'))b.setAttribute('aria-selected',b.id=='pt-'+n);{const b=$('pt-'+n);$('parte').scrollLeft=b.offsetLeft-$('parte').offsetLeft-40}
+ if(AP){APRE.pintaAp(AP);rPara();if(hash)location.hash=NOMAP[AP]+'-'+APRE.EST[AP];return}
  if(RAP.on){if(!rV){try{rV=montaR($('rv'))}catch(e){rV={mal:true};$('rv').textContent=Tx('Este navegador no puede mostrar el 3D. Tu código y la corrección sí funcionan.');$('rv').style.cssText='height:auto;padding:16px'}}abreEj(EJ)}else rPara();
  if(hash)location.hash=RAP.on?EJ.id:R.id}
-$('parte').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&(b.id=='pt-2')!=RAP.on){parte(b.id=='pt-2'?2:1,true);guarda()}});
+$('parte').addEventListener('click',e=>{const b=e.target.closest('button');const n=b?.id.slice(3);if(b&&n!=(AP||(RAP.on?2:1))){parte(NOMAP[n]?n:+n,true);guarda()}});
 const ejHash=()=>{const h=location.hash.slice(1);return h=='rapid'?EJ:EJS.find(e=>e.id==h)};
-addEventListener('hashchange',()=>{const e=ejHash();if(e){if(!RAP.on||e!=EJ){EJ=e;RAP.e=e.id;parte(2);guarda()}}else if(RAP.on&&ROB.some(r=>r.id==location.hash.slice(1))){parte(1);guarda()}});
+addEventListener('hashchange',()=>{const h=apHash();if(h){if(h[0]!=AP||h[1]&&h[1]!=APRE.EST[AP]){if(h[1])APRE.EST[h[0]]=h[1];parte(h[0]);guarda()}return}const e=ejHash();if(e){if(!RAP.on||e!=EJ){EJ=e;RAP.e=e.id;parte(2);guarda()}}else if((RAP.on||AP)&&ROB.some(r=>r.id==location.hash.slice(1))){parte(1);guarda()}});
 function pintaEjs(){$('rejs').innerHTML=EJS.map((e,i)=>`<button role="tab" id="e-${e.id}" data-e="${i}" aria-selected="${e==EJ}">${e.n}${PRO[e.id]?.h?.r?Tx(' <span class="ok" aria-label="conseguido">✓</span>'):''}</button>`).join('')}
 $('rejs').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b||EJS[+b.dataset.e]==EJ)return;abreEj(EJS[+b.dataset.e]);guarda();location.hash=EJ.id});
 function abreEj(e){cierraNota();rPara();EJ=e;RAP.e=e.id;const foco=$('rejs').contains(document.activeElement);pintaEjs();const b=$('e-'+e.id);if(foco)b.focus({preventScroll:true});$('rejs').scrollLeft=b.offsetLeft-$('rejs').offsetLeft-60;$('r-tit').textContent=e.n;$('r-en').innerHTML=e.en;$('rsal').innerHTML='';rRes=null;rFre=false;[rCam.a,rCam.e]=e.cam.map(x=>x*rad);editorR();calcula(true)}

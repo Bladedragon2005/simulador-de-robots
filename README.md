@@ -25,6 +25,10 @@ Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para 
 - Tabla DH para rellenar, que escribe el código de la directa.
 - «Practicar» no da ninguna pista si no la pides. Las soluciones están en otra pestaña.
 
+**Aprender a resolver problemas en papel**
+
+- Pestañas «Conceptos básicos», «Directa», «Jacobiana» e «Inversa»: ejercicios resueltos paso a paso, con dibujos 3D que se giran y se mueven.
+
 **Parte 2: RAPID**
 - 8 ejercicios: escribir L, U, F y D, un círculo, cambiar de pinza, apilar piezas y soldar a 45°.
 - El robot ejecuta el programa y dibuja la pieza. Se corrige por apartados.
@@ -62,6 +66,7 @@ Dentro de `src/`:
 | `brazo.js` | Averigua qué falla en tu directa |
 | `inventa.js` | Inventa robots |
 | `mejoras.js` | Pestañas, tabla DH, pistas y progreso |
+| `aprende.js`, `apremas.js`, `apreprob.js`, `aprepag.js` | Pestañas de estudio: robots y dibujos, conceptos básicos, problemas, y la página |
 | `rapi.js`, `rapej.js`, `rapid.js` | Intérprete de RAPID, ejercicios con su corrección, y la pestaña |
 | `chuleta.js` | Cheat mode |
 | `ajustes.js` | La rueda de ajustes y el cambio de idioma |

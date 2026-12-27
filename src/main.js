@@ -178,7 +178,7 @@ let CAR=[];
 let OSC=false;const CT=(a,b)=>OSC?b:a,tono=c=>{const k=new THREE.Color(c);if(OSC){const h=k.getHSL({});if(h.l<.46)k.setHSL(h.h,h.s*.85,.46)}return k};
 const RAP={on:false,e:'rap-l',m:'pra',sil:true};
 const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined,ley:VLEY||undefined,gr:[...ABRE]});
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined,ley:VLEY||undefined,ap:AP||undefined,aps:Object.keys(APRE.EST).length?APRE.EST:undefined,gr:[...ABRE]});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
 const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return!moldes(k,6).includes(l(t))&&(k=='r'||!moldes(k,r.t.length).includes(l(t)))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
@@ -414,6 +414,9 @@ const deHash=()=>{const h=location.hash.slice(1),m=/^inv-([1-9]\d{3})$/.exec(h);
 addEventListener('hashchange',()=>{const r=deHash();if(r&&r!=R){elige(r);guarda()}});
 document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.querySelectorAll('[role=tab]')].filter(x=>!x.closest('[hidden]')),i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
 /*MEJORAS*/
+/* en qué pestaña de estudio estás: b, d, j o i; vacío si estás en MATLAB o en RAPID */
+let AP='';const NOMAP={b:'basicos',d:'directa',j:'jacobiana',i:'inversa'},apHash=()=>{const m=/^(basicos|directa|jacobiana|inversa)(?:-(\w+))?$/.exec(location.hash.slice(1));return m&&[Object.keys(NOMAP).find(k=>NOMAP[k]==m[1]),m[2]]};
+/*APRENDE*/
 /*RAPID*/
 /*CHULETA*/
 /*AJUSTES*/
@@ -452,7 +455,7 @@ function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{
  /* los inventados sin estrella y sin nada escrito no pasan a la siguiente sesión, salvo el que tengas abierto al recargar */
  for(const r of ROB.filter(r=>r.sem&&!guardado(r)&&r.id!=location.hash.slice(1)))saca(r);if(g.rap&&typeof g.rap=='object'){RAP.on=!!g.rap.on;RAP.m=g.rap.m=='sol'?'sol':'pra';RAP.sil=g.rap.sil!==false;EJ=EJS.find(e=>e.id==g.rap.e)||EJ}{const e=ejHash();if(e){EJ=e;RAP.on=true}else if(ROB.some(r=>r.id==location.hash.slice(1)))RAP.on=false}
  if(Array.isArray(g.car))CAR=g.car.filter(f=>typeof f?.n=='string'&&f.cs&&Object.entries(f.cs).every(([c,v])=>CLAVES.includes(c)&&Array.isArray(v)&&v.length==2&&v.every(x=>typeof x=='string')));
- if(g.ley===true)VLEY=true;if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
+ if(g.ley===true)VLEY=true;if(g.aps)for(const k in NOMAP)if(typeof g.aps[k]=='string')APRE.EST[k]=g.aps[k];if(NOMAP[g.ap]&&!location.hash)AP=g.ap;{const h=apHash();if(h){AP=h[0];if(h[1])APRE.EST[AP]=h[1]}else if(NOMAP[g.ap]&&location.hash.slice(1)==(NOMAP[g.ap]))AP=g.ap}if(g.ejes===false)ejT=false;if(g.sil===false)sil=false;if(g.sue===true)sue=true;if(g.modo=='sol')modo='sol';if('dij'.includes(g.fic||'x'))fic=g.fic;
  OSC=g.osc===true;ponOsc();recogeTextos();if(IDIOMAS.includes(g.idi)&&g.idi!='es'){IDI=g.idi;textosFijos();rehazDatos()}$('s-idi').value=IDI;CHE=g.che===true;SIMP=g.simp===true;ponSimp();
  try{montar(V)}catch(e){VIS.length=0;V.textContent='';const p=document.createElement('p');p.id='sin3d';p.style.padding='20px';p.textContent=Tx('Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.');V.append(p)}
  if(VIS.length)try{montar($('mini'),true)}catch(e){VIS.length=1}
@@ -460,7 +463,7 @@ function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{
  pintaRobs();elige(deHash()||ROB.find(x=>x.id==g.rob)||ROB[0]);if(Array.isArray(g.gr)){ABRE.clear();g.gr.forEach(x=>GRU.some(y=>y[0]==x)&&ABRE.add(x));pintaRobs();aLaVista($('r-'+R.id))}
  if(g.q&&g.q.length==q.length){q=g.q;todo()}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
- window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();progresoR();parte(RAP.on?2:1);chuVa();ponChe();guarda();conecta()}
-window.sim={RP,EJS,refs,evalR,RAP,rap:()=>({EJ,SIM,rT,rRes,rPlay}),rT:t=>{rPara();rT=t*SIM.dur;pintaR()},inventa,PRO,DHT,ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
+ window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();progresoR();parte(AP||(RAP.on?2:1));chuVa();ponChe();guarda();conecta()}
+window.sim={APRE,RP,EJS,refs,evalR,RAP,rap:()=>({EJ,SIM,rT,rRes,rPlay}),rT:t=>{rPara();rT=t*SIM.dur;pintaR()},inventa,PRO,DHT,ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }
