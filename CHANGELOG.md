@@ -1,5 +1,13 @@
 # Historia del simulador
 
+## 1.17 (27 de diciembre de 2026)
+
+- Test de teoría repasado diapositiva a diapositiva. Cada tema lleva ahora «El resto del tema, punto por punto»: 81 fichas con las listas enteras, las cifras de los gráficos, los campos de los datos de RAPID, las fórmulas de los reguladores y las trayectorias, y el vocabulario.
+- 103 preguntas más: hay 193, entre ellas 35 difíciles de juntar varios datos o hacer una cuenta.
+- Respuestas revisadas para que no se puedan acertar por la forma: la buena ya no destaca por larga ni por corta, y las falsas son cosas del temario. La prueba lo vigila en los tres idiomas.
+- «Examen mezclado»: 5 fáciles, 8 normales y 7 difíciles, con una o dos de cada tema. En cada intento cambian las preguntas y el orden de las respuestas.
+- Se avisa de las erratas encontradas en los apuntes: las dianas de precisión, el polinomio cúbico y las splines.
+
 ## 1.16 (27 de diciembre de 2026)
 
 - Bloque nuevo, «Test», para el examen de teoría: 11 temas con su resumen en dibujos y tablas, y 90 preguntas tipo test. Al contestar se ve cuál es la buena y por qué. Lo contestado se recuerda.
