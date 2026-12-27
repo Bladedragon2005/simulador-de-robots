@@ -1,6 +1,6 @@
 /* ---------- las respuestas, tal como las pide cada ejercicio: de qué examen sale, apartado, puntos y resultado ---------- */
 /* de dónde sale cada problema: pestaña.apartado y el texto con su título. Los de examen llevan ★ */
-const FUENTE={'b.orden':'fe1','b.homog':'f1m1','b.cadena':'f1m2','d.rr':'fe2','d.codo':'fcd','d.cil':'fcd','d.esf':'fcd','d.scara':'f19d','d.rprp':'f2m1','d.prpr':'f2m2','j.rr':'fe3','j.codo':'fpr','j.cil':'fpr','j.esf':'fpr','j.scara':'f19i','j.rprp':'fpr','j.prpr':'fpr','j.rp':'f4m1','i.rr':'fe4','i.codo':'fci','i.cil':'fci','i.esf':'fci','i.scara':'f19i','i.rpr':'f3m1','i.mun':'fci'};
+const FUENTE={'b.euler':'fe1','b.homog':'f1m1','b.cadena':'f1m2','d.rr':'fe2','d.codo':'fcd','d.cil':'fcd','d.esf':'fcd','d.scara':'f19d','d.rprp':'f2m1','d.prpr':'f2m2','j.rr':'fe3','j.codo':'fpr','j.cil':'fpr','j.esf':'fpr','j.scara':'f19i','j.rprp':'fpr','j.prpr':'fpr','j.rp':'f4m1','i.rr':'fe4','i.codo':'fci','i.cil':'fci','i.esf':'fci','i.scara':'f19i','i.rpr':'f3m1','i.mun':'fci'};
 const deExamen=k=>/^f(\d|e)/.test(FUENTE[k]||'');
 const RESP=(()=>{
  const px='<i>p</i><sub>x</sub>',py='<i>p</i><sub>y</sub>',q=n=>Q('q'+n),l=n=>Q('l'+n),x='<i>x</i>',y='<i>y</i>',z='<i>z</i>',se=()=>Tx('sen');
@@ -15,7 +15,7 @@ const RESP=(()=>{
  const clase=id=>()=>[['x0','',xp('q9'),tDH(RB[id])],['x5','',xp('q12'),letP(id)+P(pos(id))]],prac=id=>()=>[['x6','',xp('q33'),Jlet(RB[id])+P(`${qs(RB[id])}; ${ls(RB[id])}:`)+Jnum(RB[id])]];
  const a=Tx,uno=()=>a('1 punto'),med=()=>a('0,5 puntos');
  return{
- 'b.orden':()=>[['x0','',xp('q1'),ec(letr('<i>R</i> = R<sub>z</sub>(90) · R<sub>x</sub>(−90) · R<sub>z</sub>(180) = '),R3(EUL().r))]],
+ 'b.euler':()=>[['x0','',xp('q1'),ec(letr('<i>R</i> = R<sub>z</sub>(90) · R<sub>x</sub>(−90) · R<sub>z</sub>(180) = '),R3(EUL().r))]],
  'b.homog':()=>{const T=placa()[3],v=(X,Y)=>vec([0,1,2].map(i=>T[i][0]*X+T[i][1]*Y+T[i][3])),f=p=>`<div class="fg">${figT([{T:I4(),n:0,k:.9},{T,n:'A',k:1.1}],{...(p?{pieza:{T,...PZ}}:{}),W:400,H:290,min:4.5,v:{a:32,e:20}})}</div>`;return[
   ['a',uno(),xp('q2'),ec(letr('<sup>0</sup><i>T</i><sub>A</sub> = R<sub>y</sub>(180) · T<sub>z</sub>(2) · T(1, 0, 1) · R<sub>z</sub>(90) · R<sub>x</sub>(90)'))+ec(letr('<sup>0</sup><i>T</i><sub>A</sub> = '),T4(T))],
   ['b',uno(),xp('q3'),P(`P = ${v(0,0)}, Q = ${v(3,0)}, R = ${v(3,1)}, U = ${v(1,3)}`)+PX('q3b')+P(`S = ${v(1,1)}, V = ${v(0,3)}`)+f(1)],

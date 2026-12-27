@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 1.14 (27 de diciembre de 2026)
+
+- Conceptos básicos, apartado nuevo: ángulos de Euler. Qué son, cómo se lee el enunciado, dibujo con los tres ángulos para moverlos, de los ángulos a la matriz y de la matriz a los ángulos.
+- «Varios giros seguidos» enseña con dos dibujos que cambiar el orden cambia el resultado.
+
 ## 1.13 (27 de diciembre de 2026)
 
 - Enlaces «(ir a la teoría)» en los cálculos de directa, jacobiana e inversa: llevan a la explicación del método que se usa (seno y coseno, producto vectorial, atan2, matrices, derivadas...).

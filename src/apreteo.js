@@ -24,3 +24,21 @@ const irTeo=a=>{const[k,s,an]=TEO[a.dataset.te];VOL.push({k:AP,s:EST[AP],i:[...$
 $('ap-c').addEventListener('click',e=>{const a=e.target.closest('.teo');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();irTeo(a)});
 $('vol-b').addEventListener('click',()=>{const v=VOL.pop();vePagina(v.k,v.s);const a=$('ap-c').querySelectorAll('.teo')[v.i];if(!a)return;scrollTo({top:a.getBoundingClientRect().top+scrollY-v.y,behavior:'instant'});a.focus({preventScroll:true});brilla(a)});
 $('vol-x').addEventListener('click',()=>{VOL=[];pintaVol()});
+/* ---------- ángulos de Euler: qué son, de los ángulos a la matriz y al revés ---------- */
+/* el producto con letras de los giros Z, X, Z */
+const MZXZ=[['cα·cγ − sα·cβ·sγ','−cα·sγ − sα·cβ·cγ','sα·sβ'],['sα·cγ + cα·cβ·sγ','−sα·sγ + cα·cβ·cγ','−cα·sβ'],['sγ·sβ','cγ·sβ','cβ']];
+/* las dos ternas ZXZ que dan una matriz de giro, con β distinta de 0° y 180° */
+const deZXZ=R=>[1,-1].map(s=>{const b=s*Math.acos(R[2][2]),d=Math.sin(b),at=(y,x)=>Math.atan2(red(y/d),red(x/d));return[at(R[0][2],-R[1][2]),b,at(R[2][0],R[2][1])].map(x=>red(x/G))});
+const RL=(e,a)=>{const c='c'+a,s='s'+a,m='−'+s;return mat(e=='x'?[['1','0','0'],['0',c,m],['0',s,c]]:[[c,m,'0'],[s,c,'0'],['0','0','1']],x=>x,RGBO)};
+const secEul=()=>{const e=EUL(),R=M3(e.r),pr=(...a)=>a.map(([x,n])=>`R<sub>${x}</sub>(${n})`).join(' · '),gr=t=>pr(...[...t.toLowerCase()].map((x,i)=>[x,'αβγ'[i]])),
+ des=v=>{const[a,b,g]=v,s=red(sind(b)),n=x=>num(red(x));return cuen(`β = ${num(b)}°, sβ = ${n(s)}`,`α = atan2(r₁₃ / sβ, −r₂₃ / sβ) = atan2(${n(R[0][2]/s)}, ${n(-R[1][2]/s)}) = ${num(a)}°`,`γ = atan2(r₃₁ / sβ, r₃₂ / sβ) = atan2(${n(R[2][0]/s)}, ${n(R[2][1]/s)}) = ${num(g)}°`)};
+ return['euler',xp('U.t'),PX('U.1')+facil('euler')+
+ enun(Tx('Los ángulos de Euler ZXZ del sistema móvil respecto al fijo son [90, −90, 180]. Encuentra la matriz de rotación.'))+
+ `<h3>${xp('U.2')}</h3>`+PX('U.3')+tabla([xp('U.4'),xp('U.5'),xp('U.6')],[['Z','α = 90°',xp('U.7')],['X','β = −90°',xp('U.8')],['Z','γ = 180°',xp('U.9')]])+
+ `<h3>${xp('U.17')}</h3><div class="viva" data-v="euler"><div class="fg gr"></div><div class="man">${PX('U.18')}<div class="des"></div><div class="row"><button data-p="0">α = β = γ = 0°</button><button data-p="1">${xp('U.34')}</button></div><div class="liv"></div></div></div>`+
+ `<h3>${xp('U.10')}</h3>`+P(xp('U.11')+te('ord'))+tabla([xp('U.12'),xp('U.13')],[['ZXZ',gr('ZXZ')],['ZYZ',gr('ZYZ')],['XYZ',gr('XYZ')],[xp('U.14'),gr('ZYX')]])+PX('U.15')+ojo(xp('U.16'))+
+ `<h3>${xp('U.19')}</h3>`+P(Tx('Euler gira siempre sobre los ejes que se van moviendo, así que cada giro va detrás del anterior: R = Rz(90) · Rx(−90) · Rz(180).')+te('mat'))+PX('m1')+
+ tira(tarj('Rz(90)',figT([{T:I4(),g:1},{T:e.a}],{W:340,H:230,min:2.2}),PX('e1')+ec(R3(e.a))),tarj(Tx('luego Rx(−90)'),figT([{T:e.a,g:1},{T:e.ab}],{W:340,H:230,min:2.2}),PX('e2')+ec(R3(e.a),letr('·'),R3(e.b))+ec(letr('='),R3(e.ab))+PX('e3')),tarj(Tx('luego Rz(180)'),figT([{T:e.ab,g:1},{T:e.r}],{W:340,H:230,min:2.2}),PX('e4')+ec(R3(e.ab),letr('·'),R3(e.c))+ec(letr('='),R3(e.r))))+
+ ec(letr('<i>R</i> = '),R3(e.r))+ojo(Tx('Comprobación rápida: en una matriz de giro cada columna mide 1, y la tercera es la primera × la segunda.'))+
+ `<h3>${xp('U.20')}</h3>`+PX('U.21','U.22')+ec(letr('<i>R</i> = '),RL('z','α'),letr('·'),RL('x','β'),letr('·'),RL('z','γ'))+ec(letr('<i>R</i> = '),mat(MZXZ,x=>x,RGBO))+PX('U.23')+
+ `<ol class="rec"><li>${xp('U.24')}${te('arc')}</li><li>${xp('U.25')}${te('atan')}</li><li>${xp('U.26')}</li></ol>`+PX('U.27')+ec(letr('<i>R</i> = '),R3(e.r))+deZXZ(R).map(des).join('')+PX('U.28')+ojo(xp('U.29'))+PX('U.30')]};

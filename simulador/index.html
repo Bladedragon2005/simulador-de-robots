@@ -1061,6 +1061,40 @@ end
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const TEXTOS={
+"7. Ángulos de Euler":["7. Angles d'Euler", "7. Euler angles"],
+"Para decir hacia dónde mira una pieza no hace falta una matriz de nueve números: bastan tres ángulos. Son tres giros, uno detrás de otro, que llevan los ejes fijos hasta los de la pieza. Esos tres números son los ángulos de Euler.":["Per a dir cap a on mira una peça no cal una matriu de nou números: n'hi ha prou amb tres angles. Són tres girs, un darrere de l'altre, que porten els eixos fixos fins als de la peça. Eixos tres números són els angles d'Euler.", "To say where a part is facing you do not need a matrix of nine numbers: three angles are enough. They are three turns, one after another, that take the fixed axes to the axes of the part. Those three numbers are the Euler angles."],
+"Piensa en una cámara sobre un trípode. Primero la giras a un lado, luego la inclinas y al final la ruedas sobre sí misma. Con esos tres giros la pones mirando como quieras. Y fíjate: al inclinarla, el eje sobre el que se inclina ya ha girado con ella.":["Pensa en una càmera sobre un trípode. Primer la gires a un costat, després la inclines i al final la fas rodar sobre si mateixa. Amb eixos tres girs la poses mirant com vulgues. I fixa't: en inclinar-la, l'eix sobre el qual s'inclina ja ha girat amb ella.", "Think of a camera on a tripod. First you turn it to one side, then you tilt it, and last you roll it. With those three turns you can point it any way you like. And notice: when you tilt it, the axis it tilts about has already turned with it."],
+"Cómo se lee el enunciado":["Com es llig l'enunciat", "How to read the question"],
+"Las letras dicen sobre qué eje es cada giro y en qué orden. Los números dicen cuánto se gira. Se emparejan en orden: el primer ángulo con la primera letra, el segundo con la segunda y el tercero con la tercera. A los tres ángulos se les llama α, β y γ.":["Les lletres diuen sobre quin eix és cada gir i en quin orde. Els números diuen quant es gira. S'emparellen en orde: el primer angle amb la primera lletra, el segon amb la segona i el tercer amb la tercera. Als tres angles se'ls diu α, β i γ.", "The letters say which axis each turn is about and in which order. The numbers say how much you turn. You pair them in order: the first angle with the first letter, the second with the second and the third with the third. The three angles are called α, β and γ."],
+"Letra":["Lletra", "Letter"],
+"giras 90° sobre la z":["gires 90° sobre la z", "you turn 90° about z"],
+"giras −90° sobre la x, que ya se ha movido":["gires −90° sobre la x, que ja s'ha mogut", "you turn −90° about x, which has already moved"],
+"giras 180° sobre la z, que también se ha movido":["gires 180° sobre la z, que també s'ha mogut", "you turn 180° about z, which has also moved"],
+"De los ángulos a la matriz":["Dels angles a la matriu", "From the angles to the matrix"],
+"Cada giro es sobre los ejes de la pieza, así que cada matriz va detrás de la anterior. Por eso el producto se escribe en el mismo orden que las letras:":["Cada gir és sobre els eixos de la peça, així que cada matriu va darrere de l'anterior. Per això el producte s'escriu en el mateix orde que les lletres:", "Each turn is about the axes of the part, so each matrix goes after the one before. That is why the product is written in the same order as the letters:"],
+"Qué multiplicas":["Què multipliques", "What you multiply"],
+"ZYX, también llamado RPY":["ZYX, també anomenat RPY", "ZYX, also called RPY"],
+"Hay doce tipos, pero no tienes que aprenderte ninguno. Lees las letras, escribes una matriz por letra y multiplicas.":["Hi ha dotze tipus, però no t'has d'aprendre cap. Lliges les lletres, escrius una matriu per lletra i multipliques.", "There are twelve types, but you do not have to learn any of them. You read the letters, write one matrix for each letter and multiply."],
+"Los dos fallos típicos: escribir las matrices al revés, y olvidar el signo del ángulo. El seno de −90° es −1.":["Les dos fallades típiques: escriure les matrius al revés, i oblidar el signe de l'angle. El sinus de −90° és −1.", "The two typical mistakes: writing the matrices backwards, and forgetting the sign of the angle. The sine of −90° is −1."],
+"Pruébalo":["Prova-ho", "Try it"],
+"Mueve los tres ángulos de uno en uno. En claro, los ejes fijos; en fuerte, los de la pieza.":["Mou els tres angles d'un en un. En clar, els eixos fixos; en fort, els de la peça.", "Move the three angles one at a time. Light: the fixed axes. Strong: the axes of the part."],
+"El ejercicio, giro a giro":["L'exercici, gir a gir", "The exercise, turn by turn"],
+"Al revés: de la matriz a los ángulos":["Al revés: de la matriu als angles", "Backwards: from the matrix to the angles"],
+"Esto no sale en los modelos de examen que hay. Está por si acaso, y se hace siempre igual.":["Açò no ix en els models d'examen que hi ha. Està per si de cas, i es fa sempre igual.", "This is not in the sample exams there are. It is here just in case, and it is always done the same way."],
+"Primero multiplicas las tres matrices con letras. Aquí cα es cos α, sα es sen α, y lo mismo con β y γ. Para ZXZ sale:":["Primer multipliques les tres matrius amb lletres. Ací cα és cos α, sα és sin α, i el mateix amb β i γ. Per a ZXZ ix:", "First you multiply the three matrices with letters. Here cα is cos α, sα is sin α, and the same with β and γ. For ZXZ you get:"],
+"Ahora buscas la casilla más sencilla. Llamamos r₁₃ a la casilla de la fila 1 y la columna 3, y así con las demás.":["Ara busques la casella més senzilla. Anomenem r₁₃ la casella de la fila 1 i la columna 3, i així amb les altres.", "Now you look for the simplest cell. We call r₁₃ the cell in row 1 and column 3, and so on with the others."],
+"<b>β.</b> La casilla r₃₃ es cβ y nada más. De ahí sale β, y como con cualquier arccos, hay dos: una positiva y otra negativa.":["<b>β.</b> La casella r₃₃ és cβ i res més. D'ací ix β, i com amb qualsevol arccos, n'hi ha dos: una positiva i una altra negativa.", "<b>β.</b> The cell r₃₃ is cβ and nothing else. That gives you β, and as with any arccos there are two: one positive and one negative."],
+"<b>α.</b> En la tercera columna están sα·sβ y −cα·sβ. Las divides por sβ, que ya lo sabes, y te quedan el seno y el coseno de α.":["<b>α.</b> En la tercera columna estan sα·sβ i −cα·sβ. Les dividixes per sβ, que ja el saps, i et queden el sinus i el cosinus de α.", "<b>α.</b> The third column has sα·sβ and −cα·sβ. You divide them by sβ, which you already know, and you are left with the sine and cosine of α."],
+"<b>γ.</b> En la tercera fila están sγ·sβ y cγ·sβ. Haces lo mismo.":["<b>γ.</b> En la tercera fila estan sγ·sβ i cγ·sβ. Fas el mateix.", "<b>γ.</b> The third row has sγ·sβ and cγ·sβ. You do the same."],
+"Con la matriz del ejercicio, r₃₃ = 0, así que β es 90° o −90°:":["Amb la matriu de l'exercici, r₃₃ = 0, així que β és 90° o −90°:", "With the matrix from the exercise, r₃₃ = 0, so β is 90° or −90°:"],
+"Salen [−90, 90, 0] y [90, −90, 180]. La segunda es la del enunciado, y la primera acaba en la misma postura. Las dos están bien.":["Ixen [−90, 90, 0] i [90, −90, 180]. La segona és la de l'enunciat, i la primera acaba en la mateixa postura. Les dos estan bé.", "You get [−90, 90, 0] and [90, −90, 180]. The second is the one in the question, and the first ends in the same posture. Both are right."],
+"Si β es 0° o 180°, sβ vale 0 y no puedes dividir. Los dos giros sobre z quedan en la misma recta, y no se sabe cuánto es de cada uno. Se llama bloqueo de Cardan. Pones γ = 0 y sacas α = atan2(r₂₁, r₁₁).":["Si β és 0° o 180°, sβ val 0 i no pots dividir. Els dos girs sobre z queden en la mateixa recta, i no se sap quant és de cada un. S'anomena bloqueig de Cardan. Poses γ = 0 i traus α = atan2(r₂₁, r₁₁).", "If β is 0° or 180°, sβ is 0 and you cannot divide. The two turns about z are on the same line, and you cannot tell how much belongs to each. It is called gimbal lock. You set γ = 0 and get α = atan2(r₂₁, r₁₁)."],
+"Con otro tipo se hace igual: multiplicas con letras y empiezas por la casilla que solo tiene un ángulo. En XYZ, por ejemplo, es r₁₃ = sβ.":["Amb un altre tipus es fa igual: multipliques amb lletres i comences per la casella que només té un angle. En XYZ, per exemple, és r₁₃ = sβ.", "With another type you do the same: multiply with letters and start with the cell that has only one angle. In XYZ, for example, it is r₁₃ = sβ."],
+"Míralo con dos giros de 90° sobre los ejes de la pieza. Empiezan igual y acaban distintos:":["Mira-ho amb dos girs de 90° sobre els eixos de la peça. Comencen igual i acaben diferents:", "See it with two 90° turns about the axes of the part. They start the same and end differently:"],
+"Primero sobre z, luego sobre x":["Primer sobre z, després sobre x", "First about z, then about x"],
+"Primero sobre x, luego sobre z":["Primer sobre x, després sobre z", "First about x, then about z"],
+"Con los datos del ejercicio":["Amb les dades de l'exercici", "With the numbers from the exercise"],
+"Una matriz por letra, en el orden de las letras. Los giros van detrás.":["Una matriu per lletra, en l'orde de les lletres. Els girs van darrere.", "One matrix for each letter, in the order of the letters. Each turn goes after the last."],
 "Dicho fácil":["Dit fàcil", "In plain words"],
 "Imagina una rampa de 1 metro. El ángulo es lo empinada que está. Cuando la subes entera, el coseno es lo que has avanzado por el suelo y el seno es la altura a la que estás. Con 0° es llana: avanzas 1 y subes 0. Con 90° es una pared: avanzas 0 y subes 1. Con 30° avanzas bastante y subes la mitad, 1/2.":["Imagina una rampa d'1 metre. L'angle és com d'empinada està. Quan la puges sencera, el cosinus és el que has avançat per terra i el sinus és l'altura a la qual estàs. Amb 0° és plana: avances 1 i puges 0. Amb 90° és una paret: avances 0 i puges 1. Amb 30° avances prou i puges la mitat, 1/2.", "Imagine a ramp 1 metre long. The angle is how steep it is. When you go all the way up, the cosine is how far you have moved along the floor and the sine is how high you are. At 0° it is flat: you move 1 along and 0 up. At 90° it is a wall: 0 along and 1 up. At 30° you move quite far along and go up half, 1/2."],
 "Estira el brazo y gira el hombro 30°. Todo el brazo está ahora a 30°. Si además doblas el codo 60°, el antebrazo queda a 30° + 60° = 90°. El antebrazo nota los dos giros. Por eso el segundo tramo lleva siempre los ángulos sumados, c₁₂ y s₁₂.":["Estira el braç i gira el muscle 30°. Tot el braç està ara a 30°. Si a més doblegues el colze 60°, l'avantbraç queda a 30° + 60° = 90°. L'avantbraç nota els dos girs. Per això el segon tram porta sempre els angles sumats, c₁₂ i s₁₂.", "Stretch out your arm and turn your shoulder 30°. The whole arm is now at 30°. If you also bend your elbow 60°, your forearm is at 30° + 60° = 90°. The forearm gets both turns. That is why the second link always has the angles added, c₁₂ and s₁₂."],
@@ -1095,7 +1129,7 @@ const TEXTOS={
 "arccos: del coseno al ángulo":["arccos: del cosinus a l'angle", "arccos: from the cosine to the angle"],
 "Cómo se hace la inversa":["Com es fa la inversa", "How to do the inverse"],
 "En dos pasos. Primero, el giro: escribes las filas como columnas. Después, la posición: multiplicas cada fila de ese giro nuevo por la posición vieja y le cambias el signo. La última fila sigue siendo 0, 0, 0, 1.":["En dos passos. Primer, el gir: escrius les files com a columnes. Després, la posició: multipliques cada fila d'eixe gir nou per la posició vella i li canvies el signe. L'última fila continua sent 0, 0, 0, 1.", "In two steps. First, the rotation: write the rows as columns. Then, the position: multiply each row of that new rotation by the old position and change the sign. The last row is still 0, 0, 0, 1."],
-"10. Derivar lo justo":["10. Derivar el just", "10. Just enough derivatives"],
+"11. Derivar lo justo":["11. Derivar el just", "11. Just enough derivatives"],
 "Para la jacobiana solo necesitas cuatro reglas. No hace falta saber más de derivadas.":["Per a la jacobiana només necessites quatre regles. No cal saber més de derivades.", "For the Jacobian you only need four rules. You do not need to know anything else about derivatives."],
 "Si ves":["Si veus", "If you see"],
 "Su derivada es":["La seua derivada és", "Its derivative is"],
@@ -1130,7 +1164,7 @@ const TEXTOS={
 "la posición de la punta, la que sale en la directa":["la posició de la punta, la que ix en la directa", "the position of the tip, the one from the forward kinematics"],
 "la velocidad de la punta y su velocidad de giro, si solo se mueve ese motor":["la velocitat de la punta i la seua velocitat de gir, si només es mou eixe motor", "the velocity of the tip and its turning velocity, if only that motor moves"],
 "la jacobiana: una columna por motor, con la v arriba y la ω abajo":["la jacobiana: una columna per motor, amb la v dalt i la ω baix", "the Jacobian: one column per motor, with v at the top and ω at the bottom"],
-"el producto vectorial. Está explicado en «Conceptos básicos», apartado 9":["el producte vectorial. Està explicat en «Conceptes bàsics», apartat 9", "the cross product. It is explained in “Basic ideas”, section 9"],
+"el producto vectorial. Está explicado en «Conceptos básicos», apartado 10":["el producte vectorial. Està explicat en «Conceptes bàsics», apartat 10", "the cross product. It is explained in “Basic ideas”, section 10"],
 "las coordenadas de la punta. Es lo que te dan":["les coordenades de la punta. És el que et donen", "the coordinates of the tip. This is what you are given"],
 "el ángulo de una flecha que avanza b y sube a. Está en «Conceptos básicos», apartado 3":["l'angle d'una fletxa que avança b i puja a. Està en «Conceptes bàsics», apartat 3", "the angle of an arrow that goes b along and a up. It is in “Basic ideas”, section 3"],
 "el ángulo que tiene ese coseno. El ± es porque hay dos: uno positivo y otro negativo":["l'angle que té eixe cosinus. El ± és perquè n'hi ha dos: un positiu i un altre negatiu", "the angle that has that cosine. The ± is because there are two: one positive and one negative"],
@@ -1568,7 +1602,7 @@ const TEXTOS={
 "luego Rx(−90)":["després Rx(−90)", "then Rx(−90)"],
 "luego Rz(180)":["després Rz(180)", "then Rz(180)"],
 "Comprobación rápida: en una matriz de giro cada columna mide 1, y la tercera es la primera × la segunda.":["Comprovació ràpida: en una matriu de gir cada columna mesura 1, i la tercera és la primera × la segona.", "Quick check: in a rotation matrix each column has length 1, and the third is the first × the second."],
-"7. Giro y posición juntos":["7. Gir i posició junts", "7. Rotation and position together"],
+"8. Giro y posición juntos":["8. Gir i posició junts", "8. Rotation and position together"],
 "La matriz de 4×4 lleva el giro en las tres primeras columnas y la posición del origen en la cuarta. La última fila es siempre 0, 0, 0, 1.":["La matriu de 4×4 porta el gir en les tres primeres columnes i la posició de l'origen en la quarta. L'última fila és sempre 0, 0, 0, 1.", "The 4×4 matrix has the rotation in the first three columns and the position of the origin in the fourth. The last row is always 0, 0, 0, 1."],
 "Una placa en L tiene, en su sistema {A}, los vértices P (0,0,0), Q (3,0,0), R (3,1,0), S (1,1,0), U (1,3,0) y V (0,3,0). Al principio {A} está girado 90° sobre z y su origen está en (1, 0, 1). Se hace, en orden: girar 90° sobre la x de {A}, subir 2 por la Z fija y girar 180° sobre la Y fija. Da la matriz final y los vértices P, Q, R y U.":["Una placa en L té, en el seu sistema {A}, els vèrtexs P (0,0,0), Q (3,0,0), R (3,1,0), S (1,1,0), U (1,3,0) i V (0,3,0). Al principi {A} està girat 90° sobre z i el seu origen està en (1, 0, 1). Es fa, en orde: girar 90° sobre la x de {A}, pujar 2 per la Z fixa i girar 180° sobre la Y fixa. Dona la matriu final i els vèrtexs P, Q, R i U.", "An L-shaped plate has, in its own frame {A}, the corners P (0,0,0), Q (3,0,0), R (3,1,0), S (1,1,0), U (1,3,0) and V (0,3,0). At the start {A} is turned 90° about z and its origin is at (1, 0, 1). In this order: turn 90° about the x of {A}, go up 2 along the fixed Z and turn 180° about the fixed Y. Give the final matrix and the corners P, Q, R and U."],
 "Se apunta quién va delante y quién detrás. El giro sobre la x de {A} es de la pieza: detrás. Los otros dos son de los ejes fijos: delante, y el último queda el primero.":["S'apunta qui va davant i qui darrere. El gir sobre la x de {A} és de la peça: darrere. Els altres dos són dels eixos fixos: davant, i l'últim queda el primer.", "Note which go on the left and which on the right. The turn about the x of {A} belongs to the part: right. The other two use the fixed axes: left, and the last one ends up first."],
@@ -1585,7 +1619,7 @@ const TEXTOS={
 "en {A}":["en {A}", "in {A}"],
 "en el sistema fijo":["en el sistema fix", "in the fixed frame"],
 "Comprobación: de P a Q tiene que haber 3, y de Q a R tiene que haber 1. Si no, hay un error en las columnas.":["Comprovació: de P a Q ha d'haver-hi 3, i de Q a R ha d'haver-hi 1. Si no, hi ha un error en les columnes.", "Check: from P to Q there must be 3, and from Q to R there must be 1. If not, there is a mistake in the columns."],
-"8. Pasar de un sistema a otro":["8. Passar d'un sistema a un altre", "8. From one frame to another"],
+"9. Pasar de un sistema a otro":["9. Passar d'un sistema a un altre", "9. From one frame to another"],
 "Las matrices se encadenan cuando el índice de abajo de una es el de arriba de la siguiente. Si una está al revés de lo que necesitas, se invierte.":["Les matrius s'encadenen quan l'índex de baix d'una és el de dalt de la següent. Si una està al revés del que necessites, s'invertix.", "Matrices chain when the lower index of one is the upper index of the next. If one is the wrong way round, invert it."],
 "La inversa no se calcula con determinantes: el giro se traspone, cambiando filas por columnas, y la posición nueva es −Rᵀ·p.":["La inversa no es calcula amb determinants: el gir es transposa, canviant files per columnes, i la posició nova és −Rᵀ·p.", "You do not need determinants for the inverse: transpose the rotation, swapping rows and columns, and the new position is −Rᵀ·p."],
 "Una cámara {C} y la base de un robot {B} están colocadas en el mundo {W} con las dos matrices de abajo. La cámara ve una pieza {P} en (1, 2, 0), girada 90° sobre y. a) ¿Dónde está la pieza vista desde la base? b) El útil {H} está a (0, 0, 1) de la brida {F}, con la misma orientación, y tiene que coincidir con la pieza. ¿Dónde va la brida?":["Una càmera {C} i la base d'un robot {B} estan col·locades en el món {W} amb les dos matrius de baix. La càmera veu una peça {P} en (1, 2, 0), girada 90° sobre y. a) On està la peça vista des de la base? b) L'útil {H} està a (0, 0, 1) de la brida {F}, amb la mateixa orientació, i ha de coincidir amb la peça. On va la brida?", "A camera {C} and a robot base {B} are placed in the world {W} by the two matrices below. The camera sees a part {P} at (1, 2, 0), turned 90° about y. a) Where is the part as seen from the base? b) The tool {H} is at (0, 0, 1) from the flange {F}, with the same orientation, and it must match the part. Where does the flange go?"],
@@ -1595,7 +1629,7 @@ const TEXTOS={
 "Apartado b":["Apartat b", "Part b"],
 "El útil coincide con la pieza, así que brida · útil = pieza. Despejas la brida pasando la inversa del útil a la derecha:":["L'útil coincidix amb la peça, així que brida · útil = peça. Aïlles la brida passant la inversa de l'útil a la dreta:", "The tool matches the part, so flange · tool = part. Solve for the flange by moving the inverse of the tool to the right:"],
 "Como el útil no gira, solo retrocedes 1 por la z de la pieza, que es la tercera columna:":["Com que l'útil no gira, només retrocedixes 1 per la z de la peça, que és la tercera columna:", "As the tool does not turn, you just go back 1 along the part's z, which is the third column:"],
-"9. Producto vectorial":["9. Producte vectorial", "9. Cross product"],
+"10. Producto vectorial":["10. Producte vectorial", "10. Cross product"],
 "Es la cuenta de la jacobiana: z × r. Escribes los dos vectores, tapas la fila que estás calculando y multiplicas en cruz las otras dos.":["És el compte de la jacobiana: z × r. Escrius els dos vectors, tapes la fila que estàs calculant i multipliques en creu les altres dos.", "This is the Jacobian sum: z × r. Write the two vectors, cover the row you are working out and cross-multiply the other two."],
 "En robots, z casi siempre es un eje limpio, y entonces hay atajo. Con r = (x, y, z):":["En robots, z quasi sempre és un eix net, i llavors hi ha drecera. Amb r = (x, y, z):", "In robots, z is almost always a clean axis, and then there is a shortcut. With r = (x, y, z):"],
 "Si el eje es":["Si l'eix és", "If the axis is"],
@@ -4924,7 +4958,7 @@ const EXPL={
  'Lpp':()=>Tx('la posición de la punta, la que sale en la directa'),
  'Lv':()=>Tx('la velocidad de la punta y su velocidad de giro, si solo se mueve ese motor'),
  'LJ':()=>Tx('la jacobiana: una columna por motor, con la v arriba y la ω abajo'),
- 'Lk':()=>Tx('el producto vectorial. Está explicado en «Conceptos básicos», apartado 9'),
+ 'Lk':()=>Tx('el producto vectorial. Está explicado en «Conceptos básicos», apartado 10'),
  'Lxy':()=>Tx('las coordenadas de la punta. Es lo que te dan'),
  'Lat':()=>Tx('el ángulo de una flecha que avanza b y sube a. Está en «Conceptos básicos», apartado 3'),
  'Lar':()=>Tx('el ángulo que tiene ese coseno. El ± es porque hay dos: uno positivo y otro negativo'),
@@ -5035,7 +5069,7 @@ const EXPL={
  'H.arc':()=>Tx('arccos: del coseno al ángulo'),
  'H.inv':()=>Tx('Cómo se hace la inversa'),
  'H.inv1':()=>Tx('En dos pasos. Primero, el giro: escribes las filas como columnas. Después, la posición: multiplicas cada fila de ese giro nuevo por la posición vieja y le cambias el signo. La última fila sigue siendo 0, 0, 0, 1.'),
- 'H.der':()=>Tx('10. Derivar lo justo'),
+ 'H.der':()=>Tx('11. Derivar lo justo'),
  'H.der1':()=>Tx('Para la jacobiana solo necesitas cuatro reglas. No hace falta saber más de derivadas.'),
  'H.der2':()=>Tx('Si ves'),
  'H.der3':()=>Tx('Su derivada es'),
@@ -5053,7 +5087,44 @@ const EXPL={
  'V0':()=>Tx('ir a la teoría'),
  'V1':()=>Tx('Volver al ejercicio'),
  'V2':()=>Tx('Volver a donde estabas'),
- 'V3':()=>Tx('Quitar el botón de volver')
+ 'V3':()=>Tx('Quitar el botón de volver'),
+ 'U.t':()=>Tx('7. Ángulos de Euler'),
+ 'U.1':()=>Tx('Para decir hacia dónde mira una pieza no hace falta una matriz de nueve números: bastan tres ángulos. Son tres giros, uno detrás de otro, que llevan los ejes fijos hasta los de la pieza. Esos tres números son los ángulos de Euler.'),
+ 'F.euler':()=>Tx('Piensa en una cámara sobre un trípode. Primero la giras a un lado, luego la inclinas y al final la ruedas sobre sí misma. Con esos tres giros la pones mirando como quieras. Y fíjate: al inclinarla, el eje sobre el que se inclina ya ha girado con ella.'),
+ 'U.2':()=>Tx('Cómo se lee el enunciado'),
+ 'U.3':()=>Tx('Las letras dicen sobre qué eje es cada giro y en qué orden. Los números dicen cuánto se gira. Se emparejan en orden: el primer ángulo con la primera letra, el segundo con la segunda y el tercero con la tercera. A los tres ángulos se les llama α, β y γ.'),
+ 'U.4':()=>Tx('Letra'),
+ 'U.5':()=>Tx('Ángulo'),
+ 'U.6':()=>Tx('Qué haces'),
+ 'U.7':()=>Tx('giras 90° sobre la z'),
+ 'U.8':()=>Tx('giras −90° sobre la x, que ya se ha movido'),
+ 'U.9':()=>Tx('giras 180° sobre la z, que también se ha movido'),
+ 'U.10':()=>Tx('De los ángulos a la matriz'),
+ 'U.11':()=>Tx('Cada giro es sobre los ejes de la pieza, así que cada matriz va detrás de la anterior. Por eso el producto se escribe en el mismo orden que las letras:'),
+ 'U.12':()=>Tx('Tipo'),
+ 'U.13':()=>Tx('Qué multiplicas'),
+ 'U.14':()=>Tx('ZYX, también llamado RPY'),
+ 'U.15':()=>Tx('Hay doce tipos, pero no tienes que aprenderte ninguno. Lees las letras, escribes una matriz por letra y multiplicas.'),
+ 'U.16':()=>Tx('Los dos fallos típicos: escribir las matrices al revés, y olvidar el signo del ángulo. El seno de −90° es −1.'),
+ 'U.17':()=>Tx('Pruébalo'),
+ 'U.18':()=>Tx('Mueve los tres ángulos de uno en uno. En claro, los ejes fijos; en fuerte, los de la pieza.'),
+ 'U.19':()=>Tx('El ejercicio, giro a giro'),
+ 'U.20':()=>Tx('Al revés: de la matriz a los ángulos'),
+ 'U.21':()=>Tx('Esto no sale en los modelos de examen que hay. Está por si acaso, y se hace siempre igual.'),
+ 'U.22':()=>Tx('Primero multiplicas las tres matrices con letras. Aquí cα es cos α, sα es sen α, y lo mismo con β y γ. Para ZXZ sale:'),
+ 'U.23':()=>Tx('Ahora buscas la casilla más sencilla. Llamamos r₁₃ a la casilla de la fila 1 y la columna 3, y así con las demás.'),
+ 'U.24':()=>Tx('<b>β.</b> La casilla r₃₃ es cβ y nada más. De ahí sale β, y como con cualquier arccos, hay dos: una positiva y otra negativa.'),
+ 'U.25':()=>Tx('<b>α.</b> En la tercera columna están sα·sβ y −cα·sβ. Las divides por sβ, que ya lo sabes, y te quedan el seno y el coseno de α.'),
+ 'U.26':()=>Tx('<b>γ.</b> En la tercera fila están sγ·sβ y cγ·sβ. Haces lo mismo.'),
+ 'U.27':()=>Tx('Con la matriz del ejercicio, r₃₃ = 0, así que β es 90° o −90°:'),
+ 'U.28':()=>Tx('Salen [−90, 90, 0] y [90, −90, 180]. La segunda es la del enunciado, y la primera acaba en la misma postura. Las dos están bien.'),
+ 'U.29':()=>Tx('Si β es 0° o 180°, sβ vale 0 y no puedes dividir. Los dos giros sobre z quedan en la misma recta, y no se sabe cuánto es de cada uno. Se llama bloqueo de Cardan. Pones γ = 0 y sacas α = atan2(r₂₁, r₁₁).'),
+ 'U.30':()=>Tx('Con otro tipo se hace igual: multiplicas con letras y empiezas por la casilla que solo tiene un ángulo. En XYZ, por ejemplo, es r₁₃ = sβ.'),
+ 'U.31':()=>Tx('Míralo con dos giros de 90° sobre los ejes de la pieza. Empiezan igual y acaban distintos:'),
+ 'U.32':()=>Tx('Primero sobre z, luego sobre x'),
+ 'U.33':()=>Tx('Primero sobre x, luego sobre z'),
+ 'U.34':()=>Tx('Con los datos del ejercicio'),
+ 'U.35':()=>Tx('Una matriz por letra, en el orden de las letras. Los giros van detrás.')
 };
 const xp=k=>EXPL[k](),PX=(...k)=>k.map(x=>P(xp(x)+(TEOX[x]?te(TEOX[x]):''))).join('');
 
@@ -5147,6 +5218,24 @@ const irTeo=a=>{const[k,s,an]=TEO[a.dataset.te];VOL.push({k:AP,s:EST[AP],i:[...$
 $('ap-c').addEventListener('click',e=>{const a=e.target.closest('.teo');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();irTeo(a)});
 $('vol-b').addEventListener('click',()=>{const v=VOL.pop();vePagina(v.k,v.s);const a=$('ap-c').querySelectorAll('.teo')[v.i];if(!a)return;scrollTo({top:a.getBoundingClientRect().top+scrollY-v.y,behavior:'instant'});a.focus({preventScroll:true});brilla(a)});
 $('vol-x').addEventListener('click',()=>{VOL=[];pintaVol()});
+/* ---------- ángulos de Euler: qué son, de los ángulos a la matriz y al revés ---------- */
+/* el producto con letras de los giros Z, X, Z */
+const MZXZ=[['cα·cγ − sα·cβ·sγ','−cα·sγ − sα·cβ·cγ','sα·sβ'],['sα·cγ + cα·cβ·sγ','−sα·sγ + cα·cβ·cγ','−cα·sβ'],['sγ·sβ','cγ·sβ','cβ']];
+/* las dos ternas ZXZ que dan una matriz de giro, con β distinta de 0° y 180° */
+const deZXZ=R=>[1,-1].map(s=>{const b=s*Math.acos(R[2][2]),d=Math.sin(b),at=(y,x)=>Math.atan2(red(y/d),red(x/d));return[at(R[0][2],-R[1][2]),b,at(R[2][0],R[2][1])].map(x=>red(x/G))});
+const RL=(e,a)=>{const c='c'+a,s='s'+a,m='−'+s;return mat(e=='x'?[['1','0','0'],['0',c,m],['0',s,c]]:[[c,m,'0'],[s,c,'0'],['0','0','1']],x=>x,RGBO)};
+const secEul=()=>{const e=EUL(),R=M3(e.r),pr=(...a)=>a.map(([x,n])=>`R<sub>${x}</sub>(${n})`).join(' · '),gr=t=>pr(...[...t.toLowerCase()].map((x,i)=>[x,'αβγ'[i]])),
+ des=v=>{const[a,b,g]=v,s=red(sind(b)),n=x=>num(red(x));return cuen(`β = ${num(b)}°, sβ = ${n(s)}`,`α = atan2(r₁₃ / sβ, −r₂₃ / sβ) = atan2(${n(R[0][2]/s)}, ${n(-R[1][2]/s)}) = ${num(a)}°`,`γ = atan2(r₃₁ / sβ, r₃₂ / sβ) = atan2(${n(R[2][0]/s)}, ${n(R[2][1]/s)}) = ${num(g)}°`)};
+ return['euler',xp('U.t'),PX('U.1')+facil('euler')+
+ enun(Tx('Los ángulos de Euler ZXZ del sistema móvil respecto al fijo son [90, −90, 180]. Encuentra la matriz de rotación.'))+
+ `<h3>${xp('U.2')}</h3>`+PX('U.3')+tabla([xp('U.4'),xp('U.5'),xp('U.6')],[['Z','α = 90°',xp('U.7')],['X','β = −90°',xp('U.8')],['Z','γ = 180°',xp('U.9')]])+
+ `<h3>${xp('U.17')}</h3><div class="viva" data-v="euler"><div class="fg gr"></div><div class="man">${PX('U.18')}<div class="des"></div><div class="row"><button data-p="0">α = β = γ = 0°</button><button data-p="1">${xp('U.34')}</button></div><div class="liv"></div></div></div>`+
+ `<h3>${xp('U.10')}</h3>`+P(xp('U.11')+te('ord'))+tabla([xp('U.12'),xp('U.13')],[['ZXZ',gr('ZXZ')],['ZYZ',gr('ZYZ')],['XYZ',gr('XYZ')],[xp('U.14'),gr('ZYX')]])+PX('U.15')+ojo(xp('U.16'))+
+ `<h3>${xp('U.19')}</h3>`+P(Tx('Euler gira siempre sobre los ejes que se van moviendo, así que cada giro va detrás del anterior: R = Rz(90) · Rx(−90) · Rz(180).')+te('mat'))+PX('m1')+
+ tira(tarj('Rz(90)',figT([{T:I4(),g:1},{T:e.a}],{W:340,H:230,min:2.2}),PX('e1')+ec(R3(e.a))),tarj(Tx('luego Rx(−90)'),figT([{T:e.a,g:1},{T:e.ab}],{W:340,H:230,min:2.2}),PX('e2')+ec(R3(e.a),letr('·'),R3(e.b))+ec(letr('='),R3(e.ab))+PX('e3')),tarj(Tx('luego Rz(180)'),figT([{T:e.ab,g:1},{T:e.r}],{W:340,H:230,min:2.2}),PX('e4')+ec(R3(e.ab),letr('·'),R3(e.c))+ec(letr('='),R3(e.r))))+
+ ec(letr('<i>R</i> = '),R3(e.r))+ojo(Tx('Comprobación rápida: en una matriz de giro cada columna mide 1, y la tercera es la primera × la segunda.'))+
+ `<h3>${xp('U.20')}</h3>`+PX('U.21','U.22')+ec(letr('<i>R</i> = '),RL('z','α'),letr('·'),RL('x','β'),letr('·'),RL('z','γ'))+ec(letr('<i>R</i> = '),mat(MZXZ,x=>x,RGBO))+PX('U.23')+
+ `<ol class="rec"><li>${xp('U.24')}${te('arc')}</li><li>${xp('U.25')}${te('atan')}</li><li>${xp('U.26')}</li></ol>`+PX('U.27')+ec(letr('<i>R</i> = '),R3(e.r))+deZXZ(R).map(des).join('')+PX('U.28')+ojo(xp('U.29'))+PX('U.30')]};
 
 /* los textos de las cuatro pestañas de estudio. Cada función devuelve [id, título, contenido] de cada apartado */
 const T0=(R,p=[0,0,0])=>R.map((f,i)=>i<3?[...f.slice(0,3),p[i]]:f),M3=M=>M.slice(0,3).map(f=>f.slice(0,3)),R3=M=>mat(M3(M),num,RGBO),T4=M=>mat(M,num,RGBO),S3=F=>mat(F,x=>pinta1(x),RGBO),Q=s=>pinta1(s),Qg=s=>pinta1(s,true);
@@ -5212,17 +5301,16 @@ const APB=()=>[
  ec(letr('R<sub>x</sub> = '),mat([['1','0','0'],['0','c','-s'],['0','s','c']],x=>x.replace('-','−'),RGBO),letr('R<sub>y</sub> = '),mat([['c','0','s'],['0','1','0'],['-s','0','c']],x=>x.replace('-','−'),RGBO),letr('R<sub>z</sub> = '),mat([['c','-s','0'],['s','c','0'],['0','0','1']],x=>x.replace('-','−'),RGBO))+
  `<div class="viva" data-v="giro"><div class="fg gr"></div><div class="man">${P(Tx('Elige el eje y el ángulo. En claro, los ejes de antes; en fuerte, los de después.'))}<div class="row ejs">${['x','y','z'].map(e=>`<button data-e="${e}" aria-pressed="${e=='z'}">${Tx('Sobre')} ${e}</button>`).join('')}</div><div class="row ans">${[-90,45,90,180].map(a=>`<button data-a="${a}" aria-pressed="${a==90}">${num(a)}°</button>`).join('')}</div><div class="liv"></div></div></div>`+
  PX('b51')+ojo(Tx('Regla de la mano derecha: el pulgar va en el eje y los dedos se cierran hacia el giro positivo. Sobre z, la x va hacia la y. Sobre x, la y va hacia la z. Sobre y, la z va hacia la x.'))],
-['orden',Tx('6. Varios giros seguidos'),PX('b6')+facil('orden')+tira(tarj(Tx('Sobre los ejes de la pieza'),'',P(Tx('Multiplicas por la derecha: lo nuevo va detrás.'))+P('<i>T</i> · <i>R</i>')),tarj(Tx('Sobre los ejes fijos'),'',P(Tx('Multiplicas por la izquierda: lo nuevo va delante.'))+P('<i>R</i> · <i>T</i>')))+PX('b61','m1')+
- (()=>{const e=EUL();return enun(Tx('Los ángulos de Euler ZXZ del sistema móvil respecto al fijo son [90, −90, 180]. Encuentra la matriz de rotación.'))+P(Tx('Euler gira siempre sobre los ejes que se van moviendo, así que cada giro va detrás del anterior: R = Rz(90) · Rx(−90) · Rz(180).')+te('mat'))+
- tira(tarj('Rz(90)',figT([{T:I4(),g:1},{T:e.a}],{W:340,H:230,min:2.2}),PX('e1')+ec(R3(e.a))),tarj(Tx('luego Rx(−90)'),figT([{T:e.a,g:1},{T:e.ab}],{W:340,H:230,min:2.2}),PX('e2')+ec(R3(e.a),letr('·'),R3(e.b))+ec(letr('='),R3(e.ab))+PX('e3')),tarj(Tx('luego Rz(180)'),figT([{T:e.ab,g:1},{T:e.r}],{W:340,H:230,min:2.2}),PX('e4')+ec(R3(e.ab),letr('·'),R3(e.c))+ec(letr('='),R3(e.r))))+
- ec(letr('<i>R</i> = '),R3(e.r))+ojo(Tx('Comprobación rápida: en una matriz de giro cada columna mide 1, y la tercera es la primera × la segunda.'))})()],
-['homog',Tx('7. Giro y posición juntos'),PX('b7')+facil('homog')+P(Tx('La matriz de 4×4 lleva el giro en las tres primeras columnas y la posición del origen en la cuarta. La última fila es siempre 0, 0, 0, 1.'))+PX('b71')+
+['orden',Tx('6. Varios giros seguidos'),PX('b6')+facil('orden')+tira(tarj(Tx('Sobre los ejes de la pieza'),'',P(Tx('Multiplicas por la derecha: lo nuevo va detrás.'))+P('<i>T</i> · <i>R</i>')),tarj(Tx('Sobre los ejes fijos'),'',P(Tx('Multiplicas por la izquierda: lo nuevo va delante.'))+P('<i>R</i> · <i>T</i>')))+PX('b61')+
+ PX('U.31')+(()=>{const z=rot('z',90),x=rot('x',90),f=(a,t,n)=>{const r=mulM(a,t);return tarj(n,figT([{T:I4(),g:1},{T:r}],{W:340,H:230,min:2.2}),ec(R3(a),letr('·'),R3(t))+ec(letr('='),R3(r)))};return tira(f(z,x,xp('U.32')),f(x,z,xp('U.33')))})()],
+secEul(),
+['homog',Tx('8. Giro y posición juntos'),PX('b7')+facil('homog')+P(Tx('La matriz de 4×4 lleva el giro en las tres primeras columnas y la posición del origen en la cuarta. La última fila es siempre 0, 0, 0, 1.'))+PX('b71')+
  (()=>{const k=placa(),v={a:32,e:20},f=(i,g)=>figT([{T:I4(),n:0,k:.9},{T:k[i],n:'A',k:1.1}],{pieza:{T:k[i],...PZ},W:330,H:270,min:4.5,v}),pt=x=>vec([0,1,2].map(i=>red(k[3][i][0]*x[0]+k[3][i][1]*x[1]+k[3][i][3])));return enun(Tx('Una placa en L tiene, en su sistema {A}, los vértices P (0,0,0), Q (3,0,0), R (3,1,0), S (1,1,0), U (1,3,0) y V (0,3,0). Al principio {A} está girado 90° sobre z y su origen está en (1, 0, 1). Se hace, en orden: girar 90° sobre la x de {A}, subir 2 por la Z fija y girar 180° sobre la Y fija. Da la matriz final y los vértices P, Q, R y U.'))+
  P(Tx('Se apunta quién va delante y quién detrás. El giro sobre la x de {A} es de la pieza: detrás. Los otros dos son de los ejes fijos: delante, y el último queda el primero.'))+ec(letr('<i>T</i> = R<sub>y</sub>(180) · T<sub>z</sub>(2) · <i>T</i><sub>0</sub> · R<sub>x</sub>(90)'))+
  tira(...[[Tx('Al principio'),Tx('La x de la placa mira a la Y fija.')],[Tx('Giro de 90° sobre su x'),Tx('La placa se levanta. El origen no se mueve.')],[Tx('Sube 2 por la Z fija'),Tx('Solo cambia la posición: de z = 1 a z = 3.')],[Tx('Giro de 180° sobre la Y fija'),Tx('El eje pasa por el origen fijo: cambian de signo la X y la Z de todo, también de la posición.')]].map(([t,x],i)=>tarj(t,f(i),P(x)+(i?PX('h'+i):'')+ec(T4(k[i])))))+
  P(Tx('Para cada vértice, multiplicas la matriz por (x, y, 0, 1). O más corto: origen + x · primera columna + y · segunda columna.'))+tabla([Tx('Vértice'),Tx('en {A}'),xp('h4'),Tx('en el sistema fijo')],[['P',0,0],['Q',3,0],['R',3,1],['U',1,3]].map(([n,x,y])=>[n,`(${x}, ${y}, 0)`,sumaP(colM(k[3],3),[x,colM(k[3],0)],[y,colM(k[3],1)]),pt([x,y])]))+
  ojo(Tx('Comprobación: de P a Q tiene que haber 3, y de Q a R tiene que haber 1. Si no, hay un error en las columnas.'))})()],
-['cadena',Tx('8. Pasar de un sistema a otro'),PX('b8')+facil('cadena')+P(Tx('Las matrices se encadenan cuando el índice de abajo de una es el de arriba de la siguiente. Si una está al revés de lo que necesitas, se invierte.'))+PX('b81')+
+['cadena',Tx('9. Pasar de un sistema a otro'),PX('b8')+facil('cadena')+P(Tx('Las matrices se encadenan cuando el índice de abajo de una es el de arriba de la siguiente. Si una está al revés de lo que necesitas, se invierte.'))+PX('b81')+
  ancla('inv',`<h3>${xp('H.inv')}</h3>`)+P(Tx('La inversa no se calcula con determinantes: el giro se traspone, cambiando filas por columnas, y la posición nueva es −Rᵀ·p.'))+PX('H.inv1')+
  (()=>{const c=camara();return enun(Tx('Una cámara {C} y la base de un robot {B} están colocadas en el mundo {W} con las dos matrices de abajo. La cámara ve una pieza {P} en (1, 2, 0), girada 90° sobre y. a) ¿Dónde está la pieza vista desde la base? b) El útil {H} está a (0, 0, 1) de la brida {F}, con la misma orientación, y tiene que coincidir con la pieza. ¿Dónde va la brida?'))+
  ec(letr('<sup>W</sup><i>T</i><sub>C</sub> = '),T4(c.c),letr('<sup>W</sup><i>T</i><sub>B</sub> = '),T4(c.b),letr('<sup>C</sup><i>T</i><sub>P</sub> = '),T4(c.p))+
@@ -5230,7 +5318,7 @@ const APB=()=>[
  `<h4>${Tx('Apartado a')}</h4>`+P(Tx('El camino es de la base al mundo, del mundo a la cámara y de la cámara a la pieza:'))+ec(letr('<sup>B</sup><i>T</i><sub>P</sub> = (<sup>W</sup><i>T</i><sub>B</sub>)<sup>−1</sup> · <sup>W</sup><i>T</i><sub>C</sub> · <sup>C</sup><i>T</i><sub>P</sub>'))+
  PX('k1')+cuen(`${sumaP(colM(c.c,3),[1,colM(c.c,0)],[2,colM(c.c,1)])} = ${vec(colM(c.wp,3))}`)+ec(letr('<sup>W</sup><i>T</i><sub>P</sub> = <sup>W</sup><i>T</i><sub>C</sub> · <sup>C</sup><i>T</i><sub>P</sub> = '),T4(c.wp))+PX('k2')+cuen(...[0,1,2].map(j=>`${'xyz'[j]}: −(${colM(c.b,j).map((v,i)=>`${np(v)}·${np(c.b[i][3])}`).join(' + ')}) = ${num(c.bi[j][3])}`))+ec(letr('(<sup>W</sup><i>T</i><sub>B</sub>)<sup>−1</sup> = '),T4(c.bi))+PX('k3')+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: ${[0,1,2].map(j=>`${np(c.bi[i][j])}·${np(c.wp[j][3])}`).join(' + ')} + ${np(c.bi[i][3])} = ${num(c.bp[i][3])}`))+ec(letr('<sup>B</sup><i>T</i><sub>P</sub> = '),T4(c.bp))+
  `<h4>${Tx('Apartado b')}</h4>`+P(Tx('El útil coincide con la pieza, así que brida · útil = pieza. Despejas la brida pasando la inversa del útil a la derecha:'))+ec(letr('<sup>B</sup><i>T</i><sub>F</sub> = <sup>B</sup><i>T</i><sub>P</sub> · (<sup>F</sup><i>T</i><sub>H</sub>)<sup>−1</sup>'))+P(Tx('Como el útil no gira, solo retrocedes 1 por la z de la pieza, que es la tercera columna:'))+PX('k4')+cuen(`${vec(colM(c.bp,3))} − 1·${vec(colM(c.bp,2))} = ${vec(colM(c.bf,3))}`)+ec(letr('<sup>B</sup><i>T</i><sub>F</sub> = '),T4(c.bf))})()],
-['cruz',Tx('9. Producto vectorial'),PX('b9')+facil('cruz',figCruz())+P(Tx('Es la cuenta de la jacobiana: z × r. Escribes los dos vectores, tapas la fila que estás calculando y multiplicas en cruz las otras dos.'))+
+['cruz',Tx('10. Producto vectorial'),PX('b9')+facil('cruz',figCruz())+P(Tx('Es la cuenta de la jacobiana: z × r. Escribes los dos vectores, tapas la fila que estás calculando y multiplicas en cruz las otras dos.'))+
  ec(mat([['a₁'],['a₂'],['a₃']],x=>x),letr('×'),mat([['b₁'],['b₂'],['b₃']],x=>x),letr('='),mat([['a₂b₃ − a₃b₂'],['a₃b₁ − a₁b₃'],['a₁b₂ − a₂b₁']],x=>x))+
  `<h4>${xp('c1')}</h4>`+PX('c2')+cuen('(0, 0, 1) × (1, 2, 0)',...cruzP([0,0,1],[1,2,0]))+P(Tx('En robots, z casi siempre es un eje limpio, y entonces hay atajo. Con r = (x, y, z):'))+tabla([Tx('Si el eje es'),'z × r'],[['(0, 0, 1)','(−y, x, 0)'],['(1, 0, 0)','(0, −z, y)'],['(0, 1, 0)','(z, 0, −x)'],[Tx('el mismo con un menos'),Tx('lo mismo con todos los signos cambiados')]])+
  resu(`(0, 0, 1) × (1, 2, 0) = ${vec(cruz([0,0,1],[1,2,0]))}. `+Tx('El resultado siempre sale perpendicular a los dos.'))],
@@ -5353,7 +5441,7 @@ const APR={b:[()=>Tx('Conceptos básicos'),APB],d:[()=>Tx('Directa'),APD],j:[()=
 
 /* ---------- las respuestas, tal como las pide cada ejercicio: de qué examen sale, apartado, puntos y resultado ---------- */
 /* de dónde sale cada problema: pestaña.apartado y el texto con su título. Los de examen llevan ★ */
-const FUENTE={'b.orden':'fe1','b.homog':'f1m1','b.cadena':'f1m2','d.rr':'fe2','d.codo':'fcd','d.cil':'fcd','d.esf':'fcd','d.scara':'f19d','d.rprp':'f2m1','d.prpr':'f2m2','j.rr':'fe3','j.codo':'fpr','j.cil':'fpr','j.esf':'fpr','j.scara':'f19i','j.rprp':'fpr','j.prpr':'fpr','j.rp':'f4m1','i.rr':'fe4','i.codo':'fci','i.cil':'fci','i.esf':'fci','i.scara':'f19i','i.rpr':'f3m1','i.mun':'fci'};
+const FUENTE={'b.euler':'fe1','b.homog':'f1m1','b.cadena':'f1m2','d.rr':'fe2','d.codo':'fcd','d.cil':'fcd','d.esf':'fcd','d.scara':'f19d','d.rprp':'f2m1','d.prpr':'f2m2','j.rr':'fe3','j.codo':'fpr','j.cil':'fpr','j.esf':'fpr','j.scara':'f19i','j.rprp':'fpr','j.prpr':'fpr','j.rp':'f4m1','i.rr':'fe4','i.codo':'fci','i.cil':'fci','i.esf':'fci','i.scara':'f19i','i.rpr':'f3m1','i.mun':'fci'};
 const deExamen=k=>/^f(\d|e)/.test(FUENTE[k]||'');
 const RESP=(()=>{
  const px='<i>p</i><sub>x</sub>',py='<i>p</i><sub>y</sub>',q=n=>Q('q'+n),l=n=>Q('l'+n),x='<i>x</i>',y='<i>y</i>',z='<i>z</i>',se=()=>Tx('sen');
@@ -5368,7 +5456,7 @@ const RESP=(()=>{
  const clase=id=>()=>[['x0','',xp('q9'),tDH(RB[id])],['x5','',xp('q12'),letP(id)+P(pos(id))]],prac=id=>()=>[['x6','',xp('q33'),Jlet(RB[id])+P(`${qs(RB[id])}; ${ls(RB[id])}:`)+Jnum(RB[id])]];
  const a=Tx,uno=()=>a('1 punto'),med=()=>a('0,5 puntos');
  return{
- 'b.orden':()=>[['x0','',xp('q1'),ec(letr('<i>R</i> = R<sub>z</sub>(90) · R<sub>x</sub>(−90) · R<sub>z</sub>(180) = '),R3(EUL().r))]],
+ 'b.euler':()=>[['x0','',xp('q1'),ec(letr('<i>R</i> = R<sub>z</sub>(90) · R<sub>x</sub>(−90) · R<sub>z</sub>(180) = '),R3(EUL().r))]],
  'b.homog':()=>{const T=placa()[3],v=(X,Y)=>vec([0,1,2].map(i=>T[i][0]*X+T[i][1]*Y+T[i][3])),f=p=>`<div class="fg">${figT([{T:I4(),n:0,k:.9},{T,n:'A',k:1.1}],{...(p?{pieza:{T,...PZ}}:{}),W:400,H:290,min:4.5,v:{a:32,e:20}})}</div>`;return[
   ['a',uno(),xp('q2'),ec(letr('<sup>0</sup><i>T</i><sub>A</sub> = R<sub>y</sub>(180) · T<sub>z</sub>(2) · T(1, 0, 1) · R<sub>z</sub>(90) · R<sub>x</sub>(90)'))+ec(letr('<sup>0</sup><i>T</i><sub>A</sub> = '),T4(T))],
   ['b',uno(),xp('q3'),P(`P = ${v(0,0)}, Q = ${v(3,0)}, R = ${v(3,1)}, U = ${v(1,3)}`)+PX('q3b')+P(`S = ${v(1,1)}, V = ${v(0,3)}`)+f(1)],
@@ -5416,6 +5504,7 @@ function gira(e,cam,hazlo){let a=null;e.classList.add('gira');e.addEventListener
 const desli=(n,min,max,paso,v,u)=>`<label class="dz"><span>${n}</span><input type="range" min="${min}" max="${max}" step="${paso}" value="${v}"><output>${num(v)}${u}</output></label>`;
 function enciende(v){const g=v.querySelector('.fg'),liv=v.querySelector('.liv'),k=v.dataset.v,des=v.querySelector('.des');
  if(k=='giro'){let e='z',a=90;const cam={a:32,e:24},hz=()=>{g.innerHTML=figT([{T:I4(),g:1},{T:rot(e,a)}],{min:2.3,H:300},cam);liv.innerHTML=ec(letr(`R<sub>${e}</sub>(${num(a)}°) = `),R3(rot(e,a)));v.querySelectorAll('[data-e]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e==e));v.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==a))};v.addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;if(b.dataset.e)e=b.dataset.e;else a=+b.dataset.a;hz()});gira(g,cam,hz);hz();return}
+ if(k=='euler'){const cam={a:32,e:24},hz=()=>{const a=val();des.querySelectorAll('output').forEach((o,i)=>o.textContent=num(a[i])+'°');const T=mulM(mulM(rot('z',a[0]),rot('x',a[1])),rot('z',a[2]));g.innerHTML=figT([{T:I4(),g:1},{T}],{min:2.3,H:320,alt:xp('U.18')},cam);liv.innerHTML=ec(letr('<i>R</i> = '),R3(T))},val=()=>[...des.querySelectorAll('input')].map(x=>+x.value),pon=q=>{des.querySelectorAll('input').forEach((x,i)=>x.value=q[i]);hz()};des.innerHTML=['α','β','γ'].map(n=>desli(n,-180,180,15,0,'°')).join('');des.addEventListener('input',hz);v.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)pon(b.dataset.p=='1'?[90,-90,180]:[0,0,0])});gira(g,cam,hz);hz();return}
  const lee=()=>[...des.querySelectorAll('input')].map(x=>+x.value),pon=q=>des.querySelectorAll('input').forEach((x,i)=>{x.value=q[i];x.exacto=q[i]}),val=()=>[...des.querySelectorAll('input')].map(x=>x.exacto??+x.value);
  if(k=='inv'){const PS=[PUN,[1,1],[0,Math.sqrt(3)]];des.innerHTML=desli('p<sub>x</sub>',-2,2,.05,0,'')+desli('p<sub>y</sub>',-2,2,.05,0,'');const hz=()=>{const p=val(),a=dosT(1,1,p,1),b=dosT(1,1,p,-1),n=largo(p)<1e-6;des.querySelectorAll('output').forEach((o,i)=>o.textContent=num(p[i]));g.innerHTML=triang({l1:1,l2:1,p,s:n?[]:[1,-1],q:true,W:innerWidth<600?360:460,H:innerWidth<600?320:380,box:[-2.1,2.1,-2.05,2.05],alt:Tx('Las dos soluciones')});const ang=x=>num(+(((x+180)%360+360)%360-180).toFixed(6))+'°';
    liv.innerHTML=n?P(Tx('Con la punta en la base vale cualquier q₁, con q₂ = 180°.')):!a?P(Tx`Está a ${num(largo(p))} de la base y el brazo solo llega a 2.`):tabla(['','q₁','q₂'],[[Tx('Solución 1'),...a.map(ang)],[Tx('Solución 2'),...b.map(ang)]])};
@@ -5430,6 +5519,7 @@ const hojaP=()=>[Tx('Problemas'),[
  [xp('T1'),tabla(null,filTri(['c1','c12']))],
  [Tx('Sumar 90°'),tabla(['','cos',Tx('sen')],[['q + 90°',Tx('−sen q'),'cos q'],['q − 90°',Tx('sen q'),Tx('−cos q')]])],
  [Tx('Giros'),Tx('Las columnas son los ejes ya girados. Sobre los ejes de la pieza, detrás. Sobre los fijos, delante.')],
+ ['Euler ZXZ',P('R = R<sub>z</sub>(α) · R<sub>x</sub>(β) · R<sub>z</sub>(γ)')+PX('U.35')],
  [Tx('Fila de la tabla DH'),Tx('θ y d, sobre la z de antes. a y α, sobre la x nueva.')],
  [Tx('Matriz de la fila'),`<div class="ec">${mat([['cθ','−sθcα','sθsα','a·cθ'],['sθ','cθcα','−cθsα','a·sθ'],['0','sα','cα','d'],['0','0','0','1']],x=>x,RGBO)}</div>`],
  [Tx('Columna de la jacobiana'),tabla(null,[[Tx('Giro'),'z<sub>i−1</sub> × (p − o<sub>i−1</sub>)<br>z<sub>i−1</sub>'],[Tx('Corredera'),'z<sub>i−1</sub><br>(0, 0, 0)']])],
@@ -5438,7 +5528,7 @@ const hojaP=()=>[Tx('Problemas'),[
  [Tx('Dos tramos, a la inversa'),Tx('cos q₂ = (r² − ℓ₁² − ℓ₂²) / (2ℓ₁ℓ₂), con + y −. q₁ = atan2(y, x) − atan2(ℓ₂ sen q₂, ℓ₁ + ℓ₂ cos q₂).')]]];
 
 
-return{APR,RB,EST,TEO,APR,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,EUL,RBent:ent,sisL,escL,cruL,derL}})();
+return{APR,RB,EST,TEO,MZXZ,deZXZ,APR,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,EUL,RBent:ent,sisL,escL,cruL,derL}})();
 /* ---------- parte 2: RAPID. Pestaña con su editor, su robot en 3D y su corrección ---------- */
 let EJ=EJS[0],SIM=null,rT=0,rPlay=0,rUlt=null,rLin=0,rEsp=0,rRes=null,rPis={k:'',n:0},rCam={a:0,e:0},rV=null;
 const rcod=$('rcod'),rc=()=>EJ.id+'/r',RPLAN=()=>Tcod('MODULE Examen\n  ! Hta1 y Hta2 ya están definidas\n\n\n  PROC main()\n\n  ENDPROC\nENDMODULE'),rpro=()=>PRO[EJ.id]||={},RESM=matchMedia('(prefers-reduced-motion:reduce)');
