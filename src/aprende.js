@@ -35,7 +35,14 @@ const RB={
  rpr:{T:'RPR',l:[1,1,1,1],dh:[['q1','l1','0','0'],['0','l2+q2','l3','90'],['q3','0','l4','0']],q:[90,1,90],q0:[0,0,0],u:[-1,0,0],h:[0,0,1],a:-60,e:24,def:{r:'l3+l4*c3'},
   p:['r*c1','r*s1','l1+l2+q2+l4*s3'],J:[['-r*s1','r*c1','0','0','0','1'],['0','0','1','0','0','0'],['-l4*s3*c1','-l4*s3*s1','l4*c3','s1','-c1','0']]},
  mun:{T:'RRR',l:[1,1],dh:[['q1+180','l1','0','-90'],['q2-90','0','0','90'],['q3','l2','0','0']],q:[90,0,90],q0:[0,0,0],a:-62,e:22,p:['l2*c1*c2','l2*s1*c2','l1+l2*s2'],
-  R:[['s1*s3-c1*s2*c3','s1*c3+c1*s2*s3','c1*c2'],['-c1*s3-s1*s2*c3','-c1*c3+s1*s2*s3','s1*c2'],['c2*c3','-c2*s3','s2']]}};
+  R:[['s1*s3-c1*s2*c3','s1*c3+c1*s2*s3','c1*c2'],['-c1*s3-s1*s2*c3','-c1*c3+s1*s2*s3','s1*c2'],['c2*c3','-c2*s3','s2']]},
+ /* los de «Practica tú» */
+ prr:{T:'PRR',l:[1,1,1],dh:[['0','l1+q1','0','0'],['q2','0','l2','0'],['q3','0','l3','0']],q:[1,90,-90],q0:[0,0,0],a:-62,e:24,
+  p:['l2*c2+l3*c23','l2*s2+l3*s23','l1+q1'],J:[['0','0','1','0','0','0'],['-l2*s2-l3*s23','l2*c2+l3*c23','0','0','0','1'],['-l3*s23','l3*c23','0','0','0','1']]},
+ pol:{T:'RPR',l:[1,1,1],dh:[['q1+90','l1','0','90'],['90','l2+q2','0','-90'],['q3-90','0','l3','0']],q:[90,1,90],q0:[0,0,0],a:-62,e:22,def:{r:'l2+q2+l3*c3'},
+  p:['r*c1','r*s1','l1+l3*s3'],J:[['-r*s1','r*c1','0','0','0','1'],['c1','s1','0','0','0','0'],['-l3*s3*c1','-l3*s3*s1','l3*c3','s1','-c1','0']]},
+ tum:{T:'PRPR',l:[1,1,1,1],dh:[['0','l1+q1','0','0'],['q2+90','l2','0','90'],['0','l3+q3','0','-90'],['q4-90','0','l4','0']],q:[1,90,1,-90],q0:[0,0,0,0],u:[-1,0,0],h:[0,0,1],a:-60,e:24,def:{L:'l3+q3'},
+  p:['L*c2+l4*c24','L*s2+l4*s24','l1+q1+l2'],J:[['0','0','1','0','0','0'],['-L*s2-l4*s24','L*c2+l4*c24','0','0','0','1'],['c2','s2','0','0','0','0'],['-l4*s24','l4*c24','0','0','0','1']]}};
 const ent=(r,q)=>({q,l:r.l,def:r.def}),filaN=(r,i,q)=>r.dh[i].map(s=>vale(s,ent(r,q))),Adh=([t,d,a,al])=>mulM(mulM(rot('z',t),tra(0,0,d)),mulM(tra(a,0,0),rot('x',al)));
 /* sistemas 0..n en la base, y la jacobiana geométrica por la regla z × (p − o) */
 const SR=(r,q)=>{const S=[I4()];r.dh.forEach((_,i)=>S.push(mulM(S[i],Adh(filaN(r,i,q)))));return S};
@@ -72,7 +79,7 @@ function fig(r,q,o={},cam={}){const W=o.W||460,H=o.H||330,S=SR(r,q),O=S.map(s=>c
  const pe=(i,g,l=2.5,et=true)=>{for(const[k,c]of[[2,'cz'],[0,'cx'],[1,'cy']])if(k!=1||o.y||n==0)L.flecha(O[i],mas(O[i],eje(i,k),U*l),c,et?sub('xyz'[k],i):'',g)};
  const lis=o.sr||[];/* en cada fila salen los dos sistemas que la definen; los demás no estorban */lis.forEach((i,k)=>pe(i,o.lar||(o.foco!=null&&i==o.foco?1.8:2.8),o.foco!=null&&i==o.foco?2.1:2.7));
  if(o.zs)for(let i=0;i<=n;i++){const igual=i&&i<n+1&&largo(mas(O[i],O[i-1],-1))<1e-6&&Math.abs(punto(eje(i,2),eje(i-1,2)))>.99;if(i==n||igual)continue;L.flecha(O[i],mas(O[i],eje(i,2),U*2.7),'cz',sub('z',i))}
- if(o.col!=null){const i=o.col,J=jacN(r,q)[i],z=eje(i,2),v=J.slice(0,3),m=Math.max(...jacN(r,q).map(c=>largo(c.slice(0,3))),1e-9);L.linea(mas(O[i],z,-U*2.6),mas(O[i],z,U*3.2),'fm','stroke-dasharray="6 4"');L.flecha(O[i],mas(O[i],z,U*2.6),'cm',sub('z',i),3);if(r.T[i]=='R'&&largo(mas(pf,O[i],-1))>1e-6)L.flecha(O[i],pf,'cg','',1.8);if(largo(v)>1e-9)L.flecha(pf,mas(pf,v,U*3.6/(r.T[i]=='P'?1:m)),'cv',sub('v',i+1),3.2);else L.texto(pf,sub('v',i+1)+'<tspan dy="-3.5"> = 0</tspan>','cv',30,-10)}
+ if(o.col!=null){const i=o.col,J=jacN(r,q)[i],z=eje(i,2),v=J.slice(0,3),m=Math.max(...jacN(r,q).map(c=>largo(c.slice(0,3))),1e-9);L.linea(mas(O[i],z,-U*2.6),mas(O[i],z,U*3.2),'fm','stroke-dasharray="6 4"');L.flecha(O[i],mas(O[i],z,U*2.6),'cm',sub('z',i),3);if(r.T[i]=='R'&&largo(mas(pf,O[i],-1))>1e-6)L.flecha(O[i],pf,'cg','',1.8);if(largo(v)>1e-9)L.flecha(pf,mas(pf,v,U*3.6/(r.T[i]=='P'?1:m)),'cv',sub('v',i+1),3.2);else L.texto(pf,sub('v',i+1)+'<tspan dy="-3.5"> = 0</tspan>','cv',-28,-14)}
  if(o.P)L.texto(pf,'P','fl',12,14);
  return L.fin(o.op??1,o.alt||'')}
 /* solo ejes: varios sistemas {T,n,g}, y una pieza si la hay */
@@ -100,5 +107,6 @@ function triang(o){const{l1,l2,p}=o,W=o.W||440,H=o.H||320,R=l1+l2,al=Math.atan2(
 /*APRETEO*/
 /*APREMAS*/
 /*APREPROB*/
+/*APREPRA*/
 /*APRERES*/
 /*APREPAG*/

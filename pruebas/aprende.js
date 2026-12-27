@@ -15,6 +15,9 @@ const r=await p.evaluate(()=>{const {RB,SR,jacN,vale,num,dosT,placa,camara,EUL,R
   rprp:l=>[[[Z,[0,0,0]],[Z],[men(Y),[l[2],0,l[0]+l[1]]],[X]],[l[2]+l[3],0,l[0]+l[1]]],
   prpr:l=>[[[Z],[men(Y),[l[1],0,l[0]]],[men(Y)],[men(Y),[l[1],0,l[0]+l[4]]]],[l[1],-l[2]-l[3],l[0]+l[4]+l[5]]],
   rpr:l=>[[[Z,[0,0,0]],[Z],[men(Y),[l[2],0,l[0]+l[1]]]],[l[2]+l[3],0,l[0]+l[1]]],
+  prr:l=>[[[Z],[Z,[0,0,0]],[Z,[l[1],0,0]]],[l[1]+l[2],0,l[0]]],
+  pol:l=>[[[Z,[0,0,0]],[X],[men(Y),[l[1],0,l[0]]]],[l[1]+l[2],0,l[0]]],
+  tum:l=>[[[Z],[Z,[0,0,0]],[X],[Z,[l[2],0,0]]],[l[2]+l[3],0,l[0]+l[1]]],
   mun:l=>[[[Z,[0,0,0]],[men(Y),[0,0,l[0]]],[X,[0,0,l[0]]]],[l[1],0,l[0]]]};
  // tablas de los ejercicios resueltos de clase
  const TAB={rr:'q1 0 l1 0|q2 0 l2 0',codo:'q1+90 l1 0 90|q2 0 l2 0|q3 0 l3 0',cil:'q1 l1 0 0|0 l2+q2 0 -90|0 l3+q3 0 0',esf:'q1 l1 0 -90|q2-90 0 0 -90|0 q3 0 0',rprp:'q1 l1 0 0|0 l2+q2 l3 90|q3+90 0 0 90|0 l4+q4 0 0',rpr:'q1 l1 0 0|0 l2+q2 l3 90|q3 0 l4 0',mun:'q1+180 l1 0 -90|q2-90 0 0 90|q3 l2 0 0'};

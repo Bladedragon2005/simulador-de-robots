@@ -28,6 +28,7 @@ Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para 
 **Aprender a resolver problemas en papel**
 
 - Pestañas «Conceptos básicos», «Directa», «Jacobiana» e «Inversa»: ejercicios resueltos paso a paso, con dibujos 3D que se giran y se mueven.
+- Pestaña «Practica tú»: problemas para hacer en papel, con pista, solución escondida y números que cambian.
 
 **Parte 2: RAPID**
 - 8 ejercicios: escribir L, U, F y D, un círculo, cambiar de pinza, apilar piezas y soldar a 45°.

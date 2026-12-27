@@ -1,5 +1,11 @@
 # Historia del simulador
 
+## 1.15 (27 de diciembre de 2026)
+
+- Pestaña nueva, «Practica tú»: once problemas de los cuatro tipos (representación espacial, directa, jacobiana e inversa), con tres robots que no están en las otras pestañas. La pista y la solución de cada apartado están escondidas hasta que se piden.
+- Botón «Otros números»: cambia los datos del problema las veces que se quiera, siempre con resultados exactos.
+- Prueba nueva, `practica.js`: resuelve aparte cientos de juegos de números y recalcula las cuentas escritas.
+
 ## 1.14 (27 de diciembre de 2026)
 
 - Conceptos básicos, apartado nuevo: ángulos de Euler. Qué son, cómo se lee el enunciado, dibujo con los tres ángulos para moverlos, de los ángulos a la matriz y de la matriz a los ángulos.

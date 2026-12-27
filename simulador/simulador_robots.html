@@ -158,12 +158,14 @@ section,.gua{margin-top:32px;padding-top:24px;background:linear-gradient(90deg,v
 #vol{position:fixed;left:16px;bottom:16px;z-index:4;display:flex;max-width:min(420px,calc(100vw - 32px));border:2px solid var(--blue);border-radius:8px;background:var(--bg);box-shadow:0 4px 18px #0005;overflow:hidden;animation:sale .2s ease-out}#vol[hidden]{display:none}#vol button{border:0;border-radius:0;background:none;min-height:48px;min-width:0}#vol-b{flex:1;text-align:left;padding:8px 14px}#vol-b b{display:block;color:var(--blue)}#vol-b small{display:block;color:var(--soft);font-size:13px}#vol-x{flex:none;width:44px;font-size:18px;border-left:1px solid var(--thin)!important}#vol button:hover{background:var(--pan)}.conv #ap-c{padding-bottom:84px}
 @keyframes sale{from{transform:translateY(16px);opacity:0}}@keyframes luz{from{background:color-mix(in srgb,var(--blue) 28%,transparent)}}.brilla{animation:luz 1.6s ease-out}.anc:focus,#ap-c h2:focus{outline:none}
 @media(prefers-reduced-motion:reduce){#vol,.brilla{animation:none}}@media(max-width:760px){.facil.cf{grid-template-columns:minmax(0,1fr)}}@media(max-width:1099px){.che #vol{bottom:calc(44vh + 10px)}}
+/* «Practica tú»: pista y solución plegadas */
+.pap{border-top:1px solid var(--thin);margin-top:22px;padding-top:4px}.pap h3 small{font-weight:400;color:var(--soft)}.pli{margin:0 0 10px}.pli>summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--pan);cursor:pointer;list-style:none;user-select:none}.pli>summary::-webkit-details-marker{display:none}.pli>summary::before{content:'+';font-weight:700}.pli[open]>summary::before{content:'−'}.pli>summary:hover{border-color:var(--blue)}.pli.sol>summary{color:var(--blue);font-weight:700}.pli>div{padding:12px 0 6px}.otr{margin-top:22px}.otr button{min-height:44px;padding-inline:18px}.fg1{max-width:640px}
 @media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}
 </style></head><body><main>
 <div id="sinjs" style="border:2px solid #b00020;background:#fff3f3;color:#1c1c1c;padding:14px;margin:12px 0;font-size:16px"><b>Aquí el simulador no funciona.</b> Esto es solo una vista previa, como la de Drive o la de WhatsApp. Descarga el archivo y ábrelo con un navegador, por ejemplo Chrome.</div><script>document.getElementById('sinjs').remove()</script>
 <div id="seg" role="alertdialog" aria-labelledby="seg-t" aria-describedby="seg-p" hidden><b id="seg-t">¿Estás seguro?</b><p id="seg-p">Se vacían la directa, la inversa, la jacobiana y la tabla DH de este robot. Tu progreso no se borra.</p><div class="row"><button id="seg-si">Sí</button><button id="seg-no">No</button></div></div>
 <div id="nota" role="dialog" aria-label="Resultado de la evaluación" hidden><div class="ajh"><b>Resultado de la evaluación</b><button id="nota-x" aria-label="Cerrar">×</button></div><div id="nota-c"></div></div>
-<div class="cab"><div class="tabs parte" id="parte" role="tablist" aria-label="Parte del examen"><button role="tab" id="pt-1">Parte 1: MATLAB</button><button role="tab" id="pt-2">Parte 2: RAPID</button><button role="tab" id="pt-b">Conceptos básicos</button><button role="tab" id="pt-d">Directa</button><button role="tab" id="pt-j">Jacobiana</button><button role="tab" id="pt-i">Inversa</button></div><div class="cabb"><button id="b-aj" aria-label="Ajustes" title="Ajustes" aria-expanded="false" aria-controls="aj"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 3-2 1.7a7.6 7.6 0 0 1 0 1.9l2 1.7-1.7 3-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6a7 7 0 0 1-1.7-.9l-2.5.9-1.7-3 2-1.7a7.6 7.6 0 0 1 0-1.9l-2-1.7 1.7-3 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 7a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 7z" transform="translate(0 1.75)"/></svg></button>
+<div class="cab"><div class="tabs parte" id="parte" role="tablist" aria-label="Parte del examen"><button role="tab" id="pt-1">Parte 1: MATLAB</button><button role="tab" id="pt-2">Parte 2: RAPID</button><button role="tab" id="pt-b">Conceptos básicos</button><button role="tab" id="pt-d">Directa</button><button role="tab" id="pt-j">Jacobiana</button><button role="tab" id="pt-i">Inversa</button><button role="tab" id="pt-p">Practica tú</button></div><div class="cabb"><button id="b-aj" aria-label="Ajustes" title="Ajustes" aria-expanded="false" aria-controls="aj"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 3-2 1.7a7.6 7.6 0 0 1 0 1.9l2 1.7-1.7 3-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6a7 7 0 0 1-1.7-.9l-2.5.9-1.7-3 2-1.7a7.6 7.6 0 0 1 0-1.9l-2-1.7 1.7-3 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 7a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 7z" transform="translate(0 1.75)"/></svg></button>
  <div id="aj" role="dialog" aria-label="Ajustes" hidden><div class="ajh"><b>Ajustes</b><button id="aj-x" aria-label="Cerrar los ajustes">×</button></div>
  <button class="sw" id="b-osc" role="switch" aria-checked="false"><span>Modo oscuro</span><i></i></button>
  <button class="sw" id="b-che" role="switch" aria-checked="false"><span>Cheat mode<small>Abre una chuleta con fórmulas generales.</small></span><i></i></button>
@@ -1067,6 +1069,114 @@ end
 </script>
 <script>
 const TEXTOS={
+"Practica tú":["Practica tu", "Practise yourself"],
+"Cómo usar esta pestaña":["Com usar esta pestanya", "How to use this tab"],
+"Aquí hay problemas nuevos de los cuatro tipos que caen. Son robots y números que no están en las otras pestañas.":["Ací hi ha problemes nous dels quatre tipus que cauen. Són robots i números que no estan en les altres pestanyes.", "Here are new problems of the four types that come up. The robots and numbers are not in the other tabs."],
+"Coge un folio y hazlo entero antes de mirar nada. Leer una solución y entenderla no es lo mismo que sacarla tú.":["Agafa un full i fes-lo sencer abans de mirar res. Llegir una solució i entendre-la no és el mateix que traure-la tu.", "Take a sheet of paper and do the whole problem before you look at anything. Reading a solution and understanding it is not the same as working it out yourself."],
+"Si te atascas, abre la pista de ese apartado.":["Si t'encalles, obri la pista d'eixe apartat.", "If you get stuck, open the hint for that part."],
+"Cuando termines, abre la solución y compara. Si no te da igual, busca la primera línea distinta: el fallo está ahí.":["Quan acabes, obri la solució i compara. Si no et dona igual, busca la primera línia diferent: la fallada està ahí.", "When you finish, open the solution and compare. If yours is different, look for the first line that does not match: the mistake is there."],
+"Pulsa «Otros números» y repítelo hasta que te salga sin mirar.":["Polsa «Altres números» i repetix-lo fins que t'isca sense mirar.", "Press “Other numbers” and do it again until you can do it without looking."],
+"Todos los resultados son exactos, sin calculadora. Si te sale un decimal raro, revisa la cuenta.":["Tots els resultats són exactes, sense calculadora. Si t'ix un decimal estrany, revisa el compte.", "All the results are exact, with no calculator. If you get a strange decimal, check your work."],
+"Ver la solución":["Veure la solució", "See the solution"],
+"Otros números":["Altres números", "Other numbers"],
+"Representación espacial":["Representació espacial", "Spatial representation"],
+"1. Espacial: mover una pieza":["1. Espacial: moure una peça", "1. Spatial: moving a part"],
+"2. Espacial: cámara, robot y útil":["2. Espacial: càmera, robot i ferramenta", "2. Spatial: camera, robot and tool"],
+"3. Espacial: Euler":["3. Espacial: Euler", "3. Spatial: Euler"],
+"4. Directa: robot PRR":["4. Directa: robot PRR", "4. Forward: PRR robot"],
+"5. Directa: robot RPR":["5. Directa: robot RPR", "5. Forward: RPR robot"],
+"6. Directa: robot PRPR tumbado":["6. Directa: robot PRPR tombat", "6. Forward: PRPR robot lying down"],
+"7. Jacobiana: robot PRR":["7. Jacobiana: robot PRR", "7. Jacobian: PRR robot"],
+"8. Jacobiana: robot RPR":["8. Jacobiana: robot RPR", "8. Jacobian: RPR robot"],
+"9. Jacobiana: robot PRPR tumbado":["9. Jacobiana: robot PRPR tombat", "9. Jacobian: PRPR robot lying down"],
+"10. Inversa: robot RR":["10. Inversa: robot RR", "10. Inverse: RR robot"],
+"11. Inversa: robot RPR":["11. Inversa: robot RPR", "11. Inverse: RPR robot"],
+"Una placa rectangular lleva el sistema {A}. En {A}, sus esquinas son P = (0, 0, 0), Q = (2, 0, 0), R = (2, 1, 0) y S = (0, 1, 0). Al principio la placa está así respecto al sistema fijo {0}:":["Una placa rectangular porta el sistema {A}. En {A}, els seus cantons són P = (0, 0, 0), Q = (2, 0, 0), R = (2, 1, 0) i S = (0, 1, 0). Al principi la placa està així respecte al sistema fix {0}:", "A rectangular plate carries the frame {A}. In {A}, its corners are P = (0, 0, 0), Q = (2, 0, 0), R = (2, 1, 0) and S = (0, 1, 0). At the start the plate is like this with respect to the fixed frame {0}:"],
+"Después se hacen tres movimientos, en este orden:":["Després es fan tres moviments, en este orde:", "Then three moves are made, in this order:"],
+"Escribe el producto en orden, con la posición inicial incluida, y calcula la matriz final.":["Escriu el producte en orde, amb la posició inicial inclosa, i calcula la matriu final.", "Write the product in order, including the starting pose, and work out the final matrix."],
+"Calcula dónde quedan P, Q, R y S en {0}, y dibuja la placa y sus ejes.":["Calcula on queden P, Q, R i S en {0}, i dibuixa la placa i els seus eixos.", "Work out where P, Q, R and S end up in {0}, and draw the plate and its axes."],
+"Mira cada movimiento y decide: si es sobre un eje de {A}, su matriz va detrás. Si es sobre un eje de {0}, va delante.":["Mira cada moviment i decidix: si és sobre un eix de {A}, la seua matriu va darrere. Si és sobre un eix de {0}, va davant.", "Look at each move and decide: if it is about an axis of {A}, its matrix goes after. If it is about an axis of {0}, it goes before."],
+"Cada esquina es el origen final, más su x por la primera columna, más su y por la segunda.":["Cada cantó és l'origen final, més la seua x per la primera columna, més la seua y per la segona.", "Each corner is the final origin, plus its x times the first column, plus its y times the second."],
+"Un giro de {}° sobre la {} de {A}":["Un gir de {}° sobre la {} de {A}", "A turn of {}° about the {} of {A}"],
+"Un giro de {}° sobre la {} de {0}, que pasa por su origen":["Un gir de {}° sobre la {} de {0}, que passa pel seu origen", "A turn of {}° about the {} of {0}, which goes through its origin"],
+"Una traslación de {} sobre la {} de {A}":["Una translació de {} sobre la {} de {A}", "A translation of {} along the {} of {A}"],
+"Una traslación de {} sobre la {} de {0}":["Una translació de {} sobre la {} de {0}", "A translation of {} along the {} of {0}"],
+"Es un eje de la pieza: va detrás.":["És un eix de la peça: va darrere.", "It is an axis of the part: it goes after."],
+"Es un eje fijo: va delante.":["És un eix fix: va davant.", "It is a fixed axis: it goes before."],
+"Se empieza por la matriz inicial y se va añadiendo cada movimiento por su lado:":["Es comença per la matriu inicial i es va afegint cada moviment pel seu costat:", "You start with the first matrix and add each move on its side:"],
+"Comprobación: P y Q tienen que estar a distancia 2, y Q y R a distancia 1.":["Comprovació: P i Q han d'estar a distància 2, i Q i R a distància 1.", "Check: P and Q must be 2 apart, and Q and R must be 1 apart."],
+"Esquina":["Cantó", "Corner"],
+"En el mundo {W} hay una cámara {C} y la base de un robot {B}:":["En el món {W} hi ha una càmera {C} i la base d'un robot {B}:", "In the world {W} there is a camera {C} and the base of a robot {B}:"],
+"La cámara ve una pieza {P} en esta posición:":["La càmera veu una peça {P} en esta posició:", "The camera sees a part {P} in this pose:"],
+"El robot lleva un útil {H} orientado igual que la brida {F}, con el origen en (0, 0, {}) de {F}. El útil tiene que coincidir con la pieza.":["El robot porta una ferramenta {H} orientada igual que la brida {F}, amb l'origen en (0, 0, {}) de {F}. La ferramenta ha de coincidir amb la peça.", "The robot carries a tool {H} with the same orientation as the flange {F}, with its origin at (0, 0, {}) in {F}. The tool must match the part."],
+"Escribe la cadena de matrices y calcula dónde está la pieza vista desde la base del robot.":["Escriu la cadena de matrius i calcula on està la peça vista des de la base del robot.", "Write the chain of matrices and work out where the part is as seen from the base of the robot."],
+"Calcula dónde tiene que ir la brida.":["Calcula on ha d'anar la brida.", "Work out where the flange has to go."],
+"El camino va de la base al mundo, del mundo a la cámara y de la cámara a la pieza. La matriz de la base la tienes al revés, así que hay que invertirla.":["El camí va de la base al món, del món a la càmera i de la càmera a la peça. La matriu de la base la tens al revés, així que cal invertir-la.", "The path goes from the base to the world, from the world to the camera and from the camera to the part. You have the matrix of the base the wrong way round, so you have to invert it."],
+"El útil está en la pieza. La brida está detrás, a lo largo de la z del útil. Solo cambia la posición.":["La ferramenta està en la peça. La brida està darrere, al llarg de la z de la ferramenta. Només canvia la posició.", "The tool is at the part. The flange is behind it, along the z of the tool. Only the position changes."],
+"Primero, la inversa de la base. El giro se escribe con las filas como columnas. Cada número de la posición nueva es una fila de ese giro por la posición vieja, con el signo cambiado:":["Primer, la inversa de la base. El gir s'escriu amb les files com a columnes. Cada número de la posició nova és una fila d'eixe gir per la posició vella, amb el signe canviat:", "First, the inverse of the base. The rotation is written with the rows as columns. Each number of the new position is a row of that rotation times the old position, with the sign changed:"],
+"Después, la pieza vista desde el mundo:":["Després, la peça vista des del món:", "Then, the part as seen from the world:"],
+"Y se multiplican las dos:":["I es multipliquen les dos:", "And you multiply the two:"],
+"Como la brida y el útil miran igual, el giro es el mismo. La posición es la de la pieza menos la tercera columna multiplicada por {}:":["Com que la brida i la ferramenta miren igual, el gir és el mateix. La posició és la de la peça menys la tercera columna multiplicada per {}:", "As the flange and the tool face the same way, the rotation is the same. The position is that of the part minus the third column times {}:"],
+"Los ángulos de Euler {} de una pieza respecto al sistema fijo son [{}, {}, {}]. Encuentra la matriz de rotación.":["Els angles d'Euler {} d'una peça respecte al sistema fix són [{}, {}, {}]. Troba la matriu de rotació.", "The {} Euler angles of a part with respect to the fixed frame are [{}, {}, {}]. Find the rotation matrix."],
+"Una matriz por letra, en el mismo orden que las letras, y las multiplicas de izquierda a derecha.":["Una matriu per lletra, en el mateix orde que les lletres, i les multipliques d'esquerra a dreta.", "One matrix for each letter, in the same order as the letters, and you multiply them from left to right."],
+"Multiplicas las dos primeras y el resultado por la tercera:":["Multipliques les dos primeres i el resultat per la tercera:", "Multiply the first two, and then the result by the third:"],
+"Una corredera vertical sube y baja un brazo de dos tramos que se mueve en horizontal. El dibujo está con todas las q a cero.":["Una corredora vertical puja i baixa un braç de dos trams que es mou en horitzontal. El dibuix està amb totes les q a zero.", "A vertical slider moves a two-link arm up and down. The arm moves horizontally. The drawing has every q at zero."],
+"Una columna gira, un brazo horizontal sale y entra, y en su extremo un último tramo sube y baja. El dibujo está con todas las q a cero.":["Una columna gira, un braç horitzontal ix i entra, i en el seu extrem un últim tram puja i baixa. El dibuix està amb totes les q a zero.", "A column turns, a horizontal arm slides in and out, and at its end a last link moves up and down. The drawing has every q at zero."],
+"Una corredera y un giro van sobre el mismo eje horizontal. De él cuelga otra corredera, y en su extremo hay un último giro de eje paralelo al primero. Ojo: la x₀ apunta hacia abajo. El dibujo está con todas las q a cero.":["Una corredora i un gir van sobre el mateix eix horitzontal. D'ell penja una altra corredora, i en el seu extrem hi ha un últim gir d'eix paral·lel al primer. Alerta: la x₀ apunta cap avall. El dibuix està amb totes les q a zero.", "A slider and a turn share the same horizontal axis. Another slider hangs from it, and at its end there is a last turn whose axis is parallel to the first. Careful: x₀ points down. The drawing has every q at zero."],
+"lo que ya ha subido la corredera cuando está a cero":["el que ja ha pujat la corredora quan està a zero", "how high the slider already is when it is at zero"],
+"el primer tramo del brazo":["el primer tram del braç", "the first link of the arm"],
+"el segundo tramo, hasta la punta":["el segon tram, fins a la punta", "the second link, up to the tip"],
+"la altura de la columna":["l'altura de la columna", "the height of the column"],
+"lo que sale el brazo cuando la corredera está a cero":["el que ix el braç quan la corredora està a zero", "how far the arm sticks out when the slider is at zero"],
+"el último tramo, hasta la punta":["l'últim tram, fins a la punta", "the last link, up to the tip"],
+"el primer trozo por la recta z₀, con la corredera 1 a cero":["el primer tros per la recta z₀, amb la corredora 1 a zero", "the first stretch along line z₀, with slider 1 at zero"],
+"el segundo trozo por la misma recta":["el segon tros per la mateixa recta", "the second stretch along the same line"],
+"lo que cuelga la corredera 3 cuando está a cero":["el que penja la corredora 3 quan està a zero", "how far slider 3 hangs when it is at zero"],
+"Coloca los sistemas según DH, di por qué los pones ahí y saca la tabla.":["Col·loca els sistemes segons DH, digues per què els poses ahí i trau la taula.", "Place the frames using DH, say why you put them there, and write the table."],
+"Calcula la posición de la punta P con estos datos: {}. Todas las cotas valen 1.":["Calcula la posició de la punta P amb estes dades: {}. Totes les cotes valen 1.", "Work out the position of the tip P with this data: {}. All the lengths are 1."],
+"Pon primero las z, cada una en el eje de su motor. Luego mira las z de dos en dos: ¿son la misma recta, paralelas, se cortan o se cruzan? Eso te dice dónde va la x.":["Posa primer les z, cada una en l'eix del seu motor. Després mira les z de dos en dos: són la mateixa recta, paral·leles, es tallen o s'encreuen? Això et diu on va la x.", "Put the z axes first, each on the axis of its motor. Then look at them two by two: are they the same line, parallel, do they meet or do they cross? That tells you where x goes."],
+"Mete los números en la tabla y anda de sistema en sistema: avanzas d por la z de antes y a por la x nueva.":["Fica els números en la taula i camina de sistema en sistema: avances d per la z d'abans i a per la x nova.", "Put the numbers in the table and walk from frame to frame: move d along the old z and a along the new x."],
+"Puede que tu tabla sea distinta y también esté bien, porque a veces el origen o la x son libres. La posición de P tiene que ser la misma.":["Pot ser que la teua taula siga diferent i també estiga bé, perquè a vegades l'origen o la x són lliures. La posició de P ha de ser la mateixa.", "Your table may be different and still be right, because sometimes the origin or the x is free. The position of P must be the same."],
+"Muévelo para comprobarlo":["Mou-lo per a comprovar-ho", "Move it to check"],
+"Las dos z son la misma recta. El origen es libre: se pone donde acaba el tramo.":["Les dos z són la mateixa recta. L'origen és lliure: es posa on acaba el tram.", "The two z axes are the same line. The origin is free: it goes where the link ends."],
+"Las dos z son paralelas. La x va de una a otra, y a es lo que hay entre ellas.":["Les dos z són paral·leles. La x va d'una a l'altra, i a és el que hi ha entre elles.", "The two z axes are parallel. The x goes from one to the other, and a is the distance between them."],
+"Las dos z se cortan. La x es perpendicular a las dos y sale del corte, así que a = 0.":["Les dos z es tallen. La x és perpendicular a les dos i ix del tall, així que a = 0.", "The two z axes meet. The x is perpendicular to both and starts where they meet, so a = 0."],
+"El último sistema va en la punta, con la z igual que la de antes. La x sigue el último tramo.":["L'últim sistema va en la punta, amb la z igual que la d'abans. La x seguix l'últim tram.", "The last frame goes at the tip, with the same z as before. The x follows the last link."],
+"Con q = 0, la x nueva está a {}° de la vieja. Por eso se añade a la θ.":["Amb q = 0, la x nova està a {}° de la vella. Per això s'afig a la θ.", "With q = 0, the new x is {}° from the old one. That is why it is added to θ."],
+"De una z a la otra hay {}° sobre la x nueva: esa es la α.":["D'una z a l'altra hi ha {}° sobre la x nova: eixa és la α.", "From one z to the other there are {}° about the new x: that is α."],
+"Es una corredera: la q va en la d.":["És una corredora: la q va en la d.", "It is a slider: the q goes in d."],
+"Aquí la θ es fija: {}°.":["Ací la θ és fixa: {}°.", "Here θ is fixed: {}°."],
+"Es el robot de «Directa» de esta misma pestaña. Su tabla DH es esta:":["És el robot de «Directa» d'esta mateixa pestanya. La seua taula DH és esta:", "It is the robot from “Forward” in this same tab. Its DH table is this:"],
+"Calcula la jacobiana de 6 filas con estos datos: {}. Todas las cotas valen 1.":["Calcula la jacobiana de 6 files amb estes dades: {}. Totes les cotes valen 1.", "Work out the 6-row Jacobian with this data: {}. All the lengths are 1."],
+"Con esa jacobiana, ¿a qué velocidad va la punta si todos los motores se mueven a velocidad 1?":["Amb eixa jacobiana, a quina velocitat va la punta si tots els motors es mouen a velocitat 1?", "With that Jacobian, how fast does the tip move if every motor moves at speed 1?"],
+"Escribe la jacobiana con letras, para cualquier posición.":["Escriu la jacobiana amb lletres, per a qualsevol posició.", "Write the Jacobian with letters, for any position."],
+"Haz la directa con números y apunta de cada sistema la z y el origen. Para la columna del motor i se usan los del sistema i − 1.":["Fes la directa amb números i apunta de cada sistema la z i l'origen. Per a la columna del motor i s'usen els del sistema i − 1.", "Do the forward problem with numbers and note the z and the origin of each frame. For the column of motor i you use those of frame i − 1."],
+"Suma las columnas de la jacobiana, porque cada una va multiplicada por 1.":["Suma les columnes de la jacobiana, perquè cada una va multiplicada per 1.", "Add up the columns of the Jacobian, because each one is multiplied by 1."],
+"Es la misma cuenta que con números, pero dejando c₁, s₁… Si no, deriva la posición de la punta respecto a cada q.":["És el mateix compte que amb números, però deixant c₁, s₁… Si no, deriva la posició de la punta respecte a cada q.", "It is the same work as with numbers, but leaving c₁, s₁… Or take the derivative of the tip position with respect to each q."],
+"Se suman las columnas. Los tres primeros números son la velocidad y los tres últimos, el giro:":["Se sumen les columnes. Els tres primers números són la velocitat i els tres últims, el gir:", "Add the columns. The first three numbers are the velocity and the last three are the rotation:"],
+"De la directa, con esos números:":["De la directa, amb eixos números:", "From the forward problem, with those numbers:"],
+"Una columna por motor:":["Una columna per motor:", "One column for each motor:"],
+"Un robot plano RR tiene los dos tramos iguales: ℓ₁ = ℓ₂ = {}. La punta tiene que ir a ({}, {}). Calcula todas las parejas (q₁, q₂) que lo consiguen.":["Un robot pla RR té els dos trams iguals: ℓ₁ = ℓ₂ = {}. La punta ha d'anar a ({}, {}). Calcula totes les parelles (q₁, q₂) que ho aconseguixen.", "A flat RR robot has two equal links: ℓ₁ = ℓ₂ = {}. The tip has to go to ({}, {}). Work out all the pairs (q₁, q₂) that do it."],
+"La base, el codo y la punta forman un triángulo. Saca primero la distancia r, con ella q₂ y al final q₁.":["La base, el colze i la punta formen un triangle. Trau primer la distància r, amb ella q₂ i al final q₁.", "The base, the elbow and the tip make a triangle. First find the distance r, then use it to get q₂, and last q₁."],
+"La distancia de la base a la punta:":["La distància de la base a la punta:", "The distance from the base to the tip:"],
+"Con el teorema del coseno sale q₂, con + y con −:":["Amb el teorema del cosinus ix q₂, amb + i amb −:", "The law of cosines gives q₂, with + and with −:"],
+"La dirección de la punta es α. El primer tramo se separa de ella un ángulo β, y como los dos tramos son iguales, β es la mitad de q₂:":["La direcció de la punta és α. El primer tram se separa d'ella un angle β, i com que els dos trams són iguals, β és la mitat de q₂:", "The direction of the tip is α. The first link is an angle β away from it, and as the two links are equal, β is half of q₂:"],
+"Y q₁ es α − β, una vez con cada signo:":["I q₁ és α − β, una vegada amb cada signe:", "And q₁ is α − β, once with each sign:"],
+"Comprobación con la primera pareja, metiéndola en la directa:":["Comprovació amb la primera parella, ficant-la en la directa:", "Check with the first pair, putting it into the forward formulas:"],
+"Es el robot RPR de «Directa» de esta misma pestaña, con todas las cotas igual a 1. Su directa es:":["És el robot RPR de «Directa» d'esta mateixa pestanya, amb totes les cotes igual a 1. La seua directa és:", "It is the RPR robot from “Forward” in this same tab, with all the lengths equal to 1. Its forward formulas are:"],
+"La punta tiene que ir a ({}, {}, {}). La corredera no puede ser negativa. Calcula todas las soluciones.":["La punta ha d'anar a ({}, {}, {}). La corredora no pot ser negativa. Calcula totes les solucions.", "The tip has to go to ({}, {}, {}). The slider cannot be negative. Work out all the solutions."],
+"Busca la ecuación que solo tiene una incógnita. Es la de la z, y de ahí sale q₃.":["Busca l'equació que només té una incògnita. És la de la z, i d'ahí ix q₃.", "Look for the equation with only one unknown. It is the one for z, and it gives you q₃."],
+"En la z solo está q₃. Despejas el seno, y un mismo seno vale para dos ángulos: q₃ y 180° − q₃. El seno es la altura, y a la misma altura se llega por los dos lados del círculo.":["En la z només està q₃. Aïlles el sinus, i un mateix sinus val per a dos angles: q₃ i 180° − q₃. El sinus és l'altura, i a la mateixa altura s'arriba pels dos costats del cercle.", "Only q₃ is in the z equation. You get the sine, and the same sine works for two angles: q₃ and 180° − q₃. The sine is the height, and you reach the same height on both sides of the circle."],
+"La r es la distancia de la columna a la punta, vista desde arriba. Y q₁ es hacia dónde mira:":["La r és la distància de la columna a la punta, vista des de dalt. I q₁ és cap a on mira:", "The r is the distance from the column to the tip, seen from above. And q₁ is the way it faces:"],
+"Ahora ya puedes despejar q₂ de la r, una vez con cada q₃:":["Ara ja pots aïllar q₂ de la r, una vegada amb cada q₃:", "Now you can get q₂ from r, once with each q₃:"],
+"no vale, porque la corredera sería negativa":["no val, perquè la corredora seria negativa", "this does not work, because the slider would be negative"],
+"También se podría girar la columna 180° y echar el brazo hacia atrás, con r negativa. Aquí no vale nunca, porque la corredera tendría que ser negativa.":["També es podria girar la columna 180° i tirar el braç cap arrere, amb r negativa. Ací no val mai, perquè la corredora hauria de ser negativa.", "You could also turn the column 180° and put the arm backwards, with a negative r. Here it never works, because the slider would have to be negative."],
+"Los dos ángulos coinciden, así que solo hay una solución.":["Els dos angles coincidixen, així que només hi ha una solució.", "The two angles are the same, so there is only one solution."],
+"Soluciones (q₁, q₂, q₃)":["Solucions (q₁, q₂, q₃)", "Solutions (q₁, q₂, q₃)"],
+"Soluciones (q₁, q₂)":["Solucions (q₁, q₂)", "Solutions (q₁, q₂)"],
+"{} puntos":["{} punts", "{} points"],
+"Da la matriz final.":["Dona la matriu final.", "Give the final matrix."],
+"Da la solución con los pasos.":["Dona la solució amb els passos.", "Give the solution with the steps."],
 "7. Ángulos de Euler":["7. Angles d'Euler", "7. Euler angles"],
 "Para decir hacia dónde mira una pieza no hace falta una matriz de nueve números: bastan tres ángulos. Son tres giros, uno detrás de otro, que llevan los ejes fijos hasta los de la pieza. Esos tres números son los ángulos de Euler.":["Per a dir cap a on mira una peça no cal una matriu de nou números: n'hi ha prou amb tres angles. Són tres girs, un darrere de l'altre, que porten els eixos fixos fins als de la peça. Eixos tres números són els angles d'Euler.", "To say where a part is facing you do not need a matrix of nine numbers: three angles are enough. They are three turns, one after another, that take the fixed axes to the axes of the part. Those three numbers are the Euler angles."],
 "Piensa en una cámara sobre un trípode. Primero la giras a un lado, luego la inclinas y al final la ruedas sobre sí misma. Con esos tres giros la pones mirando como quieras. Y fíjate: al inclinarla, el eje sobre el que se inclina ya ha girado con ella.":["Pensa en una càmera sobre un trípode. Primer la gires a un costat, després la inclines i al final la fas rodar sobre si mateixa. Amb eixos tres girs la poses mirant com vulgues. I fixa't: en inclinar-la, l'eix sobre el qual s'inclina ja ha girat amb ella.", "Think of a camera on a tripod. First you turn it to one side, then you tilt it, and last you roll it. With those three turns you can point it any way you like. And notice: when you tilt it, the axis it tilts about has already turned with it."],
@@ -4579,7 +4689,7 @@ function juntaPro(o){for(const[id,b]of Object.entries(o)){if(!b||typeof b!='obje
  for(const[c,f]of[['h',Math.min],['m',Math.max],['t',Math.max],['s',Math.max]])if(b[c]){const d=a[c]||={};for(const k in b[c])d[k]=d[k]==null?b[c][k]:f(d[k],b[c][k])}if(b.p)a.p=Math.max(a.p||0,b.p);if(b.v)a.v=1;if(b.n!=null)a.n=Math.max(a.n??0,b.n);if(b.f)a.f=b.f}}
 
 /* en qué pestaña de estudio estás: b, d, j o i; vacío si estás en MATLAB o en RAPID */
-let AP='';const NOMAP={b:'basicos',d:'directa',j:'jacobiana',i:'inversa'},apHash=()=>{const m=/^(basicos|directa|jacobiana|inversa)(?:-(\w+))?$/.exec(location.hash.slice(1));return m&&[Object.keys(NOMAP).find(k=>NOMAP[k]==m[1]),m[2]]};
+let AP='';const NOMAP={b:'basicos',d:'directa',j:'jacobiana',i:'inversa',p:'practica'},apHash=()=>{const m=/^(basicos|directa|jacobiana|inversa|practica)(?:-(\w+))?$/.exec(location.hash.slice(1));return m&&[Object.keys(NOMAP).find(k=>NOMAP[k]==m[1]),m[2]]};
 const APRE=(()=>{
 /* ---------- aprender: tres pestañas de estudio (directa, jacobiana e inversa) para resolver problemas a mano ----------
    Los robots van aquí por su tabla DH, escrita con letras. De ella salen el dibujo, las cuentas con números y las comprobaciones de pruebas/aprende.js */
@@ -4618,7 +4728,14 @@ const RB={
  rpr:{T:'RPR',l:[1,1,1,1],dh:[['q1','l1','0','0'],['0','l2+q2','l3','90'],['q3','0','l4','0']],q:[90,1,90],q0:[0,0,0],u:[-1,0,0],h:[0,0,1],a:-60,e:24,def:{r:'l3+l4*c3'},
   p:['r*c1','r*s1','l1+l2+q2+l4*s3'],J:[['-r*s1','r*c1','0','0','0','1'],['0','0','1','0','0','0'],['-l4*s3*c1','-l4*s3*s1','l4*c3','s1','-c1','0']]},
  mun:{T:'RRR',l:[1,1],dh:[['q1+180','l1','0','-90'],['q2-90','0','0','90'],['q3','l2','0','0']],q:[90,0,90],q0:[0,0,0],a:-62,e:22,p:['l2*c1*c2','l2*s1*c2','l1+l2*s2'],
-  R:[['s1*s3-c1*s2*c3','s1*c3+c1*s2*s3','c1*c2'],['-c1*s3-s1*s2*c3','-c1*c3+s1*s2*s3','s1*c2'],['c2*c3','-c2*s3','s2']]}};
+  R:[['s1*s3-c1*s2*c3','s1*c3+c1*s2*s3','c1*c2'],['-c1*s3-s1*s2*c3','-c1*c3+s1*s2*s3','s1*c2'],['c2*c3','-c2*s3','s2']]},
+ /* los de «Practica tú» */
+ prr:{T:'PRR',l:[1,1,1],dh:[['0','l1+q1','0','0'],['q2','0','l2','0'],['q3','0','l3','0']],q:[1,90,-90],q0:[0,0,0],a:-62,e:24,
+  p:['l2*c2+l3*c23','l2*s2+l3*s23','l1+q1'],J:[['0','0','1','0','0','0'],['-l2*s2-l3*s23','l2*c2+l3*c23','0','0','0','1'],['-l3*s23','l3*c23','0','0','0','1']]},
+ pol:{T:'RPR',l:[1,1,1],dh:[['q1+90','l1','0','90'],['90','l2+q2','0','-90'],['q3-90','0','l3','0']],q:[90,1,90],q0:[0,0,0],a:-62,e:22,def:{r:'l2+q2+l3*c3'},
+  p:['r*c1','r*s1','l1+l3*s3'],J:[['-r*s1','r*c1','0','0','0','1'],['c1','s1','0','0','0','0'],['-l3*s3*c1','-l3*s3*s1','l3*c3','s1','-c1','0']]},
+ tum:{T:'PRPR',l:[1,1,1,1],dh:[['0','l1+q1','0','0'],['q2+90','l2','0','90'],['0','l3+q3','0','-90'],['q4-90','0','l4','0']],q:[1,90,1,-90],q0:[0,0,0,0],u:[-1,0,0],h:[0,0,1],a:-60,e:24,def:{L:'l3+q3'},
+  p:['L*c2+l4*c24','L*s2+l4*s24','l1+q1+l2'],J:[['0','0','1','0','0','0'],['-L*s2-l4*s24','L*c2+l4*c24','0','0','0','1'],['c2','s2','0','0','0','0'],['-l4*s24','l4*c24','0','0','0','1']]}};
 const ent=(r,q)=>({q,l:r.l,def:r.def}),filaN=(r,i,q)=>r.dh[i].map(s=>vale(s,ent(r,q))),Adh=([t,d,a,al])=>mulM(mulM(rot('z',t),tra(0,0,d)),mulM(tra(a,0,0),rot('x',al)));
 /* sistemas 0..n en la base, y la jacobiana geométrica por la regla z × (p − o) */
 const SR=(r,q)=>{const S=[I4()];r.dh.forEach((_,i)=>S.push(mulM(S[i],Adh(filaN(r,i,q)))));return S};
@@ -4655,7 +4772,7 @@ function fig(r,q,o={},cam={}){const W=o.W||460,H=o.H||330,S=SR(r,q),O=S.map(s=>c
  const pe=(i,g,l=2.5,et=true)=>{for(const[k,c]of[[2,'cz'],[0,'cx'],[1,'cy']])if(k!=1||o.y||n==0)L.flecha(O[i],mas(O[i],eje(i,k),U*l),c,et?sub('xyz'[k],i):'',g)};
  const lis=o.sr||[];/* en cada fila salen los dos sistemas que la definen; los demás no estorban */lis.forEach((i,k)=>pe(i,o.lar||(o.foco!=null&&i==o.foco?1.8:2.8),o.foco!=null&&i==o.foco?2.1:2.7));
  if(o.zs)for(let i=0;i<=n;i++){const igual=i&&i<n+1&&largo(mas(O[i],O[i-1],-1))<1e-6&&Math.abs(punto(eje(i,2),eje(i-1,2)))>.99;if(i==n||igual)continue;L.flecha(O[i],mas(O[i],eje(i,2),U*2.7),'cz',sub('z',i))}
- if(o.col!=null){const i=o.col,J=jacN(r,q)[i],z=eje(i,2),v=J.slice(0,3),m=Math.max(...jacN(r,q).map(c=>largo(c.slice(0,3))),1e-9);L.linea(mas(O[i],z,-U*2.6),mas(O[i],z,U*3.2),'fm','stroke-dasharray="6 4"');L.flecha(O[i],mas(O[i],z,U*2.6),'cm',sub('z',i),3);if(r.T[i]=='R'&&largo(mas(pf,O[i],-1))>1e-6)L.flecha(O[i],pf,'cg','',1.8);if(largo(v)>1e-9)L.flecha(pf,mas(pf,v,U*3.6/(r.T[i]=='P'?1:m)),'cv',sub('v',i+1),3.2);else L.texto(pf,sub('v',i+1)+'<tspan dy="-3.5"> = 0</tspan>','cv',30,-10)}
+ if(o.col!=null){const i=o.col,J=jacN(r,q)[i],z=eje(i,2),v=J.slice(0,3),m=Math.max(...jacN(r,q).map(c=>largo(c.slice(0,3))),1e-9);L.linea(mas(O[i],z,-U*2.6),mas(O[i],z,U*3.2),'fm','stroke-dasharray="6 4"');L.flecha(O[i],mas(O[i],z,U*2.6),'cm',sub('z',i),3);if(r.T[i]=='R'&&largo(mas(pf,O[i],-1))>1e-6)L.flecha(O[i],pf,'cg','',1.8);if(largo(v)>1e-9)L.flecha(pf,mas(pf,v,U*3.6/(r.T[i]=='P'?1:m)),'cv',sub('v',i+1),3.2);else L.texto(pf,sub('v',i+1)+'<tspan dy="-3.5"> = 0</tspan>','cv',-28,-14)}
  if(o.P)L.texto(pf,'P','fl',12,14);
  return L.fin(o.op??1,o.alt||'')}
 /* solo ejes: varios sistemas {T,n,g}, y una pieza si la hay */
@@ -5130,7 +5247,115 @@ const EXPL={
  'U.32':()=>Tx('Primero sobre z, luego sobre x'),
  'U.33':()=>Tx('Primero sobre x, luego sobre z'),
  'U.34':()=>Tx('Con los datos del ejercicio'),
- 'U.35':()=>Tx('Una matriz por letra, en el orden de las letras. Los giros van detrás.')
+ 'U.35':()=>Tx('Una matriz por letra, en el orden de las letras. Los giros van detrás.'),
+ 'Pt':()=>Tx('Practica tú'),
+ 'Pu':()=>Tx('Cómo usar esta pestaña'),
+ 'Pu1':()=>Tx('Aquí hay problemas nuevos de los cuatro tipos que caen. Son robots y números que no están en las otras pestañas.'),
+ 'Pu2':()=>Tx('Coge un folio y hazlo entero antes de mirar nada. Leer una solución y entenderla no es lo mismo que sacarla tú.'),
+ 'Pu3':()=>Tx('Si te atascas, abre la pista de ese apartado.'),
+ 'Pu4':()=>Tx('Cuando termines, abre la solución y compara. Si no te da igual, busca la primera línea distinta: el fallo está ahí.'),
+ 'Pu5':()=>Tx('Pulsa «Otros números» y repítelo hasta que te salga sin mirar.'),
+ 'Pu6':()=>Tx('Todos los resultados son exactos, sin calculadora. Si te sale un decimal raro, revisa la cuenta.'),
+ 'Pp':()=>Tx('Dame una pista'),
+ 'Ps':()=>Tx('Ver la solución'),
+ 'Pn':()=>Tx('Otros números'),
+ 'Pa':()=>Tx('Apartado'),
+ 'Pg1':()=>Tx('Representación espacial'),
+ 'P1':()=>Tx('1. Espacial: mover una pieza'),
+ 'P2':()=>Tx('2. Espacial: cámara, robot y útil'),
+ 'P3':()=>Tx('3. Espacial: Euler'),
+ 'P4':()=>Tx('4. Directa: robot PRR'),
+ 'P5':()=>Tx('5. Directa: robot RPR'),
+ 'P6':()=>Tx('6. Directa: robot PRPR tumbado'),
+ 'P7':()=>Tx('7. Jacobiana: robot PRR'),
+ 'P8':()=>Tx('8. Jacobiana: robot RPR'),
+ 'P9':()=>Tx('9. Jacobiana: robot PRPR tumbado'),
+ 'P10':()=>Tx('10. Inversa: robot RR'),
+ 'P11':()=>Tx('11. Inversa: robot RPR'),
+ 'E1':()=>Tx('Una placa rectangular lleva el sistema {A}. En {A}, sus esquinas son P = (0, 0, 0), Q = (2, 0, 0), R = (2, 1, 0) y S = (0, 1, 0). Al principio la placa está así respecto al sistema fijo {0}:'),
+ 'E2':()=>Tx('Después se hacen tres movimientos, en este orden:'),
+ 'E3':()=>Tx('Escribe el producto en orden, con la posición inicial incluida, y calcula la matriz final.'),
+ 'E4':()=>Tx('Calcula dónde quedan P, Q, R y S en {0}, y dibuja la placa y sus ejes.'),
+ 'E5':()=>Tx('Mira cada movimiento y decide: si es sobre un eje de {A}, su matriz va detrás. Si es sobre un eje de {0}, va delante.'),
+ 'E6':()=>Tx('Cada esquina es el origen final, más su x por la primera columna, más su y por la segunda.'),
+ 'E7':()=>Tx('Un giro de {}° sobre la {} de {A}'),
+ 'E8':()=>Tx('Un giro de {}° sobre la {} de {0}, que pasa por su origen'),
+ 'E9':()=>Tx('Una traslación de {} sobre la {} de {A}'),
+ 'E10':()=>Tx('Una traslación de {} sobre la {} de {0}'),
+ 'E11':()=>Tx('Es un eje de la pieza: va detrás.'),
+ 'E12':()=>Tx('Es un eje fijo: va delante.'),
+ 'E13':()=>Tx('Se empieza por la matriz inicial y se va añadiendo cada movimiento por su lado:'),
+ 'E14':()=>Tx('Comprobación: P y Q tienen que estar a distancia 2, y Q y R a distancia 1.'),
+ 'E15':()=>Tx('Esquina'),
+ 'C1':()=>Tx('En el mundo {W} hay una cámara {C} y la base de un robot {B}:'),
+ 'C2':()=>Tx('La cámara ve una pieza {P} en esta posición:'),
+ 'C3':()=>Tx('El robot lleva un útil {H} orientado igual que la brida {F}, con el origen en (0, 0, {}) de {F}. El útil tiene que coincidir con la pieza.'),
+ 'C4':()=>Tx('Escribe la cadena de matrices y calcula dónde está la pieza vista desde la base del robot.'),
+ 'C5':()=>Tx('Calcula dónde tiene que ir la brida.'),
+ 'C6':()=>Tx('El camino va de la base al mundo, del mundo a la cámara y de la cámara a la pieza. La matriz de la base la tienes al revés, así que hay que invertirla.'),
+ 'C7':()=>Tx('El útil está en la pieza. La brida está detrás, a lo largo de la z del útil. Solo cambia la posición.'),
+ 'C8':()=>Tx('Primero, la inversa de la base. El giro se escribe con las filas como columnas. Cada número de la posición nueva es una fila de ese giro por la posición vieja, con el signo cambiado:'),
+ 'C9':()=>Tx('Después, la pieza vista desde el mundo:'),
+ 'C10':()=>Tx('Y se multiplican las dos:'),
+ 'C11':()=>Tx('Como la brida y el útil miran igual, el giro es el mismo. La posición es la de la pieza menos la tercera columna multiplicada por {}:'),
+ 'O1':()=>Tx('Los ángulos de Euler {} de una pieza respecto al sistema fijo son [{}, {}, {}]. Encuentra la matriz de rotación.'),
+ 'O2':()=>Tx('Una matriz por letra, en el mismo orden que las letras, y las multiplicas de izquierda a derecha.'),
+ 'O3':()=>Tx('Multiplicas las dos primeras y el resultado por la tercera:'),
+ 'prr.e':()=>Tx('Una corredera vertical sube y baja un brazo de dos tramos que se mueve en horizontal. El dibujo está con todas las q a cero.'),
+ 'pol.e':()=>Tx('Una columna gira, un brazo horizontal sale y entra, y en su extremo un último tramo sube y baja. El dibujo está con todas las q a cero.'),
+ 'tum.e':()=>Tx('Una corredera y un giro van sobre el mismo eje horizontal. De él cuelga otra corredera, y en su extremo hay un último giro de eje paralelo al primero. Ojo: la x₀ apunta hacia abajo. El dibujo está con todas las q a cero.'),
+ 'prr.l1':()=>Tx('lo que ya ha subido la corredera cuando está a cero'),
+ 'prr.l2':()=>Tx('el primer tramo del brazo'),
+ 'prr.l3':()=>Tx('el segundo tramo, hasta la punta'),
+ 'pol.l1':()=>Tx('la altura de la columna'),
+ 'pol.l2':()=>Tx('lo que sale el brazo cuando la corredera está a cero'),
+ 'pol.l3':()=>Tx('el último tramo, hasta la punta'),
+ 'tum.l1':()=>Tx('el primer trozo por la recta z₀, con la corredera 1 a cero'),
+ 'tum.l2':()=>Tx('el segundo trozo por la misma recta'),
+ 'tum.l3':()=>Tx('lo que cuelga la corredera 3 cuando está a cero'),
+ 'tum.l4':()=>Tx('el último tramo, del motor 4 a la punta'),
+ 'D.a':()=>Tx('Coloca los sistemas según DH, di por qué los pones ahí y saca la tabla.'),
+ 'D.b':()=>Tx('Calcula la posición de la punta P con estos datos: {}. Todas las cotas valen 1.'),
+ 'D.c':()=>Tx('Pon primero las z, cada una en el eje de su motor. Luego mira las z de dos en dos: ¿son la misma recta, paralelas, se cortan o se cruzan? Eso te dice dónde va la x.'),
+ 'D.d':()=>Tx('Mete los números en la tabla y anda de sistema en sistema: avanzas d por la z de antes y a por la x nueva.'),
+ 'D.e':()=>Tx('Puede que tu tabla sea distinta y también esté bien, porque a veces el origen o la x son libres. La posición de P tiene que ser la misma.'),
+ 'D.f':()=>Tx('Muévelo para comprobarlo'),
+ 'W.m':()=>Tx('Las dos z son la misma recta. El origen es libre: se pone donde acaba el tramo.'),
+ 'W.p':()=>Tx('Las dos z son paralelas. La x va de una a otra, y a es lo que hay entre ellas.'),
+ 'W.c':()=>Tx('Las dos z se cortan. La x es perpendicular a las dos y sale del corte, así que a = 0.'),
+ 'W.f':()=>Tx('El último sistema va en la punta, con la z igual que la de antes. La x sigue el último tramo.'),
+ 'W.g':()=>Tx('Con q = 0, la x nueva está a {}° de la vieja. Por eso se añade a la θ.'),
+ 'W.h':()=>Tx('De una z a la otra hay {}° sobre la x nueva: esa es la α.'),
+ 'W.i':()=>Tx('Es una corredera: la q va en la d.'),
+ 'W.j':()=>Tx('Aquí la θ es fija: {}°.'),
+ 'J.0':()=>Tx('Es el robot de «Directa» de esta misma pestaña. Su tabla DH es esta:'),
+ 'J.a':()=>Tx('Calcula la jacobiana de 6 filas con estos datos: {}. Todas las cotas valen 1.'),
+ 'J.b':()=>Tx('Con esa jacobiana, ¿a qué velocidad va la punta si todos los motores se mueven a velocidad 1?'),
+ 'J.c':()=>Tx('Escribe la jacobiana con letras, para cualquier posición.'),
+ 'J.d':()=>Tx('Haz la directa con números y apunta de cada sistema la z y el origen. Para la columna del motor i se usan los del sistema i − 1.'),
+ 'J.e':()=>Tx('Suma las columnas de la jacobiana, porque cada una va multiplicada por 1.'),
+ 'J.f':()=>Tx('Es la misma cuenta que con números, pero dejando c₁, s₁… Si no, deriva la posición de la punta respecto a cada q.'),
+ 'J.g':()=>Tx('Se suman las columnas. Los tres primeros números son la velocidad y los tres últimos, el giro:'),
+ 'J.h':()=>Tx('De la directa, con esos números:'),
+ 'J.i':()=>Tx('Una columna por motor:'),
+ 'I.a':()=>Tx('Un robot plano RR tiene los dos tramos iguales: ℓ₁ = ℓ₂ = {}. La punta tiene que ir a ({}, {}). Calcula todas las parejas (q₁, q₂) que lo consiguen.'),
+ 'I.b':()=>Tx('La base, el codo y la punta forman un triángulo. Saca primero la distancia r, con ella q₂ y al final q₁.'),
+ 'I.c':()=>Tx('La distancia de la base a la punta:'),
+ 'I.d':()=>Tx('Con el teorema del coseno sale q₂, con + y con −:'),
+ 'I.e':()=>Tx('La dirección de la punta es α. El primer tramo se separa de ella un ángulo β, y como los dos tramos son iguales, β es la mitad de q₂:'),
+ 'I.f':()=>Tx('Y q₁ es α − β, una vez con cada signo:'),
+ 'I.g':()=>Tx('Comprobación con la primera pareja, metiéndola en la directa:'),
+ 'I.h':()=>Tx('Es el robot RPR de «Directa» de esta misma pestaña, con todas las cotas igual a 1. Su directa es:'),
+ 'I.i':()=>Tx('La punta tiene que ir a ({}, {}, {}). La corredera no puede ser negativa. Calcula todas las soluciones.'),
+ 'I.j':()=>Tx('Busca la ecuación que solo tiene una incógnita. Es la de la z, y de ahí sale q₃.'),
+ 'I.k':()=>Tx('En la z solo está q₃. Despejas el seno, y un mismo seno vale para dos ángulos: q₃ y 180° − q₃. El seno es la altura, y a la misma altura se llega por los dos lados del círculo.'),
+ 'I.l':()=>Tx('La r es la distancia de la columna a la punta, vista desde arriba. Y q₁ es hacia dónde mira:'),
+ 'I.m':()=>Tx('Ahora ya puedes despejar q₂ de la r, una vez con cada q₃:'),
+ 'I.n':()=>Tx('no vale, porque la corredera sería negativa'),
+ 'I.o':()=>Tx('También se podría girar la columna 180° y echar el brazo hacia atrás, con r negativa. Aquí no vale nunca, porque la corredera tendría que ser negativa.'),
+ 'I.p':()=>Tx('Los dos ángulos coinciden, así que solo hay una solución.'),
+ 'I.q':()=>Tx('Soluciones (q₁, q₂, q₃)'),
+ 'I.r':()=>Tx('Soluciones (q₁, q₂)')
 };
 const xp=k=>EXPL[k](),PX=(...k)=>k.map(x=>P(xp(x)+(TEOX[x]?te(TEOX[x]):''))).join('');
 
@@ -5156,7 +5381,10 @@ const EJL={
  scara:{x:['c1 s1 0','c12 s12 0','c12 s12 0','c12*c4+s12*s4 s12*c4-c12*s4 0'],z:['0 0 1','0 0 -1','0 0 -1','0 0 -1']},
  rprp:{x:['c1 s1 0','c1 s1 0','-s3*c1 -s3*s1 c3','-s3*c1 -s3*s1 c3'],z:['0 0 1','s1 -c1 0','c3*c1 c3*s1 s3','c3*c1 c3*s1 s3']},
  prpr:{x:['1 0 0','-s2 0 c2','-s2 0 c2','-s24 0 c24'],z:['0 -1 0','0 -1 0','0 -1 0','0 -1 0']},
- rpr:{x:['c1 s1 0','c1 s1 0','c3*c1 c3*s1 s3'],z:['0 0 1','s1 -c1 0','s1 -c1 0']}};
+ rpr:{x:['c1 s1 0','c1 s1 0','c3*c1 c3*s1 s3'],z:['0 0 1','s1 -c1 0','s1 -c1 0']},
+ prr:{x:['1 0 0','c2 s2 0','c23 s23 0'],z:['0 0 1','0 0 1','0 0 1']},
+ pol:{x:['-s1 c1 0','0 0 1','c3*c1 c3*s1 s3'],z:['c1 s1 0','s1 -c1 0','s1 -c1 0']},
+ tum:{x:['1 0 0','-s2 c2 0','-s2 c2 0','c24 s24 0'],z:['0 0 1','c2 s2 0','0 0 1','0 0 1']}};
 /* todos los sistemas de un robot con letras: x, y, z, origen */
 const sisL=id=>{const r=RB[id],v=s=>s.split(' ').map(x=>leeL(x)),S=[{x:v('1 0 0'),y:v('0 1 0'),z:v('0 0 1'),o:v('0 0 0')}];r.dh.forEach((f,i)=>{const x=v(EJL[id].x[i]),z=v(EJL[id].z[i]),d=leeL(f[1]),a=leeL(f[2]),A=S[i];S.push({x,z,y:cruL(z,x).map(pitL),d,a,o:A.o.map((o,k)=>masL(o,porL(d,A.z[k]),porL(a,x[k])))})});return S};
 /* coseno y seno de θ, que es q, q + 90° o q − 90° */
@@ -5182,7 +5410,7 @@ const TEOL=()=>new Map(['Lt','Lk','Lat','Lar','LT','LJ'].map(k=>[xp(k),TEOX[k]])
 const filTri=t=>{const s=[...new Set(t.flatMap(trozos).filter(TRI).map(x=>x.slice(1)))].sort((a,b)=>a.length-b.length||a-b);return s.map((n,i)=>{const a=[...n].map(k=>Q('q'+k)).join(' + ');return[`${Q('c'+n)}, ${Q('s'+n)}`,`${n.length>1||!i?xp('Lc').replace(/^./,x=>x.toUpperCase())+' ':''}${Q('c'+n)} = cos${n.length>1?`(${a})`:' '+a}, ${Q('s'+n)} = ${Tx('sen')}${n.length>1?`(${a})`:' '+a}.${n.length>1?' '+Tx`El ${n} no es un solo número: son el ${n[0]} y el ${n[1]}. Quiere decir que sumas esos dos ángulos antes de hacer el coseno o el seno.`:''}`]})};
 const filEl=id=>RB[id].l.map((_,i)=>[Q('l'+(i+1)),xp(EXPL[id+'.l'+(i+1)]?id+'.l'+(i+1):'rprp.l'+(i+1))]);
 const leyenda=(id,k)=>{const r=RB[id],g=t=>[...r.T].map((x,i)=>x==t?Q('q'+(i+1)):'').filter(Boolean).join(', '),f=[[g('R'),xp('Lq')]],E=EJL[id];if(g('P'))f.push([g('P'),xp('Lp')]);const tr=[...r.p,...E.x.slice(0,r.dh.at(-1)[1]=='0'&&r.dh.at(-1)[2]=='0'?-1:undefined),...E.z,...Object.values(r.def||{}),...r.J.flat(),...(k=='d'?r.dh.filter((h,i)=>/q/.test(h[0])&&(h[1]!='0'||h[2]!='0'||i<r.dh.length-1)).flatMap(h=>csL(h[0])):[])].flatMap(s=>s.split(' '));
- const tt=id=='cil'||id=='esf'?null:id=='codo'?['l2*c2','l2','c2',2]:id=='prpr'?['l5*c2','l5','c2',2]:id=='scara'?['l2*c1','l2','c1',1]:id=='rr'?['l1*c1','l1','c1',1]:['l4*c3','l4','c3',3];
+ const tt=id=='cil'||id=='esf'?null:id=='tum'?null:id=='pol'?['l3*c3','l3','c3',3]:id=='codo'||id=='prr'?['l2*c2','l2','c2',2]:id=='prpr'?['l5*c2','l5','c2',2]:id=='scara'?['l2*c1','l2','c1',1]:id=='rr'?['l1*c1','l1','c1',1]:['l4*c3','l4','c3',3];
  f.push(...filEl(id),...filTri(tr));if(tt)f.push([Q(tt[0]),`${xp('Lm')} ${Q(tt[1])} · cos ${Q('q'+tt[3])}`]);for(const[a,v]of Object.entries(r.def||{}))f.push([`<i>${a}</i>`,`${xp('La')}: ${Q(v)}`]);
  if(k=='d')f.push(['θ, d, a, α',xp('Lt')],['<i>x</i><sub>1</sub>, <i>z</i><sub>1</sub>, <i>o</i><sub>1</sub>…',xp('Lx')],['<i>P</i>',xp('LP')]);
  else f.push(['<i>z</i>, <i>o</i>',xp('Lz')],['<i>p</i>',xp('Lpp')],['×',xp('Lk')],['<i>v</i>, <i>ω</i>',xp('Lv')],['<i>J</i>',xp('LJ')]);return cajaL(f)};
@@ -5200,7 +5428,7 @@ const despeja=(r2,a,b,q)=>PX('I1')+cuen(`<i>r</i>² = ${a}² + ${b}² − 2·${a
 
 /* ---------- enlaces a la teoría: «(ir a la teoría)» en cada cálculo, y un botón que devuelve al mismo punto del ejercicio ---------- */
 /* nombre corto: pestaña, apartado y ancla dentro de él */
-const TEO={sen:['b','trig'],n90:['b','trig','n90'],cor:['b','trig','cor'],sum:['b','trig','sum'],uno:['b','trig','uno'],tra:['b','tramo'],pit:['b','trian','pit'],cos:['b','trian','cos'],atan:['b','trian','atan'],arc:['b','trian','arc'],mat:['b','matr'],gir:['b','giros'],ord:['b','orden'],hom:['b','homog'],cad:['b','cadena'],inv:['b','cadena','inv'],cru:['b','cruz'],der:['b','deriv'],tab:['d','receta','tab'],ejx:['d','receta','ejx'],mfi:['d','receta','mfi'],jac:['j','receta'],usa:['j','receta','usa']};
+const TEO={eul:['b','euler'],sen:['b','trig'],n90:['b','trig','n90'],cor:['b','trig','cor'],sum:['b','trig','sum'],uno:['b','trig','uno'],tra:['b','tramo'],pit:['b','trian','pit'],cos:['b','trian','cos'],atan:['b','trian','atan'],arc:['b','trian','arc'],mat:['b','matr'],gir:['b','giros'],ord:['b','orden'],hom:['b','homog'],cad:['b','cadena'],inv:['b','cadena','inv'],cru:['b','cruz'],der:['b','deriv'],tab:['d','receta','tab'],ejx:['d','receta','ejx'],mfi:['d','receta','mfi'],jac:['j','receta'],usa:['j','receta','usa']};
 /* textos que llevan enlace siempre, los ponga quien los ponga */
 const TEOX={d1:'gir',d2:'tab',d3:'tab',d4:'hom',d5:'cru',D1:'tra',D2:'tab',D6:'sum',D7:'uno',D13:'n90',D12:'mfi',D5:'cru',s2:'sen',j1:'jac',c2:'cru',c3:'cru',K3:'cru',K7:'der',m1:'mat',e1:'gir',h1:'ord',k2:'inv',k3:'mat',I1:'cos',pr8:'uno',pr9:'atan',pr11:'arc',v1:'atan',v2:'atan',v3:'arc',I3:'mat',bp6:'cru',bp13:'usa',irr:'cos',q4b:'hom',q11:'ejx',Lc:'cor',Lt:'tab',Lk:'cru',Lat:'atan',Lar:'arc',LT:'inv',LJ:'jac'};
 const te=(...k)=>k.map(x=>` <a class="teo" href="#${NOMAP[TEO[x][0]]}-${TEO[x][1]}" data-te="${x}">(${xp('V0')})</a>`).join('');
@@ -5445,6 +5673,76 @@ const APV=()=>{const i=(t,n)=>`<i>${t}</i><sub>${n}</sub>`,l=n=>i('ℓ',n),q=n=>
  ojo(Tx('Si r₃₃ es 1 o −1, los motores 4 y 6 quedan en la misma recta y hacen lo mismo. Solo puedes sacar la suma o la resta: eliges uno, por ejemplo q₄ = 0, y calculas el otro.'))]]};
 const APR={b:[()=>Tx('Conceptos básicos'),APB],d:[()=>Tx('Directa'),APD],j:[()=>Tx('Jacobiana'),APJ],i:[()=>Tx('Inversa'),APV]};
 
+/* ---------- «Practica tú»: problemas sin resolver, con pista y solución escondidas, y botón para cambiar los números ---------- */
+/* PRA: los datos de cada problema. PAB: qué pistas y soluciones están abiertas, para no perderlas al ir a la teoría y volver */
+const xt=(k,...v)=>{let i=0;return xp(k).replace(/\{\}/g,()=>v[i++])},azar=l=>l[Math.floor(Math.random()*l.length)],gir4=['x','y','z'].flatMap(e=>[90,-90,180].map(a=>[e,a]));
+const PRA={mov:{a:-90,p:[0,2,1],m:[['T','x',1,0],['R','y',90,1],['R','z',90,0]]},cam:{c:[['z',90],['x',180]],pc:[3,1,3],b:[['x',90],['z',0]],pb:[1,0,1],r:['y',90],pp:[1,2,1],h:1},eul:{t:'ZYZ',a:[90,90,-90]},
+ prr:[1,90,-90],pol:[90,1,90],tum:[1,90,1,-90],jprr:[1,0,90],jpol:[180,1,90],jtum:[0,90,1,90],irr:{l:2,al:60,q:120},ipol:{q:[30,1,0]}},PAB={};
+const nuevaQ=T=>{let q;do q=[...T].map(t=>t=='R'?azar([-90,0,90,180]):azar([0,1,2]));while(q.filter(Boolean).length<T.length-1||[...T].every((t,i)=>t=='P'||q[i]%180==0));return q};
+const NUEVO={mov:()=>{const g=azar(gir4),f=azar(gir4),t=['T',azar(['x','y','z']),azar([1,2,-1]),azar([0,1])],m=[['R',...g,1],['R',...f,0],t].sort(()=>Math.random()-.5);return{a:azar([0,90,-90,180]),p:[0,0,0].map(()=>azar([0,1,2])),m}},
+ cam:()=>{const g=()=>[azar([['z',0],['z',90],['z',-90]]),azar([['x',90],['x',-90],['x',180],['y',90]])];return{c:g(),pc:[azar([2,3]),azar([0,1]),azar([2,3])],b:g(),pb:[azar([0,1]),azar([0,1]),azar([0,1])],r:azar(gir4),pp:[0,1,2].map(()=>azar([0,1,2])),h:azar([1,2])}},
+ eul:()=>({t:azar(['ZXZ','ZYZ','XYZ','ZYX']),a:[0,1,2].map(()=>azar([90,-90,180]))}),
+ irr:()=>{const q=azar([60,90,120]);return{l:azar([1,2]),al:azar(q==90?[0,45,90,135,-45]:[0,30,60,90,120,150,-30]),q}},
+ ipol:()=>({q:[azar([0,30,45,60,90,120,135,150,180,-90,-45]),azar([1,2,3]),azar([0,0,180,180,90,-90])]})};
+for(const k of['prr','pol','tum'])NUEVO[k]=NUEVO['j'+k]=()=>nuevaQ(RB[k].T);
+/* botones de pista y solución, y un apartado del enunciado con los suyos */
+const plie=(c,k,h)=>`<details class="pli ${c}"><summary>${xp(k)}</summary><div>${h}</div></details>`;
+const apar=(l,pu,en,pi,so)=>`<section class="pap"><h3>${l?xp('Pa')+' '+l:Tx('Lo que piden')} <small>${pu=='1'?Tx('1 punto'):Tx`${pu} puntos`}</small></h3>${P(en)}${plie('pst','Pp',P(pi))}${plie('sol','Ps',so)}</section>`;
+const otros=k=>`<div class="row otr"><button data-otros="${k}">${xp('Pn')}</button></div>`;
+const gir2=(g,p)=>T0(mulM(rot(...g[0]),rot(...g[1])),p),gn=a=>num(a),npq=v=>/^\d+$/.test(num(v))?num(v):`(${num(v)})`;
+/* 1. mover una pieza. Las matrices, tras cada movimiento */
+const PZ4={p:[[0,0],[2,0],[2,1],[0,1]],n:['P','Q','R','S']};
+const movT=d=>{const M=[T0(rot('z',d.a),d.p)];for(const[t,e,v,m]of d.m){const A=t=='R'?rot(e,v):tra(...['x','y','z'].map(x=>x==e?v:0)),B=M.at(-1);M.push(m?mulM(B,A):mulM(A,B))}return M};
+const praMov=()=>{const d=PRA.mov,M=movT(d),F=M.at(-1),v={a:32,e:22},tam=Math.max(3.4,...M.flatMap(m=>PZ4.p.map(([x,y])=>.7*largo(mas(mas(colM(m,3),colM(m,0),x),colM(m,1),y))))),f=(T,o={})=>figT([{T:I4(),n:0,k:.9},{T,n:'A',k:.72}],{pieza:{T,...PZ4},W:330,H:270,min:tam,v,...o}),
+ le=([t,e,a,m])=>xt(t=='R'?(m?'E7':'E8'):(m?'E9':'E10'),gn(a),m?e:e.toUpperCase()),ma=([t,e,a])=>`${t}<sub>${e}</sub>(${gn(a)})`,pr=d.m.reduce((s,m)=>m[3]?[...s,ma(m)]:[ma(m),...s],['<i>T</i><sub>0</sub>']).join(' · ');
+ return enun(xp('E1'))+`<div class="dosc"><div class="fg">${f(M[0],{W:440,H:320})}</div><div>${ec(letr('<i>T</i><sub>0</sub> = '),T4(M[0]))+P(xp('E2'))}<ol class="rec">${d.m.map(m=>`<li>${le(m)}.</li>`).join('')}</ol></div></div>`+
+ apar('a','1,5',xp('E3'),xp('E5')+te('ord'),`<ol class="rec">${d.m.map(m=>`<li>${le(m)}. ${xp(m[3]?'E11':'E12')}</li>`).join('')}</ol>`+ec(letr(`<i>T</i> = ${pr}`))+P(xp('E13')+te('mat'))+tira(...d.m.map((m,i)=>tarj(`${i+1}. ${ma(m)}`,f(M[i+1]),ec(T4(M[i+1])))))+ec(letr('<i>T</i> = '),T4(F)))+
+ apar('b','1',xp('E4'),xp('E6'),tabla([xp('E15'),Tx('en {A}'),xp('h4'),Tx('en el sistema fijo')],PZ4.p.map(([x,y],i)=>[PZ4.n[i],`(${x}, ${y}, 0)`,sumaP(colM(F,3),[x,colM(F,0)],[y,colM(F,1)]),vec(mas(mas(colM(F,3),colM(F,0),x),colM(F,1),y))]))+`<div class="fg fg1">${f(F,{W:440,H:320})}</div>`+ojo(xp('E14')))+otros('mov')};
+/* 2. cámara, base, pieza y útil */
+const camT=d=>{const c=gir2(d.c,d.pc),b=gir2(d.b,d.pb),p=mulM(tra(...d.pp),rot(...d.r)),wp=mulM(c,p),bi=invT(b),bp=mulM(bi,wp);return{c,b,p,wp,bi,bp,bf:mulM(bp,tra(0,0,-d.h))}};
+const praCam=()=>{const d=PRA.cam,t=camT(d),k=(a,b)=>`<sup>${a}</sup><i>T</i><sub>${b}</sub>`,m=(a,b,T)=>ec(letr(k(a,b)+' = '),T4(T)),pb=colM(t.b,3),L=[t.c,t.b,t.wp].map(T=>.62*largo(colM(T,3)));
+ return enun(xp('C1'))+ec(letr(k('W','C')+' = '),T4(t.c),letr(k('W','B')+' = '),T4(t.b))+P(xp('C2'))+m('C','P',t.p)+P(xt('C3',d.h))+
+ apar('a','1,5',xp('C4'),xp('C6')+te('cad'),ec(letr(`${k('B','P')} = (${k('W','B')})<sup>−1</sup> · ${k('W','C')} · ${k('C','P')}`))+P(xp('C8')+te('inv'))+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: −(${[0,1,2].map(j=>`${np(t.bi[i][j])}·${np(pb[j])}`).join(' + ')}) = ${num(t.bi[i][3])}`))+m('B','W',t.bi)+P(xp('C9')+te('mat'))+ec(letr(k('W','P')+' = '),T4(t.c),letr('·'),T4(t.p),letr('='),T4(t.wp))+P(xp('C10'))+ec(letr(k('B','P')+' = '),T4(t.bi),letr('·'),T4(t.wp),letr('='),T4(t.bp))+
+  `<div class="fg gr fg1">${figT([{T:I4(),n:'W'},{T:t.c,n:'C'},{T:t.b,n:'B'},{T:t.wp,n:'P'}],{W:640,H:400,l:.8,min:Math.max(3.8,...L.map(x=>x+1.2)),v:{a:-55,e:26},alt:Tx('Los cuatro sistemas en el mundo')})}</div>`)+
+ apar('b','1',xp('C5'),xp('C7')+te('hom'),P(xt('C11',d.h))+cuen(`${vec(colM(t.bp,3))} − ${d.h}·${vec(colM(t.bp,2))} = ${vec(colM(t.bf,3))}`)+m('B','F',t.bf))+otros('cam')};
+/* 3. Euler */
+const eulT=d=>{const M=[I4()];[...d.t.toLowerCase()].forEach((e,i)=>M.push(mulM(M[i],rot(e,d.a[i]))));return M};
+const praEul=()=>{const d=PRA.eul,e=[...d.t.toLowerCase()],M=eulT(d),R=i=>rot(e[i],d.a[i]),n=i=>`R<sub>${e[i]}</sub>(${gn(d.a[i])})`,f=i=>figT([{T:M[i],g:1},{T:M[i+1]}],{W:340,H:230,min:2.2});
+ return enun(xt('O1',d.t,...d.a.map(gn)))+apar('','2,5',Tx('Da la matriz final.'),xp('O2')+te('eul'),ec(letr(`<i>R</i> = ${n(0)} · ${n(1)} · ${n(2)}`))+P(xp('O3')+te('mat'))+tira(tarj(n(0),f(0),ec(R3(M[1]))),tarj(`· ${n(1)}`,f(1),ec(R3(M[1]),letr('·'),R3(R(1)))+ec(letr('='),R3(M[2]))),tarj(`· ${n(2)}`,f(2),ec(R3(M[2]),letr('·'),R3(R(2)))+ec(letr('='),R3(M[3]))))+ec(letr('<i>R</i> = '),R3(M[3])))+otros('eul')};
+/* 4 a 9. robots nuevos. Por qué va así cada sistema, mirando cómo quedan las dos z con el robot a cero */
+const porque=(r,i)=>{const S=SR(r,r.q0),a=colM(S[i],2),b=colM(S[i+1],2),d=mas(colM(S[i+1],3),colM(S[i],3),-1),par=largo(cruz(a,b))<1e-9,t=r.dh[i],f=[];
+ f.push(i==r.dh.length-1?'W.f':par?largo(cruz(a,d))<1e-9?'W.m':'W.p':'W.c');const h=f.map(k=>xp(k));if(r.T[i]=='P')h.push(xp('W.i'));const m=/^q\d([+-]\d+)$/.exec(t[0]);if(m)h.push(xt('W.g',gn(+m[1])));else if(/^\d+$/.test(t[0])&&t[0]!='0')h.push(xt('W.j',t[0]));if(t[3]!='0')h.push(xt('W.h',gn(+t[3])));return h.join(' ')};
+const conQs=(id,q)=>{const r=RB[id];return q.map((v,i)=>`${Q('q'+(i+1))} = ${num(v)}${r.T[i]=='R'?'°':''}`).join(', ')},enD=id=>enun(xp(id+'.e'))+`<div class="fg gr fg1">${fig(RB[id],RB[id].q0,{qs:1,cotas:1,P:1,sr:[0],lar:2,W:600,H:420,alt:Tx('El robot en 3D')})}</div>`+cajaL([[[...RB[id].T].map((_,i)=>Q('q'+(i+1))).join(', '),`${xp('Lq')} / ${xp('Lp')}`],...filEl(id)]);
+const praDir=id=>{const r=RB[id],q=PRA[id],S=SR(r,q);r.q=q;return enD(id)+
+ apar('a','1,5',xp('D.a'),xp('D.c')+te('ejx'),tira(...r.dh.map((f,i)=>tarj(Tx`Fila ${i+1}: del ${i} al ${i+1}`,fig(r,r.q0,{W:340,H:265,sr:[i,i+1],foco:i,op:.32,alt:Tx`Sistemas ${i} y ${i+1}`}),P(porque(r,i)))))+tDH(r)+P(xp('D.e')+te('tab')))+
+ apar('b','1',xt('D.b',conQs(id,q)),xp('D.d')+te('mfi'),andar(r,q)+P(`<b><i>P</i> = ${vec(colM(S.at(-1),3))}</b>`)+`<h4>${xp('D.f')}</h4>`+viva(id,'d'))+otros(id)};
+const praJac=id=>{const r=RB[id],q=PRA['j'+id],S=SR(r,q),J=jacN(r,q),p=colM(S.at(-1),3),s=[0,1,2,3,4,5].map(k=>red(J.reduce((a,c)=>a+c[k],0))),c6=c=>`(${c.map(num).join(', ')})`;r.q=q;
+ return enD(id)+P(xp('J.0'))+tDH(r)+
+ apar('a','1,25',xt('J.a',conQs(id,q)),xp('J.d')+te('jac'),P(xp('J.h'))+tabla([Tx('Motor'),Tx('Tipo'),Tx('su z'),Tx('su origen')],[...r.T].map((t,i)=>[i+1,t=='R'?Tx('giro'):Tx('corredera'),`${z_(i)} = ${vec(colM(S[i],2))}`,`${o_(i)} = ${vec(colM(S[i],3))}`]))+P(`<i>p</i> = ${vec(p)}`)+P(xp('J.i')+te('cru'))+
+  tira(...[...r.T].map((t,i)=>{const z=colM(S[i],2),d=mas(p,colM(S[i],3),-1);return tarj(Tx`Columna ${i+1}`,fig(r,q,{W:340,H:265,col:i,op:.4,alt:Tx`Movimiento del motor ${i+1}`}),t=='R'?cuen(`<i>p</i> − ${o_(i)} = ${vec(d)}`,`${v_(i+1)} = ${z_(i)} × (<i>p</i> − ${o_(i)}) = ${vec(z)} × ${vec(d)}`,...cruzP(z,d),`${v_(i+1)} = ${vec(cruz(z,d))}`,`${w_(i+1)} = ${z_(i)} = ${vec(z)}`):cuen(`${v_(i+1)} = ${z_(i)} = ${vec(z)}`,`${w_(i+1)} = (0, 0, 0)`))}))+ec(letr('<i>J</i> = '),mat([0,1,2,3,4,5].map(k=>J.map(c=>c[k])))))+
+ apar('b','0,25',xp('J.b'),xp('J.e')+te('usa'),P(xp('J.g'))+cuen(`${J.map(c6).join(' + ')} = ${c6(s)}`,`<i>v</i> = ${vec(s.slice(0,3))}`,`<i>ω</i> = ${vec(s.slice(3))}`))+
+ apar('c','1',xp('J.c'),xp('J.f')+te('der'),leyenda(id,'j')+ec(letr('<i>J</i> = '),mat([0,1,2,3,4,5].map(k=>r.J.map(c=>c[k])),x=>pinta1(x)))+(r.def?P(Tx('donde ')+Object.entries(r.def).map(([k,v])=>`<i>${k}</i> = ${Q(v)}`).join(', ')+'.'):'')+jacLetras(id))+otros('j'+id)};
+/* 10. RR con los dos tramos iguales */
+const a180=a=>red(((a%360)+540)%360-180)||0,rrS=d=>[1,-1].map(s=>[a180(d.al-s*d.q/2),s*d.q].map(x=>x==-180?180:x)),rrP=d=>[cosd(d.al),sind(d.al)].map(x=>red(2*d.l*cosd(d.q/2)*x));
+const praRR=()=>{const d=PRA.irr,p=rrP(d),S=rrS(d),l=d.l,r2=red(p[0]**2+p[1]**2),R=2*l,q=n=>Q('q'+n),g=x=>num(x)+'°',c=(r2-2*l*l)/(2*l*l),u=S[0],tri=s=>triang({l1:l,l2:l,p,s:[s],q:true,W:360,H:300,box:[-1.05*R,1.05*R,-1.02*R,1.02*R],alt:Tx(s>0?'Solución 1':'Solución 2')});
+ return enun(xt('I.a',l,...p.map(num)))+apar('','2,5',Tx('Da la solución con los pasos.'),xp('I.b')+te('cos'),P(xp('I.c')+te('pit'))+cuen(`<i>r</i>² = ${npq(p[0])}² + ${npq(p[1])}² = ${num(r2)}`)+P(xp('I.d')+te('cos','arc').replace(/<\/a> <a/,'</a> · <a'))+cuen(`cos ${q(2)} = (<i>r</i>² − ${Q('l1')}² − ${Q('l2')}²) / (2·${Q('l1')}·${Q('l2')}) = (${num(r2)} − ${l*l} − ${l*l}) / ${2*l*l} = ${num(c)}`,`${q(2)} = ${g(d.q)} / ${g(-d.q)}`)+
+  P(xp('I.e')+te('atan'))+cuen(`α = atan2(${num(p[1])}, ${num(p[0])}) = ${g(d.al)}`,`β = ${q(2)} / 2`)+P(xp('I.f'))+cuen(...S.map(([,b])=>`${q(1)} = ${g(d.al)} − ${b<0?`(${g(b/2)})`:g(b/2)} = ${g(red(d.al-b/2))}${Math.abs(d.al-b/2)>180.01?` = ${g(a180(d.al-b/2))}`:''}`.replace(/ = (\S+) = (\S+)$/,(m,a,b)=>`; ${b}`)))+P(`<b>${xp('I.r')}: ${S.map(s=>`(${s.map(g).join(', ')})`).join(', ')}.</b>`)+
+  tira(tarj(Tx('Solución 1'),tri(1),''),tarj(Tx('Solución 2'),tri(-1),''))+P(xp('I.g')+te('cor'))+cuen(...[['x','cos',0],['y',Tx('sen'),1]].map(([n,f,i])=>`<i>${n}</i> = ${l}·${f}(${g(u[0])}) + ${l}·${f}(${g(red(u[0]+u[1]))}) = ${num(p[i])}`)))+otros('irr')};
+/* 11. RPR: el robot de la directa 5, al revés. Todas las cotas valen 1 */
+const polS=p=>{const s=red(p[2]-1),r=Math.hypot(p[0],p[1]),a=Math.asin(Math.max(-1,Math.min(1,s)))/G,L=[...new Set([a,180-a].map(x=>num(a180(x)==-180?180:a180(x))))].map(x=>+x.replace('−','-'));return{s,r,q1:red(Math.atan2(red(p[1]),red(p[0]))/G),t:L.map(q3=>[q3,red(r-1-cosd(q3))])}};
+const praPol=()=>{const r=RB.pol,p=colM(SR(r,PRA.ipol.q).at(-1),3),v=polS(p),q=n=>Q('q'+n),g=x=>num(x)+'°',ok=v.t.filter(x=>x[1]>=0),R=num(v.r);
+ return enun(xp('I.h')+ec(letr('<i>P</i> = '),mat([['(1+q2+c3)*c1'],['(1+q2+c3)*s1'],['1+s3']],x=>pinta1(x)))+xt('I.i',...p.map(num)))+`<div class="fg gr fg1">${fig(r,r.q0,{qs:1,P:1,sr:[0],W:560,H:360,alt:Tx('El robot en 3D')})}</div>`+
+ apar('','2,5',Tx('Da la solución con los pasos.'),xp('I.j')+te('sen'),P(xp('I.k')+te('sen'))+cuen(`${Tx('sen')} ${q(3)} = <i>z</i> − 1 = ${num(p[2])} − 1 = ${num(v.s)}`,`${q(3)} = ${v.t.map(x=>g(x[0])).join(' / ')}`)+(v.t.length<2?P(xp('I.p')):'')+
+  P(xp('I.l')+te('atan'))+cuen(`<i>r</i> = √(${npq(p[0])}² + ${npq(p[1])}²) = ${R}`,`${q(1)} = atan2(${num(p[1])}, ${num(p[0])}) = ${g(v.q1)}`)+P(xp('I.m')+te('sen'))+cuen(`<i>r</i> = 1 + ${q(2)} + cos ${q(3)}`,...v.t.map(([a,b])=>`${q(2)} = ${R} − 1 − cos(${g(a)}) = ${num(b)}${b<0?`; ${xp('I.n')}`:''}`))+
+  P(`<b>${xp('I.q')}: ${ok.map(([a,b])=>`(${g(v.q1)}, ${num(b)}, ${g(a)})`).join(', ')}.</b>`)+tira(...ok.map(([a,b],i)=>tarj(Tx(i?'Solución 2':'Solución 1'),fig(r,[v.q1,b,a],{P:1,W:360,H:280,alt:Tx(i?'Solución 2':'Solución 1')}),'')))+ojo(xp('I.o')))+otros('ipol')};
+const APP=()=>[['uso',xp('Pu'),PX('Pu1','Pu2')+`<ol class="rec">${['Pu3','Pu4','Pu5'].map(k=>`<li>${xp(k)}</li>`).join('')}</ol>`+ojo(xp('Pu6'))],
+ ...[['mov',praMov],['cam',praCam],['eul',praEul],...['prr','pol','tum'].map(k=>[k,()=>praDir(k)]),...['prr','pol','tum'].map(k=>['j'+k,()=>praJac(k)]),['irr',praRR],['ipol',praPol]].map(([k,f],i)=>[k,xp('P'+(i+1)),EST.p==k?f():''])];/* solo se dibuja el que se ve */
+APR.p=[()=>xp('Pt'),APP];
+/* se guarda lo abierto y, al volver a pintar, se abre igual */
+const abrePl=k=>{const a=PAB[k+EST[k]]||[];$('ap-c').querySelectorAll('.pli').forEach((d,i)=>d.open=a.includes(i))};
+$('ap-c').addEventListener('toggle',e=>{if(!e.target.isConnected||!e.target.matches?.('.pli'))return;PAB[AP+EST[AP]]=[...$('ap-c').querySelectorAll('.pli')].flatMap((d,i)=>d.open?[i]:[])},true);
+$('ap-c').addEventListener('click',e=>{const b=e.target.closest('[data-otros]');if(!b)return;const k=b.dataset.otros,a=JSON.stringify(PRA[k]);for(let i=0;i<20&&JSON.stringify(PRA[k])==a;i++)PRA[k]=NUEVO[k]();PAB[AP+EST[AP]]=[];pintaAp(AP,true)});
+
 /* ---------- las respuestas, tal como las pide cada ejercicio: de qué examen sale, apartado, puntos y resultado ---------- */
 /* de dónde sale cada problema: pestaña.apartado y el texto con su título. Los de examen llevan ★ */
 const FUENTE={'b.euler':'fe1','b.homog':'f1m1','b.cadena':'f1m2','d.rr':'fe2','d.codo':'fcd','d.cil':'fcd','d.esf':'fcd','d.scara':'f19d','d.rprp':'f2m1','d.prpr':'f2m2','j.rr':'fe3','j.codo':'fpr','j.cil':'fpr','j.esf':'fpr','j.scara':'f19i','j.rprp':'fpr','j.prpr':'fpr','j.rp':'f4m1','i.rr':'fe4','i.codo':'fci','i.cil':'fci','i.esf':'fci','i.scara':'f19i','i.rpr':'f3m1','i.mun':'fci'};
@@ -5504,7 +5802,7 @@ const secDe=k=>secs.find(s=>s[0]==EST[k])||secs[0];
 function pintaAp(k,sube){secs=APR[k][1]();const s=secDe(k),i=secs.indexOf(s),r=k+'.'+s[0];EST[k]=s[0];const foco=$('ap-t').contains(document.activeElement);
  $('ap-t').innerHTML=secs.map(x=>`<button role="tab" id="ap-${x[0]}" data-s="${x[0]}" aria-selected="${x==s}">${deExamen(k+'.'+x[0])?'★ ':''}${x[1]}</button>`).join('');const b=$('ap-'+s[0]);if(foco)b.focus({preventScroll:true});$('ap-t').scrollLeft=b.offsetLeft-$('ap-t').offsetLeft-60;
  $('ap-c').innerHTML=`<p class="papel">${Tx('Para el examen de problemas, en papel. Aquí no se programa nada: todas las cuentas se hacen a mano. ★ = de un examen o de un modelo de examen.')}</p><h2>${s[1]}</h2>${FUENTE[r]?`<p class="modelo">${deExamen(r)?'★ ':''}${xp(FUENTE[r])}</p>`:''}${s[2]}${cajaResp(r)}<div class="row sig">${i?`<button data-s="${secs[i-1][0]}">← ${secs[i-1][1]}</button>`:''}${secs[i+1]?`<button class="pri" data-s="${secs[i+1][0]}">${secs[i+1][1]} →</button>`:''}</div>`;
- podaTeo(k,s[0]);pintaVol();$('ap-c').querySelectorAll('.viva').forEach(enciende);if(sube)scrollTo({top:Math.max(0,$('p-apr').getBoundingClientRect().top+scrollY-70),behavior:'instant'})}
+ abrePl(k);podaTeo(k,s[0]);pintaVol();$('ap-c').querySelectorAll('.viva').forEach(enciende);if(sube)scrollTo({top:Math.max(0,$('p-apr').getBoundingClientRect().top+scrollY-70),behavior:'instant'})}
 /* arrastrar para girar la vista */
 function gira(e,cam,hazlo){let a=null;e.classList.add('gira');e.addEventListener('pointerdown',v=>{a=[v.clientX,v.clientY];e.setPointerCapture(v.pointerId)});e.addEventListener('pointermove',v=>{if(!a)return;cam.a-=(v.clientX-a[0])*.5;cam.e=Math.max(2,Math.min(88,cam.e+(v.clientY-a[1])*.4));a=[v.clientX,v.clientY];hazlo()});for(const n of['pointerup','pointercancel'])e.addEventListener(n,()=>a=null)}
 const desli=(n,min,max,paso,v,u)=>`<label class="dz"><span>${n}</span><input type="range" min="${min}" max="${max}" step="${paso}" value="${v}"><output>${num(v)}${u}</output></label>`;
@@ -5534,7 +5832,7 @@ const hojaP=()=>[Tx('Problemas'),[
  [Tx('Dos tramos, a la inversa'),Tx('cos q₂ = (r² − ℓ₁² − ℓ₂²) / (2ℓ₁ℓ₂), con + y −. q₁ = atan2(y, x) − atan2(ℓ₂ sen q₂, ℓ₁ + ℓ₂ cos q₂).')]]];
 
 
-return{APR,RB,EST,TEO,MZXZ,deZXZ,APR,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,EUL,RBent:ent,sisL,escL,cruL,derL}})();
+return{APR,RB,EST,TEO,PRA,NUEVO,movT,camT,eulT,rrS,rrP,polS,MZXZ,deZXZ,APR,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,EUL,RBent:ent,sisL,escL,cruL,derL}})();
 /* ---------- parte 2: RAPID. Pestaña con su editor, su robot en 3D y su corrección ---------- */
 let EJ=EJS[0],SIM=null,rT=0,rPlay=0,rUlt=null,rLin=0,rEsp=0,rRes=null,rPis={k:'',n:0},rCam={a:0,e:0},rV=null;
 const rcod=$('rcod'),rc=()=>EJ.id+'/r',RPLAN=()=>Tcod('MODULE Examen\n  ! Hta1 y Hta2 ya están definidas\n\n\n  PROC main()\n\n  ENDPROC\nENDMODULE'),rpro=()=>PRO[EJ.id]||={},RESM=matchMedia('(prefers-reduced-motion:reduce)');

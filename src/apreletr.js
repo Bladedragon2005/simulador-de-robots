@@ -20,7 +20,10 @@ const EJL={
  scara:{x:['c1 s1 0','c12 s12 0','c12 s12 0','c12*c4+s12*s4 s12*c4-c12*s4 0'],z:['0 0 1','0 0 -1','0 0 -1','0 0 -1']},
  rprp:{x:['c1 s1 0','c1 s1 0','-s3*c1 -s3*s1 c3','-s3*c1 -s3*s1 c3'],z:['0 0 1','s1 -c1 0','c3*c1 c3*s1 s3','c3*c1 c3*s1 s3']},
  prpr:{x:['1 0 0','-s2 0 c2','-s2 0 c2','-s24 0 c24'],z:['0 -1 0','0 -1 0','0 -1 0','0 -1 0']},
- rpr:{x:['c1 s1 0','c1 s1 0','c3*c1 c3*s1 s3'],z:['0 0 1','s1 -c1 0','s1 -c1 0']}};
+ rpr:{x:['c1 s1 0','c1 s1 0','c3*c1 c3*s1 s3'],z:['0 0 1','s1 -c1 0','s1 -c1 0']},
+ prr:{x:['1 0 0','c2 s2 0','c23 s23 0'],z:['0 0 1','0 0 1','0 0 1']},
+ pol:{x:['-s1 c1 0','0 0 1','c3*c1 c3*s1 s3'],z:['c1 s1 0','s1 -c1 0','s1 -c1 0']},
+ tum:{x:['1 0 0','-s2 c2 0','-s2 c2 0','c24 s24 0'],z:['0 0 1','c2 s2 0','0 0 1','0 0 1']}};
 /* todos los sistemas de un robot con letras: x, y, z, origen */
 const sisL=id=>{const r=RB[id],v=s=>s.split(' ').map(x=>leeL(x)),S=[{x:v('1 0 0'),y:v('0 1 0'),z:v('0 0 1'),o:v('0 0 0')}];r.dh.forEach((f,i)=>{const x=v(EJL[id].x[i]),z=v(EJL[id].z[i]),d=leeL(f[1]),a=leeL(f[2]),A=S[i];S.push({x,z,y:cruL(z,x).map(pitL),d,a,o:A.o.map((o,k)=>masL(o,porL(d,A.z[k]),porL(a,x[k])))})});return S};
 /* coseno y seno de θ, que es q, q + 90° o q − 90° */
@@ -46,7 +49,7 @@ const TEOL=()=>new Map(['Lt','Lk','Lat','Lar','LT','LJ'].map(k=>[xp(k),TEOX[k]])
 const filTri=t=>{const s=[...new Set(t.flatMap(trozos).filter(TRI).map(x=>x.slice(1)))].sort((a,b)=>a.length-b.length||a-b);return s.map((n,i)=>{const a=[...n].map(k=>Q('q'+k)).join(' + ');return[`${Q('c'+n)}, ${Q('s'+n)}`,`${n.length>1||!i?xp('Lc').replace(/^./,x=>x.toUpperCase())+' ':''}${Q('c'+n)} = cos${n.length>1?`(${a})`:' '+a}, ${Q('s'+n)} = ${Tx('sen')}${n.length>1?`(${a})`:' '+a}.${n.length>1?' '+Tx`El ${n} no es un solo número: son el ${n[0]} y el ${n[1]}. Quiere decir que sumas esos dos ángulos antes de hacer el coseno o el seno.`:''}`]})};
 const filEl=id=>RB[id].l.map((_,i)=>[Q('l'+(i+1)),xp(EXPL[id+'.l'+(i+1)]?id+'.l'+(i+1):'rprp.l'+(i+1))]);
 const leyenda=(id,k)=>{const r=RB[id],g=t=>[...r.T].map((x,i)=>x==t?Q('q'+(i+1)):'').filter(Boolean).join(', '),f=[[g('R'),xp('Lq')]],E=EJL[id];if(g('P'))f.push([g('P'),xp('Lp')]);const tr=[...r.p,...E.x.slice(0,r.dh.at(-1)[1]=='0'&&r.dh.at(-1)[2]=='0'?-1:undefined),...E.z,...Object.values(r.def||{}),...r.J.flat(),...(k=='d'?r.dh.filter((h,i)=>/q/.test(h[0])&&(h[1]!='0'||h[2]!='0'||i<r.dh.length-1)).flatMap(h=>csL(h[0])):[])].flatMap(s=>s.split(' '));
- const tt=id=='cil'||id=='esf'?null:id=='codo'?['l2*c2','l2','c2',2]:id=='prpr'?['l5*c2','l5','c2',2]:id=='scara'?['l2*c1','l2','c1',1]:id=='rr'?['l1*c1','l1','c1',1]:['l4*c3','l4','c3',3];
+ const tt=id=='cil'||id=='esf'?null:id=='tum'?null:id=='pol'?['l3*c3','l3','c3',3]:id=='codo'||id=='prr'?['l2*c2','l2','c2',2]:id=='prpr'?['l5*c2','l5','c2',2]:id=='scara'?['l2*c1','l2','c1',1]:id=='rr'?['l1*c1','l1','c1',1]:['l4*c3','l4','c3',3];
  f.push(...filEl(id),...filTri(tr));if(tt)f.push([Q(tt[0]),`${xp('Lm')} ${Q(tt[1])} · cos ${Q('q'+tt[3])}`]);for(const[a,v]of Object.entries(r.def||{}))f.push([`<i>${a}</i>`,`${xp('La')}: ${Q(v)}`]);
  if(k=='d')f.push(['θ, d, a, α',xp('Lt')],['<i>x</i><sub>1</sub>, <i>z</i><sub>1</sub>, <i>o</i><sub>1</sub>…',xp('Lx')],['<i>P</i>',xp('LP')]);
  else f.push(['<i>z</i>, <i>o</i>',xp('Lz')],['<i>p</i>',xp('Lpp')],['×',xp('Lk')],['<i>v</i>, <i>ω</i>',xp('Lv')],['<i>J</i>',xp('LJ')]);return cajaL(f)};

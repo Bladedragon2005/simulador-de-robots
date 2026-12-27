@@ -12,10 +12,10 @@ for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','i
     t=lee('src/'+n)
     if n=='rapej.js':x='{EJS,hazEJS,refs,evalR,simula,trazas,LARGO,zde,v3,HACIA,xyz,CATS}';t=f'const{x}=(()=>{{\n{t}\nreturn{x}}})();'
     if n=='aprende.js':
-        for m,x in [('/*APRETXT*/','apretxt.js'),('/*APRELETR*/','apreletr.js'),('/*APRETEO*/','apreteo.js'),('/*APREMAS*/','apremas.js'),('/*APREPROB*/','apreprob.js'),('/*APRERES*/','apreres.js'),('/*APREPAG*/','aprepag.js')]:
+        for m,x in [('/*APRETXT*/','apretxt.js'),('/*APRELETR*/','apreletr.js'),('/*APRETEO*/','apreteo.js'),('/*APREMAS*/','apremas.js'),('/*APREPROB*/','apreprob.js'),('/*APREPRA*/','aprepra.js'),('/*APRERES*/','apreres.js'),('/*APREPAG*/','aprepag.js')]:
             assert t.count(m)==1,m
             t=t.replace(m,lee('src/'+x))
-        x='{APR,RB,EST,TEO,MZXZ,deZXZ,APR,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,EUL,RBent:ent,sisL,escL,cruL,derL}';t=f'const APRE=(()=>{{\n{t}\nreturn{x}}})();'
+        x='{APR,RB,EST,TEO,PRA,NUEVO,movT,camT,eulT,rrS,rrP,polS,MZXZ,deZXZ,APR,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,EUL,RBent:ent,sisL,escL,cruL,derL}';t=f'const APRE=(()=>{{\n{t}\nreturn{x}}})();'
     main=main.replace(marca,t)
 css='<style>\n'+lee('src/base.css')
 css+="#msg{margin:0;padding:0 8px 6px;font-size:13px}#msg:empty{display:none}.mv{padding:4px 6px 6px}.pan td input{width:92%;height:26px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:13px Arial;text-align:center;appearance:textfield;-moz-appearance:textfield;margin:0}.pan td input::-webkit-inner-spin-button{display:none}\n"+lee('src/estilos.css')+"@media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}\n"
