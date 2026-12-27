@@ -1,6 +1,6 @@
 /* ---------- chuleta: fórmulas y plantillas generales, nunca la solución de un robot. Solo se ve con el cheat mode encendido ---------- */
 let CHE=false,chuK='d';
-const hazCHU=()=>({p:APRE.hojaP(),
+const hazCHU=()=>({p:APRE.hojaP(),t:APRE.hojaT(),
 d:[Tx('Directa'),[[Tx('Una fila por articulación'),Tx('El orden es siempre Z, d, a, X: theta, d, a, alpha.'),'A01 = rotaZ(theta) * tras(0,0,d) * tras(a,0,0) * rotaX(alpha);'],
  [Tx('Si gira: q va en theta'),Tx('Si en Home ya está girada, le sumas ese ángulo: q1+90.'),'A01 = rotaZ(q1) * tras(0,0,d1) * tras(a1,0,0) * rotaX(90);'],
  [Tx('Si es prismática: q va en d'),Tx('Lo que mida cuando q vale 0 se suma ahí mismo: q2+d2.'),'A12 = rotaZ(0) * tras(0,0,q2+d2) * tras(0,0,0) * rotaX(0);'],
@@ -29,7 +29,7 @@ function pintaChu(){const b=$('chu-c');$('chu-t').innerHTML=Object.entries(CHU).
  const ap=Tx('<table class="apu"><thead><tr><th>Apunta a</th><th>Orientación</th><th>Acercarse a 100</th></tr></thead><tbody>')+APUNTA.map(r=>`<tr><th>${Tx(r[0]).split(',')[0]}<br><small>${Tx(r[1])}</small></th><td><code>${r[2].replace(/,/g,',<wbr>')}</code></td><td><code>${r[3].replace(/,/g,',<wbr>')}</code></td></tr>`).join('')+'</tbody></table>';
  b.innerHTML=CHU[chuK][1].map(([t,x,c])=>(t?`<h3>${t}</h3>`:'')+(x=='AP'?ap:!x?'':x[0]=='<'&&x[1]!='b'?x:`<p>${x}</p>`)+(c?Tx`<div class="chc"><pre>${html(Tcod(c))}</pre><button class="chb">Copiar</button></div>`:'')).join('');b.scrollTop=0}
 /* al cambiar de fichero o de parte, la chuleta cambia sola */
-const chuVa=()=>{const k=AP?'p':RAP.on?'r':fic;if(k!=chuK){chuK=k;if(CHE)pintaChu()}};
+const chuVa=()=>{const k=AP=='t'?'t':AP?'p':RAP.on?'r':fic;if(k!=chuK){chuK=k;if(CHE)pintaChu()}};
 function ponChe(){document.body.classList.toggle('che',CHE);$('chu').hidden=!CHE;$('b-che').setAttribute('aria-checked',CHE);if(CHE)pintaChu();else $('chu-c').innerHTML=''}
 $('b-che').onclick=()=>{CHE=!CHE;ponChe();if(CHE)cierraAj();guarda()};$('chu-x').onclick=()=>{CHE=false;ponChe();guarda();$('b-aj').focus()};
 $('chu-t').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){chuK=b.dataset.k;pintaChu();$('ch-'+chuK).focus()}});

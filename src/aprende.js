@@ -108,5 +108,7 @@ function triang(o){const{l1,l2,p}=o,W=o.W||440,H=o.H||320,R=l1+l2,al=Math.atan2(
 /*APREMAS*/
 /*APREPROB*/
 /*APREPRA*/
+/*PREGUNTAS*/
+/*APRETEST*/
 /*APRERES*/
 /*APREPAG*/

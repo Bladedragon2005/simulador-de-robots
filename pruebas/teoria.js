@@ -2,10 +2,10 @@
 require('./lib.js')(async({abre})=>{const mal=[];let n=0;const ok=(x,t)=>{n++;x||mal.push(t)};
 await Promise.all([[1366,900,'es',0],[390,844,'va',1],[1000,800,'en',1]].map(async([w,h,l,che])=>{const p=await abre(w,h,1,mal,null);if(l!='es'){await p.evaluate(l=>{const s=document.querySelector('#s-idi');s.value=l;s.dispatchEvent(new Event('change',{bubbles:true}))},l).catch(()=>mal.push('idioma '+l));await p.waitForTimeout(300)}
  if(che)await p.evaluate(()=>document.querySelector('#b-che').click());
- const r=await p.evaluate(async()=>{const mal=[],A=sim.APRE,nom={b:'basicos',d:'directa',j:'jacobiana',i:'inversa',p:'practica'},$=x=>document.querySelector(x),vol=$('#vol'),esp=()=>new Promise(r=>setTimeout(r)),ver=async h=>{location.hash=h;await esp();await esp()};let n=0;const ok=(x,t)=>{n++;x||mal.push(t)};const usados=new Set;
+ const r=await p.evaluate(async()=>{const mal=[],A=sim.APRE,nom={b:'basicos',d:'directa',j:'jacobiana',i:'inversa',p:'practica',t:'test'},$=x=>document.querySelector(x),vol=$('#vol'),esp=()=>new Promise(r=>setTimeout(r)),ver=async h=>{location.hash=h;await esp();await esp()};let n=0;const ok=(x,t)=>{n++;x||mal.push(t)};const usados=new Set;
   const sitio=()=>location.hash;
-  for(const k of'djibp')for(const s of A.APR[k][1]().map(x=>x[0])){const H='#'+nom[k]+'-'+s;await ver(H);document.querySelectorAll('.pli').forEach(x=>x.open=true);await esp();await esp();const N=document.querySelectorAll('#ap-c .teo').length;
-   if(!/[bp]/.test(k)&&!/receta|fallos/.test(s))ok(N>2,'pocos enlaces en '+H+': '+N);
+  for(const k of'djibpt')for(const s of A.APR[k][1]().map(x=>x[0])){const H='#'+nom[k]+'-'+s;await ver(H);document.querySelectorAll('.pli').forEach(x=>x.open=true);await esp();await esp();const N=document.querySelectorAll('#ap-c .teo').length;
+   if(!/[bp]/.test(k)&&!/receta|fallos/.test(s))ok(k=='t'||N>2,'pocos enlaces en '+H+': '+N);
    ok(!document.querySelector('#ap-c .teo[href="'+H+'"]'),'enlace a sí mismo en '+H);
    for(let i=0;i<N;i++){const a=document.querySelectorAll('#ap-c .teo')[i];a.scrollIntoView({block:'center',behavior:'instant'});const y=a.getBoundingClientRect().top,te=a.dataset.te,href=a.getAttribute('href');usados.add(te);
     a.click();await esp();ok(sitio()==href,`${H} ${te}: acaba en ${sitio()}`);ok(!vol.hidden,`${H} ${te}: sin botón`);const an=A.TEO[te][2],d=an?$(`[data-an="${an}"]`):$('#ap-c h2');ok(d,`${te}: no existe el sitio`);

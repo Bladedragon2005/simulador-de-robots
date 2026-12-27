@@ -1,5 +1,14 @@
 # Historia del simulador
 
+## 1.16 (27 de diciembre de 2026)
+
+- Bloque nuevo, «Test», para el examen de teoría: 11 temas con su resumen en dibujos y tablas, y 90 preguntas tipo test. Al contestar se ve cuál es la buena y por qué. Lo contestado se recuerda.
+- Examen mezclado: 20 preguntas al azar, con la nota y los temas para repasar al corregir.
+- En el tema del motor se pueden mover las constantes del PID y colgar un peso, y ver qué hace la articulación.
+- Las pestañas de arriba van ahora en tres bloques: Prácticas, Problemas y Test. En pantallas anchas, los apartados de estudio están en un índice a la izquierda.
+- La chuleta tiene hoja del test.
+- Prueba nueva, `test_teoria.js`, y las de contraste y enlaces miran también estas páginas.
+
 ## 1.15 (27 de diciembre de 2026)
 
 - Pestaña nueva, «Practica tú»: once problemas de los cuatro tipos (representación espacial, directa, jacobiana e inversa), con tres robots que no están en las otras pestañas. La pista y la solución de cada apartado están escondidas hasta que se piden.

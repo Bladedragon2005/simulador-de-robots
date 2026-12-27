@@ -30,6 +30,10 @@ Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para 
 - Pestañas «Conceptos básicos», «Directa», «Jacobiana» e «Inversa»: ejercicios resueltos paso a paso, con dibujos 3D que se giran y se mueven.
 - Pestaña «Practica tú»: problemas para hacer en papel, con pista, solución escondida y números que cambian.
 
+**Test de teoría**
+
+- 11 temas con un resumen visual y 90 preguntas con la explicación de cada respuesta, y un examen mezclado de 20.
+
 **Parte 2: RAPID**
 - 8 ejercicios: escribir L, U, F y D, un círculo, cambiar de pinza, apilar piezas y soldar a 45°.
 - El robot ejecuta el programa y dibuja la pieza. Se corrige por apartados.
@@ -67,7 +71,7 @@ Dentro de `src/`:
 | `brazo.js` | Averigua qué falla en tu directa |
 | `inventa.js` | Inventa robots |
 | `mejoras.js` | Pestañas, tabla DH, pistas y progreso |
-| `aprende.js`, `apretxt.js`, `apreletr.js`, `apremas.js`, `apreprob.js`, `apreres.js`, `aprepag.js` | Pestañas de estudio: robots y dibujos, explicaciones, cuentas con letras, conceptos básicos, problemas, respuestas por apartados, y la página |
+| `aprende.js`, `apretxt.js`, `apreletr.js`, `apremas.js`, `apreprob.js`, `aprepra.js`, `apretest.js`, `preguntas.js`, `apreres.js`, `aprepag.js` | Pestañas de estudio: robots y dibujos, explicaciones, cuentas con letras, conceptos básicos, problemas, «Practica tú», test de teoría con sus preguntas, respuestas por apartados, y la página |
 | `rapi.js`, `rapej.js`, `rapid.js` | Intérprete de RAPID, ejercicios con su corrección, y la pestaña |
 | `chuleta.js` | Cheat mode |
 | `ajustes.js` | La rueda de ajustes y el cambio de idioma |
