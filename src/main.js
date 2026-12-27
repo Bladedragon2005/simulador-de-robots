@@ -321,6 +321,10 @@ function aCero(){const ks=FIC.map(([k])=>R.id+'/'+k),u=ultT;
  editor();$('sal').innerHTML='';guarda();pintar()}
 $('fics').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fic=b.dataset.f;$('sal').innerHTML='';editor();guarda();todo()}});
 const ponModo=m=>{modo=m;if(m=='sol'&&!hechoTodo(R)&&!pro().v){pro().v=1;toca(PROG)}editor();guarda();todo()};$('m-pra').onclick=()=>ponModo('pra');$('m-sol').onclick=()=>ponModo('sol');
+/* lo que tapan la barra de arriba y, si va en fila, el índice, cuando se quedan quietos */
+const fijo=e=>getComputedStyle(e).position=='sticky',quieto=con=>(fijo($('fija'))?$('fija').offsetHeight:0)+(con&&!$('p-apr').hidden&&fijo($('ap-t'))&&getComputedStyle($('ap-t')).flexDirection!='column'?$('ap-t').offsetHeight:0);
+const mideFijo=()=>document.documentElement.style.setProperty('--fij',quieto(false)+'px');const mideFila=()=>document.documentElement.style.setProperty('--tapa',quieto(true)+'px');
+{const o=new ResizeObserver(()=>{mideFijo();mideFila()});o.observe($('fija'));o.observe($('ap-t'));addEventListener('resize',()=>{mideFijo();mideFila()})}
 const baja_=(e,block='start')=>e.scrollIntoView({block,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('b-ir').onclick=()=>baja_($('sec-k'));
 /* ---------- guardar: en este navegador siempre; en tu cuenta, si la página está en Claude; y en un archivo ---------- */

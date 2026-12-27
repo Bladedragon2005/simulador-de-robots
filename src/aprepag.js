@@ -4,7 +4,9 @@ const secDe=k=>secs.find(s=>s[0]==EST[k])||secs[0];
 function pintaAp(k,sube){secs=APR[k][1]();const s=secDe(k),i=secs.indexOf(s),r=k+'.'+s[0];EST[k]=s[0];const foco=$('ap-t').contains(document.activeElement);
  $('ap-t').innerHTML=secs.map(x=>`<button role="tab" id="ap-${x[0]}" data-s="${x[0]}" aria-selected="${x==s}">${deExamen(k+'.'+x[0])?'★ ':''}${x[1]}</button>`).join('');const b=$('ap-'+s[0]);if(foco)b.focus({preventScroll:true});$('ap-t').scrollLeft=b.offsetLeft-$('ap-t').offsetLeft-60;$('ap-t').scrollTop=b.offsetTop-$('ap-t').offsetTop-160;
  $('ap-c').innerHTML=`<p class="papel">${k=='t'?xp('n.pap'):Tx('Para el examen de problemas, en papel. Aquí no se programa nada: todas las cuentas se hacen a mano. ★ = de un examen o de un modelo de examen.')}</p><h2>${s[1]}</h2>${FUENTE[r]?`<p class="modelo">${deExamen(r)?'★ ':''}${xp(FUENTE[r])}</p>`:''}${s[2]}${cajaResp(r)}<div class="row sig">${i?`<button data-s="${secs[i-1][0]}">← ${secs[i-1][1]}</button>`:''}${secs[i+1]?`<button class="pri" data-s="${secs[i+1][0]}">${secs[i+1][1]} →</button>`:''}</div>`;
- abrePl(k);podaTeo(k,s[0]);pintaVol();$('ap-c').querySelectorAll('.viva').forEach(enciende);if(sube)scrollTo({top:Math.max(0,$('p-apr').getBoundingClientRect().top+scrollY-70),behavior:'instant'})}
+ abrePl(k);podaTeo(k,s[0]);pintaVol();$('ap-c').querySelectorAll('.viva').forEach(enciende);if(sube)arriba()}
+/* al principio de la página abierta, sin que lo tape la barra de arriba */
+const arriba=()=>scrollTo({top:Math.max(0,$('p-apr').getBoundingClientRect().top+scrollY-(quieto(false)||70)),behavior:'instant'});
 /* arrastrar para girar la vista */
 function gira(e,cam,hazlo){let a=null;e.classList.add('gira');e.addEventListener('pointerdown',v=>{a=[v.clientX,v.clientY];e.setPointerCapture(v.pointerId)});e.addEventListener('pointermove',v=>{if(!a)return;cam.a-=(v.clientX-a[0])*.5;cam.e=Math.max(2,Math.min(88,cam.e+(v.clientY-a[1])*.4));a=[v.clientX,v.clientY];hazlo()});for(const n of['pointerup','pointercancel'])e.addEventListener(n,()=>a=null)}
 const desli=(n,min,max,paso,v,u)=>`<label class="dz"><span>${n}</span><input type="range" min="${min}" max="${max}" step="${paso}" value="${v}"><output>${num(v)}${u}</output></label>`;
@@ -18,7 +20,7 @@ function enciende(v){if(v.dataset.v=='pid')return enciendePid(v);const g=v.query
  const r=RB[k],m=v.dataset.m,cam={a:r.a,e:r.e},lim=r===RB.scara?50:2;des.innerHTML=[...r.T].map((t,i)=>desli(Q('q'+(i+1)),t=='R'?-180:0,t=='R'?180:lim,t=='R'?5:lim/20,0,t=='R'?'°':'')).join('');
  const hz=()=>{const q=val();des.querySelectorAll('output').forEach((o,i)=>o.textContent=num(q[i])+(r.T[i]=='R'?'°':''));g.innerHTML=fig(r,q,{qs:1,cotas:m=='d',P:1,W:innerWidth<600?380:560,H:innerWidth<600?300:400,sr:m=='d'?[0]:null,alt:Tx('El robot en 3D')},cam);const S=SR(r,q),p=colM(S.at(-1),3);liv.innerHTML=m=='d'?ec(letr(`${A_(0,r.dh.length)} = `),T4(S.at(-1)))+P(`<i>P</i> = ${vec(p)}`):ec(letr('<i>J</i> = '),mat([0,1,2,3,4,5].map(i=>jacN(r,q).map(c=>c[i]))))};
  des.addEventListener('input',e=>{delete e.target.exacto;hz()});v.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pon(b.dataset.p=='1'?r.q:r.q0);hz()}});gira(g,cam,hz);pon(m=='j'?r.q:r.q0);hz()}
-$('p-apr').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=AP;if(EST[k]==b.dataset.s)return;EST[k]=b.dataset.s;pintaAp(k,!$('ap-t').contains(b));location.hash=NOMAP[k]+'-'+EST[k];guarda()});
+$('p-apr').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=AP;if(EST[k]==b.dataset.s)return arriba();EST[k]=b.dataset.s;pintaAp(k,true);location.hash=NOMAP[k]+'-'+EST[k];guarda()});
 /* hoja para la chuleta: solo lo general */
 const hojaP=()=>[Tx('Problemas'),[
  [Tx('Senos y cosenos'),tabla(['','cos',Tx('sen')],[0,30,45,60,90,180].map(a=>[num(a)+'°',num(Math.cos(a*G)),num(Math.sin(a*G))]))],

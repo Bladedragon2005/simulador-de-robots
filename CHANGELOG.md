@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 1.17.1 (27 de diciembre de 2026)
+
+- La barra de Prácticas, Problemas y Test y el índice de temas se quedan fijos al bajar, también en Problemas y en el móvil. En pantallas muy bajas no, para dejar sitio.
+- Al elegir otro tema se empieza por el principio, no a la altura a la que estabas.
+
 ## 1.17 (27 de diciembre de 2026)
 
 - Test de teoría repasado diapositiva a diapositiva. Cada tema lleva ahora «El resto del tema, punto por punto»: 81 fichas con las listas enteras, las cifras de los gráficos, los campos de los datos de RAPID, las fórmulas de los reguladores y las trayectorias, y el vocabulario.

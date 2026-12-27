@@ -3,13 +3,13 @@ let EJ=EJS[0],SIM=null,rT=0,rPlay=0,rUlt=null,rLin=0,rEsp=0,rRes=null,rPis={k:''
 const rcod=$('rcod'),rc=()=>EJ.id+'/r',RPLAN=()=>Tcod('MODULE Examen\n  ! Hta1 y Hta2 ya están definidas\n\n\n  PROC main()\n\n  ENDPROC\nENDMODULE'),rpro=()=>PRO[EJ.id]||={},RESM=matchMedia('(prefers-reduced-motion:reduce)');
 /* tres bloques arriba: 1, prácticas (MATLAB y RAPID); 2, problemas; 3, test. UB: la última pestaña abierta en cada uno */
 const UB={1:1,2:'b',3:'t'},bloque=n=>n==1||n==2?1:n=='t'?3:2;
-$('bloques').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.id.slice(3);if(b.getAttribute('aria-selected')!='true'){parte(UB[q],true);guarda()}});
+$('bloques').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.id.slice(3);if(b.getAttribute('aria-selected')!='true'){parte(UB[q],true);guarda()}scrollTo({top:0,behavior:'instant'})});
 /* en qué parte estás: 1, MATLAB; 2, RAPID; una letra, estudio */
 function parte(n,hash){cierraNota();cierraSeg();AP=NOMAP[n]?n:'';RAP.on=n==2;chuVa();$('p-rob').hidden=RAP.on||!!AP;$('p-rap').hidden=!RAP.on;$('p-apr').hidden=!AP;{const q=bloque(n);UB[q]=n;for(const b of $('bloques').children)b.setAttribute('aria-selected',b.id=='bl-'+q);$('parte').hidden=q==3;for(const b of $('parte').children){b.setAttribute('aria-selected',b.id=='pt-'+n);b.hidden=bloque(b.id.slice(3))!=q}const b=$('pt-'+n);$('parte').scrollLeft=b.offsetLeft-$('parte').offsetLeft-40}
  if(AP){APRE.pintaAp(AP);rPara();if(hash)location.hash=NOMAP[AP]+'-'+APRE.EST[AP];return}
  if(RAP.on){if(!rV){try{rV=montaR($('rv'))}catch(e){rV={mal:true};$('rv').textContent=Tx('Este navegador no puede mostrar el 3D. Tu código y la corrección sí funcionan.');$('rv').style.cssText='height:auto;padding:16px'}}abreEj(EJ)}else rPara();
  if(hash)location.hash=RAP.on?EJ.id:R.id}
-$('parte').addEventListener('click',e=>{const b=e.target.closest('button');const n=b?.id.slice(3);if(b&&n!=(AP||(RAP.on?2:1))){parte(NOMAP[n]?n:+n,true);guarda()}});
+$('parte').addEventListener('click',e=>{const b=e.target.closest('button');const n=b?.id.slice(3);if(b&&n!=(AP||(RAP.on?2:1))){parte(NOMAP[n]?n:+n,true);guarda();scrollTo({top:0,behavior:'instant'})}});
 const ejHash=()=>{const h=location.hash.slice(1);return h=='rapid'?EJ:EJS.find(e=>e.id==h)};
 addEventListener('hashchange',()=>{const h=apHash();if(h){if(h[0]!=AP||h[1]&&h[1]!=APRE.EST[AP]){if(h[1])APRE.EST[h[0]]=h[1];parte(h[0]);guarda()}return}const e=ejHash();if(e){if(!RAP.on||e!=EJ){EJ=e;RAP.e=e.id;parte(2);guarda()}}else if((RAP.on||AP)&&ROB.some(r=>r.id==location.hash.slice(1))){parte(1);guarda()}});
 function pintaEjs(){$('rejs').innerHTML=EJS.map((e,i)=>`<button role="tab" id="e-${e.id}" data-e="${i}" aria-selected="${e==EJ}">${e.n}${PRO[e.id]?.h?.r?Tx(' <span class="ok" aria-label="conseguido">✓</span>'):''}</button>`).join('')}
