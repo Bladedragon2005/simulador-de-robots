@@ -1,5 +1,14 @@
 # Historia del simulador
 
+## 1.22.1 (28 de diciembre de 2026)
+
+- Repaso de todo el contenido, con las cuentas de «Problemas» y los robots de MATLAB rehechos con un programa aparte.
+- En «Test», la explicación de la cinemática directa decía «la segunda» y «la tercera», pero las respuestas salen desordenadas. Ahora las nombra.
+- Otras cinco explicaciones del test, más claras: ya no hablan de respuestas que no están.
+- En «Inversa», el cilíndrico y el esférico dicen qué otra postura hay si los motores no tienen límites.
+- La pseudoinversa se escribe siempre J†, como en los apuntes.
+- DARPA Grand Challenge: los apuntes dicen 140 km, pero eran unas 140 millas. Salen los dos datos.
+
 ## 1.22 (28 de diciembre de 2026)
 
 - Botón «Imprimir o PDF» en cada tema de «Problemas» y de «Test». Saca una hoja A4 clara, sin menús ni mandos, aunque tengas el modo oscuro. También con Ctrl + P.

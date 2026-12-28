@@ -18,7 +18,7 @@ const PREG={
    Tx('Es una máquina universal programable para ensamblar. El PUMA 560 fue uno de los robots más populares de los años 80.')],
   [Tx('¿Qué cuatro rasgos comparten las definiciones de robot manipulador?'),
    [Tx('Multifuncional, reprogramable, articulado y de manipulación'), Tx('Multifuncional, de alta precisión, articulado y con seis ejes'), Tx('Autónomo, reprogramable, móvil y capaz de aprender'), Tx('Programable, colaborativo, eléctrico y de uso industrial')],
-   Tx('Las definiciones cambian las palabras, pero coinciden en eso. Un robot puede no ser móvil, no llevar cámaras ni tener seis ejes, y sigue siendo un robot manipulador.')],
+   Tx('Las definiciones cambian las palabras, pero coinciden en eso. Un robot puede no ser móvil ni autónomo, y no tener seis ejes, y sigue siendo un robot manipulador.')],
   [Tx('¿Qué diferencia a un robot de una máquina automática corriente?'),
    [Tx('Que se puede reprogramar para hacer tareas distintas'), Tx('Que funciona sin que haya nadie delante'), Tx('Que repite el mismo movimiento muy deprisa'), Tx('Que utiliza motores eléctricos para moverse')],
    Tx('La clave es «reprogramable y multifuncional». Una máquina automática también trabaja sola, repite y lleva motores, pero solo sabe hacer lo suyo.')],
@@ -97,7 +97,7 @@ const PREG={
    Tx('En el intermedio van detectar obstáculos, seguridad, mapas, localización y rutas. Pasa a elevado cuando explora, hace SLAM, planifica movimientos, manipula objetos, aprende o trata con personas.')],
   [Tx('¿En qué línea están bien clasificados los tres sensores?'),
    [Tx('Encoder, giróscopo y acelerómetro: propioceptivos'), Tx('Encoder, láser y potenciómetro: propioceptivos'), Tx('Cámara, satélites y acelerómetro: exteroceptivos'), Tx('Fuerza, ultrasonidos y giróscopo: exteroceptivos')],
-   Tx('Propioceptivos: potenciómetro, encoder, acelerómetro y giróscopo. En cada una de las otras líneas hay un sensor colado: el láser, el acelerómetro y el giróscopo.')],
+   Tx('Propioceptivos: potenciómetro, encoder, acelerómetro y giróscopo. El láser es exteroceptivo, y por eso no puede ir con el encoder. El acelerómetro y el giróscopo no van con los exteroceptivos.')],
   [Tx('¿Cuál de estos robots tiene ya un nivel de inteligencia elevado?'),
    [Tx('El que explora y planifica sus movimientos'), Tx('El que detecta obstáculos y construye mapas'), Tx('El que se localiza y optimiza su ruta'), Tx('El que reacciona a lo que notan sus sensores')],
    Tx('Obstáculos, mapas, localización y rutas son de nivel intermedio. Reaccionar sin más es bajo. Explorar, planificar movimientos, hacer SLAM o aprender es elevado.')],
@@ -321,7 +321,7 @@ const PREG={
    Tx('KRL es de KUKA, KAREL de Fanuc y URScript de Universal Robots. Cada marca tiene el suyo.')],
   [Tx('¿Qué es programar «fuera de línea»?'),
    [Tx('Hacer el programa en un ordenador, con el robot simulado'), Tx('Grabar los puntos con la consola delante del robot'), Tx('Llevar el brazo con la mano para que aprenda el recorrido'), Tx('Cambiar el programa del robot mientras la línea sigue en marcha')],
-   Tx('Así no hay que parar la producción. Con la consola delante es «en línea», y llevarlo con la mano es «guiado». Internet no tiene nada que ver.')],
+   Tx('Así no hay que parar la producción. Con la consola delante es «en línea», y llevarlo con la mano es «guiado».')],
   [Tx('¿Qué diferencia hay entre un punto de paro y un punto de paso?'),
    [Tx('En el de paso, el robot redondea la esquina'), Tx('En el de paso, el robot se detiene un instante y después sigue'), Tx('En el de paro, el robot termina el programa y vuelve a reposo'), Tx('En el de paro, el robot va en línea recta, y en el de paso, en arco')],
    Tx('En el de paro llega exacto al punto y se detiene (fine). En el de paso le vale con entrar en la zona de precisión (z10 son 10 mm). Que el camino sea recto depende de MoveL, no del tipo de punto.')],
@@ -345,7 +345,7 @@ const PREG={
    Tx('El único punto de paro es fine, con 0 mm. Con z0 el robot no se detiene del todo, aunque pasa casi rozando el punto.')],
   [Tx('¿Qué cuatro partes tiene un robtarget?'),
    [Tx('Posición, orientación, configuración del brazo y ejes externos'), Tx('Posición, orientación, herramienta y objeto de trabajo'), Tx('Posición, velocidad, zona de precisión y herramienta'), Tx('Ángulos, velocidad, configuración y ejes externos')],
-   Tx('Se llaman trans, rot, robconf y extax. Punto, velocidad, zona y herramienta son los argumentos de MoveL. Masa y centro de gravedad son de loaddata.')],
+   Tx('Se llaman trans, rot, robconf y extax. Punto, velocidad, zona y herramienta son los argumentos de MoveL.')],
   [Tx('En un robtarget, ¿qué significa 9E9 en los ejes externos?'),
    [Tx('Que no hay ningún eje externo conectado al robot'), Tx('Que el eje va a su velocidad máxima'), Tx('Que el eje está en su tope superior'), Tx('Que ese punto todavía no está calibrado')],
    Tx('Es un número enorme (9 000 millones) que se usa como marca de «sin usar». Un eje externo es, por ejemplo, un raíl o una mesa giratoria.')],
@@ -373,7 +373,7 @@ const PREG={
  cine:()=>[
   [Tx('¿Qué calcula la cinemática directa?'),
    [Tx('Dónde está la punta, sabiendo las articulaciones'), Tx('Las articulaciones, sabiendo dónde está la punta'), Tx('La velocidad de la punta, sabiendo la de los motores'), Tx('La fuerza que tiene que hacer cada motor')],
-   Tx('La segunda es la inversa y la tercera, la diferencial (jacobiana). De las fuerzas se ocupa la dinámica: la cinemática estudia el movimiento sin mirar qué lo causa.')],
+   Tx('Sacar las articulaciones a partir de la punta es la inversa. Pasar de unas velocidades a otras es la diferencial (jacobiana). De las fuerzas se ocupa la dinámica: la cinemática estudia el movimiento sin mirar qué lo causa.')],
   [Tx('¿Cuántas soluciones tienen la directa y la inversa de un brazo en serie?'),
    [Tx('La directa, una sola; la inversa, normalmente puede tener varias'), Tx('La directa, puede tener varias; la inversa, una sola'), Tx('Las dos tienen una sola, si la cadena es abierta'), Tx('Las dos pueden tener varias, según la postura')],
    Tx('Si fijas los ángulos, la punta solo puede estar en un sitio. Al revés no: al mismo punto se llega con el codo arriba o abajo. Un brazo de 6 ejes puede tener hasta 8 formas.')],
@@ -492,7 +492,7 @@ const PREG={
    Tx('K_P es como un muelle: más duro, más tirón y más rebote. Por eso con P solo no puedes ajustar a la vez la oscilación y el tiempo de llegada.')],
   [Tx('¿Qué aporta la parte derivativa de un PD?'),
    [Tx('Frena: quita oscilación'), Tx('Suma: quita el error final'), Tx('Empuja: da más fuerza'), Tx('Filtra: quita el ruido')],
-   Tx('Es como un amortiguador: cuanto más deprisa va, más frena. Quitar el error de una fuerza externa es cosa de la parte integral. Y la velocidad sí hace falta: si tiene ruido, el PD lo nota.')],
+   Tx('Es como un amortiguador: cuanto más deprisa va, más frena. Quitar el error de una fuerza externa es cosa de la parte integral. Y el ruido no lo quita: si la medida de la velocidad tiene ruido, el PD lo nota.')],
   [Tx('Un brazo con control PD sujeta un peso y se queda un poco por debajo del punto. ¿Qué parte falta?'),
    [Tx('La integral'), Tx('La proporcional'), Tx('La derivativa'), Tx('La de filtrado')],
    Tx('La integral va sumando el error mientras exista, así que acaba empujando lo justo. También se arregla compensando la gravedad con dinámica inversa.')],
@@ -587,9 +587,9 @@ const PREG={
   [Tx('El error cumple ė + K·e = 0. ¿Qué pasa si pones el doble de K?'),
    [Tx('El error baja lo mismo en la mitad de tiempo'), Tx('El error baja lo mismo en el doble de tiempo'), Tx('El error deja de llegar a cero y se queda a medias'), Tx('El error empieza a oscilar alrededor de cero')],
    Tx('El error es e(t) = e(0)·exp(−K·t): con el doble de K, todo pasa en la mitad de tiempo. Una ecuación de primer orden como esta no oscila.')],
-  [Tx('En un robot redundante se manda q̇ = J⁺·ẋ + ξ, con J·ξ = 0. ¿Para qué sirve ξ?'),
+  [Tx('En un robot redundante se manda q̇ = J†·ẋ + ξ, con J·ξ = 0. ¿Para qué sirve ξ?'),
    [Tx('Para mover las articulaciones sin que lo note la punta'), Tx('Para corregir el error de posición que queda en la punta'), Tx('Para que las articulaciones vayan lo más despacio posible'), Tx('Para que la jacobiana se pueda invertir en una singularidad')],
-   Tx('J⁺ es la pseudoinversa, que da la solución de menor velocidad. ξ es un movimiento del espacio nulo: aleja de los topes o esquiva algo, y a cambio las articulaciones se mueven más.')]]
+   Tx('J† es la pseudoinversa, que da la solución de menor velocidad. ξ es un movimiento del espacio nulo: aleja de los topes o esquiva algo, y a cambio las articulaciones se mueven más.')]]
 };
 
 /* nivel de cada pregunta, en el mismo orden: 1 fácil, 2 normal, 3 difícil */

@@ -1,7 +1,13 @@
 {
   "name": "simulador-robots",
-  "version": "1.22.0",
+  "version": "1.22.1",
   "novedades": [
+    {
+      "v": "1.22.1",
+      "es": "Contenido revisado: algunas explicaciones del test más claras y otras posturas que faltaban en la inversa.",
+      "va": "Contingut revisat: algunes explicacions del test més clares i altres postures que faltaven en la inversa.",
+      "en": "Content reviewed: some test explanations are clearer, and missing postures added to inverse kinematics."
+    },
     {
       "v": "1.22.0",
       "es": "Botón para imprimir cada tema de «Problemas» y «Test», o guardarlo en PDF, con las soluciones al final.",

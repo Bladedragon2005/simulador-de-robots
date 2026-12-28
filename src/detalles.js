@@ -33,7 +33,7 @@ const MASD={
    Tx('Cíborgs: personas con partes robóticas.'),
    Tx('Robots blandos, hechos de materiales flexibles.'),
    Tx('Nanorobots, diminutos.'),
-   Tx('La DARPA Grand Challenge pedía a los coches recorrer hasta 140 km solos. La primera fue en 2004.')]]]],
+   Tx('La DARPA Grand Challenge pedía a los coches recorrer solos un trayecto largo: hasta 140 km, según los apuntes. En realidad fueron unas 140 millas, más de 200 km. La primera fue en 2004.')]]]],
   [Tx('Robots industriales instalados al año, en miles'), [['ba', null, [
    ['2013', '178'],
    ['2014', '221'],

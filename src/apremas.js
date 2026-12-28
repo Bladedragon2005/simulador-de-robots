@@ -43,7 +43,7 @@ const triR=()=>plano2(440,280,-.3,4.4,-.4,3.4,D=>{D.l([0,0],[4,0],'cx',4);D.l([4
 const triC=()=>plano2(440,280,-.3,5.2,-.5,3.2,D=>{const C=[1.6,2.7],B=[5,0];D.l([0,0],B,'cv',4);D.l([0,0],C,'te1',4);D.l(C,B,'te2',4);const g=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0])/G;D.a(C,30,g(C,[0,0]),g(C,B),'cy','γ',1.5);D.t([2.5,0],'c','cv',0,16);D.t([.8,1.35],'a','fl',-14,-6);D.t([3.3,1.35],'b','fl',12,-10)},Tx('Triángulo con los lados a, b y c'));
 const APB=()=>[
 ['examen',Tx('Cómo es el examen'),PX('b0')+
- tabla(null,[['1',Tx('Representación espacial: giros, traslaciones y cambios de sistema. Está resuelto aquí, en los apartados 6, 7 y 8.')],['2',xp('b01')],['3',xp('b02')],['4',xp('b03')]])+`<h3>${xp('b04')}</h3>`+PX('b05')],
+ tabla(null,[['1',Tx('Representación espacial: giros, traslaciones y cambios de sistema. Está resuelto aquí, en los apartados 6, 7, 8 y 9.')],['2',xp('b01')],['3',xp('b02')],['4',xp('b03')]])+`<h3>${xp('b04')}</h3>`+PX('b05')],
 ['trig',Tx('1. Senos y cosenos sin calculadora'),PX('b1')+facil('trig')+`<div class="dosc"><div class="fg">${cirA()}</div><div>`+P(Tx('El coseno es lo que avanzas en x y el seno es lo que subes en y. Con eso salen los de siempre:'))+
  tabla(['',...[0,30,45,60,90,180,-90].map(a=>num(a)+'°')],[['cos',...[0,30,45,60,90,180,-90].map(a=>num(Math.cos(a*G)))],[Tx('sen'),...[0,30,45,60,90,180,-90].map(a=>num(Math.sin(a*G)))]])+PX('b11')+'</div></div>'+
  ancla('n90',`<h3>${xp('H.n90')}</h3>`)+P(Tx('En la tabla DH aparecen muchos ángulos como q + 90°. Se simplifican así:'))+tabla(['','q + 90°','q − 90°','q + 180°','−q'],[['cos','−sen q','sen q','−cos q','cos q'],[Tx('sen'),'cos q','−cos q','−sen q','−sen q']].map(f=>f.map(x=>Tx(x))))+

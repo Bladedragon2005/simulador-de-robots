@@ -65,7 +65,7 @@ Se leen aquí mismo. Cada ejercicio lleva su solución debajo.
 
 | Carpeta | Qué hay |
 |---|---|
-| `simulador-pc-movil/` | El simulador completo (versión 1.22), listo para usar en ordenador y en móvil |
+| `simulador-pc-movil/` | El simulador completo (versión 1.22.1), listo para usar en ordenador y en móvil |
 | `simulador-ordenador/` | Una prueba con un robot para un simulador solo de ordenador. No se continúa por ahora |
 | `versiones/` | Las páginas anteriores, de la 0.1 a la 0.8 (necesitan internet) |
 | `guias/` | El curso y las guías, con sus dibujos |
