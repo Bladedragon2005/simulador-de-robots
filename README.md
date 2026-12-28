@@ -106,10 +106,4 @@ herramientas/exe.sh   # el .exe, con Go
 
 Si Chrome no está en `/usr/bin/google-chrome`, pon su ruta en la variable `CHROME`. Las dos pruebas que empiezan por `octave` comparan el intérprete con Octave y se lanzan a mano: `node pruebas/octave.js` y después `node pruebas/octave_sintaxis.js`.
 
-## Lo que no está comprobado
-
-- El intérprete de MATLAB se ha comparado con Octave, no con MATLAB ni con robEval.
-- La parte de RAPID es orientativa: no se ha comparado con RobotStudio ni con un robot real.
-- El `.exe` se ha probado en Wine, no en un Windows de verdad.
-
 La historia del proyecto está en [CHANGELOG.md](CHANGELOG.md).
