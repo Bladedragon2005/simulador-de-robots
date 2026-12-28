@@ -8,11 +8,11 @@ Simulador en el navegador para practicar el examen de robotizados: la parte de M
 
 | Quiero | Archivo |
 |---|---|
-| Usarlo sin internet, en cualquier ordenador | [Descargar `simulador_robots.html`](../../raw/main/simulador-pc-movil/simulador_robots.html) y abrirlo con Chrome o Edge |
+| Usarlo sin internet, en cualquier ordenador | [Descargar `simulador_robots.zip`](../../raw/main/simulador-pc-movil/simulador_robots.zip), sacar el archivo de dentro y abrirlo con Chrome o Edge |
 | Un programa de Windows | [Descargar `SimuladorRobots.exe`](../../raw/main/simulador-pc-movil/SimuladorRobots.exe) |
 | Ver cómo era antes | carpeta [`versiones/`](versiones), una página por versión |
 
-Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para guardarlo, o usa el botón de la flecha hacia abajo en la [página del archivo](simulador-pc-movil/simulador_robots.html). El `.exe` no está firmado, así que Windows puede avisar la primera vez.
+En Windows, el `.zip` se saca con el botón derecho y «Extraer todo». Guarda el archivo siempre en la misma carpeta, para no perder tu progreso. El `.exe` no está firmado, así que Windows puede avisar la primera vez.
 
 ## Qué tiene
 
@@ -99,7 +99,7 @@ Hacen falta Python 3 y Node.
 
 ```
 npm install
-npm run construir     # src/ y matlab/ -> simulador-pc-movil/index.html y simulador_robots.html
+npm run construir     # src/ y matlab/ -> simulador-pc-movil/index.html, simulador_robots.html y el .zip
 npm run probar        # todas las pruebas (tardan unos cuatro minutos y usan Chrome)
 herramientas/exe.sh   # el .exe, con Go
 ```

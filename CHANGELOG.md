@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## Descarga (28 de diciembre de 2026)
+
+- La versión sin internet se descarga en un `.zip`. GitHub enseñaba el código del `.html` en vez de descargarlo. El simulador no cambia.
+
 ## 1.19.3 (28 de diciembre de 2026)
 
 - Repaso de los dibujos de estudio: en 12 apartados había letras encima de otras y no se leían, por ejemplo x₃ y x₄ en el SCARA. Ahora la segunda se aparta.
