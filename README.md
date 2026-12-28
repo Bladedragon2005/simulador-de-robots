@@ -65,7 +65,7 @@ Se leen aquí mismo. Cada ejercicio lleva su solución debajo.
 
 | Carpeta | Qué hay |
 |---|---|
-| `simulador-pc-movil/` | El simulador completo (versión 1.21), listo para usar en ordenador y en móvil |
+| `simulador-pc-movil/` | El simulador completo (versión 1.22), listo para usar en ordenador y en móvil |
 | `simulador-ordenador/` | Una prueba con un robot para un simulador solo de ordenador. No se continúa por ahora |
 | `versiones/` | Las páginas anteriores, de la 0.1 a la 0.8 (necesitan internet) |
 | `guias/` | El curso y las guías, con sus dibujos |
@@ -90,7 +90,8 @@ Dentro de `src/`:
 | `rapi.js`, `rapej.js`, `rapid.js` | Intérprete de RAPID, ejercicios con su corrección, y la pestaña |
 | `chuleta.js` | Cheat mode |
 | `ajustes.js` | La rueda de ajustes y el cambio de idioma |
-| `actualiza.js` | El aviso de versión nueva. Compara la suya con la de `package.json` en GitHub |
+| `imprime.js` | La hoja para imprimir un tema o guardarlo en PDF |
+| `actualiza.js` | El aviso de versión nueva. Compara la suya con la de `package.json` en GitHub, y de ahí saca también las novedades: una frase por versión en `novedades` |
 | `idiomas.js`, `textos.json` | Las traducciones. En `textos.json`, cada frase en castellano lleva su versión en valenciano y en inglés |
 | `cuerpo.html`, `base.css`, `estilos.css` | La página y su aspecto |
 

@@ -1,6 +1,14 @@
 {
   "name": "simulador-robots",
-  "version": "1.21.0",
+  "version": "1.22.0",
+  "novedades": [
+    {
+      "v": "1.22.0",
+      "es": "Botón para imprimir cada tema de «Problemas» y «Test», o guardarlo en PDF, con las soluciones al final.",
+      "va": "Botó per a imprimir cada tema de «Problemes» i «Test», o guardar-lo en PDF, amb les solucions al final.",
+      "en": "Button to print each topic in “Problems” and “Test”, or save it as a PDF, with the solutions at the end."
+    }
+  ],
   "private": true,
   "description": "Simulador de robots en el navegador para practicar cinemática y RAPID",
   "scripts": {

@@ -1,5 +1,11 @@
 # Historia del simulador
 
+## 1.22 (28 de diciembre de 2026)
+
+- Botón «Imprimir o PDF» en cada tema de «Problemas» y de «Test». Saca una hoja A4 clara, sin menús ni mandos, aunque tengas el modo oscuro. También con Ctrl + P.
+- «Practica tú» y las preguntas del test salen sin resolver, y las soluciones van al final, en otra página.
+- El aviso de versión nueva dice qué trae, con una frase por cada versión que te falta. Se ve desde la 1.22.
+
 ## 1.21 (28 de diciembre de 2026)
 
 - El simulador descargado (el `.exe` y el archivo sin internet) avisa al abrirse si hay una versión nueva, con un botón para descargarla. «Ahora no» quita el aviso hasta la versión siguiente.

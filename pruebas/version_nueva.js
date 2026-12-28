@@ -4,7 +4,7 @@ const V=JSON.parse(fs.readFileSync(R+'/package.json')).version,[a,m]=V.split('.'
 ok(fs.readFileSync(R+'/CHANGELOG.md','utf8').match(/^## (\d[\d.]*)/m)[1]==V.replace(/\.0$/,''),'package.json y CHANGELOG no llevan la misma versión');
 const html=R+'/simulador-pc-movil/simulador_robots.html',dir=fs.mkdtempSync(os.tmpdir()+'/ver-'),exe=dir+'/SimuladorRobots/simulador.html';fs.mkdirSync(dir+'/SimuladorRobots');fs.copyFileSync(html,exe);
 const abre=async(resp,o={})=>{const c=o.ctx||await b.newContext({viewport:{width:o.w||1366,height:850},deviceScaleFactor:o.s||1});if(o.sin)await c.setOffline(true);const p=await c.newPage();p.pide=[];p.on('pageerror',e=>mal.push('ERR '+e.message));await p.route(/^https?:/,r=>{p.pide.push(r.request());return resp==null?r.abort():resp=='404'?r.fulfill({status:404,headers:{'access-control-allow-origin':'*'},body:'no'}):r.fulfill({headers:{'access-control-allow-origin':'*'},body:resp})});await p.goto('file://'+(o.f||html));await p.waitForTimeout(500);return p};
-const j=v=>JSON.stringify({version:v}),T=(p,s)=>p.textContent(s);
+const j=(v,novedades)=>JSON.stringify({version:v,novedades}),T=(p,s)=>p.textContent(s);
 /* hay una nueva, en el archivo suelto */
 const p=await abre(j(SIG));ok(await p.isVisible('#nueva'),'sale el aviso');ok((await T(p,'#nu-t')).includes(`la ${a}.${m+1}. Tú tienes la ${a}.${m}.`),'texto '+await T(p,'#nu-t'));ok((await p.getAttribute('#nu-baja','href')).endsWith('/simulador-pc-movil/simulador_robots.zip'),'enlace del zip');
 ok(p.pide.length==1&&p.pide[0].method()=='GET'&&!p.pide[0].url().includes('?')&&!p.pide[0].postData(),'solo pide el número');
@@ -12,6 +12,11 @@ await p.screenshot({path:__dirname+'/salidas/version.png'});await p.click('#b-aj
 for(const[l,t]of[['va','Hi ha una versió nova'],['en','There is a new version'],['es','Hay una versión nueva']]){await p.evaluate(l=>{const s=document.getElementById('s-idi');s.value=l;s.dispatchEvent(new Event('change'))},l);ok((await T(p,'#nu-t')).includes(t),'idioma '+l)}
 /* «Ahora no» se recuerda, pero no para la siguiente */
 await p.click('#nu-no');ok(await p.isHidden('#nueva'),'se quita');const p2=await abre(j(SIG),{ctx:p.context()});ok(await p2.isHidden('#nueva'),'sigue quitado');await p2.click('#b-aj');ok(await p2.isVisible('#ver-baja'),'pero en los ajustes sigue');const p3=await abre(j(SIG2),{ctx:p.context()});ok(await p3.isVisible('#nueva')&&(await T(p3,'#nu-t')).includes(SIG2),'otra más nueva vuelve a avisar');
+/* las novedades: solo las que faltan, la más nueva primero y sin etiquetas */
+const N=(v,es,o)=>({v,es,...o}),y=await abre(j(SIG2,[N(V,'vieja'),N(SIG,'primera',{va:'primera va',en:'first'}),N(SIG2,'<img src=x onerror=mal()>'),N('99.0.0','futura'),{v:SIG},null,N('x','mala')]));ok((await y.$$eval('#nu-n li',l=>l.map(x=>x.textContent))).join('|')=='<img src=x onerror=mal()>|primera','novedades '+await T(y,'#nu-n'));ok(!await y.evaluate(()=>document.querySelector('#nu-n img'))&&/Qué trae/.test(await T(y,'#nu-q')),'novedades sin etiquetas');
+await y.evaluate(()=>{const s=document.getElementById('s-idi');s.value='en';s.dispatchEvent(new Event('change'))});ok(/first/.test(await T(y,'#nu-n')),'novedades en inglés');
+for(const r of['texto',{a:1},[1,2]]){const q=await abre(j(SIG,r));ok(await q.isVisible('#nueva')&&await q.isHidden('#nu-n'),'novedades raras');await q.close()}
+{const P=JSON.parse(fs.readFileSync(R+'/package.json'));ok(P.novedades[0].v==V&&P.novedades.every(x=>x.es&&x.va&&x.en&&Math.max(x.es.length,x.va.length,x.en.length)<=200),'package.json: falta la novedad de esta versión')}
 /* desde la carpeta del .exe se baja el .exe */
 const x=await abre(j(SIG),{f:exe,w:390});ok((await x.getAttribute('#nu-baja','href')).endsWith('/SimuladorRobots.exe')&&/Descarga el programa/.test(await T(x,'#nu-c')),'enlace del exe');ok(await x.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'cabe en el móvil');await x.screenshot({path:__dirname+'/salidas/version_movil.png'});
 /* la misma, una anterior, sin red, y respuestas raras */

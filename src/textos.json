@@ -3931,5 +3931,13 @@
 ". Es la última.":[". És l'última.", ". It is the latest one."],
 "Ahora no":["Ara no", "Not now"],
 "Descargar":["Descarregar", "Download"],
-"Descargar la nueva":["Descarregar la nova", "Download the new one"]
+"Descargar la nueva":["Descarregar la nova", "Download the new one"],
+"Imprimir o PDF":["Imprimir o PDF", "Print or PDF"],
+"Test de teoría":["Test de teoria", "Theory test"],
+"Soluciones":["Solucions", "Solutions"],
+"Aquí no se puede imprimir. Ábrelo en el simulador descargado.":["Ací no es pot imprimir. Obri'l en el simulador descarregat.", "You cannot print here. Open it in the downloaded simulator."],
+"Abre el archivo que se ha descargado y saldrá la ventana de imprimir.":["Obri l'arxiu que s'ha descarregat i eixirà la finestra d'imprimir.", "Open the downloaded file and the print window will appear."],
+"Qué trae de nuevo:":["Què porta de nou:", "What is new:"],
+"Solución":["Solució", "Solution"],
+"Pista":["Pista", "Hint"]
 }

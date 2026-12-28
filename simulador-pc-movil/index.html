@@ -186,6 +186,21 @@ section{margin-top:32px;padding-top:24px;background:linear-gradient(90deg,var(--
 .fichas{columns:2 380px;column-gap:14px;margin:0 0 18px}.fichas .tj{break-inside:avoid;margin:0 0 14px}.fichas .tj h4{margin-top:0}.fichas .tj>:last-child{margin-bottom:0}.fichas td{overflow-wrap:anywhere}.fichas td:first-child{font-weight:600;overflow-wrap:normal}
 .barras{list-style:none;margin:0 0 12px;padding:0}.barras li{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;align-items:center;gap:8px;padding:3px 0;font-size:14px}.barras i{display:block;height:14px;border-radius:0 3px 3px 0;background:var(--blue)}.barras b{text-align:right;font-variant-numeric:tabular-nums}
 #nueva p{margin:0 0 6px}#nueva .row button,.bot{flex:0 1 auto}.bot{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:32px;padding:4px 16px;border:1px solid var(--blue);border-radius:5px;background:var(--sel);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}.bot:hover{background:var(--hov)}@media(max-width:760px){.bot{min-height:44px;font-size:15px}}
+.cabt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 8px}.cabt h2{margin:0}.cabt button{margin-left:auto}#imp-m{flex:1 0 100%;font-size:14px}#imp-m:empty{display:none}
+/* la hoja de imprimir. El margen va en la cabecera y el pie de la tabla, que se repiten en cada página: con @page a cero, el navegador no pone ni la fecha ni la ruta del archivo */
+#hoja{display:none}.suelta #hoja{display:block;max-width:820px;margin:auto}
+@media print{@page{size:A4;margin:0}html:not(.imp) #hoja{display:none}.suelta #hoja,.imp #hoja{display:block!important;max-width:none}.imp body>main{display:none}.imp body,.suelta{overflow:visible;background:#fff}
+ #hoja,#hoja *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.hoja{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}.hoja>thead>tr>td,.hoja>tfoot>tr>td{height:13mm;padding:0}.hoja>tbody>tr>td{padding:0 14mm}
+.hoja h2{font-size:22px;margin:0 0 8px}.hoja h3{font-size:16px;margin:16px 0 6px}.hoja h4{font-size:14px;margin:10px 0 4px}.hoja .hc{color:var(--soft);font-size:13px;margin:0 0 2px}
+.hoja h2,.hoja h3,.hoja h4,.hoja .anc{break-after:avoid}.hoja p,.hoja li{orphans:3;widows:3}.hoja p,.hoja .enun,.hoja .resu,.hoja .ojo,.hoja .facil{max-width:none}
+.hoja .fg,.hoja .tj,.hoja .ec,.hoja .enun,.hoja .facil,.hoja .ojo,.hoja .hq,.hoja .hs>p,.hoja .flu li,.hoja tr tr{break-inside:avoid}.hoja .fg svg{max-height:62mm}.hoja .scroll,.hoja .ec{overflow:visible}.hoja .fg.gr{margin:0 0 12px}
+.hoja .tira,.hoja .cinco .tira,.hoja .cuatro .tira{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hoja .tj{padding:8px;font-size:13px}.hoja .tj .fg svg{max-height:44mm}
+.hq{margin:0 0 10px}.hq ol{margin:3px 0 0;padding-left:24px}.hs{break-before:page}.hueco{height:45mm}
+.hoja .tira:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.hoja p{margin-bottom:7px}.hoja .apt td,.hoja .apt th{padding:3px 8px}.hoja li{margin-bottom:4px}.hoja .tira:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.hoja .hq ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.hoja .hq li{margin:0}.hoja .dosc{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px}.hoja .dosc .apt td,.hoja .dosc .apt th{padding:3px 5px}.hoja .flu{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 22px}.hoja .flu li{padding:8px}
+#nueva ul{margin:0 0 8px;padding-left:20px;font-size:14px}#nueva ul:empty,#nu-q:empty{display:none}
 @media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}
 </style></head><body><main>
 <div id="sinjs" style="border:2px solid #b00020;background:#fff3f3;color:#1c1c1c;padding:14px;margin:12px 0;font-size:16px"><b>Aquí el simulador no funciona.</b> Esto es solo una vista previa, como la de Drive o la de WhatsApp. Descarga el archivo y ábrelo con un navegador, por ejemplo Chrome.</div><script>document.getElementById('sinjs').remove()</script>
@@ -193,7 +208,7 @@ section{margin-top:32px;padding-top:24px;background:linear-gradient(90deg,var(--
 <div id="nota" role="dialog" aria-label="Resultado de la evaluación" hidden><div class="ajh"><b>Resultado de la evaluación</b><button id="nota-x" aria-label="Cerrar">×</button></div><div id="nota-c"></div></div>
 <div class="fija" id="fija"><div class="cab"><div class="blq" id="bloques" role="tablist" aria-label="Qué quieres hacer"><button role="tab" id="bl-1"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8 20.5h8M12 16.5v4M7.5 8.5l2.5 2-2.5 2M12 12.5h4"/></svg><span><b>Prácticas</b><small>MATLAB y RAPID</small></span></button><button role="tab" id="bl-2"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8.5L19 7.5V21H6zM14 3v5h5M9 12.5h7M9 16.5h5"/></svg><span><b>Problemas</b><small>Con papel y boli</small></span></button><button role="tab" id="bl-3"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6l1.6 1.6L8 4.7M3.5 12.5l1.6 1.6L8 11.2M3.5 19l1.6 1.6L8 17.7M11.5 6.5h9M11.5 13h9M11.5 19.5h9"/></svg><span><b>Test</b><small>Teoría y preguntas</small></span></button></div><div class="cabb"><button id="b-aj" aria-label="Ajustes" title="Ajustes" aria-expanded="false" aria-controls="aj"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 3-2 1.7a7.6 7.6 0 0 1 0 1.9l2 1.7-1.7 3-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6a7 7 0 0 1-1.7-.9l-2.5.9-1.7-3 2-1.7a7.6 7.6 0 0 1 0-1.9l-2-1.7 1.7-3 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 7a3.2 3.2 0 1 0 0 6.4A3.2 3.2 0 0 0 12 7z" transform="translate(0 1.75)"/></svg></button></div></div>
 <div class="tabs parte" id="parte" role="tablist" aria-label="Parte del examen"><button role="tab" id="pt-1">Parte 1: MATLAB</button><button role="tab" id="pt-2">Parte 2: RAPID</button><button role="tab" id="pt-b">Conceptos básicos</button><button role="tab" id="pt-d">Directa</button><button role="tab" id="pt-j">Jacobiana</button><button role="tab" id="pt-i">Inversa</button><button role="tab" id="pt-p">Practica tú</button><button role="tab" id="pt-t" hidden>Test</button></div></div>
-<div id="nueva" class="avs" role="status" hidden><p><b id="nu-t"></b></p><p id="nu-c"></p><div class="row"><a class="bot" id="nu-baja" target="_blank" rel="noopener noreferrer">Descargar</a><button id="nu-no">Ahora no</button></div></div>
+<div id="nueva" class="avs" role="status" hidden><p><b id="nu-t"></b></p><p id="nu-q"></p><ul id="nu-n"></ul><p id="nu-c"></p><div class="row"><a class="bot" id="nu-baja" target="_blank" rel="noopener noreferrer">Descargar</a><button id="nu-no">Ahora no</button></div></div>
 <p id="sinsit" class="avs" role="status" hidden>Este navegador no guarda nada al cerrar la página. Antes de salir, abre los ajustes y pulsa «Guardar».</p>
 <div id="p-rob"><div class="tabs" id="robs" role="tablist" aria-label="Robot"></div>
 <div class="app">
@@ -5027,7 +5042,15 @@ const TEXTOS={
 ". Es la última.":[". És l'última.", ". It is the latest one."],
 "Ahora no":["Ara no", "Not now"],
 "Descargar":["Descarregar", "Download"],
-"Descargar la nueva":["Descarregar la nova", "Download the new one"]
+"Descargar la nueva":["Descarregar la nova", "Download the new one"],
+"Imprimir o PDF":["Imprimir o PDF", "Print or PDF"],
+"Test de teoría":["Test de teoria", "Theory test"],
+"Soluciones":["Solucions", "Solutions"],
+"Aquí no se puede imprimir. Ábrelo en el simulador descargado.":["Ací no es pot imprimir. Obri'l en el simulador descarregat.", "You cannot print here. Open it in the downloaded simulator."],
+"Abre el archivo que se ha descargado y saldrá la ventana de imprimir.":["Obri l'arxiu que s'ha descarregat i eixirà la finestra d'imprimir.", "Open the downloaded file and the print window will appear."],
+"Qué trae de nuevo:":["Què porta de nou:", "What is new:"],
+"Solución":["Solució", "Solution"],
+"Pista":["Pista", "Hint"]
 };
 /* ---------- idiomas: el texto en castellano es la clave, y textos.json guarda [valenciano, inglés] de cada una ----------
    Tx('texto') o Tx`texto ${dato}` lo devuelve en el idioma elegido. En la clave, cada dato es {}. Si falta una traducción, sale en castellano */
@@ -9291,7 +9314,7 @@ const EST={},CAMS=new WeakMap();let secs=[];
 const secDe=k=>secs.find(s=>s[0]==EST[k])||secs[0];
 function pintaAp(k,sube){if(k!='t')RE3.calienta();secs=APR[k][1]();const s=secDe(k),i=secs.indexOf(s),r=k+'.'+s[0];EST[k]=s[0];const foco=$('ap-t').contains(document.activeElement);
  $('ap-t').innerHTML=secs.map(x=>`<button role="tab" id="ap-${x[0]}" data-s="${x[0]}" aria-selected="${x==s}">${deExamen(k+'.'+x[0])?'★ ':''}${x[1]}</button>`).join('');const b=$('ap-'+s[0]);if(foco)b.focus({preventScroll:true});$('ap-t').scrollLeft=b.offsetLeft-$('ap-t').offsetLeft-60;$('ap-t').scrollTop=b.offsetTop-$('ap-t').offsetTop-160;
- $('ap-c').innerHTML=`<p class="papel">${k=='t'?xp('n.pap'):Tx('Para el examen de problemas, en papel. Aquí no se programa nada: todas las cuentas se hacen a mano. ★ = de un examen o de un modelo de examen.')}</p><h2>${s[1]}</h2>${FUENTE[r]?`<p class="modelo">${deExamen(r)?'★ ':''}${xp(FUENTE[r])}</p>`:''}${s[2]}${cajaResp(r)}<div class="row sig">${i?`<button data-s="${secs[i-1][0]}">← ${secs[i-1][1]}</button>`:''}${secs[i+1]?`<button class="pri" data-s="${secs[i+1][0]}">${secs[i+1][1]} →</button>`:''}</div>`;
+ $('ap-c').innerHTML=`<p class="papel">${k=='t'?xp('n.pap'):Tx('Para el examen de problemas, en papel. Aquí no se programa nada: todas las cuentas se hacen a mano. ★ = de un examen o de un modelo de examen.')}</p><div class="cabt"><h2>${s[1]}</h2>${k=='t'&&s[0]=='inicio'?'':`<button data-imp>${Tx('Imprimir o PDF')}</button><span id="imp-m" role="status"></span>`}</div>${FUENTE[r]?`<p class="modelo">${deExamen(r)?'★ ':''}${xp(FUENTE[r])}</p>`:''}${s[2]}${cajaResp(r)}<div class="row sig">${i?`<button data-s="${secs[i-1][0]}">← ${secs[i-1][1]}</button>`:''}${secs[i+1]?`<button class="pri" data-s="${secs[i+1][0]}">${secs[i+1][1]} →</button>`:''}</div>`;
  abrePl(k);podaTeo(k,s[0]);pintaVol();$('ap-c').querySelectorAll('.viva').forEach(enciende);if(sube)arriba()}
 /* al principio de la página abierta, sin que lo tape la barra de arriba */
 const arriba=()=>scrollTo({top:Math.max(0,$('p-apr').getBoundingClientRect().top+scrollY-(quieto(false)||70)),behavior:'instant'});
@@ -9327,6 +9350,42 @@ const hojaP=()=>[Tx('Problemas'),[
  [Tx('Producto vectorial'),'<p>(0, 0, 1) × (x, y, z) = (−y, x, 0)</p>'],
  [Tx('Teorema del coseno'),'<p>c² = a² + b² − 2ab cos γ</p>'],
  [Tx('Dos tramos, a la inversa'),Tx('cos q₂ = (r² − ℓ₁² − ℓ₂²) / (2ℓ₁ℓ₂), con + y −. q₁ = atan2(y, x) − atan2(ℓ₂ sen q₂, ℓ₁ + ℓ₂ cos q₂).')]]];
+
+/* ---------- imprimir un tema, o guardarlo en PDF: una hoja aparte, siempre en claro, sin menús, botones ni mandos ----------
+   «Practica tú» y «Test» van sin resolver, y las soluciones salen al final en otra página */
+const conHoja=()=>AP&&!(AP=='t'&&(EST.t||'inicio')=='inicio');
+/* un dibujo de los que se mueven pasa a dibujo fijo: el robot con los datos del problema y, los demás, como estén en la pantalla */
+function quieta(v){const k=v.dataset.v,r=RB[k],m=v.dataset.m,d=document.createElement('div');d.className='fg gr';
+ if(r)d.innerHTML=fig(r,r.q,{qs:1,cotas:m=='d',P:1,W:560,H:360,sr:m=='d'?[0]:null,alt:Tx('El robot en 3D')});
+ else{const p=$('ap-c').querySelector(`.viva[data-v="${k}"]`);if(!p)return v.remove();d.innerHTML=p.querySelector('.fg').innerHTML;const l=p.querySelector('.liv');if(l){const x=document.createElement('div');x.innerHTML=l.innerHTML;v.after(x)}}
+ v.replaceWith(d)}
+/* preguntas del test: sin nada marcado, con las letras en el mismo orden que en la pantalla */
+const pregH=(id,n)=>{const[t,i]=PRG[id],[q,a]=PREG[t]()[i];return`<div class="hq"><b>${n}. ${abajo(q)}</b><ol type="a">${orden(id).map(o=>`<li>${abajo(a[o])}</li>`).join('')}</ol></div>`};
+const soluH=(id,n)=>{const[t,i]=PRG[id],[,a,w]=PREG[t]()[i];return`<p><b>${n}. ${'abcd'[orden(id).indexOf(0)]})</b> ${abajo(a[0])}. ${abajo(w)}</p>`.replace(/\.\. /g,'. ')};
+function hojaI(){const k=AP,os=OSC,h=document.createElement('div');h.id='hoja';OSC=false;
+ try{const s=APR[k][1]().find(x=>x[0]==EST[k]),r=k+'.'+s[0],nom=APR[k][0]();let c=s[2],sol='';
+  if(k=='t'){const l=s[0]=='mez'?MEZ.l:PREG[s[0]]().map((_,i)=>s[0]+i);c=(s[0]=='mez'?'':RESU[s[0]]()+detD(s[0])+`<h3>${xp('n.preg')}</h3>`)+l.map((x,i)=>pregH(x,i+1)).join('');sol=l.map((x,i)=>soluH(x,i+1)).join('')}
+  h.innerHTML=`<table class="hoja"><thead><tr><td></td></tr></thead><tbody><tr><td><p class="hc">${nom=='Test'?Tx('Test de teoría'):nom}</p><h2>${s[1]}</h2>${FUENTE[r]?`<p class="modelo">${xp(FUENTE[r])}</p>`:''}<div class="hd">${c}${cajaResp(r)}</div><div class="hs"></div></td></tr></tbody><tfoot><tr><td></td></tr></tfoot></table>`;
+  const D=h.querySelector('.hs');if(k=='p'){h.querySelectorAll('.pap').forEach(p=>{const t=p.querySelector('h3').cloneNode(true),x=[...p.querySelectorAll('.pli')];D.append(t);for(const e of x){const b=document.createElement('h4');b.textContent=e.matches('.sol')?Tx('Solución'):Tx('Pista');D.append(b,...e.lastElementChild.childNodes);e.remove()}p.insertAdjacentHTML('beforeend','<div class="hueco"></div>')}),[...h.querySelectorAll('.hueco')].pop()?.remove()}
+  if(sol)D.innerHTML=sol;if(D.firstChild)D.insertAdjacentHTML('afterbegin',`<h2>${Tx('Soluciones')}</h2>`);else D.remove();
+  h.querySelectorAll('.viva').forEach(v=>{if(k!='p'&&v.dataset.v!='euler')return quieta(v);/* sin mandos no dice nada: se quita con su título */if(v.previousElementSibling?.matches('h3,h4'))v.previousElementSibling.remove();v.remove()});
+  h.querySelectorAll('.teo,.row,button,input,.ayu').forEach(e=>e.remove());h.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return h}finally{OSC=os}}
+/* los dibujos son imágenes: hay que esperar a que estén listas o salen en blanco */
+const listas=h=>Promise.all([...h.querySelectorAll('image')].map(e=>{const i=new Image;i.src=e.getAttribute('href');return i.decode().catch(()=>{})}));
+let imprimiendo=false;const nomH=()=>`${APR[AP][0]()} - ${secDe(AP)[1]}`.replace(/[\\/:*?"<>|]/g,' ');
+async function imprime(){if(imprimiendo||!conHoja())return;imprimiendo=true;const av=t=>{const e=$('imp-m');if(e)e.textContent=t};av('');let h;
+ try{h=hojaI();const n=nomH();
+  /* la página de Claude no deja imprimir: se guarda la hoja como archivo, y al abrirlo se imprime */
+  if(window.claude?.use){if(!baja){av(Tx('Aquí no se puede imprimir. Ábrelo en el simulador descargado.'));return}
+   const css=[...document.querySelectorAll('style')].map(e=>e.textContent).join('\n');
+   try{await baja.save({filename:n+'.html',data:`<!DOCTYPE html><html lang="${document.documentElement.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${html(n)}</title><style>${css}</style></head><body class="suelta">${h.outerHTML}<script>addEventListener('load',()=>setTimeout(print,300))<\/script></body></html>`});av(Tx('Abre el archivo que se ha descargado y saldrá la ventana de imprimir.'))}
+   catch(e){av(e?.code=='declined'?Tx('No se ha guardado.'):Tx('Aquí no se puede imprimir. Ábrelo en el simulador descargado.'))}return}
+  document.querySelectorAll('#hoja').forEach(e=>e.remove());document.body.append(h);await listas(h);
+  const t=document.title,fin=()=>{h.remove();document.title=t;ponOsc();document.documentElement.classList.remove('imp')};addEventListener('afterprint',fin,{once:true});
+  document.title=n;delete document.documentElement.dataset.tema;document.documentElement.classList.add('imp');print()}
+ finally{imprimiendo=false}}
+$('ap-c').addEventListener('click',e=>{if(e.target.closest('[data-imp]'))imprime()});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()=='p'&&conHoja()){e.preventDefault();imprime()}});
 
 
 return{APR,RB,EST,TEO,PRA,NUEVO,movT,camT,eulT,rrS,rrP,polS,MZXZ,deZXZ,APR,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,TST,VER,PRG,NIV,TEMAS,MEZ,perfil,respu,hojaT,EUL,RBent:ent,sisL,escL,cruL,derL}})();
@@ -9520,20 +9579,23 @@ $('s-idi').onchange=e=>ponIdioma(e.target.value);
 
 /* ---------- aviso de versión nueva. Solo en el simulador descargado (el .html suelto y el .exe): la página de Claude ya es siempre la última ----------
    Al abrirse lee el número de versión del package.json de GitHub. No envía nada del usuario, y sin internet no pasa nada */
-const VERSION='1.21.0',REPO='https://github.com/Bladedragon2005/simulador-de-robots',DESC=/^(file|content):$/.test(location.protocol);
-let ULTIMA='',SALTA='';
+const VERSION='1.22.0',REPO='https://github.com/Bladedragon2005/simulador-de-robots',DESC=/^(file|content):$/.test(location.protocol);
+let ULTIMA='',SALTA='',NOVE=[];
 const esVer=v=>typeof v=='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v),corta=v=>v.replace(/\.0$/,'');
 const masNueva=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number),i=x.findIndex((n,j)=>n!=y[j]);return i>=0&&x[i]>y[i]};
 /* el .exe abre la página desde su carpeta SimuladorRobots, y ahí lo que hay que bajar es el .exe */
 const esExe=/\/SimuladorRobots\/simulador\.html$/i.test(decodeURI(location.pathname));
+/* novedades de package.json: una frase por versión en cada idioma, la más nueva primero. Solo salen las que aún no tienes, y como mucho cuatro */
+const leeNove=l=>(Array.isArray(l)?l:[]).filter(x=>esVer(x?.v)&&typeof x.es=='string'&&masNueva(x.v,VERSION)&&!masNueva(x.v,ULTIMA)).sort((a,b)=>masNueva(a.v,b.v)?-1:1).slice(0,4);
 function pintaVer(){const hay=!!ULTIMA&&masNueva(ULTIMA,VERSION),url=REPO+'/raw/main/simulador-pc-movil/'+(esExe?'SimuladorRobots.exe':'simulador_robots.zip');
  $('nueva').hidden=!hay||SALTA==ULTIMA;for(const i of['nu-baja','ver-baja'])$(i).href=url;$('ver-baja').hidden=!hay;
  $('nu-t').textContent=hay?Tx`Hay una versión nueva del simulador, la ${corta(ULTIMA)}. Tú tienes la ${corta(VERSION)}.`:'';
+ $('nu-q').textContent=hay&&NOVE.length?Tx('Qué trae de nuevo:'):'';$('nu-n').replaceChildren(...(hay?NOVE:[]).map(x=>{const l=document.createElement('li'),t=typeof x[IDI]=='string'?x[IDI]:x.es;l.textContent=t.slice(0,200);return l}));
  $('nu-c').textContent=esExe?Tx('Descarga el programa y ábrelo en lugar del que tienes. Tu progreso se mantiene.'):Tx('Descárgala y pon el archivo en la misma carpeta, en lugar del que tienes. Antes, guarda tu progreso desde los ajustes por si acaso.');
  $('ver-t').textContent=Tx`Versión ${corta(VERSION)}`+(hay?Tx`. Ya está la ${corta(ULTIMA)}.`:ULTIMA?Tx('. Es la última.'):'.')}
 $('nu-no').onclick=()=>{SALTA=ULTIMA;pintaVer();guarda();$('b-aj').focus()};
 async function miraVer(){if(!DESC||navigator.onLine===false)return;
- try{const r=await fetch('https://raw.githubusercontent.com/Bladedragon2005/simulador-de-robots/main/package.json',{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(10000)});if(!r.ok)return;const v=(await r.json())?.version;if(esVer(v)){ULTIMA=v;pintaVer()}}catch{}}
+ try{const r=await fetch('https://raw.githubusercontent.com/Bladedragon2005/simulador-de-robots/main/package.json',{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(10000)});if(!r.ok)return;const d=await r.json(),v=d?.version;if(esVer(v)){ULTIMA=v;NOVE=leeNove(d.novedades);pintaVer()}}catch{}}
 
 /* ---------- modo oscuro ---------- */
 function ponOsc(){if(OSC)document.documentElement.dataset.tema='oscuro';else delete document.documentElement.dataset.tema;$('b-osc').setAttribute('aria-checked',OSC)}

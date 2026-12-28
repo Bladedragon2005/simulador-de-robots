@@ -12,7 +12,7 @@ for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','i
     t=lee('src/'+n)
     if n=='rapej.js':x='{EJS,hazEJS,refs,evalR,simula,trazas,LARGO,zde,v3,HACIA,xyz,CATS}';t=f'const{x}=(()=>{{\n{t}\nreturn{x}}})();'
     if n=='aprende.js':
-        for m,x in [('/*APRETXT*/','apretxt.js'),('/*APRELETR*/','apreletr.js'),('/*APRETEO*/','apreteo.js'),('/*APREMAS*/','apremas.js'),('/*APREPROB*/','apreprob.js'),('/*APREPRA*/','aprepra.js'),('/*PREGUNTAS*/','preguntas.js'),('/*DETALLES*/','detalles.js'),('/*APRETEST*/','apretest.js'),('/*APRERES*/','apreres.js'),('/*APREPAG*/','aprepag.js')]:
+        for m,x in [('/*APRETXT*/','apretxt.js'),('/*APRELETR*/','apreletr.js'),('/*APRETEO*/','apreteo.js'),('/*APREMAS*/','apremas.js'),('/*APREPROB*/','apreprob.js'),('/*APREPRA*/','aprepra.js'),('/*PREGUNTAS*/','preguntas.js'),('/*DETALLES*/','detalles.js'),('/*APRETEST*/','apretest.js'),('/*APRERES*/','apreres.js'),('/*APREPAG*/','aprepag.js'),('/*IMPRIME*/','imprime.js')]:
             assert t.count(m)==1,m
             t=t.replace(m,lee('src/'+x))
         x='{APR,RB,EST,TEO,PRA,NUEVO,movT,camT,eulT,rrS,rrP,polS,MZXZ,deZXZ,APR,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,TST,VER,PRG,NIV,TEMAS,MEZ,perfil,respu,hojaT,EUL,RBent:ent,sisL,escL,cruL,derL}';t=f'const APRE=(()=>{{\n{t}\nreturn{x}}})();'
