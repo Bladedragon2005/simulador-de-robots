@@ -32,12 +32,12 @@ DB.clear();const c=await b.newContext(),v=await disp({ctx:c,local:true});const e
 const w=await disp({ctx:c});await w.waitForTimeout(300);di(await val(w)==ej,'E1');di(DB.get('examen_j')?.c==ej,'E2');di(DB.get('examen_L')?.c=='500 50 300 100','E3');di(DB.size==2,'E4 '+[...DB.keys()]);
 const w2=await disp();di((await w2.textContent('#tit')).includes('L1 500'),'E5');di(await w2.inputValue('#m-L1')=='500','E6');
 // F. archivo: guardar y cargar en otro sitio, con la página en Claude
-await ir(w,'extra-4','i');await w.fill('#cod',await S(w,'extra-4','i'));await w.click('#b-gar');await w.waitForTimeout(150);di(w.bajado?.[0]=='mi_codigo_robots.txt','F1');di(/Guardado como/.test(await w.textContent('#gmsg')),'F2');
+await ir(w,'extra-4','i');await w.fill('#cod',await S(w,'extra-4','i'));await w.click('#b-gar');await w.waitForTimeout(150);di(w.bajado?.[0]=='progreso_robots.txt','F1');di(/Guardado como/.test(await w.textContent('#gmsg')),'F2');
 fs.writeFileSync('copia.txt',w.bajado[1].replace(/\n/g,'\r\n'));const z=await disp({local:true});di(/en este navegador/.test(await don(z)),'F3 '+await don(z));
 await z.setInputFiles('#i-car','copia.txt');await z.waitForTimeout(200);console.log(await z.textContent('#gmsg'));await ir(z,'extra-4','i');di(await val(z)==await S(z,'extra-4','i'),'F4');await ir(z,'examen','j');di(await val(z)==ej,'F5');di(await z.inputValue('#m-L1')=='500','F6');
 // G. en el archivo independiente
 await z.fill('#cod',ej+'\n% otra');await z.setInputFiles('#i-car','copia.txt');await z.waitForTimeout(200);di(await val(z)==ej,'G1');di(await z.isVisible('#otra'),'G2');await z.click('#b-otra');di((await val(z)).endsWith('% otra'),'G3');
-const[dl]=await Promise.all([z.waitForEvent('download'),z.click('#b-gar')]);di(dl.suggestedFilename()=='mi_codigo_robots.txt','G4');const txt=fs.readFileSync(await dl.path(),'utf8');di(txt.includes('% otra')&&txt.includes('(extra-4/i)'),'G5');
+const[dl]=await Promise.all([z.waitForEvent('download'),z.click('#b-gar')]);di(dl.suggestedFilename()=='progreso_robots.txt','G4');const txt=fs.readFileSync(await dl.path(),'utf8');di(txt.includes('% otra')&&txt.includes('(extra-4/i)'),'G5');
 fs.writeFileSync('jacobiana.m',ej+'\n% de matlab');await z.setInputFiles('#i-car','jacobiana.m');await z.waitForTimeout(200);di((await val(z)).endsWith('% de matlab'),'G6');fs.writeFileSync('basura.txt','hola <b>x</b>');await z.setInputFiles('#i-car','basura.txt');await z.waitForTimeout(200);di(/No reconozco/.test(await z.textContent('#gmsg')),'G7');
 await z.reload();await z.waitForTimeout(300);di((await val(z)).endsWith('% de matlab'),'G8');
 // H. la app no deja bajar archivos: copiar y pegar

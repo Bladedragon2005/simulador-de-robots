@@ -45,7 +45,7 @@ En Windows, el `.zip` se saca con el botón derecho y «Extraer todo». Guarda e
 **En las dos**
 - Progreso y pistas de una en una.
 - Ajustes, en la rueda de arriba a la derecha: modo oscuro, chuleta con «Cheat mode», modo simplificado (la nota sin ventana), idioma y borrar todo el progreso.
-- El código se guarda solo en el navegador, y también se puede guardar y cargar en archivos.
+- Todo se guarda solo en el navegador. En los ajustes (la rueda) hay un botón «Guardar» y otro «Cargar» para llevarse el progreso entero en un archivo: código, tablas DH, notas y respuestas del test.
 
 ![Modo oscuro y chuleta](capturas/oscuro_y_chuleta.png)
 
@@ -65,7 +65,7 @@ Se leen aquí mismo. Cada ejercicio lleva su solución debajo.
 
 | Carpeta | Qué hay |
 |---|---|
-| `simulador-pc-movil/` | El simulador completo (versión 1.19.3), listo para usar en ordenador y en móvil |
+| `simulador-pc-movil/` | El simulador completo (versión 1.20), listo para usar en ordenador y en móvil |
 | `simulador-ordenador/` | Una prueba con un robot para un simulador solo de ordenador. No se continúa por ahora |
 | `versiones/` | Las páginas anteriores, de la 0.1 a la 0.8 (necesitan internet) |
 | `guias/` | El curso y las guías, con sus dibujos |

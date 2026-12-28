@@ -10,7 +10,7 @@ await p.click('#r-scara');await p.fill('#cod',await p.evaluate(()=>sim.sol(sim.e
 await p.reload();await p.waitForTimeout(300);ok(await p.inputValue('#s-idi')=='en'&&/Practise/.test(await p.textContent('#m-pra')),'se recuerda el idioma');
 const pr=()=>p.evaluate(()=>Object.entries(sim.PRO).filter(([k,v])=>v.h||v.m||v.t||v.p).map(x=>x[0]));let a=await pr();ok(a.some(k=>k.startsWith('rap-'))&&a.some(k=>!k.startsWith('rap-')),'hay progreso de los dos');
 await p.click('#b-aj');await p.click('#b-todo');ok((await pr()).length==a.length,'la primera pregunta');await p.click('#b-todo');ok(!(await pr()).length&&!/✓|\/50/.test(await p.textContent('#pr-t'))&&!/✓|%/.test(await p.textContent('#rpr-t')),'borra las dos');ok(/rotaZ/.test(await p.inputValue('#cod')),'el código sigue');
-await p.mouse.click(300,600);ok(await p.isHidden('#aj'),'se cierra al pulsar fuera');
+await p.mouse.click(20,600);ok(await p.isHidden('#aj'),'se cierra al pulsar fuera');
 // volver al castellano deja la página como estaba
 await idi('es');await p.fill('#cod','');await p.evaluate(()=>{localStorage.clear()});
 const o=await abre(1366,900,1,mal),b=()=>o.evaluate(()=>document.querySelector('main').innerText+[...document.querySelectorAll('textarea')].map(e=>e.value));const b0=await b();for(const l of['en','va','es'])await o.evaluate(l=>{const s=document.getElementById('s-idi');s.value=l;s.onchange({target:s})},l);const b1=await b();ok(b0==b1,'castellano igual que al empezar');if(b0!=b1){const x=b0.split('\n'),y=b1.split('\n');mal.push(x.map((t,i)=>t!=y[i]?t+' | '+y[i]:'').filter(Boolean).slice(0,5).join('\n'))}

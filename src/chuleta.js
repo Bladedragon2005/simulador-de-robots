@@ -31,6 +31,6 @@ function pintaChu(){const b=$('chu-c');$('chu-t').innerHTML=Object.entries(CHU).
 /* al cambiar de fichero o de parte, la chuleta cambia sola */
 const chuVa=()=>{const k=AP=='t'?'t':AP?'p':RAP.on?'r':fic;if(k!=chuK){chuK=k;if(CHE)pintaChu()}};
 function ponChe(){document.body.classList.toggle('che',CHE);$('chu').hidden=!CHE;$('b-che').setAttribute('aria-checked',CHE);if(CHE)pintaChu();else $('chu-c').innerHTML=''}
-$('b-che').onclick=()=>{CHE=!CHE;ponChe();if(CHE)cierraAj();guarda()};$('chu-x').onclick=()=>{CHE=false;ponChe();guarda();$('b-aj').focus()};
+$('b-che').onclick=()=>{CHE=!CHE;ponChe();if(CHE)$('aj').close();guarda()};$('chu-x').onclick=()=>{CHE=false;ponChe();guarda();$('b-aj').focus()};
 $('chu-t').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){chuK=b.dataset.k;pintaChu();$('ch-'+chuK).focus()}});
 $('chu-c').addEventListener('click',async e=>{const b=e.target;if(!b.matches('.chb'))return;const p=b.previousElementSibling;try{await navigator.clipboard.writeText(p.textContent);b.textContent=Tx('Copiado')}catch{getSelection().selectAllChildren(p);b.textContent=Tx('Seleccionado')}setTimeout(()=>b.textContent=Tx('Copiar'),1500)});

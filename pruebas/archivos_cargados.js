@@ -7,8 +7,8 @@ const plan=(id,k='d')=>p.evaluate(([id,k])=>sim.plan(sim.ROB.find(r=>r.id==id),k
 const pon=async c=>{await p.fill('#cod',c);await p.waitForTimeout(300)};
 const arch=(f,t)=>{fs.writeFileSync(D+f,t);return D+f};
 const sube=async(...f)=>{await p.setInputFiles('#i-car',f);await p.waitForTimeout(150)};
-const lista=()=>p.$$eval('#cargados li span',e=>e.map(x=>x.innerText.replace(/\n/g,' · ')));
-const quita=async(i=0)=>{const b=await p.$$('#cargados button');await b[i].click();await p.waitForTimeout(60)};
+const lista=()=>p.$$eval('#cargados li span',e=>e.map(x=>[...x.childNodes].map(y=>y.nodeName=='BR'?' · ':y.textContent).join('')));
+const quita=async(i=0)=>{if(await p.isHidden('#aj'))await p.click('#b-aj');const b=await p.$$('#cargados button');await b[i].click();await p.waitForTimeout(60)};
 // colores que se ven en un dibujo: ejes (rojo, verde y azul puros), gris de la silueta y números de encima
 const colores=id=>p.evaluate(id=>{const V=document.getElementById(id),[F,G,H]=V.querySelectorAll('canvas'),lee=X=>{const c=document.createElement('canvas');c.width=X.width;c.height=X.height;const x=c.getContext('2d');x.drawImage(X,0,0);return x.getImageData(0,0,c.width,c.height).data};
  sim.pon(sim.q());const d=lee(G);let ejes=0,gris=0,otros=0,num=0;

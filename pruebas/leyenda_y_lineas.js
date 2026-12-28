@@ -11,6 +11,6 @@ for(const w of[1366,390]){const p=await abre(w,900,1,mal,null),ver=s=>p.isVisibl
  for(const e of await p.evaluate(()=>sim.EJS.map(e=>[e.id,!!sim.refs(e)[0].tr.length]))){await p.click('#e-'+e[0]);await p.waitForTimeout(80);ok(await ver('#ley-t')==e[1],'trazo en '+e[0])}
  await p.click('#rb-ley');ok(!await ver('#rley')&&await T('#rb-ley')=='Ver leyenda','se cierra');
  // una línea encima de cada bloque, también del de guardar, que va a todo el ancho
- for(const[b,c]of[['#pt-1','#p-rob'],['#pt-2','#p-rap']]){await p.click(b);const r=await p.evaluate(c=>[...document.querySelectorAll(`${c} section,${c} .gua`)].filter(e=>e.offsetParent).map(e=>[getComputedStyle(e).backgroundImage.includes('gradient'),e.offsetWidth]),c);ok(r.length>=3&&r.every(x=>x[0]&&x[1]==r[0][1]),'líneas '+c+' '+JSON.stringify(r))}
+ for(const[b,c]of[['#pt-1','#p-rob'],['#pt-2','#p-rap']]){await p.click(b);const r=await p.evaluate(c=>[...document.querySelectorAll(`${c} section,${c} .gua`)].filter(e=>e.offsetParent).map(e=>[getComputedStyle(e).backgroundImage.includes('gradient'),e.offsetWidth]),c);ok(r.length>=2&&r.every(x=>x[0]&&x[1]==r[0][1]),'líneas '+c+' '+JSON.stringify(r))}
  await p.click('#pt-1');await p.click('#b-aj');await p.selectOption('#s-idi','va');await p.click('#aj-x');const t=await p.evaluate(()=>document.querySelector('main').innerText);ok(/monyica/i.test(t)&&!/canell/i.test(t)&&/Vore llegenda/.test(t),'valenciano')}
 console.log(mal.length?'MAL\n'+mal.join('\n'):`leyenda y líneas: ${n} comprobaciones, todo bien`)});

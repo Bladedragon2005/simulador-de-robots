@@ -20,5 +20,5 @@ await ir(a,'scara','d');const sd=await S(a,'scara','d');await a.fill('#cod',sd);
 for(let i=0;i<15;i++)await a.type('#cod','x');escr=0;await a.waitForTimeout(1700);di(escr==1,'escrituras por ráfaga '+escr);await a.fill('#cod',sd);await a.waitForTimeout(1500);
 const o=await disp();await ir(o,'scara','d');di(await val(o)==sd,'B no lo ve');await o.click('#b-eva');di((await o.textContent('#sal')).match(/50\/50/g)?.length==3,'B eval');
 
-await a.click('#pt-2');await a.click('#e-rap-c');const rs=await a.evaluate(()=>sim.refs(sim.EJS[4])[0].c);await a.fill('#rcod',rs);await a.click('#rb-eva');await a.waitForTimeout(2500);console.log('sube',DB.get('rap-c_r')?.c==rs,/Todo guardado/.test(await a.textContent('#rdonde')));
+await a.click('#pt-2');await a.click('#e-rap-c');const rs=await a.evaluate(()=>sim.refs(sim.EJS[4])[0].c);await a.fill('#rcod',rs);await a.click('#rb-eva');await a.waitForTimeout(2500);console.log('sube',DB.get('rap-c_r')?.c==rs,/Todo guardado/.test(await a.textContent('#donde')));
 const z=await disp();await z.click('#pt-2');await z.click('#e-rap-c');console.log('baja',await z.inputValue('#rcod')==rs,'progreso',/1 de 8/.test(await z.textContent('#rpr-r')),/✓/.test(await z.textContent('#e-rap-c')));process.exit()})()

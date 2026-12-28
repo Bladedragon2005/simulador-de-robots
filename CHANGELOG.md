@@ -1,5 +1,14 @@
 # Historia del simulador
 
+## 1.20 (28 de diciembre de 2026)
+
+- Los ajustes se abren en su propia ventana, con dos partes: «Tu progreso» y «Aspecto y ayuda».
+- Un solo botón «Guardar» y un solo botón «Cargar» para todo el simulador, dentro de los ajustes. Se quitan los que había en MATLAB y en RAPID.
+- El archivo, `progreso_robots.txt`, lleva el código de MATLAB y RAPID, las tablas DH, las notas, los favoritos y las respuestas del test. Antes solo llevaba el código.
+- Al cargar se junta con lo que ya hay. Si un código es distinto, el de antes queda en «Hay otra versión de este código».
+- «Cargar» también abre un `.m` o un `.mod` suelto y los archivos de versiones anteriores.
+- Si el navegador no puede guardar, el aviso sale encima del editor.
+
 ## Descarga (28 de diciembre de 2026)
 
 - La versión sin internet se descarga en un `.zip`. GitHub enseñaba el código del `.html` en vez de descargarlo. El simulador no cambia.

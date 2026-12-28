@@ -1,2 +1,4 @@
+// los ajustes son una ventana: antes de pulsar algo de dentro se abre, y antes de pulsar algo de fuera se cierra
+const ajustes=p=>{for(const que of['click','fill','selectOption']){const va=p[que].bind(p);p[que]=async(s,...o)=>{const q=await p.evaluate(s=>{const a=document.getElementById('aj');let e;try{e=document.querySelector(s)}catch{return''}return!a||!e?'':a.contains(e)&&!a.open?'abre':a.open&&!a.contains(e)?'cierra':''},s).catch(()=>'');if(q=='abre')await p.evaluate(()=>document.getElementById('b-aj').click());if(q=='cierra')await p.evaluate(()=>document.getElementById('aj').close());return va(s,...o)}}};
 // abre todos los grupos de robots al cargar la página, para que las pruebas puedan pulsar cualquiera
-module.exports=p=>{const va=p.goto.bind(p);p.goto=async(...a)=>{const r=await va(...a);await p.evaluate(()=>{for(const g of['xt','or','in'])document.querySelector(`#gr-${g}[aria-expanded=false]`)?.click()});return r}};
+module.exports=p=>{ajustes(p);const va=p.goto.bind(p);p.goto=async(...a)=>{const r=await va(...a);await p.evaluate(()=>{for(const g of['xt','or','in'])document.querySelector(`#gr-${g}[aria-expanded=false]`)?.click()});return r}};

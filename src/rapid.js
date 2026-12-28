@@ -67,15 +67,6 @@ $('rpis').addEventListener('click',e=>{if(e.target.id=='rb-pisx'){$('rpis').hidd
 function progresoR(){const f=EJS.map(e=>{const p=PRO[e.id]||{};return`<tr><th>${e.n}</th>${p.h?.r?`<td class="ok">✓${p.t?.r?' '+dura(p.t.r):''}${p.s?.r?Tx('<br><small>con la solución vista</small>'):''}</td>`:`<td>${p.m?.r!=null?p.m.r+' %':p.t?.r?dura(p.t.r):''}</td>`}<td>${p.p||''}</td></tr>`});
  $('rpr-r').textContent=Tx`${EJS.filter(e=>PRO[e.id]?.h?.r).length} de ${EJS.length} ejercicios completos.`;$('rpr-t').innerHTML=Tx`<thead><tr><th>Ejercicio</th><th>RAPID</th><th>Pistas</th></tr></thead><tbody>${f.join('')}</tbody>`}
 let rSeg=0;setInterval(()=>{if(document.hidden||!RAP.on||RAP.m!='pra'||Date.now()-toque>12e4||rpro().h?.r||!lleno(rc(),COD[rc()]))return;const t=rpro().t||={};t.r=(t.r||0)+1;if(++rSeg%30==0){toca(PROG);guarda();progresoR()}},1000);
-/* ---------- archivos ---------- */
-$('rb-mod').onclick=async()=>{const n=EJ.id.replace('rap-','ejercicio_')+'.mod',t=rcod.value;if(vacioR())return;const di=m=>$('rgmsg').textContent=m;
- if(!window.claude?.use){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);di(Tx('Busca ')+n+Tx(' en tus descargas.'));return}
- if(!baja){di(Tx('Aquí no se pueden guardar archivos. Copia el código y pégalo en una nota.'));return}
- try{await baja.save({filename:n+'.txt',data:t});di(Tx('Guardado como ')+n+'.txt.')}catch(e){di(e?.code=='declined'?Tx('No se ha guardado.'):Tx('Esta app no deja guardar archivos. Copia el código y pégalo en una nota.'))}};
-$('rb-car').onclick=()=>$('ri-car').click();
-$('ri-car').onchange=async e=>{const a=e.target.files[0];e.target.value='';if(!a)return;const di=m=>$('rgmsg').textContent=m;if(a.size>2e6){di(Tx('Ese archivo es demasiado grande para ser código.'));return}let t;try{t=(await lee1(a)).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')}catch{di(Tx('No se ha podido leer el archivo.'));return}
- if(TROZO.test(t)){carga([[t,a.name]]);di($('gmsg').textContent);return}if(!/^\s*(%%%[^]*?%%%\s*)?(!.*\n\s*)*module\b/i.test(t)){di(Tx('No reconozco ese archivo. Tiene que ser un módulo de RAPID, que empieza por MODULE.'));return}
- t=t.replace(/^\s*%%%[^]*?%%%\s*/,'');const c=rc(),x=COD[c]??'';if(lleno(c,x)&&x.trim()!=t.trim())COP[c]=x;pon(c,t.trimEnd());toca(c);editorR();$('rsal').innerHTML='';guarda();calcula(true);di(Tx`Cargado ${a.name} en «${EJ.n}».`)};
 /* ---------- animación ---------- */
 const fotR=t=>{const f=SIM.fr;let a=0,b=f.length-1;while(a<b){const m=(a+b+1)>>1;f[m].t<=t+1e-9?a=m:b=m-1}return a};
 const lineaDe=t=>{let l=0;for(const h of SIM.hitos){if(h.t<=t+1e-9)l=h.l;else break}return l};
