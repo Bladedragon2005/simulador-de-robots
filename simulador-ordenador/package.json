@@ -1,0 +1,23 @@
+{
+  "name": "simulador-ordenador",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "ver": "vite",
+    "comprobar": "tsc --noEmit && node --experimental-strip-types pruebas/cinematica.ts",
+    "construir": "tsc --noEmit && vite build",
+    "programa": "tauri build --no-bundle --target x86_64-pc-windows-gnu"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

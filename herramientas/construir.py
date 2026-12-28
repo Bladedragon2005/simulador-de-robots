@@ -1,4 +1,4 @@
-# Junta las piezas de src/ y las soluciones de matlab/ en una sola página: simulador/index.html
+# Junta las piezas de src/ y las soluciones de matlab/ en una sola página: simulador-pc-movil/index.html
 # Uso: python3 herramientas/construir.py [otra_ruta.html]
 import base64, re, sys
 from pathlib import Path
@@ -50,5 +50,5 @@ const TEXTOS={lee('src/textos.json').strip()};
 {main}</script>
 </body></html>
 '''
-sal=Path(sys.argv[1]) if len(sys.argv)>1 else RAIZ/'simulador/index.html'
+sal=Path(sys.argv[1]) if len(sys.argv)>1 else RAIZ/'simulador-pc-movil/index.html'
 sal.parent.mkdir(exist_ok=True);sal.write_text(h,encoding='utf-8');print(len(h),sal)

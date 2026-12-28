@@ -8,11 +8,11 @@ Simulador en el navegador para practicar el examen de robotizados: la parte de M
 
 | Quiero | Archivo |
 |---|---|
-| Usarlo sin internet, en cualquier ordenador | [Descargar `simulador_robots.html`](../../raw/main/simulador/simulador_robots.html) y abrirlo con Chrome o Edge |
-| Un programa de Windows | [Descargar `SimuladorRobots.exe`](../../raw/main/simulador/SimuladorRobots.exe) |
+| Usarlo sin internet, en cualquier ordenador | [Descargar `simulador_robots.html`](../../raw/main/simulador-pc-movil/simulador_robots.html) y abrirlo con Chrome o Edge |
+| Un programa de Windows | [Descargar `SimuladorRobots.exe`](../../raw/main/simulador-pc-movil/SimuladorRobots.exe) |
 | Ver cómo era antes | carpeta [`versiones/`](versiones), una página por versión |
 
-Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para guardarlo, o usa el botón de la flecha hacia abajo en la [página del archivo](simulador/simulador_robots.html). El `.exe` no está firmado, así que Windows puede avisar la primera vez.
+Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para guardarlo, o usa el botón de la flecha hacia abajo en la [página del archivo](simulador-pc-movil/simulador_robots.html). El `.exe` no está firmado, así que Windows puede avisar la primera vez.
 
 ## Qué tiene
 
@@ -65,7 +65,8 @@ Se leen aquí mismo. Cada ejercicio lleva su solución debajo.
 
 | Carpeta | Qué hay |
 |---|---|
-| `simulador/` | La versión actual, lista para usar |
+| `simulador-pc-movil/` | El simulador completo (versión 1.18), listo para usar en ordenador y en móvil |
+| `simulador-ordenador/` | El simulador nuevo, solo para ordenador. De momento es una prueba con un robot |
 | `versiones/` | Las páginas anteriores, de la 0.1 a la 0.8 (necesitan internet) |
 | `guias/` | El curso y las guías, con sus dibujos |
 | `src/` | El código del simulador |
@@ -98,7 +99,7 @@ Hacen falta Python 3 y Node.
 
 ```
 npm install
-npm run construir     # src/ y matlab/ -> simulador/index.html y simulador_robots.html
+npm run construir     # src/ y matlab/ -> simulador-pc-movil/index.html y simulador_robots.html
 npm run probar        # todas las pruebas (tardan unos cuatro minutos y usan Chrome)
 herramientas/exe.sh   # el .exe, con Go
 ```

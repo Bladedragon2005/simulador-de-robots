@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## Dos carpetas (28 de diciembre de 2026)
+
+- La carpeta `simulador/` pasa a llamarse `simulador-pc-movil/`. Dentro está la 1.18, sin cambios.
+- Carpeta nueva, `simulador-ordenador/`: prueba de un simulador solo para ordenador, en TypeScript, con el SCARA en 3D en directo.
+
 ## 1.18 (28 de diciembre de 2026)
 
 - Los robots de «Problemas» (Directa, Jacobiana, Inversa y Practica tú) dejan de ser cajas. Un cilindro azul es una articulación que gira; una funda naranja con una barra que la atraviesa, una que desliza. La barra mide siempre lo mismo y no se estira al moverla.

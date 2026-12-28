@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de ordenador, prueba</title>
+</head>
+<body>
+<main>
+  <section id="vista" aria-label="SCARA en 3D"><div id="letras"></div><output id="fps"></output></section>
+  <aside>
+    <h1>SCARA</h1>
+    <div id="mandos"></div>
+    <div class="fila">
+      <button id="solo" aria-pressed="false">Mover solo</button>
+      <button id="ejes" aria-pressed="false">Ver ejes</button>
+      <button id="casa">Como en el dibujo</button>
+      <button id="tema">Modo oscuro</button>
+    </div>
+    <h2><sup>0</sup>A<sub>4</sub></h2>
+    <table id="matriz"><tbody></tbody></table>
+    <p id="punta"></p>
+    <p class="nota">Cilindro azul: gira. Funda naranja con una barra que la atraviesa: desliza. Arrastra el robot para girarlo y usa la rueda para acercarte.</p>
+  </aside>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
