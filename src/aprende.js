@@ -72,14 +72,14 @@ function fig(r,q,o={},cam={}){const W=o.W||460,H=o.H||330,S=SR(r,q),O=S.map(s=>c
  r.dh.forEach((f,i)=>{const[,d,a]=filaN(r,i,q),z=eje(i,2),x=eje(i+1,0),A=mas(O[i],z,d),t=r.T[i];if(Math.abs(d)>1e-6)L.prisma(O[i],A,U*.36,'fe'+i%4);if(Math.abs(a)>1e-6)L.prisma(A,O[i+1],U*.36,'fe'+i%4);
   /* el brazo es una barra plana con las puntas redondas */
   if(Math.abs(a)>1e-6){pz.push({t:'barra',a:A,b:O[i+1],r:U*.27,e:z});for(const p of[A,O[i+1]])cil('tramo',mas(p,z,-U*.27),mas(p,z,U*.27),.27)}
-  if(t=='R'){cil('tramo',O[i],A,.25);const fin=i&&igual(O[i],pf);/* en la punta, el cilindro acaba en P */cil('gira',mas(O[i],z,U*(fin?-.5:-.62)),mas(O[i],z,U*(fin?0:.62)),fin?.36:.42);L.prisma(mas(O[i],z,-U*.7),mas(O[i],z,U*.7),U*.72,'fj',14)}
+  if(t=='R'){cil('tramo',O[i],A,.25);const fin=i&&igual(O[i],pf);cil('gira',mas(O[i],z,U*(fin?-1.3:-.62)),mas(O[i],z,U*(fin?-.8:.62)),fin?.4:.42);/* un cilindro liso gira sin que se note: lleva dos dedos, y P queda entre las puntas */if(fin)for(const s of[-1,1]){const c=mas(O[i],x,s*U*.27);pz.push({t:'dedo',a:mas(c,z,-U*.85),b:c,r:U*.1,e:x})}L.prisma(mas(O[i],z,-U*.7),mas(O[i],z,U*.7),U*.72,'fj',14)}
   else{const Q=Math.max(r===RB.scara?50:r===RB.esf?2:1,r.q?.[i]??0,q[i]),l=d-q[i],pon=(t,a,b,r)=>cil(t,mas(O[i],z,a),mas(O[i],z,b),r);
    if(!i){const s=r.T[1]=='R';const fi=l+Q+U*(!s?.7:/^0$/.test(r.dh[1][2])?0:.9);pon('acero',-U*1.2,fi,.17);L.ve(mas(O[i],z,fi));pon('funda',d-U*(s?1.7:.75),d+U*(s?-.5:.75),.38)}
-   else{const junto=r.T[i-1]=='R'&&igual(O[i],O[i-1]),h=U*(junto?1.6:.75),ini=d-l-Q-U*.95+(junto?U*.6:0);pon('acero',ini,d,.17);pon('funda',junto?U*.35:-h,h,.38);if(!igual(O[i-1],O[i])&&Math.abs(punto(uni(mas(O[i],O[i-1],-1)),z))<.99)L.ve(mas(O[i],z,ini));if(junto)L.ve(mas(O[i],z,ini))}
+   else{const junto=r.T[i-1]=='R'&&igual(O[i],O[i-1]),h=U*(junto?1.6:.75),ini=d-l-Q-U*.95+(junto?U*.6:0);pon('acero',ini,d-(r.T[i+1]=='R'&&igual(O[i+1],pf)?U*.9:0),.17);pon('funda',junto?U*.35:-h,h,.38);if(!igual(O[i-1],O[i])&&Math.abs(punto(uni(mas(O[i],O[i-1],-1)),z))<.99)L.ve(mas(O[i],z,ini));if(junto)L.ve(mas(O[i],z,ini))}
    const m=Math.max(U*1.1,Math.min(U*2.4,d*.62));L.prisma(mas(O[i],z,d*.5-m/2),mas(O[i],z,d*.5+m/2),U*.72,'fj')}});
  const zf=eje(n,2);L.bola(pf,'fp',4.5);
  if(o.z)for(let i=0;i<n;i++)L.linea(mas(O[i],eje(i,2),-U*2.6),mas(O[i],eje(i,2),U*3.6),'fd');
- if(o.cotas)r.dh.forEach((f,i)=>{const[,d,a]=filaN(r,i,q),z=eje(i,2),A=mas(O[i],z,d);if(/l/.test(f[1])&&Math.abs(d)>.1)L.texto(mas(O[i],z,d*(r.T[i]=='P'?.86:.6)),cota(f[1]),'fl',15,-10);if(/l/.test(f[2]))L.texto(mas(A,eje(i+1,0),a*.55),cota(f[2]),'fl',4,-15)});
+ if(o.cotas)r.dh.forEach((f,i)=>{const[,d,a]=filaN(r,i,q),z=eje(i,2),A=mas(O[i],z,d);if(/l/.test(f[1])&&Math.abs(d)>.1)L.texto(mas(O[i],z,d*(r.T[i]=='P'?.86:.6)),cota(f[1]),'fl',r.T[i]=='P'&&r.T[i+1]=='R'&&igual(O[i+1],pf)?38:15,-10);if(/l/.test(f[2]))L.texto(mas(A,eje(i+1,0),a*.55),cota(f[2]),'fl',4,-15)});
  if(o.qs)[...r.T].forEach((t,i)=>{const z=eje(i,2);if(t=='R')L.arco(mas(O[i],z,U*(r===RB.rr?0:1.25)),z,U*1.35,sub('q',i+1));else{const d=filaN(r,i,q)[1],s=uni(cruz(z,L.cam)),A=mas(mas(O[i],z,d*.5-U*.9),s,-U*1.25*(r.lad?.[i]||1));L.flecha(A,mas(A,z,U*2),'fq',sub('q',i+1))}});
  if(o.foco!=null){const i=o.foco,[,d]=filaN(r,i,q),A=mas(O[i],eje(i,2),d);L.linea(O[i],A,'fdd');L.linea(A,O[i+1],'faa')}
  const pe=(i,g,l=2.5,et=true)=>{for(const[k,c]of[[2,'cz'],[0,'cx'],[1,'cy']])if(k!=1||o.y||n==0)L.flecha(O[i],mas(O[i],eje(i,k),U*l),c,et?sub('xyz'[k],i):'',g)};

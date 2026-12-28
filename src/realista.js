@@ -24,7 +24,7 @@ function taller(){let Ren;try{Ren=new THREE.WebGLRenderer({antialias:true,alpha:
  const som=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:.24,depthWrite:false}));som.rotation.x=-Math.PI/2;som.receiveShadow=true;sc.add(som);
  T={Ren,sc,gr,cm,sol,som,fotos:new Map(),verde:mat(0x3fae9c,{roughness:.42}),azul:mat(0x2463b4,{roughness:.36}),nar:mat(0xe8791a,{roughness:.36}),acero:mat(0xc4ccd2,{roughness:.25,metalness:.75}),osc:mat(0x59636c)};
  Ren.domElement.addEventListener('webglcontextlost',()=>{T=null;GEO.clear()});return T}
-/* piezas: una lista de {t: 'tramo' | 'barra' | 'gira' | 'funda' | 'acero' | 'base', a, b, r, e} en unidades del dibujo. u: hacia arriba; h: hacia dónde mira la cámara; v: {der, arr, cam, s, ox, oy, W, H} */
+/* piezas: una lista de {t: 'tramo' | 'barra' | 'gira' | 'funda' | 'acero' | 'base' | 'dedo', a, b, r, e} en unidades del dibujo. u: hacia arriba; h: hacia dónde mira la cámara; v: {der, arr, cam, s, ox, oy, W, H} */
 const hay3=()=>T!==false&&typeof THREE!='undefined'&&!!(T||taller());
 function pinta(piezas,u,h,v,noche,suelo,D){
  const K=100,k=[u[1]*h[2]-u[2]*h[1],u[2]*h[0]-u[0]*h[2],u[0]*h[1]-u[1]*h[0]],w=p=>[dot(p,k)*K,dot(p,u)*K,dot(p,h)*K],{gr,cm,Ren,sol,som,verde,azul,nar,acero,osc}=T,up=new THREE.Vector3(0,1,0);gr.clear();
@@ -35,6 +35,7 @@ function pinta(piezas,u,h,v,noche,suelo,D){
  for(const{t,a,b,r,e}of piezas){
   if(t=='tramo')cil(verde,a,b,r,.1);
   if(t=='barra')pon(geo('cuadro',()=>{const g=cuadro(.12);g.scale(1,1,.68);return g}),verde,a,b,r,e);
+  if(t=='dedo')pon(geo('dedo',()=>cuadro(.25)),osc,a,b,r,e);
   if(t=='gira')cil(azul,a,b,r,.1);
   if(t=='acero')cil(acero,a,b,r,.25);
   /* la funda es un tubo: se ve el hueco por el que pasa la barra */

@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.19.1 (28 de diciembre de 2026)
+
+- SCARA de «Problemas»: la punta lleva dos dedos, como una pinza, para que se vea cómo gira con q4. P queda entre las puntas.
+
 ## 1.19 (28 de diciembre de 2026)
 
 - Los robots de «Problemas» que se mueven se pintan en directo. Antes cada movimiento se convertía en una imagen y eso los frenaba. Se ven igual, y algo más nítidos.
