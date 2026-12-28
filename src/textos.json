@@ -3922,5 +3922,14 @@
 "Todavía no hay nada que guardar.":["Encara no hi ha res que guardar.", "There is nothing to save yet."],
 "No reconozco ese archivo. Tiene que ser uno guardado aquí, un .m con la función cinematicaDirecta, cinematicaInversa o jacobiana, o un .mod de RAPID.":["No reconec eixe fitxer. Ha de ser un guardat ací, un .m amb la funció cinematicaDirecta, cinematicaInversa o jacobiana, o un .mod de RAPID.", "This file is not valid. It must be one saved here, a .m file with the function cinematicaDirecta, cinematicaInversa or jacobiana, or a RAPID .mod file."],
 "tu progreso":["el teu progrés", "your progress"],
-"Código que has cargado":["Codi que has carregat", "Code you have loaded"]
+"Código que has cargado":["Codi que has carregat", "Code you have loaded"],
+"Hay una versión nueva del simulador, la {}. Tú tienes la {}.":["Hi ha una versió nova del simulador, la {}. Tu tens la {}.", "There is a new version of the simulator, {}. You have {}."],
+"Descarga el programa y ábrelo en lugar del que tienes. Tu progreso se mantiene.":["Descarrega el programa i obri'l en lloc del que tens. El teu progrés es manté.", "Download the program and open it instead of the one you have. Your progress stays."],
+"Descárgala y pon el archivo en la misma carpeta, en lugar del que tienes. Antes, guarda tu progreso desde los ajustes por si acaso.":["Descarrega-la i posa l'arxiu en la mateixa carpeta, en lloc del que tens. Abans, guarda el teu progrés des dels ajustos per si de cas.", "Download it and put the file in the same folder, in place of the one you have. Before that, save your progress from the settings, just in case."],
+"Versión {}":["Versió {}", "Version {}"],
+". Ya está la {}.":[". Ja està la {}.", ". Version {} is out."],
+". Es la última.":[". És l'última.", ". It is the latest one."],
+"Ahora no":["Ara no", "Not now"],
+"Descargar":["Descarregar", "Download"],
+"Descargar la nueva":["Descarregar la nova", "Download the new one"]
 }

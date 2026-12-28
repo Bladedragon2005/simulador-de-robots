@@ -1,5 +1,12 @@
 # Historia del simulador
 
+## 1.21 (28 de diciembre de 2026)
+
+- El simulador descargado (el `.exe` y el archivo sin internet) avisa al abrirse si hay una versión nueva, con un botón para descargarla. «Ahora no» quita el aviso hasta la versión siguiente.
+- Para saberlo lee el número de versión de este repositorio. No envía datos del usuario, y sin internet funciona igual que antes.
+- En los ajustes sale la versión que tienes.
+- Las copias descargadas antes de la 1.21 no pueden avisar: hay que descargarla una vez a mano.
+
 ## 1.20 (28 de diciembre de 2026)
 
 - Los ajustes se abren en su propia ventana, con dos partes: «Tu progreso» y «Aspecto y ayuda».

@@ -1,13 +1,13 @@
 # Junta las piezas de src/ y las soluciones de matlab/ en una sola página: simulador-pc-movil/index.html
 # Uso: python3 herramientas/construir.py [otra_ruta.html]
-import base64, re, sys
+import base64, json, re, sys
 from pathlib import Path
 RAIZ=Path(__file__).resolve().parent.parent
 lee=lambda n:(RAIZ/n).read_text(encoding='utf-8')
 # id de la solución dentro de la página -> carpeta de matlab/. Los ids no se cambian: el código guardado depende de ellos
 CARPETA={'extra1': 'cangrejo', 'extra2': 'camaleon', 'extra3': 'grulla', 'extra4': 'koala', 'scara_v17': 'scara'}
 main=lee('src/main.js')
-for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','inventa.js'),('/*MEJORAS*/','mejoras.js'),('/*RAPEJ*/','rapej.js'),('/*APRENDE*/','aprende.js'),('/*RAPID*/','rapid.js'),('/*CHULETA*/','chuleta.js'),('/*AJUSTES*/','ajustes.js')]:
+for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','inventa.js'),('/*MEJORAS*/','mejoras.js'),('/*RAPEJ*/','rapej.js'),('/*APRENDE*/','aprende.js'),('/*RAPID*/','rapid.js'),('/*CHULETA*/','chuleta.js'),('/*AJUSTES*/','ajustes.js'),('/*ACTUALIZA*/','actualiza.js')]:
     assert main.count(marca)==1,marca
     t=lee('src/'+n)
     if n=='rapej.js':x='{EJS,hazEJS,refs,evalR,simula,trazas,LARGO,zde,v3,HACIA,xyz,CATS}';t=f'const{x}=(()=>{{\n{t}\nreturn{x}}})();'
@@ -17,6 +17,7 @@ for marca,n in [('/*BRAZO*/','brazo.js'),('/*G3D*/','tres.js'),('/*INVENTA*/','i
             t=t.replace(m,lee('src/'+x))
         x='{APR,RB,EST,TEO,PRA,NUEVO,movT,camT,eulT,rrS,rrP,polS,MZXZ,deZXZ,APR,pintaAp,hojaP,SR,jacN,vale,num,dosT,placa,camara,TST,VER,PRG,NIV,TEMAS,MEZ,perfil,respu,hojaT,EUL,RBent:ent,sisL,escL,cruL,derL}';t=f'const APRE=(()=>{{\n{t}\nreturn{x}}})();'
         t=lee('src/realista.js')+t
+    if n=='actualiza.js':t=t.replace('{{VERSION}}',json.loads(lee('package.json'))['version'])
     main=main.replace(marca,t)
 css='<style>\n'+lee('src/base.css')
 css+="#msg{margin:0;padding:0 8px 6px;font-size:13px}#msg:empty{display:none}.mv{padding:4px 6px 6px}.pan td input{width:92%;height:26px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:13px Arial;text-align:center;appearance:textfield;-moz-appearance:textfield;margin:0}.pan td input::-webkit-inner-spin-button{display:none}\n"+lee('src/estilos.css')+"@media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}\n"

@@ -180,7 +180,7 @@ let CAR=[];
 let OSC=false;const CT=(a,b)=>OSC?b:a,tono=c=>{const k=new THREE.Color(c);if(OSC){const h=k.getHSL({});if(h.l<.46)k.setHSL(h.h,h.s*.85,.46)}return k};
 const RAP={on:false,e:'rap-l',m:'pra',sil:true};
 const PRO={},PROG='progreso/p';/* PRO: robot -> {h: cuándo salió a 50/50, m: mejor nota, t: segundos, p: pistas, v: ha abierto la solución, s: salió con ella vista, x: cuándo se borró} */
-const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined,ley:VLEY||undefined,ap:AP||undefined,aps:Object.keys(APRE.EST).length?APRE.EST:undefined,tst:Object.keys(APRE.TST).length?APRE.TST:undefined,tve:APRE.VER.t||undefined,smd:APRE.VER.m||undefined,gr:[...ABRE]});
+const estado=()=>({cod:COD,rob:R.id,modo,fic,L,fe:FE,sb:SB,cop:COP,car:CAR,ejes:ejT,sil,sue,inv:ROB.filter(r=>r.sem).map(r=>r.sem),dht:DHT,pro:PRO,rap:RAP,osc:OSC||undefined,idi:IDI=='es'?undefined:IDI,che:CHE||undefined,simp:SIMP||undefined,salta:SALTA||undefined,ley:VLEY||undefined,ap:AP||undefined,aps:Object.keys(APRE.EST).length?APRE.EST:undefined,tst:Object.keys(APRE.TST).length?APRE.TST:undefined,tve:APRE.VER.t||undefined,smd:APRE.VER.m||undefined,gr:[...ABRE]});
 const guarda=()=>{try{localStorage.setItem(CL,JSON.stringify(estado()));sinSitio=false}catch{sinSitio=true}donde();cargados()};
 const lleno=(c,t)=>{if(!t||!t.trim())return false;if(c==MED)return t!=L0;if(c==PROG)return t!='{}';const[a,k]=c.split('/'),r=ROB.find(x=>x.id==a),l=x=>x.replace(/\s/g,'');return!moldes(k,6).includes(l(t))&&(k=='r'||!moldes(k,r.t.length).includes(l(t)))};
 const escrito=k=>{const c=R.id+'/'+k;return lleno(c,COD[c])?COD[c]:null};
@@ -439,6 +439,7 @@ let AP='';const NOMAP={b:'basicos',d:'directa',j:'jacobiana',i:'inversa',p:'prac
 /*RAPID*/
 /*CHULETA*/
 /*AJUSTES*/
+/*ACTUALIZA*/
 /* ---------- modo oscuro ---------- */
 function ponOsc(){if(OSC)document.documentElement.dataset.tema='oscuro';else delete document.documentElement.dataset.tema;$('b-osc').setAttribute('aria-checked',OSC)}
 $('b-osc').onclick=()=>{OSC=!OSC;ponOsc();colores();pintar();RE3.tema(OSC);if(rV&&!rV.mal){rV.tema();if(SIM)cambiaSim()}guarda()};
@@ -483,7 +484,7 @@ function start(d){let g={};try{g=JSON.parse(localStorage.getItem(CL))||{}}catch{
  pintaRobs();elige(deHash()||ROB.find(x=>x.id==g.rob)||ROB[0]);if(Array.isArray(g.gr)){ABRE.clear();g.gr.forEach(x=>GRU.some(y=>y[0]==x)&&ABRE.add(x));pintaRobs();aLaVista($('r-'+R.id))}
  if(g.q&&g.q.length==q.length){q=g.q;todo()}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintar()});
- window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();progresoR();parte(AP||(RAP.on?2:1));chuVa();ponChe();guarda();conecta()}
+ window.claude?.hot?.snapshot?.(()=>({...estado(),q}));progreso();progresoR();parte(AP||(RAP.on?2:1));chuVa();ponChe();if(esVer(g.salta))SALTA=g.salta;pintaVer();guarda();conecta();miraVer()}
 window.sim={APRE,RP,EJS,refs,evalR,RAP,rap:()=>({EJ,SIM,rT,rRes,rPlay}),rT:t=>{rPara();rT=t*SIM.dur;pintaR()},inventa,PRO,DHT,ROB,L,jaco,ref,evaluar,elige,sol,plan,COD,euler,motSol,mot,brazo,cuenta,sinPistas,mias,piezas,pon:v=>{q=v;todo()},est:()=>R,q:()=>q,mia:()=>mia};
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
 }

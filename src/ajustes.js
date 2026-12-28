@@ -12,5 +12,5 @@ function rehazDatos(){const inv=ROB.filter(r=>r.sem).map(r=>inventa(r.sem));ROB.
 /* cambia toda la página al momento, sin recargar: se conservan el código, la posición y lo que tengas abierto */
 function ponIdioma(l){if(!IDIOMAS.includes(l)||l==IDI)return;IDI=l;const u=ult,ru=rUlt,x=$('robs').scrollLeft;rPara();textosFijos();rehazDatos();ponTapar();noTodo();pintaRobs();$('robs').scrollLeft=x;pintaRobot();if(u!=null){ult=u;$('b-vac').textContent=Tx('Deshacer')}
  for(const i of['gmsg','aj-ok'])$(i).textContent='';if($('sin3d'))$('sin3d').textContent=Tx('Este navegador no puede mostrar el 3D. Los números y tu código sí funcionan.');
- if(RAP.on){abreEj(EJ);if(ru!=null){rUlt=ru;$('rb-vac').textContent=Tx('Deshacer')}}else pintaEjs();if(AP)APRE.pintaAp(AP);progreso();progresoR();donde();cargados();if(CHE)pintaChu();$('s-idi').value=l;guarda()}
+ if(RAP.on){abreEj(EJ);if(ru!=null){rUlt=ru;$('rb-vac').textContent=Tx('Deshacer')}}else pintaEjs();if(AP)APRE.pintaAp(AP);progreso();progresoR();donde();cargados();pintaVer();if(CHE)pintaChu();$('s-idi').value=l;guarda()}
 $('s-idi').onchange=e=>ponIdioma(e.target.value);

@@ -1,7 +1,7 @@
 // Abre el simulador de robots en su propia ventana.
 // Lleva dentro simulador.html: lo copia en la carpeta de datos del usuario y lo
 // abre con Edge o Chrome en modo aplicación (sin barra de direcciones).
-// No usa internet y no necesita permisos de administrador.
+// El programa no usa internet (la página solo mira si hay una versión nueva) y no necesita permisos de administrador.
 package main
 
 import (

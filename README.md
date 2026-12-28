@@ -12,7 +12,7 @@ Simulador en el navegador para practicar el examen de robotizados: la parte de M
 | Un programa de Windows | [Descargar `SimuladorRobots.exe`](../../raw/main/simulador-pc-movil/SimuladorRobots.exe) |
 | Ver cómo era antes | carpeta [`versiones/`](versiones), una página por versión |
 
-En Windows, el `.zip` se saca con el botón derecho y «Extraer todo». Guarda el archivo siempre en la misma carpeta, para no perder tu progreso. El `.exe` no está firmado, así que Windows puede avisar la primera vez.
+En Windows, el `.zip` se saca con el botón derecho y «Extraer todo». Guarda el archivo siempre en la misma carpeta, para no perder tu progreso. Cuando haya una versión nueva, el simulador descargado lo avisa al abrirse, si hay internet (desde la 1.21). El `.exe` no está firmado, así que Windows puede avisar la primera vez.
 
 ## Qué tiene
 
@@ -65,7 +65,7 @@ Se leen aquí mismo. Cada ejercicio lleva su solución debajo.
 
 | Carpeta | Qué hay |
 |---|---|
-| `simulador-pc-movil/` | El simulador completo (versión 1.20), listo para usar en ordenador y en móvil |
+| `simulador-pc-movil/` | El simulador completo (versión 1.21), listo para usar en ordenador y en móvil |
 | `simulador-ordenador/` | Una prueba con un robot para un simulador solo de ordenador. No se continúa por ahora |
 | `versiones/` | Las páginas anteriores, de la 0.1 a la 0.8 (necesitan internet) |
 | `guias/` | El curso y las guías, con sus dibujos |
@@ -90,6 +90,7 @@ Dentro de `src/`:
 | `rapi.js`, `rapej.js`, `rapid.js` | Intérprete de RAPID, ejercicios con su corrección, y la pestaña |
 | `chuleta.js` | Cheat mode |
 | `ajustes.js` | La rueda de ajustes y el cambio de idioma |
+| `actualiza.js` | El aviso de versión nueva. Compara la suya con la de `package.json` en GitHub |
 | `idiomas.js`, `textos.json` | Las traducciones. En `textos.json`, cada frase en castellano lleva su versión en valenciano y en inglés |
 | `cuerpo.html`, `base.css`, `estilos.css` | La página y su aspecto |
 
