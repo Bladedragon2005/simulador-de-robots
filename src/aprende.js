@@ -67,13 +67,13 @@ function lienzo({u=[0,0,1],h=[1,0,0],a,e},W,H,min=0){const k=cruz(u,h),ho=mas(po
    return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}"><g opacity="${op}">${im?`<image style="pointer-events:none" data-f="${im[1]}" width="${W}" height="${H}" href="${im[0]}"/>`:caras.map(c=>`<path class="${c.c}" d="M${c.ps.map(q).join('L')}Z" style="--l:${Math.round(c.l*100)}%"/>`).join('')}</g>${enc.map(f=>f(q)).join('')}</svg>`}};return L}
 /* un robot. o: qs (flechas de q), cotas, z (los ejes z), sr (sistemas que se dibujan), foco (fila de la tabla), col (columna de la jacobiana), op (cuerpo) */
 function fig(r,q,o={},cam={}){const W=o.W||460,H=o.H||330,S=SR(r,q),O=S.map(s=>colM(s,3)),al=r.l.reduce((a,b)=>a+b,0)+(r===RB.esf?1.4:0),U=al/(r.l.length>3?13:11),n=r.dh.length,pf=O[n],L=lienzo({...r,...cam},W,H,al*.62),eje=(i,k)=>colM(S[i],k);
- /* las cajas sencillas (L.prisma) dan el encuadre y se ven solo si no hay 3D. pz son las piezas del robot en 3D, en los mismos puntos: tramos grises, cilindro azul lo que gira y tubos cuadrados naranjas lo que desliza. Ninguna se estira: los tubos miden siempre lo mismo y salen uno de otro */
- const pz=[],z0=eje(0,2),pb=mas(O[0],z0,-U*1.35),tr=(a,b,r=.3)=>largo(mas(b,a,-1))>1e-6&&pz.push({t:'tramo',a,b,r:U*r});L.prisma(pb,mas(pb,z0,U*.45),U*1.25,'fb');pz.push({t:'base',a:pb,b:mas(pb,z0,U*.4),r:U*1.3,e:eje(0,0)});tr(pb,O[0],r.T[0]=='R'?.45:.3);
+ /* las cajas sencillas (L.prisma) dan el encuadre y se ven solo si no hay 3D. pz son las piezas del robot en 3D, en los mismos puntos: tramos grises, cilindro azul lo que gira y tubos redondos naranjas lo que desliza. Ninguna se estira: los tubos miden siempre lo mismo y salen uno de otro */
+ const pz=[],z0=eje(0,2),pb=mas(O[0],z0,-U*1.35),tr=(a,b,r=.25)=>largo(mas(b,a,-1))>1e-6&&pz.push({t:'tramo',a,b,r:U*r});L.prisma(pb,mas(pb,z0,U*.45),U*1.25,'fb');pz.push({t:'base',a:pb,b:mas(pb,z0,U*.4),r:U*1.1,e:eje(0,0)});tr(pb,O[0],r.T[0]=='R'?.36:.25);
  r.dh.forEach((f,i)=>{const[,d,a]=filaN(r,i,q),z=eje(i,2),x=eje(i+1,0),A=mas(O[i],z,d),t=r.T[i];if(Math.abs(d)>1e-6)L.prisma(O[i],A,U*.36,'fe'+i%4);if(Math.abs(a)>1e-6)L.prisma(A,O[i+1],U*.36,'fe'+i%4);
-  tr(A,O[i+1]);if(Math.abs(a)>1e-6&&(t=='P'||Math.abs(d)>1e-6))pz.push({t:'codo',a:A,r:U*(t=='P'?.36:.3)});
-  if(t=='R'){tr(O[i],A);const fin=i&&largo(mas(O[i],pf,-1))<1e-6;/* en la punta, el cilindro acaba en P */pz.push({t:'gira',a:mas(O[i],z,U*(fin?-.75:-.62)),b:mas(O[i],z,U*(fin?0:.62)),r:U*.62});L.prisma(mas(O[i],z,-U*.7),mas(O[i],z,U*.7),U*.72,'fj',14)}
-  else{const l=d-q[i],tubo=(a,b,k)=>pz.push({t:'desliza',a:mas(O[i],z,a),b:mas(O[i],z,b),r:U*[.56,.42,.3,.2][k],k,e:x}),Q=q[i];
-   if(l<1e-6){tubo(-U*.95,U*1.25,0);tubo(Q-2-U,Q,1);L.ve(mas(O[i],z,Q-2-U))}/* sin tramo fijo: la barra atraviesa la articulación */
+  tr(A,O[i+1]);if(Math.abs(a)>1e-6&&(t=='P'||Math.abs(d)>1e-6))pz.push({t:'codo',a:A,r:U*(t=='P'?.27:.25)});
+  if(t=='R'){tr(O[i],A);const fin=i&&largo(mas(O[i],pf,-1))<1e-6;/* en la punta, el cilindro acaba en P */pz.push({t:'gira',a:mas(O[i],z,U*(fin?-.62:-.52)),b:mas(O[i],z,U*(fin?0:.52)),r:U*.5});L.prisma(mas(O[i],z,-U*.7),mas(O[i],z,U*.7),U*.72,'fj',14)}
+  else{const l=d-q[i],tubo=(a,b,k)=>pz.push({t:'desliza',a:mas(O[i],z,a),b:mas(O[i],z,b),r:U*[.44,.33,.23,.15][k],k,e:x}),Q=q[i];
+   if(l<1e-6){tubo(-U*.95,U*1.2,0);tubo(Q-2-U,Q,1);L.ve(mas(O[i],z,Q-2-U))}/* sin tramo fijo: la barra atraviesa la articulación */
    else{const n=Q>1.4*l?3:l>U*4?1:2,w=l*(n==3?.08:.14);for(let k=0;k<=n;k++){const b=l-(n-k)*w+Q*k/n;tubo(Q*k/n,b,k)}}
    const m=Math.max(U*1.1,Math.min(U*2.4,d*.62));L.prisma(mas(O[i],z,d*.5-m/2),mas(O[i],z,d*.5+m/2),U*.72,'fj')}});
  const zf=eje(n,2);L.bola(pf,'fp',4.5);

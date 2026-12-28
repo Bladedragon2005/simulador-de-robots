@@ -21,7 +21,7 @@ function taller(){let Ren;try{Ren=new THREE.WebGLRenderer({antialias:true,alpha:
  Ren.outputEncoding=THREE.sRGBEncoding;Ren.toneMapping=THREE.ACESFilmicToneMapping;Ren.toneMappingExposure=1.05;Ren.shadowMap.enabled=true;Ren.shadowMap.type=THREE.PCFSoftShadowMap;
  const sol=new THREE.DirectionalLight(0xffffff,1.15);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);sol.shadow.radius=3;sol.shadow.normalBias=1.5;sc.add(sol,sol.target);
  const som=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:.24,depthWrite:false}));som.rotation.x=-Math.PI/2;som.receiveShadow=true;sc.add(som);
- T={Ren,sc,gr,cm,sol,som,fotos:new Map(),gris:mat(0xc3cad0),azul:mat(0x1f6fb5),nar:[0xdf7a1c,0xaab3ba,0xd3d9dd,0xeef1f3].map(c=>mat(c)),osc:mat(0x59636c)};
+ T={Ren,sc,gr,cm,sol,som,fotos:new Map(),gris:mat(0xcfd5da,{roughness:.45}),azul:mat(0x2573b8,{roughness:.38}),nar:[mat(0xe07b1f,{roughness:.38}),...[0x9ea8b0,0xb9c1c8,0xd5dade].map(c=>mat(c,{roughness:.28,metalness:.7}))],osc:mat(0x59636c)};
  Ren.domElement.addEventListener('webglcontextlost',()=>{T=null;GEO.clear()});return T}
 /* piezas: una lista de {t: 'tramo' | 'codo' | 'gira' | 'desliza' | 'base', a, b, r, k, e} en unidades del dibujo. u: hacia arriba; h: hacia dónde mira la cámara; v: {der, arr, cam, s, ox, oy, W, H} */
 function foto(piezas,u,h,v,noche,suelo){if(T===false||typeof THREE=='undefined'||!(T||taller()))return null;
@@ -35,7 +35,8 @@ function foto(piezas,u,h,v,noche,suelo){if(T===false||typeof THREE=='undefined'|
   if(t=='codo'){pon(geo('bola',()=>new THREE.SphereGeometry(1,40,28)),gris,mas(a,u,-r),mas(a,u,r),r,null,true);continue}
   if(t=='tramo')cil(gris,a,b,r,.12);
   if(t=='gira')cil(azul,a,b,r,.1);
-  if(t=='desliza')pon(geo('cuadro',()=>cuadro(.18)),nar[n],a,b,r,e);
+  /* tubo hueco con la boca redondeada, para que se vea salir una barra de dentro de otra */
+  if(t=='desliza'){const q=Math.round(lar(a,b)/r*50)/100,i=.78;pon(geo('t'+q,()=>torno([[i,q-.9],[i,q],[1,q],[1,-q],[0,-q]].reverse(),.09)),nar[n],a,b,r,null,true);cil(nar[n],a,mas(b,uni(a,b),-r*.85),r*.8,.02)}
   if(t=='base')cil(osc,a,b,r,.06)}
  const cj=new THREE.Box3().setFromObject(gr),ce=cj.getCenter(new THREE.Vector3()),R0=cj.getSize(new THREE.Vector3()).length()/2*1.05,C=sol.shadow.camera;sol.target.position.copy(ce);sol.position.set(ce.x-R0*.5,ce.y+R0*1.9,ce.z+R0*.6);C.left=C.bottom=-R0;C.right=C.top=R0;C.near=1;C.far=R0*4;C.updateProjectionMatrix();
  som.visible=!!suelo;if(suelo){som.position.set(ce.x,w(suelo)[1],ce.z);som.scale.set(R0*5,R0*5,1);som.material.opacity=noche?.45:.13}
