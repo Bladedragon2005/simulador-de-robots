@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.19.3 (28 de diciembre de 2026)
+
+- Repaso de los dibujos de estudio: en 12 apartados había letras encima de otras y no se leían, por ejemplo x₃ y x₄ en el SCARA. Ahora la segunda se aparta.
+
 ## 1.19.2 (28 de diciembre de 2026)
 
 - «Directa»: botón «Ocultar medidas» en el robot que se mueve. Quita ℓ₁, ℓ₂ + q₂… y deja los ejes, las flechas de q y P. Vale para todos los robots y se recuerda. Los dibujos de los pasos las siguen llevando.
