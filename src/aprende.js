@@ -79,7 +79,7 @@ function fig(r,q,o={},cam={}){const W=o.W||460,H=o.H||330,S=SR(r,q),O=S.map(s=>c
    const m=Math.max(U*1.1,Math.min(U*2.4,d*.62));L.prisma(mas(O[i],z,d*.5-m/2),mas(O[i],z,d*.5+m/2),U*.72,'fj')}});
  const zf=eje(n,2);L.bola(pf,'fp',4.5);
  if(o.z)for(let i=0;i<n;i++)L.linea(mas(O[i],eje(i,2),-U*2.6),mas(O[i],eje(i,2),U*3.6),'fd');
- if(o.cotas)r.dh.forEach((f,i)=>{const[,d,a]=filaN(r,i,q),z=eje(i,2),A=mas(O[i],z,d);if(/l/.test(f[1])&&Math.abs(d)>.1)L.texto(mas(O[i],z,d*(r.T[i]=='P'?.86:.6)),cota(f[1]),'fl',r.T[i]=='P'&&r.T[i+1]=='R'&&igual(O[i+1],pf)?38:15,-10);if(/l/.test(f[2]))L.texto(mas(A,eje(i+1,0),a*.55),cota(f[2]),'fl',4,-15)});
+ if(o.cotas)r.dh.forEach((f,i)=>{const[,d,a]=filaN(r,i,q),z=eje(i,2),A=mas(O[i],z,d);if(/l/.test(f[1])&&Math.abs(d)>.1)L.texto(mas(O[i],z,d*(r.T[i]=='P'?.86:.6)),cota(f[1]),'fl med',r.T[i]=='P'&&r.T[i+1]=='R'&&igual(O[i+1],pf)?38:15,-10);if(/l/.test(f[2]))L.texto(mas(A,eje(i+1,0),a*.55),cota(f[2]),'fl med',4,-15)});
  if(o.qs)[...r.T].forEach((t,i)=>{const z=eje(i,2);if(t=='R')L.arco(mas(O[i],z,U*(r===RB.rr?0:1.25)),z,U*1.35,sub('q',i+1));else{const d=filaN(r,i,q)[1],s=uni(cruz(z,L.cam)),A=mas(mas(O[i],z,d*.5-U*.9),s,-U*1.25*(r.lad?.[i]||1));L.flecha(A,mas(A,z,U*2),'fq',sub('q',i+1))}});
  if(o.foco!=null){const i=o.foco,[,d]=filaN(r,i,q),A=mas(O[i],eje(i,2),d);L.linea(O[i],A,'fdd');L.linea(A,O[i+1],'faa')}
  const pe=(i,g,l=2.5,et=true)=>{for(const[k,c]of[[2,'cz'],[0,'cx'],[1,'cy']])if(k!=1||o.y||n==0)L.flecha(O[i],mas(O[i],eje(i,k),U*l),c,et?sub('xyz'[k],i):'',g)};

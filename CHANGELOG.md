@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.19.2 (28 de diciembre de 2026)
+
+- «Directa»: botón «Ocultar medidas» en el robot que se mueve. Quita ℓ₁, ℓ₂ + q₂… y deja los ejes, las flechas de q y P. Vale para todos los robots y se recuerda. Los dibujos de los pasos las siguen llevando.
+
 ## 1.19.1 (28 de diciembre de 2026)
 
 - SCARA de «Problemas»: la punta lleva dos dedos, como una pinza, para que se vea cómo gira con q4. P queda entre las puntas.
