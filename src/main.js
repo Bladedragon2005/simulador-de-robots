@@ -1,5 +1,7 @@
 {
 const $=i=>document.getElementById(i),rad=Math.PI/180;
+/* dibuja al momento y, si llegan más avisos antes de la siguiente imagen de la pantalla, los junta en uno */
+const suave=f=>{let t=0,otra=false;const va=()=>{if(t){otra=true;return}t=requestAnimationFrame(()=>{t=0;if(otra){otra=false;va()}});f()};return va};
 const S=a=>{const r=((a%360)+360)%360;return r==0||r==180?0:r==90?1:r==270?-1:Math.sin(a*rad)},C=a=>S(a+90),cer=v=>Math.abs(v)<1e-10?0:v;
 const mul=(...m)=>m.reduce((A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0))));
 const rotaX=a=>[[1,0,0,0],[0,C(a),-S(a),0],[0,S(a),C(a),0],[0,0,0,1]],rotaY=a=>[[C(a),0,S(a),0],[0,1,0,0],[-S(a),0,C(a),0],[0,0,0,1]];
@@ -429,7 +431,8 @@ function ponOsc(){if(OSC)document.documentElement.dataset.tema='oscuro';else del
 $('b-osc').onclick=()=>{OSC=!OSC;ponOsc();colores();pintar();RE3.tema(OSC);if(rV&&!rV.mal){rV.tema();if(SIM)cambiaSim()}guarda()};
 /* ---------- movimiento ---------- */
 let anim=0;
-$('qs').addEventListener('input',e=>{const m=/^[sn]-q(\d)$/.exec(e.target.id),v=e.target.valueAsNumber;if(!m||Number.isNaN(v))return;const i=m[1]-1;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),v));todo()});
+const alMover=suave(todo);
+$('qs').addEventListener('input',e=>{const m=/^[sn]-q(\d)$/.exec(e.target.id),v=e.target.valueAsNumber;if(!m||Number.isNaN(v))return;const i=m[1]-1;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),v));alMover()});
 $('qs').addEventListener('focusout',todo);
 $('qs').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.i;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),q[i]+ +b.dataset.d));todo()}});
 L.forEach((_,i)=>$('m-L'+(i+1)).addEventListener('input',e=>{const v=e.target.valueAsNumber;if(!(v>=0&&v<=2000))return;const de=codigoDH(DHT[R.id]||vaciaDH()).t;L[i]=v;toca(MED);$('tit').textContent=R.tit();if(de&&de==COD['examen/d']){COD['examen/d']=codigoDH(DHT[R.id]).t;toca('examen/d');if(fic=='d')editor()}explica();todo();guarda()}));

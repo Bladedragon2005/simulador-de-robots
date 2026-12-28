@@ -1,5 +1,12 @@
 # Historia del simulador
 
+## 1.19 (28 de diciembre de 2026)
+
+- Los robots de «Problemas» que se mueven se pintan en directo. Antes cada movimiento se convertía en una imagen y eso los frenaba. Se ven igual, y algo más nítidos.
+- Al mover un mando o pulsar un botón, el robot va hasta la posición sin saltos. Los números salen ya con el valor final. Si el sistema pide menos animaciones, va directo.
+- En MATLAB y RAPID, girar la vista y mover los deslizadores pinta como mucho una vez por imagen de la pantalla.
+- El simulador sigue siendo una página HTML para ordenador y móvil. La prueba de `simulador-ordenador/` queda guardada, sin continuar por ahora.
+
 ## Dos carpetas (28 de diciembre de 2026)
 
 - La carpeta `simulador/` pasa a llamarse `simulador-pc-movil/`. Dentro está la 1.18, sin cambios.

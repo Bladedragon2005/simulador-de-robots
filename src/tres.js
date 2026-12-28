@@ -23,8 +23,8 @@ function montar(V,chico){
  /* el móvil puede tirar el 3D al dejar la página en segundo plano: se vuelve a pintar al regresar */
  Ren.domElement.addEventListener('webglcontextrestored',()=>setTimeout(pintar));new ResizeObserver(()=>pintar()).observe(V);
  if(chico){if(window.IntersectionObserver)new IntersectionObserver(es=>{if(g.visto=es.at(-1).isIntersecting)pintar()}).observe(V);else g.visto=true}
- let ar=null;V.addEventListener('pointerdown',e=>{ar=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId)});
- V.addEventListener('pointermove',e=>{if(!ar)return;cam.a-=(e.clientX-ar[0])*.008;cam.e=Math.max(.03,Math.min(1.5,cam.e+(e.clientY-ar[1])*.006));ar=[e.clientX,e.clientY];pintar()});
+ let ar=null;const alMover=suave(pintar);V.addEventListener('pointerdown',e=>{ar=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId)});
+ V.addEventListener('pointermove',e=>{if(!ar)return;cam.a-=(e.clientX-ar[0])*.008;cam.e=Math.max(.03,Math.min(1.5,cam.e+(e.clientY-ar[1])*.006));ar=[e.clientX,e.clientY];alMover()});
  ['pointerup','pointercancel'].forEach(n=>V.addEventListener(n,()=>ar=null));
 }
 const colores=()=>VIS.forEach(g=>{g.M.forEach((m,i)=>m.color.copy(tono(i<6?R.c[i]||0x888888:CT(0x262626,0x9aa3ab))));[g.rgb,g.encima].forEach(v=>v[2].color.set(CT(0x0000ff,0x6d8cff)));g.gris.color.set(CT(0x6f7a85,0xaab4be));g.claro.forEach((m,i)=>m.color.set(CT([0xff9a9a,0x8fe08f,0x9a9aff],[0x9c4a4a,0x3f8a3f,0x5560b0])[i]));g.mag.color.set(CT(0xa2149e,0xe070dc));g.suelo.material.color.set(CT(0xcfe4e2,0x2f4a48))});

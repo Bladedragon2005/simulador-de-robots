@@ -83,7 +83,8 @@ function rPara(){cancelAnimationFrame(rPlay);rPlay=0;$('rb-play').textContent=Tx
 function rAnda(t0){rPara();rT=t0;if(RESM.matches){rT=SIM.dur;pintaR();lineasR();return}$('rb-play').textContent=Tx('Pausa');$('rb-play').setAttribute('aria-pressed',true);let a=0;const paso=t=>{if(a)rT=Math.min(SIM.dur,rT+Math.min(.1,(t-a)/1000)*+$('r-vel').value);a=t;const fin=rT>=SIM.dur;if(fin)rPara();else rPlay=requestAnimationFrame(paso);marcaR();pintaR()};rPlay=requestAnimationFrame(paso)}
 let rMar=-1;const marcaR=()=>{const l=rPlay||rT<SIM.dur?lineaDe(rT):0;if(l==rMar)return;rMar=l;lineasR();if(l&&rPlay&&!SIM.sol){const h=parseFloat(getComputedStyle(rcod).lineHeight),y=(l-1)*h;if(y<rcod.scrollTop+h||y>rcod.scrollTop+rcod.clientHeight-3*h)rcod.scrollTop=y-rcod.clientHeight/2}};
 $('rb-play').onclick=()=>{if(rPlay){rPara();$('rb-play').textContent=Tx('Seguir');marcaR();return}rAnda(rT>=SIM.dur?0:rT)};
-$('r-t').addEventListener('input',e=>{const v=+e.target.value;rPara();rT=SIM.dur*v/1000;if(rT<SIM.dur)$('rb-play').textContent=Tx('Seguir');marcaR();pintaR()});
+const enT=suave(pintaR);
+$('r-t').addEventListener('input',e=>{const v=+e.target.value;rPara();rT=SIM.dur*v/1000;if(rT<SIM.dur)$('rb-play').textContent=Tx('Seguir');marcaR();enT()});
 $('rb-vis').onclick=()=>{rFre=false;[rCam.a,rCam.e]=EJ.cam.map(x=>x*rad);pintaR()};$('rb-fre').onclick=()=>{rFre=true;[rCam.a,rCam.e]=EJ.fr.map(x=>x*rad);pintaR()};
 $('rb-sil').onclick=()=>{RAP.sil=!RAP.sil;guarda();pintaR()};
 function estadoR(){const S=SIM,x=S.fr[fotR(rT)],v='';let ln='';for(const h of S.hitos)if(h.t<=rT+1e-9)ln=h.l;const p=v3.m(x.f,zde(x.q),{Hta1:60,Hta2:160,hta1:60,hta2:160}[x.h]??LARGO[x.hta]);
@@ -100,7 +101,7 @@ function montaR(V){const Ren=new THREE.WebGLRenderer({antialias:true,alpha:true}
  const g={V,H,Ren,sc,cm,luz,w,put,rob,her,punta,todo:linea(0x7d8790,.55),ido:linea(0x0072bd),sil:cinta(0x5b6670,.32),tin:cinta(0x1433a8),fijo:new THREE.Group(),cos:[],cubo,mat,visto:true};sc.add(g.fijo);
  g.tema=()=>{[...rob,...her,punta].forEach(m=>m.material.color.copy(tono(m.base)));g.todo.material.color.set(CT(0x7d8790,0x8d979f));g.ido.material.color.set(CT(0x0072bd,0x5cb0ea));g.sil.material.color.set(CT(0x5b6670,0x7b858f))};g.tema();
  Ren.domElement.addEventListener('webglcontextrestored',()=>setTimeout(pintaR));new ResizeObserver(()=>pintaR()).observe(V);
- let ar=null;V.addEventListener('pointerdown',e=>{ar=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId)});V.addEventListener('pointermove',e=>{if(!ar)return;rFre=false;rCam.a-=(e.clientX-ar[0])*.008;rCam.e=Math.max(.03,Math.min(1.55,rCam.e+(e.clientY-ar[1])*.006));ar=[e.clientX,e.clientY];pintaR()});['pointerup','pointercancel'].forEach(n=>V.addEventListener(n,()=>ar=null));
+ let ar=null;const alMover=suave(pintaR);V.addEventListener('pointerdown',e=>{ar=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId)});V.addEventListener('pointermove',e=>{if(!ar)return;rFre=false;rCam.a-=(e.clientX-ar[0])*.008;rCam.e=Math.max(.03,Math.min(1.55,rCam.e+(e.clientY-ar[1])*.006));ar=[e.clientX,e.clientY];alMover()});['pointerup','pointercancel'].forEach(n=>V.addEventListener(n,()=>ar=null));
  return g}
 /* una cinta plana que sigue el trazo, pegada a la superficie; ks: hasta qué triángulo hay que pintar en cada fotograma */
 function hazCinta(m,tr,an){const v=[],ks=[],eje=EJ.plano?.[0],n=EJ.cordon?v3.u([-1,0,1]):[0,1,2].map(i=>i==eje?(eje==2?1:-1):0),tri=(k,...ps)=>{for(const p of ps){const x=rV.w(v3.m(p,n,.6));v.push(x.x,x.y,x.z)}ks.push(k)};
