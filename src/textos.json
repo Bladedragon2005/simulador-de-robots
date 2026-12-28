@@ -3922,5 +3922,6 @@
 "L1, columna (mm)":["L1, columna (mm)","L1, column (mm)"],
 "L2, subida (mm)":["L2, pujada (mm)","L2, going up (mm)"],
 "L3, adelante (mm)":["L3, avant (mm)","L3, forward (mm)"],
-"L4, tramo final (mm)":["L4, tram final (mm)","L4, last part (mm)"]
+"L4, tramo final (mm)":["L4, tram final (mm)","L4, last part (mm)"],
+"Cilindro azul: gira. Funda naranja con una barra que la atraviesa: desliza.":["Cilindre blau: gira. Funda taronja amb una barra que la travessa: llisca.", "Blue cylinder: it turns. Orange sleeve with a bar going through it: it slides."]
 }

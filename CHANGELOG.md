@@ -2,8 +2,8 @@
 
 ## 1.18 (28 de diciembre de 2026)
 
-- Los robots de «Problemas» (Directa, Jacobiana, Inversa y Practica tú) dejan de ser cajas: ahora llevan tubos redondeados, motores, correderas sobre guía de aluminio, pinza, base atornillada, reflejos y sombra. Las medidas, los ejes, las flechas y las letras no cambian.
-- En un navegador sin 3D siguen saliendo las cajas de antes.
+- Los robots de «Problemas» (Directa, Jacobiana, Inversa y Practica tú) dejan de ser cajas. Un cilindro azul es una articulación que gira; una funda naranja con una barra que la atraviesa, una que desliza. La barra mide siempre lo mismo y no se estira al moverla.
+- Las medidas, los ejes, las flechas y las letras no cambian. Las correderas de los dibujos que se mueven llegan ahora hasta 1 en lugar de 2, menos la del esférico. En un navegador sin 3D siguen saliendo las cajas de antes.
 - MATLAB y RAPID se ven igual que antes.
 
 ## Guías (27 de diciembre de 2026)

@@ -67,14 +67,15 @@ function lienzo({u=[0,0,1],h=[1,0,0],a,e},W,H,min=0){const k=cruz(u,h),ho=mas(po
    return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${alt}"><g opacity="${op}">${im?`<image style="pointer-events:none" data-f="${im[1]}" width="${W}" height="${H}" href="${im[0]}"/>`:caras.map(c=>`<path class="${c.c}" d="M${c.ps.map(q).join('L')}Z" style="--l:${Math.round(c.l*100)}%"/>`).join('')}</g>${enc.map(f=>f(q)).join('')}</svg>`}};return L}
 /* un robot. o: qs (flechas de q), cotas, z (los ejes z), sr (sistemas que se dibujan), foco (fila de la tabla), col (columna de la jacobiana), op (cuerpo) */
 function fig(r,q,o={},cam={}){const W=o.W||460,H=o.H||330,S=SR(r,q),O=S.map(s=>colM(s,3)),al=r.l.reduce((a,b)=>a+b,0)+(r===RB.esf?1.4:0),U=al/(r.l.length>3?13:11),n=r.dh.length,pf=O[n],L=lienzo({...r,...cam},W,H,al*.62),eje=(i,k)=>colM(S[i],k);
- /* las cajas sencillas (L.prisma) dan el encuadre y se ven solo si no hay 3D. pz son las piezas del robot en 3D, en los mismos puntos: tramos grises, cilindro azul lo que gira y tubos redondos naranjas lo que desliza. Ninguna se estira: los tubos miden siempre lo mismo y salen uno de otro */
- const pz=[],z0=eje(0,2),pb=mas(O[0],z0,-U*1.35),tr=(a,b,r=.25)=>largo(mas(b,a,-1))>1e-6&&pz.push({t:'tramo',a,b,r:U*r});L.prisma(pb,mas(pb,z0,U*.45),U*1.25,'fb');pz.push({t:'base',a:pb,b:mas(pb,z0,U*.4),r:U*1.1,e:eje(0,0)});tr(pb,O[0],r.T[0]=='R'?.36:.25);
+ /* las cajas sencillas (L.prisma) dan el encuadre y se ven solo si no hay 3D. pz son las piezas del robot en 3D, en los mismos puntos: cilindro azul lo que gira; funda naranja con una barra de acero que la atraviesa, lo que desliza. La barra mide siempre lo mismo. En la primera articulación la barra está fija a la base y es la funda la que corre */
+ const pz=[],z0=eje(0,2),pb=mas(O[0],z0,-U*1.35),cil=(t,a,b,r)=>largo(mas(b,a,-1))>1e-6&&pz.push({t,a,b,r:U*r}),igual=(a,b)=>largo(mas(a,b,-1))<1e-6;L.prisma(pb,mas(pb,z0,U*.45),U*1.25,'fb');pz.push({t:'base',a:pb,b:mas(pb,z0,U*.36),r:U*1.15,e:eje(0,0)});if(r.T[0]=='R')cil('tramo',pb,O[0],.25);
  r.dh.forEach((f,i)=>{const[,d,a]=filaN(r,i,q),z=eje(i,2),x=eje(i+1,0),A=mas(O[i],z,d),t=r.T[i];if(Math.abs(d)>1e-6)L.prisma(O[i],A,U*.36,'fe'+i%4);if(Math.abs(a)>1e-6)L.prisma(A,O[i+1],U*.36,'fe'+i%4);
-  tr(A,O[i+1]);if(Math.abs(a)>1e-6&&(t=='P'||Math.abs(d)>1e-6))pz.push({t:'codo',a:A,r:U*(t=='P'?.27:.25)});
-  if(t=='R'){tr(O[i],A);const fin=i&&largo(mas(O[i],pf,-1))<1e-6;/* en la punta, el cilindro acaba en P */pz.push({t:'gira',a:mas(O[i],z,U*(fin?-.62:-.52)),b:mas(O[i],z,U*(fin?0:.52)),r:U*.5});L.prisma(mas(O[i],z,-U*.7),mas(O[i],z,U*.7),U*.72,'fj',14)}
-  else{const l=d-q[i],tubo=(a,b,k)=>pz.push({t:'desliza',a:mas(O[i],z,a),b:mas(O[i],z,b),r:U*[.44,.33,.23,.15][k],k,e:x}),Q=q[i];
-   if(l<1e-6){tubo(-U*.95,U*1.2,0);tubo(Q-2-U,Q,1);L.ve(mas(O[i],z,Q-2-U))}/* sin tramo fijo: la barra atraviesa la articulación */
-   else{const n=Q>1.4*l?3:l>U*4?1:2,w=l*(n==3?.08:.14);for(let k=0;k<=n;k++){const b=l-(n-k)*w+Q*k/n;tubo(Q*k/n,b,k)}}
+  /* el brazo es una barra plana con las puntas redondas */
+  if(Math.abs(a)>1e-6){pz.push({t:'barra',a:A,b:O[i+1],r:U*.27,e:z});for(const p of[A,O[i+1]])cil('tramo',mas(p,z,-U*.27),mas(p,z,U*.27),.27)}
+  if(t=='R'){cil('tramo',O[i],A,.25);const fin=i&&igual(O[i],pf);/* en la punta, el cilindro acaba en P */cil('gira',mas(O[i],z,U*(fin?-.5:-.62)),mas(O[i],z,U*(fin?0:.62)),fin?.36:.42);L.prisma(mas(O[i],z,-U*.7),mas(O[i],z,U*.7),U*.72,'fj',14)}
+  else{const Q=Math.max(r===RB.scara?50:r===RB.esf?2:1,r.q?.[i]??0,q[i]),l=d-q[i],pon=(t,a,b,r)=>cil(t,mas(O[i],z,a),mas(O[i],z,b),r);
+   if(!i){const s=r.T[1]=='R';const fi=l+Q+U*(!s?.7:/^0$/.test(r.dh[1][2])?0:.9);pon('acero',-U*1.2,fi,.17);L.ve(mas(O[i],z,fi));pon('funda',d-U*(s?1.7:.75),d+U*(s?-.5:.75),.38)}
+   else{const junto=r.T[i-1]=='R'&&igual(O[i],O[i-1]),h=U*(junto?1.6:.75),ini=d-l-Q-U*.95+(junto?U*.6:0);pon('acero',ini,d,.17);pon('funda',junto?U*.35:-h,h,.38);if(!igual(O[i-1],O[i])&&Math.abs(punto(uni(mas(O[i],O[i-1],-1)),z))<.99)L.ve(mas(O[i],z,ini));if(junto)L.ve(mas(O[i],z,ini))}
    const m=Math.max(U*1.1,Math.min(U*2.4,d*.62));L.prisma(mas(O[i],z,d*.5-m/2),mas(O[i],z,d*.5+m/2),U*.72,'fj')}});
  const zf=eje(n,2);L.bola(pf,'fp',4.5);
  if(o.z)for(let i=0;i<n;i++)L.linea(mas(O[i],eje(i,2),-U*2.6),mas(O[i],eje(i,2),U*3.6),'fd');

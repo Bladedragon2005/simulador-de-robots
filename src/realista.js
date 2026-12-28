@@ -21,27 +21,28 @@ function taller(){let Ren;try{Ren=new THREE.WebGLRenderer({antialias:true,alpha:
  Ren.outputEncoding=THREE.sRGBEncoding;Ren.toneMapping=THREE.ACESFilmicToneMapping;Ren.toneMappingExposure=1.05;Ren.shadowMap.enabled=true;Ren.shadowMap.type=THREE.PCFSoftShadowMap;
  const sol=new THREE.DirectionalLight(0xffffff,1.15);sol.castShadow=true;sol.shadow.mapSize.set(1024,1024);sol.shadow.radius=3;sol.shadow.normalBias=1.5;sc.add(sol,sol.target);
  const som=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShadowMaterial({opacity:.24,depthWrite:false}));som.rotation.x=-Math.PI/2;som.receiveShadow=true;sc.add(som);
- T={Ren,sc,gr,cm,sol,som,fotos:new Map(),gris:mat(0xcfd5da,{roughness:.45}),azul:mat(0x2573b8,{roughness:.38}),nar:[mat(0xe07b1f,{roughness:.38}),...[0x9ea8b0,0xb9c1c8,0xd5dade].map(c=>mat(c,{roughness:.28,metalness:.7}))],osc:mat(0x59636c)};
+ T={Ren,sc,gr,cm,sol,som,fotos:new Map(),verde:mat(0x3fae9c,{roughness:.42}),azul:mat(0x2463b4,{roughness:.36}),nar:mat(0xe8791a,{roughness:.36}),acero:mat(0xc4ccd2,{roughness:.25,metalness:.75}),osc:mat(0x59636c)};
  Ren.domElement.addEventListener('webglcontextlost',()=>{T=null;GEO.clear()});return T}
-/* piezas: una lista de {t: 'tramo' | 'codo' | 'gira' | 'desliza' | 'base', a, b, r, k, e} en unidades del dibujo. u: hacia arriba; h: hacia dónde mira la cámara; v: {der, arr, cam, s, ox, oy, W, H} */
+/* piezas: una lista de {t: 'tramo' | 'barra' | 'gira' | 'funda' | 'acero' | 'base', a, b, r, e} en unidades del dibujo. u: hacia arriba; h: hacia dónde mira la cámara; v: {der, arr, cam, s, ox, oy, W, H} */
 function foto(piezas,u,h,v,noche,suelo){if(T===false||typeof THREE=='undefined'||!(T||taller()))return null;
- const K=100,k=[u[1]*h[2]-u[2]*h[1],u[2]*h[0]-u[0]*h[2],u[0]*h[1]-u[1]*h[0]],w=p=>[dot(p,k)*K,dot(p,u)*K,dot(p,h)*K],{gr,cm,Ren,sol,som,gris,azul,nar,osc}=T,up=new THREE.Vector3(0,1,0),clave=JSON.stringify([piezas,v,noche],(_,x)=>typeof x=='number'?+x.toFixed(4):x);
+ const K=100,k=[u[1]*h[2]-u[2]*h[1],u[2]*h[0]-u[0]*h[2],u[0]*h[1]-u[1]*h[0]],w=p=>[dot(p,k)*K,dot(p,u)*K,dot(p,h)*K],{gr,cm,Ren,sol,som,verde,azul,nar,acero,osc}=T,up=new THREE.Vector3(0,1,0),clave=JSON.stringify([piezas,v,noche],(_,x)=>typeof x=='number'?+x.toFixed(4):x);
  if(T.fotos.has(clave))return T.fotos.get(clave);gr.clear();
  /* largo: null, la pieza mide lo que haya de a a b y ya está hecha a medida; si no, se estira */
  const pon=(g,m,a,b,r,e,y)=>{const A=new THREE.Vector3(...w(a)),d=new THREE.Vector3(...w(b)).sub(A),n=d.length(),R=r*K;if(n<1e-6)return;const o=new THREE.Mesh(g,m);o.position.copy(A).addScaledVector(d,.5);d.normalize();let x=e&&new THREE.Vector3(...w(e));if(x){x.addScaledVector(d,-x.dot(d));if(x.length()<1e-3)x=null}
   if(x){x.normalize();o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,d,x.clone().cross(d)))}else o.quaternion.setFromUnitVectors(up,d);o.scale.set(R,y?R:n,R);o.castShadow=o.receiveShadow=true;gr.add(o)};
  const cil=(m,a,b,r,bo=.1)=>{const q=Math.round(lar(a,b)/r*50)/100;if(q>0)pon(geo('c'+q+'_'+bo,()=>torno([[0,-q],[1,-q],[1,q],[0,q]],bo)),m,a,b,r,null,true)};
- for(const{t,a,b,r,k:n,e}of piezas){
-  if(t=='codo'){pon(geo('bola',()=>new THREE.SphereGeometry(1,40,28)),gris,mas(a,u,-r),mas(a,u,r),r,null,true);continue}
-  if(t=='tramo')cil(gris,a,b,r,.12);
+ for(const{t,a,b,r,e}of piezas){
+  if(t=='tramo')cil(verde,a,b,r,.1);
+  if(t=='barra')pon(geo('cuadro',()=>{const g=cuadro(.12);g.scale(1,1,.68);return g}),verde,a,b,r,e);
   if(t=='gira')cil(azul,a,b,r,.1);
-  /* tubo hueco con la boca redondeada, para que se vea salir una barra de dentro de otra */
-  if(t=='desliza'){const q=Math.round(lar(a,b)/r*50)/100,i=.78;pon(geo('t'+q,()=>torno([[i,q-.9],[i,q],[1,q],[1,-q],[0,-q]].reverse(),.09)),nar[n],a,b,r,null,true);cil(nar[n],a,mas(b,uni(a,b),-r*.85),r*.8,.02)}
+  if(t=='acero')cil(acero,a,b,r,.25);
+  /* la funda es un tubo: se ve el hueco por el que pasa la barra */
+  if(t=='funda'){const q=Math.round(lar(a,b)/r*50)/100;pon(geo('f'+q,()=>torno([[.5,0],[.5,-q],[1,-q],[1,q],[.5,q],[.5,0]],.1)),nar,a,b,r,null,true)}
   if(t=='base')cil(osc,a,b,r,.06)}
  const cj=new THREE.Box3().setFromObject(gr),ce=cj.getCenter(new THREE.Vector3()),R0=cj.getSize(new THREE.Vector3()).length()/2*1.05,C=sol.shadow.camera;sol.target.position.copy(ce);sol.position.set(ce.x-R0*.5,ce.y+R0*1.9,ce.z+R0*.6);C.left=C.bottom=-R0;C.right=C.top=R0;C.near=1;C.far=R0*4;C.updateProjectionMatrix();
  som.visible=!!suelo;if(suelo){som.position.set(ce.x,w(suelo)[1],ce.z);som.scale.set(R0*5,R0*5,1);som.material.opacity=noche?.45:.13}
  /* visto desde arriba, el panel del techo se refleja de lleno: se baja la luz para que no se coma los colores */
- const ar=Math.max(0,Math.abs(dot(v.cam,u))-.6)/.4;sol.intensity=1.15-.45*ar;for(const m of[gris,azul,osc,...nar])m.envMapIntensity=.62-.3*ar;
+ const ar=Math.max(0,Math.abs(dot(v.cam,u))-.6)/.4;sol.intensity=1.15-.45*ar;for(const m of[verde,azul,nar,acero,osc])m.envMapIntensity=.62-.3*ar;
  /* la misma cámara que el dibujo de encima: v.s píxeles por unidad y el origen en (ox, oy) */
  const D=Math.min(2,Math.max(1.5,devicePixelRatio)),f=K/v.s;Ren.setPixelRatio(D);const Z=Ren.getSize(new THREE.Vector2());if(Z.x!=v.W||Z.y!=v.H)Ren.setSize(v.W,v.H);
  cm.left=-v.ox*f;cm.right=(v.W-v.ox)*f;cm.top=v.oy*f;cm.bottom=-(v.H-v.oy)*f;const q=w(v.cam),L=R0*3+ce.length();cm.near=1;cm.far=L*2;cm.position.set(...q.map(x=>x*L/K));cm.up.set(...w(v.arr).map(x=>x/K));cm.lookAt(0,0,0);cm.updateProjectionMatrix();
