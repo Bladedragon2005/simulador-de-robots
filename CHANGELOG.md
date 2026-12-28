@@ -1,5 +1,11 @@
 # Historia del simulador
 
+## 1.18 (28 de diciembre de 2026)
+
+- Los robots de «Problemas» (Directa, Jacobiana, Inversa y Practica tú) dejan de ser cajas: ahora llevan tubos redondeados, motores, correderas sobre guía de aluminio, pinza, base atornillada, reflejos y sombra. Las medidas, los ejes, las flechas y las letras no cambian.
+- En un navegador sin 3D siguen saliendo las cajas de antes.
+- MATLAB y RAPID se ven igual que antes.
+
 ## Guías (27 de diciembre de 2026)
 
 - Carpeta nueva, `guias/`: el curso desde cero, la guía de los robots Aleatorio con sus soluciones y los 7 ejercicios de RAPID. El simulador no cambia.

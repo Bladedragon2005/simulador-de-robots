@@ -27,8 +27,10 @@ Si el primer enlace enseña el código en vez de descargarlo, pulsa Ctrl+S para 
 
 **Aprender a resolver problemas en papel**
 
-- Pestañas «Conceptos básicos», «Directa», «Jacobiana» e «Inversa»: ejercicios resueltos paso a paso, con dibujos 3D que se giran y se mueven.
+- Pestañas «Conceptos básicos», «Directa», «Jacobiana» e «Inversa»: ejercicios resueltos paso a paso, con robots en 3D que se giran y se mueven.
 - Pestaña «Practica tú»: problemas para hacer en papel, con pista, solución escondida y números que cambian.
+
+![Robot de «Problemas»](capturas/problemas.png)
 
 **Test de teoría**
 
@@ -83,6 +85,7 @@ Dentro de `src/`:
 | `inventa.js` | Inventa robots |
 | `mejoras.js` | Pestañas, tabla DH, pistas y progreso |
 | `aprende.js`, `apretxt.js`, `apreletr.js`, `apremas.js`, `apreprob.js`, `aprepra.js`, `apretest.js`, `preguntas.js`, `detalles.js`, `apreres.js`, `aprepag.js` | Pestañas de estudio: robots y dibujos, explicaciones, cuentas con letras, conceptos básicos, problemas, «Practica tú», test de teoría con sus preguntas, respuestas por apartados, y la página |
+| `realista.js` | Los robots en 3D de «Problemas» |
 | `rapi.js`, `rapej.js`, `rapid.js` | Intérprete de RAPID, ejercicios con su corrección, y la pestaña |
 | `chuleta.js` | Cheat mode |
 | `ajustes.js` | La rueda de ajustes y el cambio de idioma |

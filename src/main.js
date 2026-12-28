@@ -426,7 +426,7 @@ let AP='';const NOMAP={b:'basicos',d:'directa',j:'jacobiana',i:'inversa',p:'prac
 /*AJUSTES*/
 /* ---------- modo oscuro ---------- */
 function ponOsc(){if(OSC)document.documentElement.dataset.tema='oscuro';else delete document.documentElement.dataset.tema;$('b-osc').setAttribute('aria-checked',OSC)}
-$('b-osc').onclick=()=>{OSC=!OSC;ponOsc();colores();pintar();if(rV&&!rV.mal){rV.tema();if(SIM)cambiaSim()}guarda()};
+$('b-osc').onclick=()=>{OSC=!OSC;ponOsc();colores();pintar();RE3.tema(OSC);if(rV&&!rV.mal){rV.tema();if(SIM)cambiaSim()}guarda()};
 /* ---------- movimiento ---------- */
 let anim=0;
 $('qs').addEventListener('input',e=>{const m=/^[sn]-q(\d)$/.exec(e.target.id),v=e.target.valueAsNumber;if(!m||Number.isNaN(v))return;const i=m[1]-1;anim++;q[i]=Math.max(-LIM(i),Math.min(LIM(i),v));todo()});
