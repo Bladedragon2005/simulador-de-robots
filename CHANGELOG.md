@@ -1,5 +1,11 @@
 # Historia del simulador
 
+## 1.23 (30 de diciembre de 2026)
+
+- Pestaña «Examen», la primera de «Problemas»: los cuatro ejercicios en el orden en que caen (representación espacial, directa DH, inversa y jacobiana). Cada uno enlaza con sus ejercicios de práctica, los resueltos y la teoría.
+- Al entrar desde ahí sale un botón para volver al examen, en el mismo punto.
+- Datos del aviso oficial: 120 minutos, 2,5 puntos por ejercicio, sin calculadora ni formulario propio.
+
 ## 1.22.1 (28 de diciembre de 2026)
 
 - Repaso de todo el contenido, con las cuentas de «Problemas» y los robots de MATLAB rehechos con un programa aparte.

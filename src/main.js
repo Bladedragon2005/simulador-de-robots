@@ -434,7 +434,7 @@ addEventListener('hashchange',()=>{const r=deHash();if(r&&r!=R){elige(r);guarda(
 document.querySelectorAll('[role=tablist]').forEach(t=>t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...t.querySelectorAll('[role=tab]')].filter(x=>!x.closest('[hidden]')),i=b.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=b[(i+d+b.length)%b.length];n.focus();n.click()}));
 /*MEJORAS*/
 /* en qué pestaña de estudio estás: b, d, j o i; vacío si estás en MATLAB o en RAPID */
-let AP='';const NOMAP={b:'basicos',d:'directa',j:'jacobiana',i:'inversa',p:'practica',t:'test'},apHash=()=>{const m=/^(basicos|directa|jacobiana|inversa|practica|test)(?:-(\w+))?$/.exec(location.hash.slice(1));return m&&[Object.keys(NOMAP).find(k=>NOMAP[k]==m[1]),m[2]]};
+let AP='';const NOMAP={e:'ejercicios',b:'basicos',d:'directa',j:'jacobiana',i:'inversa',p:'practica',t:'test'},apHash=()=>{const m=/^(ejercicios|basicos|directa|jacobiana|inversa|practica|test)(?:-(\w+))?$/.exec(location.hash.slice(1));return m&&[Object.keys(NOMAP).find(k=>NOMAP[k]==m[1]),m[2]]};
 /*APRENDE*/
 /*RAPID*/
 /*CHULETA*/

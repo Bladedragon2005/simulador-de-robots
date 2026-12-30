@@ -18,11 +18,11 @@ let VOL=[];
 const volver=$('vol'),deTeoria=v=>v.k=='b'||v.s=='receta';
 /* un enlace que lleva al propio apartado sobra */
 const podaTeo=(k,s)=>$('ap-c').querySelectorAll('.teo').forEach(a=>{const t=TEO[a.dataset.te];if(t[0]==k&&t[1]==s)a.remove()});
-const pintaVol=()=>{while(VOL.length&&VOL.at(-1).k==AP&&VOL.at(-1).s==EST[AP])VOL.pop();const v=VOL.at(-1);volver.hidden=!v;$('p-apr').classList.toggle('conv',!!v);if(!v)return;const t=APR[v.k][1]().find(x=>x[0]==v.s)[1];$('vol-b').innerHTML=`<b>← ${xp(deTeoria(v)?'V2':'V1')}</b><small>${APR[v.k][0]()}: ${t}</small>`;$('vol-x').setAttribute('aria-label',xp('V3'))};
+const pintaVol=()=>{while(VOL.length&&VOL.at(-1).k==AP&&VOL.at(-1).s==EST[AP])VOL.pop();const v=VOL.at(-1);volver.hidden=!v;$('p-apr').classList.toggle('conv',!!v);if(!v)return;const t=APR[v.k][1]().find(x=>x[0]==v.s)[1];$('vol-b').innerHTML=`<b>← ${v.k=='e'?Tx('Volver al examen'):xp(deTeoria(v)?'V2':'V1')}</b><small>${APR[v.k][0]()}: ${t}</small>`;$('vol-x').setAttribute('aria-label',xp('V3'))};
 const vePagina=(k,s)=>{EST[k]=s;if(k!=AP)parte(k);else pintaAp(k);location.hash=NOMAP[k]+'-'+s;guarda()},brilla=e=>{e.classList.remove('brilla');void e.offsetWidth;e.classList.add('brilla')};
 const irTeo=a=>{const[k,s,an]=TEO[a.dataset.te];VOL.push({k:AP,s:EST[AP],i:[...$('ap-c').querySelectorAll('.teo')].indexOf(a),y:a.getBoundingClientRect().top});vePagina(k,s);const e=an?$('ap-c').querySelector(`[data-an="${an}"]`):$('ap-c').querySelector('h2');scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-quieto(true)-24),behavior:'instant'});e.tabIndex=-1;e.focus({preventScroll:true});if(an)brilla(e)};
 $('ap-c').addEventListener('click',e=>{const a=e.target.closest('.teo');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();irTeo(a)});
-$('vol-b').addEventListener('click',()=>{const v=VOL.pop();vePagina(v.k,v.s);const a=$('ap-c').querySelectorAll('.teo')[v.i];if(!a)return;scrollTo({top:a.getBoundingClientRect().top+scrollY-v.y,behavior:'instant'});a.focus({preventScroll:true});brilla(a)});
+$('vol-b').addEventListener('click',()=>{const v=VOL.pop();vePagina(v.k,v.s);const a=v.r?$('ap-c').querySelector(`[data-ir="${v.r}"]`):$('ap-c').querySelectorAll('.teo')[v.i];if(!a)return;scrollTo({top:a.getBoundingClientRect().top+scrollY-v.y,behavior:'instant'});a.focus({preventScroll:true});brilla(a)});
 $('vol-x').addEventListener('click',()=>{VOL=[];pintaVol()});
 /* ---------- ángulos de Euler: qué son, de los ángulos a la matriz y al revés ---------- */
 /* el producto con letras de los giros Z, X, Z */

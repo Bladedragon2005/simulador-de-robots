@@ -1,6 +1,6 @@
 /* ---------- imprimir un tema, o guardarlo en PDF: una hoja aparte, siempre en claro, sin menús, botones ni mandos ----------
    «Practica tú» y «Test» van sin resolver, y las soluciones salen al final en otra página */
-const conHoja=()=>AP&&!(AP=='t'&&(EST.t||'inicio')=='inicio');
+const conHoja=()=>AP&&AP!='e'&&!(AP=='t'&&(EST.t||'inicio')=='inicio');
 /* un dibujo de los que se mueven pasa a dibujo fijo: el robot con los datos del problema y, los demás, como estén en la pantalla */
 function quieta(v){const k=v.dataset.v,r=RB[k],m=v.dataset.m,d=document.createElement('div');d.className='fg gr';
  if(r)d.innerHTML=fig(r,r.q,{qs:1,cotas:m=='d',P:1,W:560,H:360,sr:m=='d'?[0]:null,alt:Tx('El robot en 3D')});

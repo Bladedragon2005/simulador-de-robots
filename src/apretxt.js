@@ -129,7 +129,7 @@ const EXPL={
  'pr15':()=>Tx('Todas las cotas valen 1 y el punto es (0, 1, 4), el mismo que ha salido en la directa:'),
  'pr16':()=>Tx('no vale: es menor que −1'),
  'pr17':()=>Tx('(90°, 1, 90°) y (90°, 3, −90°). La primera es la postura de la directa. Comprobación de la segunda: r = 1 + 0 = 1 y z = 1 + 1 + 3 − 1 = 4.'),
- 'b0':()=>Tx('Son cuatro ejercicios de 2,5 puntos cada uno, sin calculadora. Los resultados se dejan exactos: con raíces, no con decimales. Esto es lo que piden los modelos que hay:'),
+ 'b0':()=>Tx('Son cuatro ejercicios de 2,5 puntos cada uno, en 120 minutos y sin calculadora. Los resultados se dejan exactos: con raíces, no con decimales. Esto es lo que piden los modelos que hay:'),
  'b01':()=>Tx('Directa: colocar los ejes, sacar la tabla DH y calcular la punta. Los dos modelos son los problemas 6 y 7 de «Directa».'),
  'b02':()=>Tx('Inversa: hacer la directa y después despejar las fórmulas. El modelo es el problema 6 de «Inversa».'),
  'b03':()=>Tx('Jacobiana: sacar las columnas y usarlas para calcular velocidades. El modelo es el problema 8 de «Jacobiana».'),

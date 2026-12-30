@@ -2,7 +2,7 @@
 let EJ=EJS[0],SIM=null,rT=0,rPlay=0,rUlt=null,rLin=0,rEsp=0,rRes=null,rPis={k:'',n:0},rCam={a:0,e:0},rV=null;
 const rcod=$('rcod'),rc=()=>EJ.id+'/r',RPLAN=()=>Tcod('MODULE Examen\n  ! Hta1 y Hta2 ya están definidas\n\n\n  PROC main()\n\n  ENDPROC\nENDMODULE'),rpro=()=>PRO[EJ.id]||={},RESM=matchMedia('(prefers-reduced-motion:reduce)');
 /* tres bloques arriba: 1, prácticas (MATLAB y RAPID); 2, problemas; 3, test. UB: la última pestaña abierta en cada uno */
-const UB={1:1,2:'b',3:'t'},bloque=n=>n==1||n==2?1:n=='t'?3:2;
+const UB={1:1,2:'e',3:'t'},bloque=n=>n==1||n==2?1:n=='t'?3:2;
 $('bloques').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.id.slice(3);if(b.getAttribute('aria-selected')!='true'){parte(UB[q],true);guarda()}scrollTo({top:0,behavior:'instant'})});
 /* en qué parte estás: 1, MATLAB; 2, RAPID; una letra, estudio */
 function parte(n,hash){cierraNota();cierraSeg();AP=NOMAP[n]?n:'';RAP.on=n==2;chuVa();$('p-rob').hidden=RAP.on||!!AP;$('p-rap').hidden=!RAP.on;$('p-apr').hidden=!AP;{const q=bloque(n);UB[q]=n;for(const b of $('bloques').children)b.setAttribute('aria-selected',b.id=='bl-'+q);$('parte').hidden=q==3;for(const b of $('parte').children){b.setAttribute('aria-selected',b.id=='pt-'+n);b.hidden=bloque(b.id.slice(3))!=q}const b=$('pt-'+n);$('parte').scrollLeft=b.offsetLeft-$('parte').offsetLeft-40}

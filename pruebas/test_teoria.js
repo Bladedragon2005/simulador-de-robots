@@ -3,7 +3,7 @@
 require('./lib.js')(async({abre})=>{const mal=[];let n=0;const ok=(x,t)=>{n++;x||mal.push(t)};
 await Promise.all([[1366,900,'es'],[390,844,'va'],[1000,800,'en']].map(async([w,h,l])=>{const p=await abre(w,h,1,mal,null);await p.evaluate(l=>{window.sinTraducir=new Set();const s=document.getElementById('s-idi');s.value=l;s.dispatchEvent(new Event('change',{bubbles:true}))},l);
  // los bloques: cada uno enseña solo sus pestañas y recuerda la última
- for(const[b,v]of[['2',['pt-b','pt-d','pt-j','pt-i','pt-p']],['1',['pt-1','pt-2']],['3',[]]]){await p.click('#bl-'+b);const e=await p.evaluate(()=>[[...document.querySelectorAll('#parte button')].filter(x=>x.offsetParent).map(x=>x.id),document.documentElement.scrollWidth-innerWidth]);ok(''+e[0]==''+v,`${l} bloque ${b}: ${e[0]}`);ok(e[1]<=0,`${l} bloque ${b} ancho`)}
+ for(const[b,v]of[['2',['pt-e','pt-b','pt-d','pt-j','pt-i','pt-p']],['1',['pt-1','pt-2']],['3',[]]]){await p.click('#bl-'+b);const e=await p.evaluate(()=>[[...document.querySelectorAll('#parte button')].filter(x=>x.offsetParent).map(x=>x.id),document.documentElement.scrollWidth-innerWidth]);ok(''+e[0]==''+v,`${l} bloque ${b}: ${e[0]}`);ok(e[1]<=0,`${l} bloque ${b} ancho`)}
  await p.click('#pt-j');await p.click('#bl-1');await p.click('#bl-2');ok(await p.getAttribute('#pt-j','aria-selected')=='true',l+' no recuerda la pestaña');await p.click('#bl-3');ok(await p.evaluate(()=>location.hash)=='#test-inicio',l+' enlace');
  if(l=='es'){const r=await p.evaluate(()=>{const A=sim.APRE,mal=[];let n=0;const ok=(x,t)=>{n++;x||mal.push(t)};
    // curvas: con las fórmulas de cada perfil por separado, acaban en 20, paradas, y sin pasar de la velocidad ni la aceleración máximas

@@ -1,7 +1,13 @@
 {
   "name": "simulador-robots",
-  "version": "1.22.1",
+  "version": "1.23.0",
   "novedades": [
+    {
+      "v": "1.23.0",
+      "es": "Pestaña «Examen» en «Problemas»: los 4 ejercicios en orden, con enlaces a sus ejercicios de práctica.",
+      "va": "Pestanya «Examen» en «Problemes»: els 4 exercicis en orde, amb enllaços als seus exercicis de pràctica.",
+      "en": "“Exam” tab in “Problems”: the 4 exercises in order, with links to their practice exercises."
+    },
     {
       "v": "1.22.1",
       "es": "Contenido revisado: algunas explicaciones del test más claras y otras posturas que faltaban en la inversa.",
