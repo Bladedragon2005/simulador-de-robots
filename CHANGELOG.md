@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.23.1 (30 de diciembre de 2026)
+
+- Botón «Volver al examen» arriba en cada ejercicio de práctica y en cada resuelto, aunque se entre por otra pestaña o se recargue la página. Vuelve al enlace de ese ejercicio.
+
 ## 1.23 (30 de diciembre de 2026)
 
 - Pestaña «Examen», la primera de «Problemas»: los cuatro ejercicios en el orden en que caen (representación espacial, directa DH, inversa y jacobiana). Cada uno enlaza con sus ejercicios de práctica, los resueltos y la teoría.

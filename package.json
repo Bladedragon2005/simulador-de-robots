@@ -1,7 +1,13 @@
 {
   "name": "simulador-robots",
-  "version": "1.23.0",
+  "version": "1.23.1",
   "novedades": [
+    {
+      "v": "1.23.1",
+      "es": "Botón «Volver al examen» arriba en cada ejercicio, entres por donde entres.",
+      "va": "Botó «Tornar a l'examen» dalt en cada exercici, entres per on entres.",
+      "en": "“Back to the exam” button at the top of each exercise, however you got there."
+    },
     {
       "v": "1.23.0",
       "es": "Pestaña «Examen» en «Problemas»: los 4 ejercicios en orden, con enlaces a sus ejercicios de práctica.",

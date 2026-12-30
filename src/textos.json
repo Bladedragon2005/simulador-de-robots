@@ -3949,7 +3949,7 @@
 "Jacobiana de un robot":["Jacobiana d'un robot", "Jacobian of a robot"],
 "Sacar una columna por motor y usarlas para calcular velocidades.":["Traure una columna per motor i usar-les per a calcular velocitats.", "Getting one column per motor and using them to work out speeds."],
 "Los 4 ejercicios del examen":["Els 4 exercicis de l'examen", "The 4 exam exercises"],
-"Son 120 minutos y cada ejercicio vale 2,5 puntos, así que salen a unos 30 minutos por ejercicio. Pulsa uno para ir a él. Abajo a la izquierda te saldrá un botón para volver aquí.":["Són 120 minuts i cada exercici val 2,5 punts, així que ixen a uns 30 minuts per exercici. Prem-ne un per a anar-hi. Baix a l'esquerra t'eixirà un botó per a tornar ací.", "It lasts 120 minutes and each exercise is worth 2.5 points, so that is about 30 minutes each. Press one to go to it. A button at the bottom left will bring you back here."],
+"Son 120 minutos y cada ejercicio vale 2,5 puntos, así que salen a unos 30 minutos por ejercicio. Pulsa uno para ir a él. Para volver aquí, pulsa «Volver al examen».":["Són 120 minuts i cada exercici val 2,5 punts, així que ixen a uns 30 minuts per exercici. Prem-ne un per a anar-hi. Per a tornar ací, prem «Tornar a l'examen».", "It lasts 120 minutes and each exercise is worth 2.5 points, so that is about 30 minutes each. Press one to go to it. To come back here, press “Back to the exam”."],
 "Ejercicio {}. {}":["Exercici {}. {}", "Exercise {}. {}"],
 "Ejercicios de práctica":["Exercicis de pràctica", "Practice exercises"],
 "Resueltos paso a paso":["Resolts pas a pas", "Solved step by step"],
