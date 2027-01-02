@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.24.1 (2 de enero de 2027)
+
+- En el ejercicio de la cámara y en «Pasar de un sistema a otro»: pasos para escribir la cadena de matrices, dibujo del camino, tabla de tramos y por qué la inversa de la base va la primera.
+
 ## 1.24 (2 de enero de 2027)
 
 - Los tres ejercicios de representación espacial de «Practica tú» empiezan explicando qué es cada cosa y qué hay que hacer.

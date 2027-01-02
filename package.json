@@ -1,7 +1,13 @@
 {
   "name": "simulador-robots",
-  "version": "1.24.0",
+  "version": "1.24.1",
   "novedades": [
+    {
+      "v": "1.24.1",
+      "es": "Cadena de matrices explicada paso a paso: cuándo va la matriz tal cual y cuándo su inversa.",
+      "va": "Cadena de matrius explicada pas a pas: quan va la matriu tal com està i quan la seua inversa.",
+      "en": "The chain of matrices explained step by step: when to use the matrix as it is and when its inverse."
+    },
     {
       "v": "1.24.0",
       "es": "Los ejercicios de espacial explican qué es cada cosa (mundo, cámara, base, brida, útil) y qué hay que hacer.",

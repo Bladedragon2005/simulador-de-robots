@@ -25,3 +25,10 @@ const situCam=c=>situ(P(xp('S.0'))+`<div class="fg fg1">${figSit()}</div><p clas
  P(xp('S.1'))+pide(`${xp('S.a')} ${TWC('B','P')}.`,`${xp('S.b')} ${TWC('B','F')}.`));
 const situMov=()=>situ(P(xp('S.v0'))+P(`<i>T</i><sub>0</sub> ${xp('S.v1')}`),pide(xp('S.va'),xp('S.vb')));
 const situEul=()=>situ(P(xp('S.e0')),P(xp('S.e1')));
+/* los pasos para escribir la cadena: el camino de la base a la pieza. Azul, la flecha que te dan; morado, la que se recorre en contra */
+const figCad=()=>{const N=[['B',Tx('base')],['W',Tx('mundo')],['C',Tx('cámara')],['P',Tx('pieza')]],X=i=>62+i*146,t=(x,y,s,c='var(--ink)',z=18)=>`<text x="${x}" y="${y}" style="text-anchor:middle;fill:${c};font:700 ${z}px sans-serif;stroke:none">${s}</text>`;
+ return`<svg viewBox="0 0 562 150" role="img" aria-label="${xp('N.alt')}">`+[0,1,2].map(i=>{const no=!i,c=no?'var(--mag)':'var(--blue)',a=X(i)+32,b=X(i+1)-32,p=no?a:b,d=no?1:-1;return`<path d="M${no?a+10:a} 70H${no?b:b-10}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${p} 70l${13*d} -6.5v13Z" fill="${c}"/>`+t((a+b)/2,48,xp(no?'N.no':'N.si'),c,16)}).join('')+
+ N.map(([k,n],i)=>`<circle cx="${X(i)}" cy="70" r="25" fill="var(--pan)" stroke="var(--ink)" stroke-width="2"/>`+t(X(i),77,k,'var(--ink)',21)+t(X(i),122,n)).join('')+`</svg>`};
+const invX=x=>`(${x})<sup>−1</sup>`,tramos=f=>tabla(['N.t','N.d','N.v','N.e'].map(k=>xp(k)),f.map(([t,m,si])=>[t,m,xp(si?'N.si':'N.no'),si?m:invX(m)]));
+const pasosCad=()=>`<h4>${xp('N.h')}</h4><ol class="rec">${[1,2,3,4,5].map(i=>`<li>${xp('N.'+i)}</li>`).join('')}</ol><div class="fg fg1">${figCad()}</div>`+tramos([['B → W',TWC('W','B'),0],['W → C',TWC('W','C'),1],['C → P',TWC('C','P'),1]])+ojo(xp('N.w'));
+const pasosBri=()=>P(xp('N.b'))+tramos([['B → P',TWC('B','P'),1],['H → F',TWC('F','H'),0]])+ec(letr(`${TWC('B','F')} = ${TWC('B','P')} · ${invX(TWC('F','H'))}`));

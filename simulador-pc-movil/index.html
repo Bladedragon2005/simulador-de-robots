@@ -2964,6 +2964,21 @@ const TEXTOS={
 "La cámara ve una pieza {P} en esta posición:":["La càmera veu una peça {P} en esta posició:", "The camera sees a part {P} in this pose:"],
 "El robot lleva un útil {H} orientado igual que la brida {F}, con el origen en (0, 0, {}) de {F}. El útil tiene que coincidir con la pieza.":["El robot porta una ferramenta {H} orientada igual que la brida {F}, amb l'origen en (0, 0, {}) de {F}. La ferramenta ha de coincidir amb la peça.", "The robot carries a tool {H} with the same orientation as the flange {F}, with its origin at (0, 0, {}) in {F}. The tool must match the part."],
 "Escribe la cadena de matrices y calcula dónde está la pieza vista desde la base del robot.":["Escriu la cadena de matrius i calcula on està la peça vista des de la base del robot.", "Write the chain of matrices and work out where the part is as seen from the base of the robot."],
+"Cómo se escribe la cadena, paso a paso":["Com s'escriu la cadena, pas a pas", "How to write the chain, step by step"],
+"Escribe lo que te piden. La letra de arriba es donde empieza el camino y la de abajo, donde acaba. Aquí vas de {B} a {P}.":["Escriu el que et demanen. La lletra de dalt és on comença el camí i la de baix, on acaba. Ací vas de {B} a {P}.", "Write down what you are asked for. The top letter is where the path starts and the bottom one is where it ends. Here you go from {B} to {P}."],
+"Dibuja cada matriz que te dan como una flecha, de la letra de arriba a la de abajo.":["Dibuixa cada matriu que et donen com una fletxa, de la lletra de dalt a la de baix.", "Draw each matrix you are given as an arrow, from the top letter to the bottom one."],
+"Busca el camino. De {B} no sale ninguna flecha hacia {P}, así que pasas por {W} y por {C}.":["Busca el camí. De {B} no ix cap fletxa cap a {P}, així que passes per {W} i per {C}.", "Find the path. No arrow goes from {B} to {P}, so you go through {W} and {C}."],
+"Mira cada tramo. Si vas como la flecha, pones la matriz tal cual. Si vas en contra, pones su inversa.":["Mira cada tram. Si vas com la fletxa, poses la matriu tal com està. Si vas en contra, poses la seua inversa.", "Look at each step. If you go with the arrow, use the matrix as it is. If you go against it, use its inverse."],
+"Escribe los tramos de izquierda a derecha, en el orden del camino. Cada uno empieza con la letra en la que acaba el anterior.":["Escriu els trams d'esquerra a dreta, en l'orde del camí. Cada un comença amb la lletra en què acaba l'anterior.", "Write the steps from left to right, in the order of the path. Each one starts with the letter where the previous one ends."],
+"¿Por qué la inversa va la primera? Porque el camino empieza en la base, y la matriz de la base te la dan al revés: del mundo a la base. Tiene que ir a la izquierda, pero no hace falta calcularla antes. Puedes multiplicar primero las otras dos.":["Per què la inversa va la primera? Perquè el camí comença en la base, i la matriu de la base te la donen al revés: del món a la base. Ha d'anar a l'esquerra, però no cal calcular-la abans. Pots multiplicar primer les altres dos.", "Why does the inverse come first? Because the path starts at the base, and the base matrix is given the other way round: from the world to the base. It has to go on the left, but you do not need to work it out first. You can multiply the other two first."],
+"Se hace igual que antes. Vas de {B} a {P}, que ya lo tienes del apartado a, y de la pieza a la brida. El útil coincide con la pieza, así que {P} y {H} son lo mismo. La matriz del útil va de {F} a {H} y tú vas al revés: su inversa.":["Es fa igual que abans. Vas de {B} a {P}, que ja ho tens de l'apartat a, i de la peça a la brida. L'útil coincidix amb la peça, així que {P} i {H} són el mateix. La matriu de l'útil va de {F} a {H} i tu vas al revés: la seua inversa.", "It works as before. You go from {B} to {P}, which you already have from part a, and from the part to the flange. The tool is at the part, so {P} and {H} are the same. The tool matrix goes from {F} to {H} and you go the other way: its inverse."],
+"Tramo":["Tram", "Step"],
+"Te dan":["Et donen", "Given"],
+"Vas":["Vas", "You go"],
+"Escribes":["Escrius", "You write"],
+"a favor":["a favor", "with it"],
+"en contra":["en contra", "against it"],
+"El camino de la base a la pieza pasando por el mundo y la cámara, con las flechas que te dan":["El camí de la base a la peça passant pel món i la càmera, amb les fletxes que et donen", "The path from the base to the part through the world and the camera, with the arrows you are given"],
 "Antes de empezar: qué es cada cosa":["Abans de començar: què és cada cosa", "Before you start: what each thing is"],
 "Qué tienes que hacer":["Què has de fer", "What you have to do"],
 "Una cámara ve una pieza y un robot tiene que cogerla. Cada letra entre llaves es un sistema de ejes: un origen y tres flechas (x, y, z) pegados a una cosa.":["Una càmera veu una peça i un robot l'ha d'agafar. Cada lletra entre claus és un sistema d'eixos: un origen i tres fletxes (x, y, z) apegats a una cosa.", "A camera sees a part and a robot has to pick it up. Each letter in braces is a set of axes: an origin and three arrows (x, y, z) attached to one thing."],
@@ -7303,6 +7318,21 @@ const EXPL={
  'E13':()=>Tx('Se empieza por la matriz inicial y se va añadiendo cada movimiento por su lado:'),
  'E14':()=>Tx('Comprobación: P y Q tienen que estar a distancia 2, y Q y R a distancia 1.'),
  'E15':()=>Tx('Esquina'),
+ 'N.h':()=>Tx('Cómo se escribe la cadena, paso a paso'),
+ 'N.1':()=>Tx('Escribe lo que te piden. La letra de arriba es donde empieza el camino y la de abajo, donde acaba. Aquí vas de {B} a {P}.'),
+ 'N.2':()=>Tx('Dibuja cada matriz que te dan como una flecha, de la letra de arriba a la de abajo.'),
+ 'N.3':()=>Tx('Busca el camino. De {B} no sale ninguna flecha hacia {P}, así que pasas por {W} y por {C}.'),
+ 'N.4':()=>Tx('Mira cada tramo. Si vas como la flecha, pones la matriz tal cual. Si vas en contra, pones su inversa.'),
+ 'N.5':()=>Tx('Escribe los tramos de izquierda a derecha, en el orden del camino. Cada uno empieza con la letra en la que acaba el anterior.'),
+ 'N.w':()=>Tx('¿Por qué la inversa va la primera? Porque el camino empieza en la base, y la matriz de la base te la dan al revés: del mundo a la base. Tiene que ir a la izquierda, pero no hace falta calcularla antes. Puedes multiplicar primero las otras dos.'),
+ 'N.b':()=>Tx('Se hace igual que antes. Vas de {B} a {P}, que ya lo tienes del apartado a, y de la pieza a la brida. El útil coincide con la pieza, así que {P} y {H} son lo mismo. La matriz del útil va de {F} a {H} y tú vas al revés: su inversa.'),
+ 'N.t':()=>Tx('Tramo'),
+ 'N.d':()=>Tx('Te dan'),
+ 'N.v':()=>Tx('Vas'),
+ 'N.e':()=>Tx('Escribes'),
+ 'N.si':()=>Tx('a favor'),
+ 'N.no':()=>Tx('en contra'),
+ 'N.alt':()=>Tx('El camino de la base a la pieza pasando por el mundo y la cámara, con las flechas que te dan'),
  'S.h':()=>Tx('Antes de empezar: qué es cada cosa'),
  'S.q':()=>Tx('Qué tienes que hacer'),
  'S.0':()=>Tx('Una cámara ve una pieza y un robot tiene que cogerla. Cada letra entre llaves es un sistema de ejes: un origen y tres flechas (x, y, z) pegados a una cosa.'),
@@ -7937,6 +7967,13 @@ const situCam=c=>situ(P(xp('S.0'))+`<div class="fg fg1">${figSit()}</div><p clas
  P(xp('S.1'))+pide(`${xp('S.a')} ${TWC('B','P')}.`,`${xp('S.b')} ${TWC('B','F')}.`));
 const situMov=()=>situ(P(xp('S.v0'))+P(`<i>T</i><sub>0</sub> ${xp('S.v1')}`),pide(xp('S.va'),xp('S.vb')));
 const situEul=()=>situ(P(xp('S.e0')),P(xp('S.e1')));
+/* los pasos para escribir la cadena: el camino de la base a la pieza. Azul, la flecha que te dan; morado, la que se recorre en contra */
+const figCad=()=>{const N=[['B',Tx('base')],['W',Tx('mundo')],['C',Tx('cámara')],['P',Tx('pieza')]],X=i=>62+i*146,t=(x,y,s,c='var(--ink)',z=18)=>`<text x="${x}" y="${y}" style="text-anchor:middle;fill:${c};font:700 ${z}px sans-serif;stroke:none">${s}</text>`;
+ return`<svg viewBox="0 0 562 150" role="img" aria-label="${xp('N.alt')}">`+[0,1,2].map(i=>{const no=!i,c=no?'var(--mag)':'var(--blue)',a=X(i)+32,b=X(i+1)-32,p=no?a:b,d=no?1:-1;return`<path d="M${no?a+10:a} 70H${no?b:b-10}" stroke="${c}" stroke-width="3" fill="none"/><path d="M${p} 70l${13*d} -6.5v13Z" fill="${c}"/>`+t((a+b)/2,48,xp(no?'N.no':'N.si'),c,16)}).join('')+
+ N.map(([k,n],i)=>`<circle cx="${X(i)}" cy="70" r="25" fill="var(--pan)" stroke="var(--ink)" stroke-width="2"/>`+t(X(i),77,k,'var(--ink)',21)+t(X(i),122,n)).join('')+`</svg>`};
+const invX=x=>`(${x})<sup>−1</sup>`,tramos=f=>tabla(['N.t','N.d','N.v','N.e'].map(k=>xp(k)),f.map(([t,m,si])=>[t,m,xp(si?'N.si':'N.no'),si?m:invX(m)]));
+const pasosCad=()=>`<h4>${xp('N.h')}</h4><ol class="rec">${[1,2,3,4,5].map(i=>`<li>${xp('N.'+i)}</li>`).join('')}</ol><div class="fg fg1">${figCad()}</div>`+tramos([['B → W',TWC('W','B'),0],['W → C',TWC('W','C'),1],['C → P',TWC('C','P'),1]])+ojo(xp('N.w'));
+const pasosBri=()=>P(xp('N.b'))+tramos([['B → P',TWC('B','P'),1],['H → F',TWC('F','H'),0]])+ec(letr(`${TWC('B','F')} = ${TWC('B','P')} · ${invX(TWC('F','H'))}`));
 
 /* los textos de las cuatro pestañas de estudio. Cada función devuelve [id, título, contenido] de cada apartado */
 const T0=(R,p=[0,0,0])=>R.map((f,i)=>i<3?[...f.slice(0,3),p[i]]:f),M3=M=>M.slice(0,3).map(f=>f.slice(0,3)),R3=M=>mat(M3(M),num,RGBO),T4=M=>mat(M,num,RGBO),S3=F=>mat(F,x=>pinta1(x),RGBO),Q=s=>pinta1(s),Qg=s=>pinta1(s,true);
@@ -8016,7 +8053,7 @@ secEul(),
  (()=>{const c=camara();return situCam(c.c)+enun(Tx('Una cámara {C} y la base de un robot {B} están colocadas en el mundo {W} con las dos matrices de abajo. La cámara ve una pieza {P} en (1, 2, 0), girada 90° sobre y. a) ¿Dónde está la pieza vista desde la base? b) El útil {H} está a (0, 0, 1) de la brida {F}, con la misma orientación, y tiene que coincidir con la pieza. ¿Dónde va la brida?'))+
  ec(letr('<sup>W</sup><i>T</i><sub>C</sub> = '),T4(c.c),letr('<sup>W</sup><i>T</i><sub>B</sub> = '),T4(c.b),letr('<sup>C</sup><i>T</i><sub>P</sub> = '),T4(c.p))+
  `<div class="fg gr">${figT([{T:I4(),n:'W'},{T:c.c,n:'C'},{T:c.b,n:'B'},{T:c.wp,n:'P'}],{W:640,H:380,l:.8,min:3.5,v:{a:-55,e:26},alt:Tx('Los cuatro sistemas en el mundo')})}</div>`+
- `<h4>${Tx('Apartado a')}</h4>`+P(Tx('El camino es de la base al mundo, del mundo a la cámara y de la cámara a la pieza:'))+ec(letr('<sup>B</sup><i>T</i><sub>P</sub> = (<sup>W</sup><i>T</i><sub>B</sub>)<sup>−1</sup> · <sup>W</sup><i>T</i><sub>C</sub> · <sup>C</sup><i>T</i><sub>P</sub>'))+
+ `<h4>${Tx('Apartado a')}</h4>`+pasosCad()+P(Tx('El camino es de la base al mundo, del mundo a la cámara y de la cámara a la pieza:'))+ec(letr('<sup>B</sup><i>T</i><sub>P</sub> = (<sup>W</sup><i>T</i><sub>B</sub>)<sup>−1</sup> · <sup>W</sup><i>T</i><sub>C</sub> · <sup>C</sup><i>T</i><sub>P</sub>'))+
  PX('k1')+cuen(`${sumaP(colM(c.c,3),[1,colM(c.c,0)],[2,colM(c.c,1)])} = ${vec(colM(c.wp,3))}`)+ec(letr('<sup>W</sup><i>T</i><sub>P</sub> = <sup>W</sup><i>T</i><sub>C</sub> · <sup>C</sup><i>T</i><sub>P</sub> = '),T4(c.wp))+PX('k2')+cuen(...[0,1,2].map(j=>`${'xyz'[j]}: −(${colM(c.b,j).map((v,i)=>`${np(v)}·${np(c.b[i][3])}`).join(' + ')}) = ${num(c.bi[j][3])}`))+ec(letr('(<sup>W</sup><i>T</i><sub>B</sub>)<sup>−1</sup> = '),T4(c.bi))+PX('k3')+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: ${[0,1,2].map(j=>`${np(c.bi[i][j])}·${np(c.wp[j][3])}`).join(' + ')} + ${np(c.bi[i][3])} = ${num(c.bp[i][3])}`))+ec(letr('<sup>B</sup><i>T</i><sub>P</sub> = '),T4(c.bp))+
  `<h4>${Tx('Apartado b')}</h4>`+P(Tx('El útil coincide con la pieza, así que brida · útil = pieza. Despejas la brida pasando la inversa del útil a la derecha:'))+ec(letr('<sup>B</sup><i>T</i><sub>F</sub> = <sup>B</sup><i>T</i><sub>P</sub> · (<sup>F</sup><i>T</i><sub>H</sub>)<sup>−1</sup>'))+P(Tx('Como el útil no gira, solo retrocedes 1 por la z de la pieza, que es la tercera columna:'))+PX('k4')+cuen(`${vec(colM(c.bp,3))} − 1·${vec(colM(c.bp,2))} = ${vec(colM(c.bf,3))}`)+ec(letr('<sup>B</sup><i>T</i><sub>F</sub> = '),T4(c.bf))})()],
 ['cruz',Tx('10. Producto vectorial'),PX('b9')+facil('cruz',figCruz())+P(Tx('Es la cuenta de la jacobiana: z × r. Escribes los dos vectores, tapas la fila que estás calculando y multiplicas en cruz las otras dos.'))+
@@ -8170,9 +8207,9 @@ const praMov=()=>{const d=PRA.mov,M=movT(d),F=M.at(-1),v={a:32,e:22},tam=Math.ma
 const camT=d=>{const c=gir2(d.c,d.pc),b=gir2(d.b,d.pb),p=mulM(tra(...d.pp),rot(...d.r)),wp=mulM(c,p),bi=invT(b),bp=mulM(bi,wp);return{c,b,p,wp,bi,bp,bf:mulM(bp,tra(0,0,-d.h))}};
 const praCam=()=>{const d=PRA.cam,t=camT(d),k=(a,b)=>`<sup>${a}</sup><i>T</i><sub>${b}</sub>`,m=(a,b,T)=>ec(letr(k(a,b)+' = '),T4(T)),pb=colM(t.b,3),L=[t.c,t.b,t.wp].map(T=>.62*largo(colM(T,3)));
  return situCam(t.c)+enun(xp('C1'))+ec(letr(k('W','C')+' = '),T4(t.c),letr(k('W','B')+' = '),T4(t.b))+P(xp('C2'))+m('C','P',t.p)+P(xt('C3',d.h))+
- apar('a','1,5',`${xp('C4')} ${k('B','P')} = ?`,xp('C6')+te('cad'),ec(letr(`${k('B','P')} = (${k('W','B')})<sup>−1</sup> · ${k('W','C')} · ${k('C','P')}`))+P(xp('C8')+te('inv'))+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: −(${[0,1,2].map(j=>`${np(t.bi[i][j])}·${np(pb[j])}`).join(' + ')}) = ${num(t.bi[i][3])}`))+m('B','W',t.bi)+P(xp('C9')+te('mat'))+ec(letr(k('W','P')+' = '),T4(t.c),letr('·'),T4(t.p),letr('='),T4(t.wp))+P(xp('C10'))+ec(letr(k('B','P')+' = '),T4(t.bi),letr('·'),T4(t.wp),letr('='),T4(t.bp))+
+ apar('a','1,5',`${xp('C4')} ${k('B','P')} = ?`,xp('C6')+te('cad'),pasosCad()+ec(letr(`${k('B','P')} = (${k('W','B')})<sup>−1</sup> · ${k('W','C')} · ${k('C','P')}`))+P(xp('C8')+te('inv'))+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: −(${[0,1,2].map(j=>`${np(t.bi[i][j])}·${np(pb[j])}`).join(' + ')}) = ${num(t.bi[i][3])}`))+m('B','W',t.bi)+P(xp('C9')+te('mat'))+ec(letr(k('W','P')+' = '),T4(t.c),letr('·'),T4(t.p),letr('='),T4(t.wp))+P(xp('C10'))+ec(letr(k('B','P')+' = '),T4(t.bi),letr('·'),T4(t.wp),letr('='),T4(t.bp))+
   `<div class="fg gr fg1">${figT([{T:I4(),n:'W'},{T:t.c,n:'C'},{T:t.b,n:'B'},{T:t.wp,n:'P'}],{W:640,H:400,l:.8,min:Math.max(3.8,...L.map(x=>x+1.2)),v:{a:-55,e:26},alt:Tx('Los cuatro sistemas en el mundo')})}</div>`)+
- apar('b','1',`${xp('C5')} ${k('B','F')} = ?`,xp('C7')+te('hom'),P(xt('C11',d.h))+cuen(`${vec(colM(t.bp,3))} − ${d.h}·${vec(colM(t.bp,2))} = ${vec(colM(t.bf,3))}`)+m('B','F',t.bf))+otros('cam')};
+ apar('b','1',`${xp('C5')} ${k('B','F')} = ?`,xp('C7')+te('hom'),pasosBri()+P(xt('C11',d.h))+cuen(`${vec(colM(t.bp,3))} − ${d.h}·${vec(colM(t.bp,2))} = ${vec(colM(t.bf,3))}`)+m('B','F',t.bf))+otros('cam')};
 /* 3. Euler */
 const eulT=d=>{const M=[I4()];[...d.t.toLowerCase()].forEach((e,i)=>M.push(mulM(M[i],rot(e,d.a[i]))));return M};
 const praEul=()=>{const d=PRA.eul,e=[...d.t.toLowerCase()],M=eulT(d),R=i=>rot(e[i],d.a[i]),n=i=>`R<sub>${e[i]}</sub>(${gn(d.a[i])})`,f=i=>figT([{T:M[i],g:1},{T:M[i+1]}],{W:340,H:230,min:2.2});
@@ -9708,7 +9745,7 @@ $('s-idi').onchange=e=>ponIdioma(e.target.value);
 
 /* ---------- aviso de versión nueva. Solo en el simulador descargado (el .html suelto y el .exe): la página de Claude ya es siempre la última ----------
    Al abrirse lee el número de versión del package.json de GitHub. No envía nada del usuario, y sin internet no pasa nada */
-const VERSION='1.24.0',REPO='https://github.com/Bladedragon2005/simulador-de-robots',DESC=/^(file|content):$/.test(location.protocol);
+const VERSION='1.24.1',REPO='https://github.com/Bladedragon2005/simulador-de-robots',DESC=/^(file|content):$/.test(location.protocol);
 let ULTIMA='',SALTA='',NOVE=[];
 const esVer=v=>typeof v=='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v),corta=v=>v.replace(/\.0$/,'');
 const masNueva=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number),i=x.findIndex((n,j)=>n!=y[j]);return i>=0&&x[i]>y[i]};
