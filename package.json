@@ -1,7 +1,13 @@
 {
   "name": "simulador-robots",
-  "version": "1.24.2",
+  "version": "1.24.3",
   "novedades": [
+    {
+      "v": "1.24.3",
+      "es": "En la inversa de la base se ve de qué columna de la matriz sale cada vector.",
+      "va": "En la inversa de la base es veu de quina columna de la matriu ix cada vector.",
+      "en": "The inverse of the base now shows which column of the matrix each vector comes from."
+    },
     {
       "v": "1.24.2",
       "es": "La inversa de la base, explicada: de dónde sale cada número, por qué se multiplica y por qué lleva un menos.",

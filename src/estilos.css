@@ -142,3 +142,4 @@ section{margin-top:32px;padding-top:24px;background:linear-gradient(90deg,var(--
 #ap-c .exas .exs{margin:0}#ap-c .exs h3{margin:0 0 4px}#ap-c .exs h4{margin:0 0 6px;font-size:14px}
 .alex{display:block;margin:0 0 10px;color:var(--blue);border-color:var(--blue);font-weight:700}@media print{.alex{display:none}}
 .situ{max-width:86ch}.situ .fg svg{max-height:400px}.leys{display:flex;flex-wrap:wrap;gap:4px 24px}.leys span::before{content:"";display:inline-block;width:34px;vertical-align:middle;margin-right:8px;border-top:3px solid var(--blue)}.leys span+span::before{border-top:3px dashed var(--mag)}.abc{list-style:lower-alpha}
+.cols :is(th,td){text-align:center}.cols :is(th,td):nth-child(2){color:var(--tx)}.cols :is(th,td):nth-child(3){color:var(--ty)}.cols :is(th,td):nth-child(4){color:var(--tz)}

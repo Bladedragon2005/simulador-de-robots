@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.24.3 (2 de enero de 2027)
+
+- En la inversa de la base, la matriz con cada columna marcada (ejes x, y, z y posición) para ver de dónde se lee cada vector.
+
 ## 1.24.2 (2 de enero de 2027)
 
 - La cuenta de la inversa de la base dice de qué columna sale cada número, por qué se multiplica por cada eje y por qué lleva el signo cambiado. En el ejercicio de la cámara y en «Pasar de un sistema a otro».
