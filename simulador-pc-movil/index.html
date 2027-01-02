@@ -2979,6 +2979,14 @@ const TEXTOS={
 "a favor":["a favor", "with it"],
 "en contra":["en contra", "against it"],
 "El camino de la base a la pieza pasando por el mundo y la cámara, con las flechas que te dan":["El camí de la base a la peça passant pel món i la càmera, amb les fletxes que et donen", "The path from the base to the part through the world and the camera, with the arrows you are given"],
+"El giro de la inversa son las filas escritas como columnas. Falta su última columna, que dice dónde está el mundo visto desde la base.":["El gir de la inversa són les files escrites com a columnes. Falta la seua última columna, que diu on està el món vist des de la base.", "The rotation of the inverse is the rows written as columns. Its last column is still missing: it says where the world is, seen from the base."],
+"Cada fila usa dos cosas de la matriz de la base: uno de sus ejes, que es una columna, y su posición, que es la última columna.":["Cada fila usa dos coses de la matriu de la base: un dels seus eixos, que és una columna, i la seua posició, que és l'última columna.", "Each row uses two things from the base matrix: one of its axes, which is a column, and its position, which is the last column."],
+"Fila":["Fila", "Row"],
+"Eje de la base":["Eix de la base", "Axis of the base"],
+"Posición de la base":["Posició de la base", "Position of the base"],
+"Multiplicas casilla a casilla, sumas las tres y cambias el signo:":["Multipliques casella a casella, sumes les tres i canvies el signe:", "Multiply number by number, add the three and change the sign:"],
+"¿Por qué se hace? Al multiplicar por un eje sacas cuánto avanza el camino en la dirección de ese eje. Hace falta porque la base puede estar girada, y sus ejes no miran como los del mundo. El menos es porque ese camino va del mundo a la base y tú lo quieres al revés.":["Per què es fa? En multiplicar per un eix traus quant avança el camí en la direcció d'eixe eix. Fa falta perquè la base pot estar girada, i els seus eixos no miren com els del món. El menys és perquè eixe camí va del món a la base i tu el vols al revés.", "Why do this? Multiplying by an axis gives how far the path goes in the direction of that axis. You need it because the base may be turned, so its axes do not point like those of the world. The minus sign is there because that path goes from the world to the base and you want it the other way round."],
+"Juntas el giro y esos tres números:":["Ajuntes el gir i eixos tres números:", "Put the rotation and those three numbers together:"],
 "Antes de empezar: qué es cada cosa":["Abans de començar: què és cada cosa", "Before you start: what each thing is"],
 "Qué tienes que hacer":["Què has de fer", "What you have to do"],
 "Una cámara ve una pieza y un robot tiene que cogerla. Cada letra entre llaves es un sistema de ejes: un origen y tres flechas (x, y, z) pegados a una cosa.":["Una càmera veu una peça i un robot l'ha d'agafar. Cada lletra entre claus és un sistema d'eixos: un origen i tres fletxes (x, y, z) apegats a una cosa.", "A camera sees a part and a robot has to pick it up. Each letter in braces is a set of axes: an origin and three arrows (x, y, z) attached to one thing."],
@@ -3011,7 +3019,7 @@ const TEXTOS={
 "Calcula dónde tiene que ir la brida, vista desde la base, para que el útil quede en la pieza.":["Calcula on ha d'anar la brida, vista des de la base, perquè l'útil quede en la peça.", "Work out where the flange has to go, seen from the base, so that the tool is at the part."],
 "El camino va de la base al mundo, del mundo a la cámara y de la cámara a la pieza. La matriz de la base la tienes al revés, así que hay que invertirla.":["El camí va de la base al món, del món a la càmera i de la càmera a la peça. La matriu de la base la tens al revés, així que cal invertir-la.", "The path goes from the base to the world, from the world to the camera and from the camera to the part. You have the matrix of the base the wrong way round, so you have to invert it."],
 "El útil está en la pieza. La brida está detrás, a lo largo de la z del útil. Solo cambia la posición.":["La ferramenta està en la peça. La brida està darrere, al llarg de la z de la ferramenta. Només canvia la posició.", "The tool is at the part. The flange is behind it, along the z of the tool. Only the position changes."],
-"Primero, la inversa de la base. El giro se escribe con las filas como columnas. Cada número de la posición nueva es una fila de ese giro por la posición vieja, con el signo cambiado:":["Primer, la inversa de la base. El gir s'escriu amb les files com a columnes. Cada número de la posició nova és una fila d'eixe gir per la posició vella, amb el signe canviat:", "First, the inverse of the base. The rotation is written with the rows as columns. Each number of the new position is a row of that rotation times the old position, with the sign changed:"],
+"Primero, la inversa de la base:":["Primer, la inversa de la base:", "First, the inverse of the base:"],
 "Después, la pieza vista desde el mundo:":["Després, la peça vista des del món:", "Then, the part as seen from the world:"],
 "Y se multiplican las dos:":["I es multipliquen les dos:", "And you multiply the two:"],
 "Como la brida y el útil miran igual, el giro es el mismo. La posición es la de la pieza menos la tercera columna multiplicada por {}:":["Com que la brida i la ferramenta miren igual, el gir és el mateix. La posició és la de la peça menys la tercera columna multiplicada per {}:", "As the flange and the tool face the same way, the rotation is the same. The position is that of the part minus the third column times {}:"],
@@ -3377,7 +3385,7 @@ const TEXTOS={
 "El giro va delante: la fila 1 y la fila 3 enteras cambian de signo, y la fila 2 se queda igual.":["El gir va davant: la fila 1 i la fila 3 senceres canvien de signe, i la fila 2 es queda igual.", "The turn goes on the left: the whole of row 1 and row 3 change sign, and row 2 stays the same."],
 "la cuenta":["el compte", "the sum"],
 "Primero, la pieza vista desde el mundo. El giro de 90° sobre y va detrás, así que cambian las columnas de la cámara: la primera pasa a ser la tercera con el signo cambiado, y la tercera pasa a ser la primera. La posición es el origen de la cámara más lo que avanzas por sus ejes:":["Primer, la peça vista des del món. El gir de 90° sobre y va darrere, així que canvien les columnes de la càmera: la primera passa a ser la tercera amb el signe canviat, i la tercera passa a ser la primera. La posició és l'origen de la càmera més el que avances pels seus eixos:", "First, the part seen from the world. The 90° turn about y goes on the right, so the columns of the camera change: the first becomes the third with the sign changed, and the third becomes the first. The position is the camera origin plus how far you move along its axes:"],
-"Después, la inversa de la base. En el giro cambias filas por columnas. Cada número de la posición es una columna del giro de la base multiplicada por su posición, casilla a casilla, sumada y con el signo cambiado:":["Després, la inversa de la base. En el gir canvies files per columnes. Cada número de la posició és una columna del gir de la base multiplicada per la seua posició, casella a casella, sumada i amb el signe canviat:", "Then, the inverse of the base. In the rotation, swap rows and columns. Each number of the position is a column of the base rotation multiplied by its position, cell by cell, added up and with the sign changed:"],
+"Después, la inversa de la base:":["Després, la inversa de la base:", "Next, the inverse of the base:"],
 "Ahora multiplicas las dos. La posición es cada fila de la inversa por la posición de la pieza, más el número del final:":["Ara multipliques les dos. La posició és cada fila de la inversa per la posició de la peça, més el número del final:", "Now multiply the two. The position is each row of the inverse times the position of the part, plus the number at the end:"],
 "El giro no cambia. La posición es:":["El gir no canvia. La posició és:", "The rotation does not change. The position is:"],
 "Por qué sale así: si miras en la dirección del primer tramo, el segundo avanza ℓ₂·cos q₂ y se separa ℓ₂·sen q₂. Con esos dos lados sale el ángulo β.":["Per què ix així: si mires en la direcció del primer tram, el segon avança ℓ₂·cos q₂ i se separa ℓ₂·sin q₂. Amb eixos dos costats ix l'angle β.", "Why it comes out like this: if you look along the first link, the second one goes ℓ₂·cos q₂ forward and ℓ₂·sin q₂ to the side. Those two sides give the angle β."],
@@ -7005,7 +7013,7 @@ const EXPL={
  'h3':()=>Tx('El giro va delante: la fila 1 y la fila 3 enteras cambian de signo, y la fila 2 se queda igual.'),
  'h4':()=>Tx('la cuenta'),
  'k1':()=>Tx('Primero, la pieza vista desde el mundo. El giro de 90° sobre y va detrás, así que cambian las columnas de la cámara: la primera pasa a ser la tercera con el signo cambiado, y la tercera pasa a ser la primera. La posición es el origen de la cámara más lo que avanzas por sus ejes:'),
- 'k2':()=>Tx('Después, la inversa de la base. En el giro cambias filas por columnas. Cada número de la posición es una columna del giro de la base multiplicada por su posición, casilla a casilla, sumada y con el signo cambiado:'),
+ 'k2':()=>Tx('Después, la inversa de la base:'),
  'k3':()=>Tx('Ahora multiplicas las dos. La posición es cada fila de la inversa por la posición de la pieza, más el número del final:'),
  'k4':()=>Tx('El giro no cambia. La posición es:'),
  'v1':()=>Tx('Por qué sale así: si miras en la dirección del primer tramo, el segundo avanza ℓ₂·cos q₂ y se separa ℓ₂·sen q₂. Con esos dos lados sale el ángulo β.'),
@@ -7333,6 +7341,14 @@ const EXPL={
  'N.si':()=>Tx('a favor'),
  'N.no':()=>Tx('en contra'),
  'N.alt':()=>Tx('El camino de la base a la pieza pasando por el mundo y la cámara, con las flechas que te dan'),
+ 'V.0':()=>Tx('El giro de la inversa son las filas escritas como columnas. Falta su última columna, que dice dónde está el mundo visto desde la base.'),
+ 'V.1':()=>Tx('Cada fila usa dos cosas de la matriz de la base: uno de sus ejes, que es una columna, y su posición, que es la última columna.'),
+ 'V.f':()=>Tx('Fila'),
+ 'V.e':()=>Tx('Eje de la base'),
+ 'V.p':()=>Tx('Posición de la base'),
+ 'V.2':()=>Tx('Multiplicas casilla a casilla, sumas las tres y cambias el signo:'),
+ 'V.3':()=>Tx('¿Por qué se hace? Al multiplicar por un eje sacas cuánto avanza el camino en la dirección de ese eje. Hace falta porque la base puede estar girada, y sus ejes no miran como los del mundo. El menos es porque ese camino va del mundo a la base y tú lo quieres al revés.'),
+ 'V.4':()=>Tx('Juntas el giro y esos tres números:'),
  'S.h':()=>Tx('Antes de empezar: qué es cada cosa'),
  'S.q':()=>Tx('Qué tienes que hacer'),
  'S.0':()=>Tx('Una cámara ve una pieza y un robot tiene que cogerla. Cada letra entre llaves es un sistema de ejes: un origen y tres flechas (x, y, z) pegados a una cosa.'),
@@ -7363,7 +7379,7 @@ const EXPL={
  'C5':()=>Tx('Calcula dónde tiene que ir la brida, vista desde la base, para que el útil quede en la pieza.'),
  'C6':()=>Tx('El camino va de la base al mundo, del mundo a la cámara y de la cámara a la pieza. La matriz de la base la tienes al revés, así que hay que invertirla.'),
  'C7':()=>Tx('El útil está en la pieza. La brida está detrás, a lo largo de la z del útil. Solo cambia la posición.'),
- 'C8':()=>Tx('Primero, la inversa de la base. El giro se escribe con las filas como columnas. Cada número de la posición nueva es una fila de ese giro por la posición vieja, con el signo cambiado:'),
+ 'C8':()=>Tx('Primero, la inversa de la base:'),
  'C9':()=>Tx('Después, la pieza vista desde el mundo:'),
  'C10':()=>Tx('Y se multiplican las dos:'),
  'C11':()=>Tx('Como la brida y el útil miran igual, el giro es el mismo. La posición es la de la pieza menos la tercera columna multiplicada por {}:'),
@@ -7974,6 +7990,8 @@ const figCad=()=>{const N=[['B',Tx('base')],['W',Tx('mundo')],['C',Tx('cámara')
 const invX=x=>`(${x})<sup>−1</sup>`,tramos=f=>tabla(['N.t','N.d','N.v','N.e'].map(k=>xp(k)),f.map(([t,m,si])=>[t,m,xp(si?'N.si':'N.no'),si?m:invX(m)]));
 const pasosCad=()=>`<h4>${xp('N.h')}</h4><ol class="rec">${[1,2,3,4,5].map(i=>`<li>${xp('N.'+i)}</li>`).join('')}</ol><div class="fg fg1">${figCad()}</div>`+tramos([['B → W',TWC('W','B'),0],['W → C',TWC('W','C'),1],['C → P',TWC('C','P'),1]])+ojo(xp('N.w'));
 const pasosBri=()=>P(xp('N.b'))+tramos([['B → P',TWC('B','P'),1],['H → F',TWC('F','H'),0]])+ec(letr(`${TWC('B','F')} = ${TWC('B','P')} · ${invX(TWC('F','H'))}`));
+/* la posición de la inversa de la base: de qué columna sale cada número y por qué. b es la matriz de la base y bi, su inversa */
+const cuentaInv=(b,bi)=>{const p=colM(b,3);return P(xp('V.0'))+P(xp('V.1'))+tabla(['V.f','V.e','V.p'].map(k=>xp(k)),[0,1,2].map(i=>['xyz'[i],vec(colM(b,i)),vec(p)]))+P(xp('V.2'))+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: −(${[0,1,2].map(j=>`${np(bi[i][j])}·${np(p[j])}`).join(' + ')}) = ${num(bi[i][3])}`))+ojo(xp('V.3'))+P(xp('V.4'))};
 
 /* los textos de las cuatro pestañas de estudio. Cada función devuelve [id, título, contenido] de cada apartado */
 const T0=(R,p=[0,0,0])=>R.map((f,i)=>i<3?[...f.slice(0,3),p[i]]:f),M3=M=>M.slice(0,3).map(f=>f.slice(0,3)),R3=M=>mat(M3(M),num,RGBO),T4=M=>mat(M,num,RGBO),S3=F=>mat(F,x=>pinta1(x),RGBO),Q=s=>pinta1(s),Qg=s=>pinta1(s,true);
@@ -8054,7 +8072,7 @@ secEul(),
  ec(letr('<sup>W</sup><i>T</i><sub>C</sub> = '),T4(c.c),letr('<sup>W</sup><i>T</i><sub>B</sub> = '),T4(c.b),letr('<sup>C</sup><i>T</i><sub>P</sub> = '),T4(c.p))+
  `<div class="fg gr">${figT([{T:I4(),n:'W'},{T:c.c,n:'C'},{T:c.b,n:'B'},{T:c.wp,n:'P'}],{W:640,H:380,l:.8,min:3.5,v:{a:-55,e:26},alt:Tx('Los cuatro sistemas en el mundo')})}</div>`+
  `<h4>${Tx('Apartado a')}</h4>`+pasosCad()+P(Tx('El camino es de la base al mundo, del mundo a la cámara y de la cámara a la pieza:'))+ec(letr('<sup>B</sup><i>T</i><sub>P</sub> = (<sup>W</sup><i>T</i><sub>B</sub>)<sup>−1</sup> · <sup>W</sup><i>T</i><sub>C</sub> · <sup>C</sup><i>T</i><sub>P</sub>'))+
- PX('k1')+cuen(`${sumaP(colM(c.c,3),[1,colM(c.c,0)],[2,colM(c.c,1)])} = ${vec(colM(c.wp,3))}`)+ec(letr('<sup>W</sup><i>T</i><sub>P</sub> = <sup>W</sup><i>T</i><sub>C</sub> · <sup>C</sup><i>T</i><sub>P</sub> = '),T4(c.wp))+PX('k2')+cuen(...[0,1,2].map(j=>`${'xyz'[j]}: −(${colM(c.b,j).map((v,i)=>`${np(v)}·${np(c.b[i][3])}`).join(' + ')}) = ${num(c.bi[j][3])}`))+ec(letr('(<sup>W</sup><i>T</i><sub>B</sub>)<sup>−1</sup> = '),T4(c.bi))+PX('k3')+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: ${[0,1,2].map(j=>`${np(c.bi[i][j])}·${np(c.wp[j][3])}`).join(' + ')} + ${np(c.bi[i][3])} = ${num(c.bp[i][3])}`))+ec(letr('<sup>B</sup><i>T</i><sub>P</sub> = '),T4(c.bp))+
+ PX('k1')+cuen(`${sumaP(colM(c.c,3),[1,colM(c.c,0)],[2,colM(c.c,1)])} = ${vec(colM(c.wp,3))}`)+ec(letr('<sup>W</sup><i>T</i><sub>P</sub> = <sup>W</sup><i>T</i><sub>C</sub> · <sup>C</sup><i>T</i><sub>P</sub> = '),T4(c.wp))+PX('k2')+cuentaInv(c.b,c.bi)+ec(letr('(<sup>W</sup><i>T</i><sub>B</sub>)<sup>−1</sup> = '),T4(c.bi))+PX('k3')+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: ${[0,1,2].map(j=>`${np(c.bi[i][j])}·${np(c.wp[j][3])}`).join(' + ')} + ${np(c.bi[i][3])} = ${num(c.bp[i][3])}`))+ec(letr('<sup>B</sup><i>T</i><sub>P</sub> = '),T4(c.bp))+
  `<h4>${Tx('Apartado b')}</h4>`+P(Tx('El útil coincide con la pieza, así que brida · útil = pieza. Despejas la brida pasando la inversa del útil a la derecha:'))+ec(letr('<sup>B</sup><i>T</i><sub>F</sub> = <sup>B</sup><i>T</i><sub>P</sub> · (<sup>F</sup><i>T</i><sub>H</sub>)<sup>−1</sup>'))+P(Tx('Como el útil no gira, solo retrocedes 1 por la z de la pieza, que es la tercera columna:'))+PX('k4')+cuen(`${vec(colM(c.bp,3))} − 1·${vec(colM(c.bp,2))} = ${vec(colM(c.bf,3))}`)+ec(letr('<sup>B</sup><i>T</i><sub>F</sub> = '),T4(c.bf))})()],
 ['cruz',Tx('10. Producto vectorial'),PX('b9')+facil('cruz',figCruz())+P(Tx('Es la cuenta de la jacobiana: z × r. Escribes los dos vectores, tapas la fila que estás calculando y multiplicas en cruz las otras dos.'))+
  ec(mat([['a₁'],['a₂'],['a₃']],x=>x),letr('×'),mat([['b₁'],['b₂'],['b₃']],x=>x),letr('='),mat([['a₂b₃ − a₃b₂'],['a₃b₁ − a₁b₃'],['a₁b₂ − a₂b₁']],x=>x))+
@@ -8205,9 +8223,9 @@ const praMov=()=>{const d=PRA.mov,M=movT(d),F=M.at(-1),v={a:32,e:22},tam=Math.ma
  apar('b','1',xp('E4'),xp('E6'),tabla([xp('E15'),Tx('en {A}'),xp('h4'),Tx('en el sistema fijo')],PZ4.p.map(([x,y],i)=>[PZ4.n[i],`(${x}, ${y}, 0)`,sumaP(colM(F,3),[x,colM(F,0)],[y,colM(F,1)]),vec(mas(mas(colM(F,3),colM(F,0),x),colM(F,1),y))]))+`<div class="fg fg1">${f(F,{W:440,H:320})}</div>`+ojo(xp('E14')))+otros('mov')};
 /* 2. cámara, base, pieza y útil */
 const camT=d=>{const c=gir2(d.c,d.pc),b=gir2(d.b,d.pb),p=mulM(tra(...d.pp),rot(...d.r)),wp=mulM(c,p),bi=invT(b),bp=mulM(bi,wp);return{c,b,p,wp,bi,bp,bf:mulM(bp,tra(0,0,-d.h))}};
-const praCam=()=>{const d=PRA.cam,t=camT(d),k=(a,b)=>`<sup>${a}</sup><i>T</i><sub>${b}</sub>`,m=(a,b,T)=>ec(letr(k(a,b)+' = '),T4(T)),pb=colM(t.b,3),L=[t.c,t.b,t.wp].map(T=>.62*largo(colM(T,3)));
+const praCam=()=>{const d=PRA.cam,t=camT(d),k=(a,b)=>`<sup>${a}</sup><i>T</i><sub>${b}</sub>`,m=(a,b,T)=>ec(letr(k(a,b)+' = '),T4(T)),L=[t.c,t.b,t.wp].map(T=>.62*largo(colM(T,3)));
  return situCam(t.c)+enun(xp('C1'))+ec(letr(k('W','C')+' = '),T4(t.c),letr(k('W','B')+' = '),T4(t.b))+P(xp('C2'))+m('C','P',t.p)+P(xt('C3',d.h))+
- apar('a','1,5',`${xp('C4')} ${k('B','P')} = ?`,xp('C6')+te('cad'),pasosCad()+ec(letr(`${k('B','P')} = (${k('W','B')})<sup>−1</sup> · ${k('W','C')} · ${k('C','P')}`))+P(xp('C8')+te('inv'))+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: −(${[0,1,2].map(j=>`${np(t.bi[i][j])}·${np(pb[j])}`).join(' + ')}) = ${num(t.bi[i][3])}`))+m('B','W',t.bi)+P(xp('C9')+te('mat'))+ec(letr(k('W','P')+' = '),T4(t.c),letr('·'),T4(t.p),letr('='),T4(t.wp))+P(xp('C10'))+ec(letr(k('B','P')+' = '),T4(t.bi),letr('·'),T4(t.wp),letr('='),T4(t.bp))+
+ apar('a','1,5',`${xp('C4')} ${k('B','P')} = ?`,xp('C6')+te('cad'),pasosCad()+ec(letr(`${k('B','P')} = (${k('W','B')})<sup>−1</sup> · ${k('W','C')} · ${k('C','P')}`))+P(xp('C8')+te('inv'))+cuentaInv(t.b,t.bi)+m('B','W',t.bi)+P(xp('C9')+te('mat'))+ec(letr(k('W','P')+' = '),T4(t.c),letr('·'),T4(t.p),letr('='),T4(t.wp))+P(xp('C10'))+ec(letr(k('B','P')+' = '),T4(t.bi),letr('·'),T4(t.wp),letr('='),T4(t.bp))+
   `<div class="fg gr fg1">${figT([{T:I4(),n:'W'},{T:t.c,n:'C'},{T:t.b,n:'B'},{T:t.wp,n:'P'}],{W:640,H:400,l:.8,min:Math.max(3.8,...L.map(x=>x+1.2)),v:{a:-55,e:26},alt:Tx('Los cuatro sistemas en el mundo')})}</div>`)+
  apar('b','1',`${xp('C5')} ${k('B','F')} = ?`,xp('C7')+te('hom'),pasosBri()+P(xt('C11',d.h))+cuen(`${vec(colM(t.bp,3))} − ${d.h}·${vec(colM(t.bp,2))} = ${vec(colM(t.bf,3))}`)+m('B','F',t.bf))+otros('cam')};
 /* 3. Euler */
@@ -9745,7 +9763,7 @@ $('s-idi').onchange=e=>ponIdioma(e.target.value);
 
 /* ---------- aviso de versión nueva. Solo en el simulador descargado (el .html suelto y el .exe): la página de Claude ya es siempre la última ----------
    Al abrirse lee el número de versión del package.json de GitHub. No envía nada del usuario, y sin internet no pasa nada */
-const VERSION='1.24.1',REPO='https://github.com/Bladedragon2005/simulador-de-robots',DESC=/^(file|content):$/.test(location.protocol);
+const VERSION='1.24.2',REPO='https://github.com/Bladedragon2005/simulador-de-robots',DESC=/^(file|content):$/.test(location.protocol);
 let ULTIMA='',SALTA='',NOVE=[];
 const esVer=v=>typeof v=='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v),corta=v=>v.replace(/\.0$/,'');
 const masNueva=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number),i=x.findIndex((n,j)=>n!=y[j]);return i>=0&&x[i]>y[i]};

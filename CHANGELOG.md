@@ -1,5 +1,9 @@
 # Historia del simulador
 
+## 1.24.2 (2 de enero de 2027)
+
+- La cuenta de la inversa de la base dice de qué columna sale cada número, por qué se multiplica por cada eje y por qué lleva el signo cambiado. En el ejercicio de la cámara y en «Pasar de un sistema a otro».
+
 ## 1.24.1 (2 de enero de 2027)
 
 - En el ejercicio de la cámara y en «Pasar de un sistema a otro»: pasos para escribir la cadena de matrices, dibujo del camino, tabla de tramos y por qué la inversa de la base va la primera.

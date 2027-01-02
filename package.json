@@ -1,7 +1,13 @@
 {
   "name": "simulador-robots",
-  "version": "1.24.1",
+  "version": "1.24.2",
   "novedades": [
+    {
+      "v": "1.24.2",
+      "es": "La inversa de la base, explicada: de dónde sale cada número, por qué se multiplica y por qué lleva un menos.",
+      "va": "La inversa de la base, explicada: d'on ix cada número, per què es multiplica i per què porta un menys.",
+      "en": "The inverse of the base, explained: where each number comes from, why you multiply and why there is a minus sign."
+    },
     {
       "v": "1.24.1",
       "es": "Cadena de matrices explicada paso a paso: cuándo va la matriz tal cual y cuándo su inversa.",

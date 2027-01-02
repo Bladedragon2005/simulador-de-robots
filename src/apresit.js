@@ -32,3 +32,5 @@ const figCad=()=>{const N=[['B',Tx('base')],['W',Tx('mundo')],['C',Tx('cámara')
 const invX=x=>`(${x})<sup>−1</sup>`,tramos=f=>tabla(['N.t','N.d','N.v','N.e'].map(k=>xp(k)),f.map(([t,m,si])=>[t,m,xp(si?'N.si':'N.no'),si?m:invX(m)]));
 const pasosCad=()=>`<h4>${xp('N.h')}</h4><ol class="rec">${[1,2,3,4,5].map(i=>`<li>${xp('N.'+i)}</li>`).join('')}</ol><div class="fg fg1">${figCad()}</div>`+tramos([['B → W',TWC('W','B'),0],['W → C',TWC('W','C'),1],['C → P',TWC('C','P'),1]])+ojo(xp('N.w'));
 const pasosBri=()=>P(xp('N.b'))+tramos([['B → P',TWC('B','P'),1],['H → F',TWC('F','H'),0]])+ec(letr(`${TWC('B','F')} = ${TWC('B','P')} · ${invX(TWC('F','H'))}`));
+/* la posición de la inversa de la base: de qué columna sale cada número y por qué. b es la matriz de la base y bi, su inversa */
+const cuentaInv=(b,bi)=>{const p=colM(b,3);return P(xp('V.0'))+P(xp('V.1'))+tabla(['V.f','V.e','V.p'].map(k=>xp(k)),[0,1,2].map(i=>['xyz'[i],vec(colM(b,i)),vec(p)]))+P(xp('V.2'))+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: −(${[0,1,2].map(j=>`${np(bi[i][j])}·${np(p[j])}`).join(' + ')}) = ${num(bi[i][3])}`))+ojo(xp('V.3'))+P(xp('V.4'))};
