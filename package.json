@@ -1,7 +1,13 @@
 {
   "name": "simulador-robots",
-  "version": "1.23.1",
+  "version": "1.24.0",
   "novedades": [
+    {
+      "v": "1.24.0",
+      "es": "Los ejercicios de espacial explican qué es cada cosa (mundo, cámara, base, brida, útil) y qué hay que hacer.",
+      "va": "Els exercicis d'espacial expliquen què és cada cosa (món, càmera, base, brida, útil) i què cal fer.",
+      "en": "The spatial exercises now explain what each thing is (world, camera, base, flange, tool) and what to do."
+    },
     {
       "v": "1.23.1",
       "es": "Botón «Volver al examen» arriba en cada ejercicio, entres por donde entres.",

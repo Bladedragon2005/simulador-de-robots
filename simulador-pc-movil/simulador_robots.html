@@ -205,6 +205,7 @@ section{margin-top:32px;padding-top:24px;background:linear-gradient(90deg,var(--
 #p-apr.solo:not([hidden]){display:block}.solo #ap-t{display:none!important}.exas{display:grid;gap:16px;margin:16px 0}.exs{border:1px solid var(--thin);border-radius:10px;padding:16px 18px;min-width:0}.exs h3{margin:0 0 4px}.exs h3 small{color:var(--soft);font-weight:400;font-size:14px;white-space:nowrap}.exs>p{margin:0 0 12px}.exg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px}.exg h4{margin:0 0 6px;font-size:14px;color:var(--soft)}.exg ul{list-style:none;margin:0;padding:0}.exg li{margin:0}.exg a{display:block;padding:7px 0;color:var(--blue)}.exj li{margin:0 0 6px}.exj a{border:1px solid var(--blue);border-radius:8px;padding:9px 12px;font-weight:700;text-decoration:none}.exj a:hover{background:var(--hov)}@media(max-width:760px){.exg{grid-template-columns:minmax(0,1fr)}.exs{padding:14px}.exg a{padding:10px 0}.exj a{padding:11px 12px}}
 #ap-c .exas .exs{margin:0}#ap-c .exs h3{margin:0 0 4px}#ap-c .exs h4{margin:0 0 6px;font-size:14px}
 .alex{display:block;margin:0 0 10px;color:var(--blue);border-color:var(--blue);font-weight:700}@media print{.alex{display:none}}
+.situ{max-width:86ch}.situ .fg svg{max-height:400px}.leys{display:flex;flex-wrap:wrap;gap:4px 24px}.leys span::before{content:"";display:inline-block;width:34px;vertical-align:middle;margin-right:8px;border-top:3px solid var(--blue)}.leys span+span::before{border-top:3px dashed var(--mag)}.abc{list-style:lower-alpha}
 @media(max-width:760px){.pan td input{height:44px;font-size:16px}#tj th button{padding:2px 0}#tj td{font-size:13px}}
 </style></head><body><main>
 <div id="sinjs" style="border:2px solid #b00020;background:#fff3f3;color:#1c1c1c;padding:14px;margin:12px 0;font-size:16px"><b>Aquí el simulador no funciona.</b> Esto es solo una vista previa, como la de Drive o la de WhatsApp. Descarga el archivo y ábrelo con un navegador, por ejemplo Chrome.</div><script>document.getElementById('sinjs').remove()</script>
@@ -2969,7 +2970,36 @@ const TEXTOS={
 "La cámara ve una pieza {P} en esta posición:":["La càmera veu una peça {P} en esta posició:", "The camera sees a part {P} in this pose:"],
 "El robot lleva un útil {H} orientado igual que la brida {F}, con el origen en (0, 0, {}) de {F}. El útil tiene que coincidir con la pieza.":["El robot porta una ferramenta {H} orientada igual que la brida {F}, amb l'origen en (0, 0, {}) de {F}. La ferramenta ha de coincidir amb la peça.", "The robot carries a tool {H} with the same orientation as the flange {F}, with its origin at (0, 0, {}) in {F}. The tool must match the part."],
 "Escribe la cadena de matrices y calcula dónde está la pieza vista desde la base del robot.":["Escriu la cadena de matrius i calcula on està la peça vista des de la base del robot.", "Write the chain of matrices and work out where the part is as seen from the base of the robot."],
-"Calcula dónde tiene que ir la brida.":["Calcula on ha d'anar la brida.", "Work out where the flange has to go."],
+"Antes de empezar: qué es cada cosa":["Abans de començar: què és cada cosa", "Before you start: what each thing is"],
+"Qué tienes que hacer":["Què has de fer", "What you have to do"],
+"Una cámara ve una pieza y un robot tiene que cogerla. Cada letra entre llaves es un sistema de ejes: un origen y tres flechas (x, y, z) pegados a una cosa.":["Una càmera veu una peça i un robot l'ha d'agafar. Cada lletra entre claus és un sistema d'eixos: un origen i tres fletxes (x, y, z) apegats a una cosa.", "A camera sees a part and a robot has to pick it up. Each letter in braces is a set of axes: an origin and three arrows (x, y, z) attached to one thing."],
+"El mundo. Es un punto fijo del taller, por ejemplo una esquina del suelo. No se mueve nunca y sirve para medir dónde está lo demás.":["El món. És un punt fix del taller, per exemple un cantó del sòl. No es mou mai i servix per a mesurar on està la resta.", "The world. It is a fixed point in the workshop, for example a corner of the floor. It never moves and is used to measure where everything else is."],
+"La cámara. Está quieta y mide dónde está la pieza, pero vista desde ella misma.":["La càmera. Està quieta i mesura on està la peça, però vista des d'ella mateixa.", "The camera. It stays still and measures where the part is, but as seen from the camera itself."],
+"La base del robot. Es el pie, atornillado al suelo o a la pared. Al robot hay que darle las posiciones medidas desde aquí.":["La base del robot. És el peu, cargolat a terra o a la paret. Al robot cal donar-li les posicions mesurades des d'ací.", "The robot base. It is the foot, bolted to the floor or the wall. The robot needs positions measured from here."],
+"La pieza que hay que coger.":["La peça que cal agafar.", "The part to pick up."],
+"La brida. Es el disco donde acaba el brazo y se atornilla la herramienta.":["La brida. És el disc on acaba el braç i es cargola la ferramenta.", "The flange. It is the disc at the end of the arm where the tool is bolted on."],
+"El útil, que es la herramienta: por ejemplo, una pinza. Su origen es la punta, la parte que llega a la pieza.":["L'útil, que és la ferramenta: per exemple, una pinça. El seu origen és la punta, la part que arriba a la peça.", "The tool, for example a gripper. Its origin is the tip, the part that reaches the workpiece."],
+"se lee «dónde está {C} visto desde {W}». La última columna es la posición. Las tres primeras dicen hacia dónde miran su x, su y y su z.":["es llig «on està {C} vist des de {W}». L'última columna és la posició. Les tres primeres diuen cap a on miren la seua x, la seua y i la seua z.", "is read “where {C} is, seen from {W}”. The last column is the position. The first three say where its x, y and z point."],
+"Aquí la cámara está en el punto {} del mundo y su z mira hacia la {} del mundo. Las demás matrices se leen igual.":["Ací la càmera està en el punt {} del món i la seua z mira cap a la {} del món. La resta de matrius es lligen igual.", "Here the camera is at point {} of the world and its z points along the {} of the world. The other matrices are read the same way."],
+"La cámara sabe dónde está la pieza, pero el robot no entiende las medidas de la cámara. Tu trabajo es traducirlas:":["La càmera sap on està la peça, però el robot no entén les mesures de la càmera. El teu treball és traduir-les:", "The camera knows where the part is, but the robot does not understand the camera’s measurements. Your job is to translate them:"],
+"Dices dónde está la pieza, pero vista desde la base del robot. Es una matriz 4×4:":["Dius on està la peça, però vista des de la base del robot. És una matriu 4×4:", "You say where the part is, but seen from the robot base. It is a 4×4 matrix:"],
+"Dices dónde tiene que ponerse la brida para que la punta del útil caiga justo en la pieza. Es otra matriz 4×4:":["Dius on s'ha de posar la brida perquè la punta de l'útil caiga just en la peça. És una altra matriu 4×4:", "You say where the flange has to go so that the tip of the tool lands exactly on the part. It is another 4×4 matrix:"],
+"lo que te dan":["el que et donen", "given"],
+"lo que tienes que sacar":["el que has de traure", "what you have to find"],
+"Un robot, una cámara y una pieza en un taller, con las letras de cada sistema":["Un robot, una càmera i una peça en un taller, amb les lletres de cada sistema", "A robot, a camera and a part in a workshop, with the letter of each set of axes"],
+"mundo":["món", "world"],
+"cámara":["càmera", "camera"],
+"base":["base", "base"],
+"pieza":["peça", "part"],
+"brida":["brida", "flange"],
+"útil":["útil", "tool"],
+"{0} es el sistema fijo: no se mueve nunca. {A} va pegado a la placa y se mueve con ella. Su origen está en la esquina P.":["{0} és el sistema fix: no es mou mai. {A} va apegat a la placa i es mou amb ella. El seu origen està en el cantó P.", "{0} is the fixed set of axes: it never moves. {A} is attached to the plate and moves with it. Its origin is at corner P."],
+"dice dónde está la placa al empezar. La última columna es la posición de P. Las tres primeras dicen hacia dónde miran la x, la y y la z de la placa.":["diu on està la placa al començament. L'última columna és la posició de P. Les tres primeres diuen cap a on miren la x, la y i la z de la placa.", "says where the plate is at the start. The last column is the position of P. The first three say where the x, y and z of the plate point."],
+"Juntas la posición inicial y los tres movimientos en una sola matriz, que dice dónde acaba la placa.":["Ajuntes la posició inicial i els tres moviments en una sola matriu, que diu on acaba la placa.", "You combine the starting position and the three moves into a single matrix, which says where the plate ends up."],
+"Con esa matriz, sacas en qué punto queda cada esquina.":["Amb eixa matriu, traus en quin punt queda cada cantó.", "With that matrix, you work out where each corner ends up."],
+"Los ángulos de Euler dicen hacia dónde mira una pieza con tres giros seguidos. Cada letra es el eje de un giro y cada número, sus grados. El segundo y el tercero se hacen sobre los ejes de la pieza, que ya están girados.":["Els angles d'Euler diuen cap a on mira una peça amb tres girs seguits. Cada lletra és l'eix d'un gir i cada número, els seus graus. El segon i el tercer es fan sobre els eixos de la peça, que ja estan girats.", "Euler angles say which way a part is facing using three turns in a row. Each letter is the axis of one turn and each number is its degrees. The second and third turns are made about the axes of the part, which have already turned."],
+"Conviertes esos tres giros en una sola matriz 3×3. Sus columnas dicen hacia dónde acaban mirando la x, la y y la z de la pieza.":["Convertixes eixos tres girs en una sola matriu 3×3. Les seues columnes diuen cap a on acaben mirant la x, la y i la z de la peça.", "You turn those three rotations into a single 3×3 matrix. Its columns say where the x, y and z of the part end up pointing."],
+"Calcula dónde tiene que ir la brida, vista desde la base, para que el útil quede en la pieza.":["Calcula on ha d'anar la brida, vista des de la base, perquè l'útil quede en la peça.", "Work out where the flange has to go, seen from the base, so that the tool is at the part."],
 "El camino va de la base al mundo, del mundo a la cámara y de la cámara a la pieza. La matriz de la base la tienes al revés, así que hay que invertirla.":["El camí va de la base al món, del món a la càmera i de la càmera a la peça. La matriu de la base la tens al revés, així que cal invertir-la.", "The path goes from the base to the world, from the world to the camera and from the camera to the part. You have the matrix of the base the wrong way round, so you have to invert it."],
 "El útil está en la pieza. La brida está detrás, a lo largo de la z del útil. Solo cambia la posición.":["La ferramenta està en la peça. La brida està darrere, al llarg de la z de la ferramenta. Només canvia la posició.", "The tool is at the part. The flange is behind it, along the z of the tool. Only the position changes."],
 "Primero, la inversa de la base. El giro se escribe con las filas como columnas. Cada número de la posición nueva es una fila de ese giro por la posición vieja, con el signo cambiado:":["Primer, la inversa de la base. El gir s'escriu amb les files com a columnes. Cada número de la posició nova és una fila d'eixe gir per la posició vella, amb el signe canviat:", "First, the inverse of the base. The rotation is written with the rows as columns. Each number of the new position is a row of that rotation times the old position, with the sign changed:"],
@@ -7279,11 +7309,34 @@ const EXPL={
  'E13':()=>Tx('Se empieza por la matriz inicial y se va añadiendo cada movimiento por su lado:'),
  'E14':()=>Tx('Comprobación: P y Q tienen que estar a distancia 2, y Q y R a distancia 1.'),
  'E15':()=>Tx('Esquina'),
+ 'S.h':()=>Tx('Antes de empezar: qué es cada cosa'),
+ 'S.q':()=>Tx('Qué tienes que hacer'),
+ 'S.0':()=>Tx('Una cámara ve una pieza y un robot tiene que cogerla. Cada letra entre llaves es un sistema de ejes: un origen y tres flechas (x, y, z) pegados a una cosa.'),
+ 'S.W':()=>Tx('El mundo. Es un punto fijo del taller, por ejemplo una esquina del suelo. No se mueve nunca y sirve para medir dónde está lo demás.'),
+ 'S.C':()=>Tx('La cámara. Está quieta y mide dónde está la pieza, pero vista desde ella misma.'),
+ 'S.B':()=>Tx('La base del robot. Es el pie, atornillado al suelo o a la pared. Al robot hay que darle las posiciones medidas desde aquí.'),
+ 'S.P':()=>Tx('La pieza que hay que coger.'),
+ 'S.F':()=>Tx('La brida. Es el disco donde acaba el brazo y se atornilla la herramienta.'),
+ 'S.H':()=>Tx('El útil, que es la herramienta: por ejemplo, una pinza. Su origen es la punta, la parte que llega a la pieza.'),
+ 'S.l':()=>Tx('se lee «dónde está {C} visto desde {W}». La última columna es la posición. Las tres primeras dicen hacia dónde miran su x, su y y su z.'),
+ 'S.m':()=>Tx('Aquí la cámara está en el punto {} del mundo y su z mira hacia la {} del mundo. Las demás matrices se leen igual.'),
+ 'S.1':()=>Tx('La cámara sabe dónde está la pieza, pero el robot no entiende las medidas de la cámara. Tu trabajo es traducirlas:'),
+ 'S.a':()=>Tx('Dices dónde está la pieza, pero vista desde la base del robot. Es una matriz 4×4:'),
+ 'S.b':()=>Tx('Dices dónde tiene que ponerse la brida para que la punta del útil caiga justo en la pieza. Es otra matriz 4×4:'),
+ 'S.k':()=>Tx('lo que te dan'),
+ 'S.p':()=>Tx('lo que tienes que sacar'),
+ 'S.alt':()=>Tx('Un robot, una cámara y una pieza en un taller, con las letras de cada sistema'),
+ 'S.v0':()=>Tx('{0} es el sistema fijo: no se mueve nunca. {A} va pegado a la placa y se mueve con ella. Su origen está en la esquina P.'),
+ 'S.v1':()=>Tx('dice dónde está la placa al empezar. La última columna es la posición de P. Las tres primeras dicen hacia dónde miran la x, la y y la z de la placa.'),
+ 'S.va':()=>Tx('Juntas la posición inicial y los tres movimientos en una sola matriz, que dice dónde acaba la placa.'),
+ 'S.vb':()=>Tx('Con esa matriz, sacas en qué punto queda cada esquina.'),
+ 'S.e0':()=>Tx('Los ángulos de Euler dicen hacia dónde mira una pieza con tres giros seguidos. Cada letra es el eje de un giro y cada número, sus grados. El segundo y el tercero se hacen sobre los ejes de la pieza, que ya están girados.'),
+ 'S.e1':()=>Tx('Conviertes esos tres giros en una sola matriz 3×3. Sus columnas dicen hacia dónde acaban mirando la x, la y y la z de la pieza.'),
  'C1':()=>Tx('En el mundo {W} hay una cámara {C} y la base de un robot {B}:'),
  'C2':()=>Tx('La cámara ve una pieza {P} en esta posición:'),
  'C3':()=>Tx('El robot lleva un útil {H} orientado igual que la brida {F}, con el origen en (0, 0, {}) de {F}. El útil tiene que coincidir con la pieza.'),
  'C4':()=>Tx('Escribe la cadena de matrices y calcula dónde está la pieza vista desde la base del robot.'),
- 'C5':()=>Tx('Calcula dónde tiene que ir la brida.'),
+ 'C5':()=>Tx('Calcula dónde tiene que ir la brida, vista desde la base, para que el útil quede en la pieza.'),
  'C6':()=>Tx('El camino va de la base al mundo, del mundo a la cámara y de la cámara a la pieza. La matriz de la base la tienes al revés, así que hay que invertirla.'),
  'C7':()=>Tx('El útil está en la pieza. La brida está detrás, a lo largo de la z del útil. Solo cambia la posición.'),
  'C8':()=>Tx('Primero, la inversa de la base. El giro se escribe con las filas como columnas. Cada número de la posición nueva es una fila de ese giro por la posición vieja, con el signo cambiado:'),
@@ -7863,6 +7916,34 @@ const secEul=()=>{const e=EUL(),R=M3(e.r),pr=(...a)=>a.map(([x,n])=>`R<sub>${x}<
  `<h3>${xp('U.20')}</h3>`+PX('U.21','U.22')+ec(letr('<i>R</i> = '),RL('z','α'),letr('·'),RL('x','β'),letr('·'),RL('z','γ'))+ec(letr('<i>R</i> = '),mat(MZXZ,x=>x,RGBO))+PX('U.23')+
  `<ol class="rec"><li>${xp('U.24')}${te('arc')}</li><li>${xp('U.25')}${te('atan')}</li><li>${xp('U.26')}</li></ol>`+PX('U.27')+ec(letr('<i>R</i> = '),R3(e.r))+deZXZ(R).map(des).join('')+PX('U.28')+ojo(xp('U.29'))+PX('U.30')]};
 
+/* ---------- la situación de los ejercicios de espacial: qué es cada sistema, cómo se lee una matriz y qué hay que hacer ---------- */
+const TWC=(a,b)=>`<sup>${a}</sup><i>T</i><sub>${b}</sub>`;
+/* caja con lo que hay que saber antes del enunciado y la lista de lo que se pide */
+const situ=(h,q)=>`<div class="situ"><h3>${xp('S.h')}</h3>${h}<h3>${xp('S.q')}</h3>${q}</div>`;
+const pide=(...x)=>`<ol class="rec abc">${x.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+/* hacia qué eje del mundo mira una columna de una matriz de giros de 90° */
+const ejeDe=c=>{const i=c.findIndex(v=>Math.abs(v)>.5);return(c[i]<0?'−':'')+'xyz'[i]};
+const figSit=()=>{const t=(x,y,s,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" style="text-anchor:${a};fill:${c};font:700 21px sans-serif;stroke:none">${s}</text>`,
+ l=(d,c='var(--ink)',w=2,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${o}/>`,
+ pun=(x,y,a,c)=>`<path d="M0 0L-12 -5.5L-12 5.5Z" transform="translate(${x} ${y}) rotate(${a})" fill="${c}"/>`,K='var(--blue)',Q='var(--mag)',caja='fill="var(--pan)" stroke="var(--ink)" stroke-width="2"',
+ n={W:Tx('mundo'),C:Tx('cámara'),B:Tx('base'),P:Tx('pieza'),F:Tx('brida'),H:Tx('útil')},e=k=>`{${k}} ${n[k]}`;
+ return`<svg viewBox="0 0 712 345" role="img" aria-label="${xp('S.alt')}">`+
+ l('M20 300H660','var(--line)')+
+ l('M50 300V245M50 300H105')+pun(50,240,-90,'var(--ink)')+pun(110,300,0,'var(--ink)')+`<circle cx="50" cy="300" r="5" fill="var(--ink)"/>`+t(20,332,e('W'),'start')+
+ `<path d="M215 300L228 262H272L285 300Z" ${caja}/>`+l('M250 262L270 160L385 125V150','var(--ink)',17)+l('M250 262L270 160L385 125V150','var(--pan)',13)+[[250,256],[270,160],[385,125]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" ${caja}/>`).join('')+t(250,332,e('B'))+
+ `<rect x="362" y="150" width="46" height="9" rx="2" ${caja}/>`+t(414,162,e('F'),'start')+
+ l('M385 160V176M369 200V176H401V200','var(--ink)',5)+t(414,198,e('H'),'start')+
+ `<rect x="505" y="262" width="110" height="8" ${caja}/>`+l('M517 270V300M603 270V300')+`<rect x="543" y="232" width="34" height="30" ${caja}/>`+t(560,332,e('P'))+
+ l('M540 84L515 230M580 84L605 230','var(--line)',1.5,'stroke-dasharray="3 5"')+`<rect x="534" y="40" width="52" height="30" rx="4" ${caja}/><path d="M549 70H571L578 84H542Z" ${caja}/>`+t(596,60,e('C'),'start')+
+ l('M64 288C120 60 330 25 520 53',K,3)+pun(530,55,8,K)+l('M118 288C145 268 180 268 206 284',K,3)+pun(214,290,34,K)+l('M560 92V216',K,3)+pun(560,226,90,K)+
+ l('M292 288C370 232 450 222 526 243',Q,3,'stroke-dasharray="9 6"')+pun(537,247,17,Q)+
+`</svg>`};
+/* cámara, robot y útil: c es la matriz de la cámara vista desde el mundo */
+const situCam=c=>situ(P(xp('S.0'))+`<div class="fg fg1">${figSit()}</div><p class="leys"><span>${xp('S.k')}</span><span>${xp('S.p')}</span></p>`+tabla(null,['W','C','B','P','F','H'].map(k=>[`{${k}}`,xp('S.'+k)]))+P(`${TWC('W','C')} ${xp('S.l')} ${xt('S.m',vec(colM(c,3)),ejeDe(colM(c,2)))}`),
+ P(xp('S.1'))+pide(`${xp('S.a')} ${TWC('B','P')}.`,`${xp('S.b')} ${TWC('B','F')}.`));
+const situMov=()=>situ(P(xp('S.v0'))+P(`<i>T</i><sub>0</sub> ${xp('S.v1')}`),pide(xp('S.va'),xp('S.vb')));
+const situEul=()=>situ(P(xp('S.e0')),P(xp('S.e1')));
+
 /* los textos de las cuatro pestañas de estudio. Cada función devuelve [id, título, contenido] de cada apartado */
 const T0=(R,p=[0,0,0])=>R.map((f,i)=>i<3?[...f.slice(0,3),p[i]]:f),M3=M=>M.slice(0,3).map(f=>f.slice(0,3)),R3=M=>mat(M3(M),num,RGBO),T4=M=>mat(M,num,RGBO),S3=F=>mat(F,x=>pinta1(x),RGBO),Q=s=>pinta1(s),Qg=s=>pinta1(s,true);
 const tarj=(t,f,x)=>`<div class="tj"><h4>${t}</h4>${f?`<div class="fg">${f}</div>`:''}${x}</div>`,tira=(...x)=>`<div class="tira">${x.join('')}</div>`,ojo=x=>`<p class="ojo">${x}</p>`,P=x=>`<p>${x}</p>`,enun=x=>`<div class="enun"><b>${Tx('Enunciado.')}</b> ${x}</div>`,resu=x=>`<div class="resu"><b>${Tx('Resultado.')}</b> ${x}</div>`,tabla=(c,f)=>`<div class="scroll"><table class="apt">${c?`<thead><tr>${c.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`:''}<tbody>${f.map(r=>`<tr>${r.map((x,i)=>i?`<td>${x}</td>`:`<th>${x}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -7938,7 +8019,7 @@ secEul(),
  ojo(Tx('Comprobación: de P a Q tiene que haber 3, y de Q a R tiene que haber 1. Si no, hay un error en las columnas.'))})()],
 ['cadena',Tx('9. Pasar de un sistema a otro'),PX('b8')+facil('cadena')+P(Tx('Las matrices se encadenan cuando el índice de abajo de una es el de arriba de la siguiente. Si una está al revés de lo que necesitas, se invierte.'))+PX('b81')+
  ancla('inv',`<h3>${xp('H.inv')}</h3>`)+P(Tx('La inversa no se calcula con determinantes: el giro se traspone, cambiando filas por columnas, y la posición nueva es −Rᵀ·p.'))+PX('H.inv1')+
- (()=>{const c=camara();return enun(Tx('Una cámara {C} y la base de un robot {B} están colocadas en el mundo {W} con las dos matrices de abajo. La cámara ve una pieza {P} en (1, 2, 0), girada 90° sobre y. a) ¿Dónde está la pieza vista desde la base? b) El útil {H} está a (0, 0, 1) de la brida {F}, con la misma orientación, y tiene que coincidir con la pieza. ¿Dónde va la brida?'))+
+ (()=>{const c=camara();return situCam(c.c)+enun(Tx('Una cámara {C} y la base de un robot {B} están colocadas en el mundo {W} con las dos matrices de abajo. La cámara ve una pieza {P} en (1, 2, 0), girada 90° sobre y. a) ¿Dónde está la pieza vista desde la base? b) El útil {H} está a (0, 0, 1) de la brida {F}, con la misma orientación, y tiene que coincidir con la pieza. ¿Dónde va la brida?'))+
  ec(letr('<sup>W</sup><i>T</i><sub>C</sub> = '),T4(c.c),letr('<sup>W</sup><i>T</i><sub>B</sub> = '),T4(c.b),letr('<sup>C</sup><i>T</i><sub>P</sub> = '),T4(c.p))+
  `<div class="fg gr">${figT([{T:I4(),n:'W'},{T:c.c,n:'C'},{T:c.b,n:'B'},{T:c.wp,n:'P'}],{W:640,H:380,l:.8,min:3.5,v:{a:-55,e:26},alt:Tx('Los cuatro sistemas en el mundo')})}</div>`+
  `<h4>${Tx('Apartado a')}</h4>`+P(Tx('El camino es de la base al mundo, del mundo a la cámara y de la cámara a la pieza:'))+ec(letr('<sup>B</sup><i>T</i><sub>P</sub> = (<sup>W</sup><i>T</i><sub>B</sub>)<sup>−1</sup> · <sup>W</sup><i>T</i><sub>C</sub> · <sup>C</sup><i>T</i><sub>P</sub>'))+
@@ -8088,20 +8169,20 @@ const PZ4={p:[[0,0],[2,0],[2,1],[0,1]],n:['P','Q','R','S']};
 const movT=d=>{const M=[T0(rot('z',d.a),d.p)];for(const[t,e,v,m]of d.m){const A=t=='R'?rot(e,v):tra(...['x','y','z'].map(x=>x==e?v:0)),B=M.at(-1);M.push(m?mulM(B,A):mulM(A,B))}return M};
 const praMov=()=>{const d=PRA.mov,M=movT(d),F=M.at(-1),v={a:32,e:22},tam=Math.max(3.4,...M.flatMap(m=>PZ4.p.map(([x,y])=>.7*largo(mas(mas(colM(m,3),colM(m,0),x),colM(m,1),y))))),f=(T,o={})=>figT([{T:I4(),n:0,k:.9},{T,n:'A',k:.72}],{pieza:{T,...PZ4},W:330,H:270,min:tam,v,...o}),
  le=([t,e,a,m])=>xt(t=='R'?(m?'E7':'E8'):(m?'E9':'E10'),gn(a),m?e:e.toUpperCase()),ma=([t,e,a])=>`${t}<sub>${e}</sub>(${gn(a)})`,pr=d.m.reduce((s,m)=>m[3]?[...s,ma(m)]:[ma(m),...s],['<i>T</i><sub>0</sub>']).join(' · ');
- return enun(xp('E1'))+`<div class="dosc"><div class="fg">${f(M[0],{W:440,H:320})}</div><div>${ec(letr('<i>T</i><sub>0</sub> = '),T4(M[0]))+P(xp('E2'))}<ol class="rec">${d.m.map(m=>`<li>${le(m)}.</li>`).join('')}</ol></div></div>`+
+ return situMov()+enun(xp('E1'))+`<div class="dosc"><div class="fg">${f(M[0],{W:440,H:320})}</div><div>${ec(letr('<i>T</i><sub>0</sub> = '),T4(M[0]))+P(xp('E2'))}<ol class="rec">${d.m.map(m=>`<li>${le(m)}.</li>`).join('')}</ol></div></div>`+
  apar('a','1,5',xp('E3'),xp('E5')+te('ord'),`<ol class="rec">${d.m.map(m=>`<li>${le(m)}. ${xp(m[3]?'E11':'E12')}</li>`).join('')}</ol>`+ec(letr(`<i>T</i> = ${pr}`))+P(xp('E13')+te('mat'))+tira(...d.m.map((m,i)=>tarj(`${i+1}. ${ma(m)}`,f(M[i+1]),ec(T4(M[i+1])))))+ec(letr('<i>T</i> = '),T4(F)))+
  apar('b','1',xp('E4'),xp('E6'),tabla([xp('E15'),Tx('en {A}'),xp('h4'),Tx('en el sistema fijo')],PZ4.p.map(([x,y],i)=>[PZ4.n[i],`(${x}, ${y}, 0)`,sumaP(colM(F,3),[x,colM(F,0)],[y,colM(F,1)]),vec(mas(mas(colM(F,3),colM(F,0),x),colM(F,1),y))]))+`<div class="fg fg1">${f(F,{W:440,H:320})}</div>`+ojo(xp('E14')))+otros('mov')};
 /* 2. cámara, base, pieza y útil */
 const camT=d=>{const c=gir2(d.c,d.pc),b=gir2(d.b,d.pb),p=mulM(tra(...d.pp),rot(...d.r)),wp=mulM(c,p),bi=invT(b),bp=mulM(bi,wp);return{c,b,p,wp,bi,bp,bf:mulM(bp,tra(0,0,-d.h))}};
 const praCam=()=>{const d=PRA.cam,t=camT(d),k=(a,b)=>`<sup>${a}</sup><i>T</i><sub>${b}</sub>`,m=(a,b,T)=>ec(letr(k(a,b)+' = '),T4(T)),pb=colM(t.b,3),L=[t.c,t.b,t.wp].map(T=>.62*largo(colM(T,3)));
- return enun(xp('C1'))+ec(letr(k('W','C')+' = '),T4(t.c),letr(k('W','B')+' = '),T4(t.b))+P(xp('C2'))+m('C','P',t.p)+P(xt('C3',d.h))+
- apar('a','1,5',xp('C4'),xp('C6')+te('cad'),ec(letr(`${k('B','P')} = (${k('W','B')})<sup>−1</sup> · ${k('W','C')} · ${k('C','P')}`))+P(xp('C8')+te('inv'))+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: −(${[0,1,2].map(j=>`${np(t.bi[i][j])}·${np(pb[j])}`).join(' + ')}) = ${num(t.bi[i][3])}`))+m('B','W',t.bi)+P(xp('C9')+te('mat'))+ec(letr(k('W','P')+' = '),T4(t.c),letr('·'),T4(t.p),letr('='),T4(t.wp))+P(xp('C10'))+ec(letr(k('B','P')+' = '),T4(t.bi),letr('·'),T4(t.wp),letr('='),T4(t.bp))+
+ return situCam(t.c)+enun(xp('C1'))+ec(letr(k('W','C')+' = '),T4(t.c),letr(k('W','B')+' = '),T4(t.b))+P(xp('C2'))+m('C','P',t.p)+P(xt('C3',d.h))+
+ apar('a','1,5',`${xp('C4')} ${k('B','P')} = ?`,xp('C6')+te('cad'),ec(letr(`${k('B','P')} = (${k('W','B')})<sup>−1</sup> · ${k('W','C')} · ${k('C','P')}`))+P(xp('C8')+te('inv'))+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: −(${[0,1,2].map(j=>`${np(t.bi[i][j])}·${np(pb[j])}`).join(' + ')}) = ${num(t.bi[i][3])}`))+m('B','W',t.bi)+P(xp('C9')+te('mat'))+ec(letr(k('W','P')+' = '),T4(t.c),letr('·'),T4(t.p),letr('='),T4(t.wp))+P(xp('C10'))+ec(letr(k('B','P')+' = '),T4(t.bi),letr('·'),T4(t.wp),letr('='),T4(t.bp))+
   `<div class="fg gr fg1">${figT([{T:I4(),n:'W'},{T:t.c,n:'C'},{T:t.b,n:'B'},{T:t.wp,n:'P'}],{W:640,H:400,l:.8,min:Math.max(3.8,...L.map(x=>x+1.2)),v:{a:-55,e:26},alt:Tx('Los cuatro sistemas en el mundo')})}</div>`)+
- apar('b','1',xp('C5'),xp('C7')+te('hom'),P(xt('C11',d.h))+cuen(`${vec(colM(t.bp,3))} − ${d.h}·${vec(colM(t.bp,2))} = ${vec(colM(t.bf,3))}`)+m('B','F',t.bf))+otros('cam')};
+ apar('b','1',`${xp('C5')} ${k('B','F')} = ?`,xp('C7')+te('hom'),P(xt('C11',d.h))+cuen(`${vec(colM(t.bp,3))} − ${d.h}·${vec(colM(t.bp,2))} = ${vec(colM(t.bf,3))}`)+m('B','F',t.bf))+otros('cam')};
 /* 3. Euler */
 const eulT=d=>{const M=[I4()];[...d.t.toLowerCase()].forEach((e,i)=>M.push(mulM(M[i],rot(e,d.a[i]))));return M};
 const praEul=()=>{const d=PRA.eul,e=[...d.t.toLowerCase()],M=eulT(d),R=i=>rot(e[i],d.a[i]),n=i=>`R<sub>${e[i]}</sub>(${gn(d.a[i])})`,f=i=>figT([{T:M[i],g:1},{T:M[i+1]}],{W:340,H:230,min:2.2});
- return enun(xt('O1',d.t,...d.a.map(gn)))+apar('','2,5',Tx('Da la matriz final.'),xp('O2')+te('eul'),ec(letr(`<i>R</i> = ${n(0)} · ${n(1)} · ${n(2)}`))+P(xp('O3')+te('mat'))+tira(tarj(n(0),f(0),ec(R3(M[1]))),tarj(`· ${n(1)}`,f(1),ec(R3(M[1]),letr('·'),R3(R(1)))+ec(letr('='),R3(M[2]))),tarj(`· ${n(2)}`,f(2),ec(R3(M[2]),letr('·'),R3(R(2)))+ec(letr('='),R3(M[3]))))+ec(letr('<i>R</i> = '),R3(M[3])))+otros('eul')};
+ return situEul()+enun(xt('O1',d.t,...d.a.map(gn)))+apar('','2,5',Tx('Da la matriz final.'),xp('O2')+te('eul'),ec(letr(`<i>R</i> = ${n(0)} · ${n(1)} · ${n(2)}`))+P(xp('O3')+te('mat'))+tira(tarj(n(0),f(0),ec(R3(M[1]))),tarj(`· ${n(1)}`,f(1),ec(R3(M[1]),letr('·'),R3(R(1)))+ec(letr('='),R3(M[2]))),tarj(`· ${n(2)}`,f(2),ec(R3(M[2]),letr('·'),R3(R(2)))+ec(letr('='),R3(M[3]))))+ec(letr('<i>R</i> = '),R3(M[3])))+otros('eul')};
 /* 4 a 9. robots nuevos. Por qué va así cada sistema, mirando cómo quedan las dos z con el robot a cero */
 const porque=(r,i)=>{const S=SR(r,r.q0),a=colM(S[i],2),b=colM(S[i+1],2),d=mas(colM(S[i+1],3),colM(S[i],3),-1),par=largo(cruz(a,b))<1e-9,t=r.dh[i],f=[];
  f.push(i==r.dh.length-1?'W.f':par?largo(cruz(a,d))<1e-9?'W.m':'W.p':'W.c');const h=f.map(k=>xp(k));if(r.T[i]=='P')h.push(xp('W.i'));const m=/^q\d([+-]\d+)$/.exec(t[0]);if(m)h.push(xt('W.g',gn(+m[1])));else if(/^\d+$/.test(t[0])&&t[0]!='0')h.push(xt('W.j',t[0]));if(t[3]!='0')h.push(xt('W.h',gn(+t[3])));return h.join(' ')};
@@ -9633,7 +9714,7 @@ $('s-idi').onchange=e=>ponIdioma(e.target.value);
 
 /* ---------- aviso de versión nueva. Solo en el simulador descargado (el .html suelto y el .exe): la página de Claude ya es siempre la última ----------
    Al abrirse lee el número de versión del package.json de GitHub. No envía nada del usuario, y sin internet no pasa nada */
-const VERSION='1.23.1',REPO='https://github.com/Bladedragon2005/simulador-de-robots',DESC=/^(file|content):$/.test(location.protocol);
+const VERSION='1.24.0',REPO='https://github.com/Bladedragon2005/simulador-de-robots',DESC=/^(file|content):$/.test(location.protocol);
 let ULTIMA='',SALTA='',NOVE=[];
 const esVer=v=>typeof v=='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v),corta=v=>v.replace(/\.0$/,'');
 const masNueva=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number),i=x.findIndex((n,j)=>n!=y[j]);return i>=0&&x[i]>y[i]};

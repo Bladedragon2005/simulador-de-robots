@@ -1,0 +1,27 @@
+/* ---------- la situación de los ejercicios de espacial: qué es cada sistema, cómo se lee una matriz y qué hay que hacer ---------- */
+const TWC=(a,b)=>`<sup>${a}</sup><i>T</i><sub>${b}</sub>`;
+/* caja con lo que hay que saber antes del enunciado y la lista de lo que se pide */
+const situ=(h,q)=>`<div class="situ"><h3>${xp('S.h')}</h3>${h}<h3>${xp('S.q')}</h3>${q}</div>`;
+const pide=(...x)=>`<ol class="rec abc">${x.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+/* hacia qué eje del mundo mira una columna de una matriz de giros de 90° */
+const ejeDe=c=>{const i=c.findIndex(v=>Math.abs(v)>.5);return(c[i]<0?'−':'')+'xyz'[i]};
+const figSit=()=>{const t=(x,y,s,a='middle',c='var(--ink)')=>`<text x="${x}" y="${y}" style="text-anchor:${a};fill:${c};font:700 21px sans-serif;stroke:none">${s}</text>`,
+ l=(d,c='var(--ink)',w=2,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${o}/>`,
+ pun=(x,y,a,c)=>`<path d="M0 0L-12 -5.5L-12 5.5Z" transform="translate(${x} ${y}) rotate(${a})" fill="${c}"/>`,K='var(--blue)',Q='var(--mag)',caja='fill="var(--pan)" stroke="var(--ink)" stroke-width="2"',
+ n={W:Tx('mundo'),C:Tx('cámara'),B:Tx('base'),P:Tx('pieza'),F:Tx('brida'),H:Tx('útil')},e=k=>`{${k}} ${n[k]}`;
+ return`<svg viewBox="0 0 712 345" role="img" aria-label="${xp('S.alt')}">`+
+ l('M20 300H660','var(--line)')+
+ l('M50 300V245M50 300H105')+pun(50,240,-90,'var(--ink)')+pun(110,300,0,'var(--ink)')+`<circle cx="50" cy="300" r="5" fill="var(--ink)"/>`+t(20,332,e('W'),'start')+
+ `<path d="M215 300L228 262H272L285 300Z" ${caja}/>`+l('M250 262L270 160L385 125V150','var(--ink)',17)+l('M250 262L270 160L385 125V150','var(--pan)',13)+[[250,256],[270,160],[385,125]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" ${caja}/>`).join('')+t(250,332,e('B'))+
+ `<rect x="362" y="150" width="46" height="9" rx="2" ${caja}/>`+t(414,162,e('F'),'start')+
+ l('M385 160V176M369 200V176H401V200','var(--ink)',5)+t(414,198,e('H'),'start')+
+ `<rect x="505" y="262" width="110" height="8" ${caja}/>`+l('M517 270V300M603 270V300')+`<rect x="543" y="232" width="34" height="30" ${caja}/>`+t(560,332,e('P'))+
+ l('M540 84L515 230M580 84L605 230','var(--line)',1.5,'stroke-dasharray="3 5"')+`<rect x="534" y="40" width="52" height="30" rx="4" ${caja}/><path d="M549 70H571L578 84H542Z" ${caja}/>`+t(596,60,e('C'),'start')+
+ l('M64 288C120 60 330 25 520 53',K,3)+pun(530,55,8,K)+l('M118 288C145 268 180 268 206 284',K,3)+pun(214,290,34,K)+l('M560 92V216',K,3)+pun(560,226,90,K)+
+ l('M292 288C370 232 450 222 526 243',Q,3,'stroke-dasharray="9 6"')+pun(537,247,17,Q)+
+`</svg>`};
+/* cámara, robot y útil: c es la matriz de la cámara vista desde el mundo */
+const situCam=c=>situ(P(xp('S.0'))+`<div class="fg fg1">${figSit()}</div><p class="leys"><span>${xp('S.k')}</span><span>${xp('S.p')}</span></p>`+tabla(null,['W','C','B','P','F','H'].map(k=>[`{${k}}`,xp('S.'+k)]))+P(`${TWC('W','C')} ${xp('S.l')} ${xt('S.m',vec(colM(c,3)),ejeDe(colM(c,2)))}`),
+ P(xp('S.1'))+pide(`${xp('S.a')} ${TWC('B','P')}.`,`${xp('S.b')} ${TWC('B','F')}.`));
+const situMov=()=>situ(P(xp('S.v0'))+P(`<i>T</i><sub>0</sub> ${xp('S.v1')}`),pide(xp('S.va'),xp('S.vb')));
+const situEul=()=>situ(P(xp('S.e0')),P(xp('S.e1')));

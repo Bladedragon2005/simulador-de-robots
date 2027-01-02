@@ -1,5 +1,10 @@
 # Historia del simulador
 
+## 1.24 (2 de enero de 2027)
+
+- Los tres ejercicios de representación espacial de «Practica tú» empiezan explicando qué es cada cosa y qué hay que hacer.
+- El de la cámara, el robot y el útil lleva un dibujo del taller con los seis sistemas, lo que se da y lo que se pide, y cómo se lee una matriz. Está también en «Pasar de un sistema a otro», de «Conceptos básicos».
+
 ## 1.23.1 (30 de diciembre de 2026)
 
 - Botón «Volver al examen» arriba en cada ejercicio de práctica y en cada resuelto, aunque se entre por otra pestaña o se recargue la página. Vuelve al enlace de ese ejercicio.
