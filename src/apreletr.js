@@ -51,7 +51,7 @@ const filEl=id=>RB[id].l.map((_,i)=>[Q('l'+(i+1)),xp(EXPL[id+'.l'+(i+1)]?id+'.l'
 const leyenda=(id,k)=>{const r=RB[id],g=t=>[...r.T].map((x,i)=>x==t?Q('q'+(i+1)):'').filter(Boolean).join(', '),f=[[g('R'),xp('Lq')]],E=EJL[id];if(g('P'))f.push([g('P'),xp('Lp')]);const tr=[...r.p,...E.x.slice(0,r.dh.at(-1)[1]=='0'&&r.dh.at(-1)[2]=='0'?-1:undefined),...E.z,...Object.values(r.def||{}),...r.J.flat(),...(k=='d'?r.dh.filter((h,i)=>/q/.test(h[0])&&(h[1]!='0'||h[2]!='0'||i<r.dh.length-1)).flatMap(h=>csL(h[0])):[])].flatMap(s=>s.split(' '));
  const tt=id=='cil'||id=='esf'?null:id=='tum'?null:id=='pol'?['l3*c3','l3','c3',3]:id=='codo'||id=='prr'?['l2*c2','l2','c2',2]:id=='prpr'?['l5*c2','l5','c2',2]:id=='scara'?['l2*c1','l2','c1',1]:id=='rr'?['l1*c1','l1','c1',1]:['l4*c3','l4','c3',3];
  f.push(...filEl(id),...filTri(tr));if(tt)f.push([Q(tt[0]),`${xp('Lm')} ${Q(tt[1])} · cos ${Q('q'+tt[3])}`]);for(const[a,v]of Object.entries(r.def||{}))f.push([`<i>${a}</i>`,`${xp('La')}: ${Q(v)}`]);
- if(k=='d')f.push(['θ, d, a, α',xp('Lt')],['<i>x</i><sub>1</sub>, <i>z</i><sub>1</sub>, <i>o</i><sub>1</sub>…',xp('Lx')],['<i>P</i>',xp('LP')]);
+ if(k=='d')f.push(['θ, d, a, α',xp('Lt')],['<i>x</i><sub>1</sub>, <i>z</i><sub>1</sub>, <i>o</i><sub>1</sub>…',xp('Lx')],['<sup>0</sup><i>A</i><sub>1</sub>…',xp('Q.A')],['<i>P</i>',xp('LP')]);
  else f.push(['<i>z</i>, <i>o</i>',xp('Lz')],['<i>p</i>',xp('Lpp')],['×',xp('Lk')],['<i>v</i>, <i>ω</i>',xp('Lv')],['<i>J</i>',xp('LJ')]);return cajaL(f)};
 /* las letras de los problemas de inversa */
 const LEYI={
@@ -60,7 +60,7 @@ const LEYI={
  cil:()=>[['<i>x</i>, <i>y</i>, <i>z</i>',xp('Lxy')],[Q('q1'),xp('Lq')],[`${Q('q2')}, ${Q('q3')}`,xp('Lp')],...filEl('cil'),['<i>s</i>',xp('Lss')],arcs()[0]],
  esf:()=>[['<i>x</i>, <i>y</i>, <i>z</i>',xp('Lxy')],[`${Q('q1')}, ${Q('q2')}`,xp('Lq')],[Q('q3'),xp('Lp')],...filEl('esf'),['<i>s</i>',xp('Lss')],['<i>h</i>',xp('Lh')],arcs()[0]],
  scara:()=>[['<i>p</i><sub>x</sub>, <i>p</i><sub>y</sub>, <i>p</i><sub>z</sub>',xp('Lxy')],[`${Q('q1')}, ${Q('q2')}`,xp('Lq')],[Q('q3'),xp('Lp')],['<i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>',xp('La1')],[`|${Q('q2')}|`,xp('Labs')],...arcs()],
- mun:()=>[[`${Q('q4')}, ${Q('q5')}, ${Q('q6')}`,xp('Lq')],[`${Q('l4')}, ${Q('l6')}`,xp('L46')],['<i>p</i><sub>m</sub>',xp('Lpm')],['<i>R</i><sub>03</sub>, <i>R</i><sub>36</sub>, <i>R</i>',xp('LR')],['ᵀ',xp('LT')],['<i>r</i><sub>23</sub>',xp('Lrr')],...filTri(['c4','c5','c6']),arcs()[0]]};
+ mun:()=>[[`${Q('q4')}, ${Q('q5')}, ${Q('q6')}`,xp('Lq')],[`${Q('l4')}, ${Q('l6')}`,xp('L46')],['<i>p</i><sub>m</sub>',xp('Lpm')],['<i>R</i><sub>03</sub>, <i>R</i><sub>36</sub>, <i>R</i>',xp('LR')],['ᵀ',xp('LT')],['<i>r</i><sub>23</sub>',xp('Lrr')],...filTri(['c4','c5','c6']),['<i>p</i>, <i>z</i>',xp('Q.mz')],[Tx('arcsen'),xp('Q.as')],arcs()[0]]};
 const arcs=()=>[['atan2(a, b)',xp('Lat')],['± arccos',xp('Lar')]];
 /* el teorema del coseno, despejado sin saltarse pasos */
 const despeja=(r2,a,b,q)=>PX('I1')+cuen(`<i>r</i>² = ${a}² + ${b}² − 2·${a}·${b}·cos γ`,`γ = 180° − ${q}, cos γ = −cos ${q}`,`<i>r</i>² = ${a}² + ${b}² + 2·${a}·${b}·cos ${q}`,`<i>r</i>² = ${r2}`)+PX('I2')+cuen(`2·${a}·${b}·cos ${q} = <i>r</i>² − ${a}² − ${b}²`,`cos ${q} = (<i>r</i>² − ${a}² − ${b}²) / (2·${a}·${b})`);

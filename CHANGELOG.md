@@ -1,5 +1,13 @@
 # Historia del simulador
 
+## 1.25 (2 de enero de 2027)
+
+- «Qué tienes que hacer» debajo del enunciado en todos los problemas de directa, jacobiana e inversa, resueltos y de práctica.
+- De dónde salen los vectores de partida en la directa y la z y el origen de cada motor en la jacobiana.
+- Explicadas las letras que faltaban: q, c y s en las matrices de giro, T y R en los giros seguidos, R y p en la inversa, z y r en el producto vectorial, ⁰A₁, arcsen, y las del ejercicio 11.
+- La placa en L de «Conceptos básicos» empieza explicando qué es cada cosa y cómo se escribe cada movimiento.
+- Cada tema del test empieza con «De qué va».
+
 ## 1.24.3 (2 de enero de 2027)
 
 - En la inversa de la base, la matriz con cada columna marcada (ejes x, y, z y posición) para ver de dónde se lee cada vector.

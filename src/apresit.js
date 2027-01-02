@@ -23,7 +23,7 @@ const figSit=()=>{const t=(x,y,s,a='middle',c='var(--ink)')=>`<text x="${x}" y="
 /* cámara, robot y útil: c es la matriz de la cámara vista desde el mundo */
 const situCam=c=>situ(P(xp('S.0'))+`<div class="fg fg1">${figSit()}</div><p class="leys"><span>${xp('S.k')}</span><span>${xp('S.p')}</span></p>`+tabla(null,['W','C','B','P','F','H'].map(k=>[`{${k}}`,xp('S.'+k)]))+P(`${TWC('W','C')} ${xp('S.l')} ${xt('S.m',vec(colM(c,3)),ejeDe(colM(c,2)))}`),
  P(xp('S.1'))+pide(`${xp('S.a')} ${TWC('B','P')}.`,`${xp('S.b')} ${TWC('B','F')}.`));
-const situMov=()=>situ(P(xp('S.v0'))+P(`<i>T</i><sub>0</sub> ${xp('S.v1')}`),pide(xp('S.va'),xp('S.vb')));
+const situMov=()=>situ(P(xp('S.v0'))+P(`<i>T</i><sub>0</sub> ${xp('S.v1')}`)+P(xp('S.no')),pide(xp('S.va'),xp('S.vb')));
 const situEul=()=>situ(P(xp('S.e0')),P(xp('S.e1')));
 /* los pasos para escribir la cadena: el camino de la base a la pieza. Azul, la flecha que te dan; morado, la que se recorre en contra */
 const figCad=()=>{const N=[['B',Tx('base')],['W',Tx('mundo')],['C',Tx('cámara')],['P',Tx('pieza')]],X=i=>62+i*146,t=(x,y,s,c='var(--ink)',z=18)=>`<text x="${x}" y="${y}" style="text-anchor:middle;fill:${c};font:700 ${z}px sans-serif;stroke:none">${s}</text>`;
@@ -34,3 +34,7 @@ const pasosCad=()=>`<h4>${xp('N.h')}</h4><ol class="rec">${[1,2,3,4,5].map(i=>`<
 const pasosBri=()=>P(xp('N.b'))+tramos([['B → P',TWC('B','P'),1],['H → F',TWC('F','H'),0]])+ec(letr(`${TWC('B','F')} = ${TWC('B','P')} · ${invX(TWC('F','H'))}`));
 /* la posición de la inversa de la base: de qué columna sale cada número y por qué. b es la matriz de la base y bi, su inversa */
 const cuentaInv=(b,bi)=>{const p=colM(b,3);return P(xp('V.0'))+P(xp('V.1'))+`<div class="cols">${tabla([TWC('W','B'),...[...'xyz'].map(e=>xt('V.c',e)),xp('V.o')],[0,1,2].map(i=>['xyz'[i],...[0,1,2,3].map(j=>num(b[i][j]))]))}</div>`+P(xt('V.5',vec(colM(b,1)),ejeDe(colM(b,1))))+P(xp('V.6'))+tabla(['V.f','V.e','V.p'].map(k=>xp(k)),[0,1,2].map(i=>['xyz'[i],vec(colM(b,i)),vec(p)]))+P(xp('V.2'))+cuen(...[0,1,2].map(i=>`${'xyz'[i]}: −(${[0,1,2].map(j=>`${np(bi[i][j])}·${np(p[j])}`).join(' + ')}) = ${num(bi[i][3])}`))+ojo(xp('V.3'))+P(xp('V.4'))};
+/* qué hay que hacer, en corto, debajo del enunciado de cada problema de directa, jacobiana e inversa */
+const quehacer=(...p)=>`<div class="situ"><h3>${xp('S.q')}</h3>${p.join('')}</div>`,pasosQ=(...k)=>`<ol class="rec">${k.map(x=>`<li>${xp(x)}</li>`).join('')}</ol>`;
+const queD=()=>quehacer(P(xp('Q.d0')),pasosQ('Q.d1','Q.d2'),P(xp('Q.co'))),queJ=()=>quehacer(P(xp('Q.j0')),pasosQ('Q.j1','Q.j2')),queI=k=>quehacer(P(xp(k)));
+const situPla=()=>situ(P(xp('S.g0'))+P(xp('S.no')),pide(xp('S.va'),xp('S.vb')));

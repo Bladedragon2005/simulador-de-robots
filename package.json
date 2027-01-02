@@ -1,7 +1,13 @@
 {
   "name": "simulador-robots",
-  "version": "1.24.3",
+  "version": "1.25.0",
   "novedades": [
+    {
+      "v": "1.25.0",
+      "es": "Mini explicaciones en todo «Problemas» y «Test»: qué tienes que hacer, de dónde sale cada dato y de qué va cada tema.",
+      "va": "Mini explicacions en tot «Problemes» i «Test»: què has de fer, d'on ix cada dada i de què va cada tema.",
+      "en": "Short explanations all over “Problems” and “Test”: what to do, where each value comes from and what each topic is about."
+    },
     {
       "v": "1.24.3",
       "es": "En la inversa de la base se ve de qué columna de la matriz sale cada vector.",
